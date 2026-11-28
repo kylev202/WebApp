@@ -96,12 +96,14 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   await page.screenshot({path: `${out}/after-reports.png`, fullPage: true});
   // 5. Roadmap reflects the tick, month sheet opens
   await page.evaluate(() => { location.hash = 'roadmap'; }); await page.clock.runFor(100); await page.waitForTimeout(150);
-  ok(await page.locator('#today-dot').count() === 1, 'roadmap has the today dot');
-  const term = await page.evaluate(() => [...document.querySelectorAll('#map svg > g:not([aria-hidden]) text')].map(t => t.textContent));
-  ok(term[0] === '2028 placement' && term.slice(1).join(' ') === 'A 12-month paid AI/ML placement through Swinburne for 2028, then a transfer to Computer Science (Professional) with the AI major.', `terminus: 2028 placement with the whole goal (${term.length - 1} lines)`);
-  const gapWords = await page.evaluate(() => [...document.querySelectorAll('#map text[transform^="rotate"]')].map(t => t.textContent));
-  ok(gapWords.length === 1 && gapWords[0] === '2 weeks behind', `bracket labelled with the gap: ${gapWords.join(', ')}`);
-  await page.locator('g[data-act="month"][data-id="2027-01"]').dispatchEvent('click');
+  ok(await page.locator('#here-node').count() === 1 && /Week 7/.test(await page.getAttribute('#here-node .node', 'aria-label')), 'roadmap marks Week 7 as this week');
+  ok(await page.locator('.unit .banner').count() === await page.evaluate(() => window.__mock.list('months').length), 'one banner per month');
+  const goalTxt = (await page.textContent('.goal-txt')).trim();
+  ok(goalTxt === 'A 12-month paid AI/ML placement through Swinburne for 2028, then a transfer to Computer Science (Professional) with the AI major.', `terminus: 2028 placement with the whole goal (${goalTxt})`);
+  await page.locator('.node[data-act="week"][data-id="w07"]').tap(); await page.waitForTimeout(150);
+  ok(/^Week 7:/.test(await page.textContent('#sheet-h')) && await page.locator('#scrim [data-act="tick"]').count() > 0, 'week node opens its lessons');
+  await page.keyboard.press('Escape');
+  await page.locator('.banner[data-act="month"][data-id="2027-01"]').tap();
   await page.waitForTimeout(150);
   ok(/January 2027: Data tools and maths/.test(await page.textContent('#sheet-h')), 'month sheet opens with the doc heading');
   await page.screenshot({path: `${out}/month-sheet.png`});

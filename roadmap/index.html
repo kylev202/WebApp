@@ -13,7 +13,7 @@
 <link rel="artifact-thumbnail" href="icons/thumb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Nunito:wght@700;800;900&display=swap">
 <style>
 /* VOICE: a tram timetable, a pilot's logbook, a blunt tutor.
    IDEA: the year is a tram line from Dec 2026 to the 2028 placement. Weeks are track, tasks are stops, checkpoints are interchanges.
@@ -36,6 +36,10 @@
   --line-break:light-dark(oklch(0.6 0.17 48),oklch(0.74 0.15 55));
   --line-sem:light-dark(oklch(0.5 0.1 190),oklch(0.74 0.1 185));
   --on-line:light-dark(#fff,oklch(0.19 0.012 255));
+  --unit-break:light-dark(oklch(0.5 0.15 45),oklch(0.74 0.15 55));
+  --unit-sem:light-dark(oklch(0.44 0.09 195),oklch(0.74 0.1 185));
+  --on-unit:light-dark(#fff,oklch(0.19 0.012 255));
+  --node-idle:light-dark(oklch(0.92 0.007 250),oklch(0.34 0.014 255));
   --btn-bg:light-dark(oklch(0.22 0.015 255),oklch(0.87 0.16 95));
   --btn-ink:light-dark(oklch(0.87 0.17 95),oklch(0.22 0.015 255));
   --scrim:light-dark(oklch(0.22 0.015 255 / 0.4),oklch(0.05 0.01 255 / 0.6));
@@ -179,20 +183,46 @@ dl.spec dd{margin:2px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--t-meta);color:var(--ink-muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:18px;height:6px;border-radius:3px;display:inline-block}
-.sw.b{background:var(--line-break)}.sw.s{background:linear-gradient(var(--line-sem) 0 2px,transparent 2px 4px,var(--line-sem) 4px 6px)}
 .sw.dash{background:repeating-linear-gradient(90deg,var(--border-strong) 0 5px,transparent 5px 9px);height:3px}
-.yd{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--ink)}
-.dm{width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}
-.rg{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 5px var(--ink)}
 
-/* Roadmap */
-.map{position:relative;margin-top:var(--s4)}
-.map svg{display:block;width:100%;overflow:visible}
-.map text{font-family:var(--font);fill:var(--ink)}
-.map .mut{fill:var(--ink-muted)}
-.map [data-act]{cursor:pointer}
-.map [data-act]:focus-visible{outline:none}
-.map [data-act]:focus-visible .hit{stroke:var(--focus);stroke-width:2}
+/* Roadmap: a winding path in the style of a lesson map. Months are banners, weeks are raised round nodes,
+   checkpoints are chests, the 2028 placement is the trophy. Its own rounded type and bright palette, this tab only. */
+.rm{--g:#58cc02;--g-e:#58a700;--b:#1cb0f6;--b-e:#1899d6;--gold:#ffc800;--gold-e:#e0a800;--idle:light-dark(#e5e5e5,#37464f);--idle-e:light-dark(#afafaf,#202f36);--idle-ic:light-dark(#afafaf,#52656d);font-family:"Nunito",var(--font);font-weight:700}
+.rm .title{font-weight:900;letter-spacing:-.01em}
+.rm .pace{font-weight:800}
+.path{list-style:none;margin:var(--s5) 0 0;padding:0}
+.unit+.unit{margin-top:var(--s6)}
+.banner{--u:var(--g);--ue:var(--g-e);display:grid;grid-template-columns:1fr auto;gap:2px var(--s3);align-items:center;width:100%;padding:var(--s4);border:0;border-radius:var(--r-sheet);background:var(--u);color:#fff;font-family:inherit;text-align:left;box-shadow:0 5px 0 var(--ue);transition:transform .1s var(--ease),box-shadow .1s var(--ease)}
+.banner.sem{--u:var(--b);--ue:var(--b-e)}
+.banner:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ue)}
+.banner .b-meta{font-size:var(--t-meta);font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.banner .b-name{font-size:var(--t-head);font-weight:900;line-height:1.15}
+.banner .b-theme{font-size:var(--t-small);font-weight:700;line-height:1.3}
+.banner .b-side{grid-column:2;grid-row:1/span 3;display:grid;justify-items:center;padding:var(--s2) var(--s3);border-radius:12px;border:2px solid rgb(255 255 255 / .45);font-size:var(--t-meta);font-weight:800;line-height:1.2}
+.banner .b-side b{font-size:var(--t-body);font-weight:900}
+.nodes{--amp:clamp(44px,17vw,100px);list-style:none;margin:var(--s5) 0 0;padding:0;display:grid;justify-items:center;gap:var(--s4)}
+.nodes>li{display:grid;justify-items:center;width:max-content;max-width:100%;transform:translateX(calc(var(--x) * var(--amp)))}
+.nodes>li.is-here{padding-top:40px}
+.node{--u:var(--g);--ue:var(--g-e);--face:var(--idle);--edge:var(--idle-e);--ic:var(--idle-ic);position:relative;width:88px;height:88px;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.node.sem{--u:var(--b);--ue:var(--b-e)}
+.node .disc{position:relative;width:70px;height:63px;margin-top:-8px;border-radius:50%;background:var(--face);box-shadow:0 8px 0 var(--edge);display:grid;place-items:center;color:var(--ic);transition:transform .1s var(--ease),box-shadow .1s var(--ease)}
+.node:active .disc{transform:translateY(6px);box-shadow:0 2px 0 var(--edge)}
+.node .disc svg{width:34px;height:34px}
+.node.cp .disc svg{width:40px;height:40px}
+/* a soft shine on lit nodes */
+.node:is(.done,.here,.goal,.cp.done) .disc::after{content:"";position:absolute;top:9px;left:15px;width:15px;height:8px;border-radius:50%;background:rgb(255 255 255 / .35);rotate:-25deg}
+.node.done,.node.here{--face:var(--u);--edge:var(--ue);--ic:#fff}
+/* lessons done this week, as a ring round the node */
+.node.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--u) calc(var(--p) * 1%),var(--idle) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+.node.cp.done,.node.goal{--face:var(--gold);--edge:var(--gold-e);--ic:#fff}
+.node.goal{cursor:default}
+.node.goal:active .disc{transform:none;box-shadow:0 8px 0 var(--edge)}
+.nlabel{margin-top:var(--s1);max-width:160px;text-align:center;font-size:var(--t-small);line-height:1.25;font-weight:800;text-wrap:balance}
+.nlabel .meta{display:block;font-weight:700;margin-top:2px}
+.here-tag{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;padding:6px var(--s3);border-radius:12px;background:var(--bg);border:2px solid var(--idle);color:var(--ue);font-size:var(--t-small);font-weight:900;letter-spacing:.04em;text-transform:uppercase;animation:bob 1.6s var(--ease) infinite alternate}
+.here-tag::after{content:"";position:absolute;top:100%;left:50%;width:11px;height:11px;background:var(--bg);border:2px solid var(--idle);border-width:0 2px 2px 0;translate:-50% -5px;rotate:45deg}
+@keyframes bob{to{transform:translateY(-4px)}}
+.goal-txt{max-width:300px;text-align:center;margin-top:var(--s2);font-weight:700}
 
 /* Report slip */
 .slip{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border-radius:var(--r-sheet);white-space:pre-wrap;font-size:var(--t-small);line-height:1.5}
@@ -266,13 +296,6 @@ const fRange = (a, b) => a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${
 const fWhen = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${fDay(dayFmt.format(d))}, ${timeFmt.format(d).replace(' ', ' ')}`; };
 const n2 = n => String(Math.round(n * 100) / 100);
 const cap = s => (s = String(s || '')) && s.charAt(0).toUpperCase() + s.slice(1);
-// wraps text at spaces into lines of at most n characters, balanced so the last line is not a stub; never cuts a word
-const wrapWords = (s, n) => {
-  const words = String(s).split(' '), fit = w => { const out = []; let cur = ''; for (const x of words) { if (cur && `${cur} ${x}`.length > w) { out.push(cur); cur = x; } else cur = cur ? `${cur} ${x}` : x; } if (cur) out.push(cur); return out; };
-  const g = fit(n); if (g.length < 2) return g;
-  for (let w = Math.ceil(s.length / g.length); w < n; w++) { const b = fit(w); if (b.length === g.length) return b; }
-  return g;
-};
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 const STUDY_DAYS = [1, 2, 4, 6]; // Mon, Tue, Thu, Sat (doc's routine table)
@@ -401,85 +424,48 @@ function viewWeek() {
   <p class="meta" id="note-status" style="margin-top:6px">${noteDoc.noteAt ? `Saved ${esc(fWhen(noteDoc.noteAt))}${noteDoc.noteBy === 'claude' ? ' by Claude' : ''}` : ''}</p></section>` : ''}`;
 }
 
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+const DCHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5C3 6 5.5 3.5 9 3.5h6c3.5 0 6 2.5 6 6v1H3z" fill="currentColor" opacity=".8"/><path d="M3 11.5h18v6.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18z" fill="currentColor"/><rect x="9.5" y="8.5" width="5" height="6.5" rx="2" fill="var(--face)"/><circle cx="12" cy="11.6" r="1.1" fill="currentColor"/></svg>';
+const TROPHY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H4.5v1.5a3.5 3.5 0 0 0 3.5 3.5M17 5h2.5v1.5A3.5 3.5 0 0 1 16 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M10.5 13.5h3v3.5h-3z" fill="currentColor"/><rect x="7.5" y="17" width="9" height="3.5" rx="1.75" fill="currentColor"/></svg>';
 function viewRoadmap() {
   const pos = position(); if (!pos) return '';
   const pc = pace(pos);
   const nextCp = months().find(m => S.checkpoints[m.id] && S.checkpoints[m.id].status !== 'done');
-  return `<h1 class="title">Dec 2026 to Dec 2027</h1>
+  const hereTxt = pos.upcoming ? `Starts ${fDay(weeks()[0].start)}` : pos.kind === 'week' ? 'This week' : 'This month';
+  // nodes zigzag: each month starts in the middle and swings right, then left
+  const zig = i => Math.round(Math.sin(i * Math.PI / 4) * 100) / 100;
+  const node = ({cls, routine, p, inner, act, id, aria, title, sub, here}) => `<li style="--x:${zig(node.i++)}"${here ? ' class="is-here" id="here-node"' : ''}><button class="node ${cls}${routine === 'semester' ? ' sem' : ''}${here || (p > 0 && p < 100) ? ' ring' : ''}" style="--p:${p}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(aria)}">${here ? `<span class="here-tag" aria-hidden="true">${esc(hereTxt)}</span>` : ''}<span class="disc">${inner}</span></button><span class="nlabel" aria-hidden="true">${esc(title)}<span class="meta">${esc(sub)}</span></span></li>`;
+  const state = (dn, n, here) => dn === n && n ? 'done' : here ? 'here' : dn ? 'started' : 'todo';
+  const units = months().map(m => {
+    node.i = 0;
+    const mt = m.weekIds?.length ? m.weekIds.flatMap(id => tasksOf('weekId', id)) : tasksOf('monthId', m.id);
+    const mdn = mt.filter(t => t.status === 'done').length, cp = S.checkpoints[m.id];
+    let ns = '';
+    for (const wid of m.weekIds || []) {
+      const w = S.weeks[wid]; if (!w) continue;
+      const wt = tasksOf('weekId', wid), dn = wt.filter(t => t.status === 'done').length, here = pos.kind === 'week' && pos.week.id === wid, st = state(dn, wt.length, here);
+      ns += node({cls: st, routine: w.routine, p: wt.length ? Math.round(dn / wt.length * 100) : 0, inner: st === 'done' ? DCHECK : STAR, act: 'week', id: wid, here,
+        aria: `Week ${w.number}: ${w.title}, ${dn} of ${plural(wt.length, 'lesson')} done${here ? `, ${hereTxt.toLowerCase()}` : ''}. Show lessons`, title: w.title, sub: `Week ${w.number} ∙ ${dn}/${wt.length}`});
+    }
+    if (!(m.weekIds || []).length) {
+      const here = pos.kind === 'month' && pos.month.id === m.id, st = state(mdn, mt.length, here);
+      ns += node({cls: st, routine: m.routine, p: mt.length ? Math.round(mdn / mt.length * 100) : 0, inner: st === 'done' ? DCHECK : STAR, act: 'month', id: m.id, here,
+        aria: `${m.name}: ${m.theme}, ${mdn} of ${plural(mt.length, 'lesson')} done${here ? ', this month' : ''}. Show lessons`, title: m.name.split(' ')[0], sub: `${mdn}/${mt.length} lessons`});
+    }
+    if (cp) { const on = cp.status === 'done', lw = S.weeks[(m.weekIds || []).slice(-1)[0]];
+      ns += node({cls: `cp${on ? ' done' : ''}`, routine: (lw || m).routine, p: 0, inner: CHEST, act: 'month', id: m.id,
+        aria: `${m.name} checkpoint, ${on ? 'checked' : 'open'}. Show the month`, title: 'Checkpoint', sub: on ? `Done ${fDay(cp.doneAt || today())}` : 'Open'}); }
+    return `<li class="unit"><button class="banner${routineOf(m) === 'sem' ? ' sem' : ''}" data-act="month" data-id="${esc(m.id)}" aria-label="${esc(`${m.name}, ${mdn} of ${mt.length} lessons done${cp ? `, checkpoint ${cp.status === 'done' ? 'checked' : 'open'}` : ''}. Show weeks and lessons`)}">
+      <span class="b-meta">${esc(phaseName(m.phase) || cap(m.routine))} ∙ ~${esc(hoursPlan(m.routine))} h a week</span><span class="b-name">${esc(m.name)}</span><span class="b-theme">${esc(m.theme)}</span>
+      <span class="b-side" aria-hidden="true"><b>${mdn}/${mt.length}</b>lessons</span></button><ol class="nodes">${ns}</ol></li>`;
+  }).join('');
+  const goal = S.profile?.goals?.placement2028;
+  const term = goal ? `<li class="unit"><ol class="nodes"><li style="--x:0"><div class="node goal" role="img" aria-label="End of the line: 2028 placement"><span class="disc">${TROPHY}</span></div><span class="nlabel" style="font-size:var(--t-body);font-weight:800">2028 placement</span><p class="small muted goal-txt">${esc(cap(goal))}</p></li></ol></li>` : '';
+  return `<div class="rm"><h1 class="title">Dec 2026 to Dec 2027</h1>
   <p class="pace" style="font-size:var(--t-body)">${pos.kind === 'week' ? `Week ${esc(pos.K)} of ${weeks().length} ∙ ` : ''}${esc(pc.label)}</p>
   ${nextCp ? `<p class="small muted">Next checkpoint: end of ${esc(nextCp.name)}</p>` : ''}
-  <div class="legend" aria-label="Legend"><span><i class="sw b"></i>Break, ~${esc(hoursPlan('break'))} h a week</span><span><i class="sw s"></i>Semester, ~${esc(hoursPlan('semester'))} h</span><span><i class="yd"></i>Today</span><span><i class="dm"></i>Your progress</span><span><i class="rg"></i>Checkpoint</span></div>
-  <div class="map" id="map"></div>`;
-}
-function drawMap() {
-  const host = $('#map'); if (!host) return;
-  const W = host.clientWidth || 340, LX = 30, pos = position(), pc = pace(pos), maxc = Math.floor((W - LX - 24 - 44) / 7.2);
-  const rows = []; let y = 8;
-  for (const m of months()) {
-    const g = {m, y0: y};
-    rows.push({type: 'm', m, y, h: 58}); y += 58;
-    for (const id of m.weekIds || []) { const w = S.weeks[id]; if (w) { const lbl = `W${w.number} ${w.title}`, two = lbl.length > maxc; rows.push({type: 'w', w: {id, ...w}, m, y, h: two ? 44 : 28, lbl, two}); y += two ? 44 : 28; } }
-    if (S.checkpoints[m.id]) { rows.push({type: 'c', m, y, h: 46}); y += 46; }
-    g.y1 = y; rows.push({type: 'g', ...g});
-  }
-  // Terminus: the line runs on as planned track to the 2028 placement (profile goal, never cut: it wraps)
-  const goal = S.profile?.goals?.placement2028, tLines = goal ? wrapWords(cap(goal), Math.floor((W - LX - 24) / 7.2)) : [];
-  if (goal) { rows.push({type: 't', y, h: 42}); y += 42 + 26 + tLines.length * 17; }
-  const H = y + 16, col = r => `var(--line-${r === 'semester' ? 'sem' : 'break'})`;
-  let line = '', marks = '', text = '', hits = '', term = '', todayY = null, progY = null;
-  const short = W < 300;
-  for (const r of rows) {
-    if (r.type === 't') {
-      const yb = r.y + r.h;
-      line += `<line x1="${LX}" y1="${r.y}" x2="${LX}" y2="${yb}" stroke="var(--ink-muted)" stroke-width="6" stroke-dasharray="6 6" stroke-dashoffset="6"/>`;
-      marks += `<rect x="${LX - 14}" y="${yb - 3}" width="28" height="6" rx="1" fill="var(--ink)"/>`;
-      term = `<g><text x="${LX + 24}" y="${yb + 6}" font-size="17" font-weight="800">2028 placement</text>${tLines.map((l, i) => `<text x="${LX + 24}" y="${yb + 28 + i * 17}" font-size="13" class="mut">${esc(l)}</text>`).join('')}</g>`;
-      continue;
-    }
-    if (r.type === 'g') {
-      const mt2 = r.m.weekIds?.length ? r.m.weekIds.flatMap(id => tasksOf('weekId', id)) : tasksOf('monthId', r.m.id), cpx = S.checkpoints[r.m.id];
-      const al = `${r.m.name}, ${mt2.filter(t => t.status === 'done').length} of ${mt2.length} tasks done${cpx ? `, checkpoint ${cpx.status === 'done' ? 'checked' : 'open'}` : ''}. Show weeks and tasks`;
-      hits += `<g role="button" tabindex="0" data-act="month" data-id="${esc(r.m.id)}" aria-label="${esc(al)}"><rect class="hit" x="0" y="${r.y0}" width="${W}" height="${r.y1 - r.y0}" rx="8" fill="transparent"/></g>`; continue;
-    }
-    const routine = r.type === 'w' ? r.w.routine : r.type === 'c' ? (S.weeks[(r.m.weekIds || []).slice(-1)[0]]?.routine ?? r.m.routine) : r.m.routine;
-    line += `<line x1="${LX}" y1="${r.y}" x2="${LX}" y2="${r.y + r.h}" stroke="${col(routine)}" stroke-width="6"/>`;
-    if (routine === 'semester') line += `<line x1="${LX}" y1="${r.y}" x2="${LX}" y2="${r.y + r.h}" stroke="var(--bg)" stroke-width="2"/>`;
-    if (r.type === 'm') {
-      const mt = r.m.weekIds?.length ? r.m.weekIds.flatMap(id => tasksOf('weekId', id)) : tasksOf('monthId', r.m.id);
-      const dn = mt.filter(t => t.status === 'done').length;
-      const cy = r.y + 26;
-      marks += `<circle cx="${LX}" cy="${cy}" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
-      text += `<text x="${LX + 24}" y="${cy + 1}" font-size="17" font-weight="800">${esc(r.m.name)}</text><text x="${W}" y="${cy + 1}" font-size="13" text-anchor="end" class="mut">${dn}/${mt.length}</text>`;
-      text += `<text x="${LX + 24}" y="${cy + 21}" font-size="13" class="mut">${esc(r.m.theme)}</text>`;
-      if (pos.kind === 'month' && pos.month.id === r.m.id) todayY = cy;
-    } else if (r.type === 'w') {
-      const wt = tasksOf('weekId', r.w.id), dn = wt.filter(t => t.status === 'done').length, cy = r.y + 14, all = dn === wt.length && wt.length;
-      marks += all ? `<circle cx="${LX}" cy="${cy}" r="5.5" fill="${col(r.w.routine)}" stroke="var(--bg)" stroke-width="2"/>` : `<circle cx="${LX}" cy="${cy}" r="3.5" fill="var(--ink-muted)"/>`;
-      const cur = pos.kind === 'week' && pos.week.id === r.w.id, wa = cur ? 'font-weight="800"' : 'class="mut"';
-      let l1 = r.lbl, l2 = '';
-      if (r.two) { const sp = [...r.lbl.matchAll(/ /g)].map(m => m.index).filter(i => i <= maxc && i > 3), mid = r.lbl.length / 2, cut = sp.length ? sp.reduce((a, i) => Math.abs(i - mid) < Math.abs(a - mid) ? i : a, sp[sp.length - 1]) : maxc; l1 = r.lbl.slice(0, cut); l2 = r.lbl.slice(cut).trim(); }
-      text += `<text x="${LX + 24}" y="${cy + 4.5}" font-size="13" ${wa}>${esc(l1)}${l2 ? `<tspan x="${LX + 24}" dy="16">${esc(l2)}</tspan>` : ''}</text><text x="${W}" y="${cy + 4.5}" font-size="13" text-anchor="end" ${wa}>${dn}/${wt.length}</text>`;
-      if (cur) todayY = cy;
-      if (r.w.number === pc.next && !pos.upcoming) progY = cy;
-    } else {
-      const c = S.checkpoints[r.m.id], on = c.status === 'done', cy = r.y + 22;
-      marks += `<circle cx="${LX}" cy="${cy}" r="11" fill="${on ? 'var(--ink)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="3"/>${on ? `<path d="M${LX - 5} ${cy}l3.5 3.5L${LX + 6} ${cy - 4}" stroke="var(--bg)" stroke-width="3" fill="none"/>` : `<circle cx="${LX}" cy="${cy}" r="4" fill="var(--ink)"/>`}`;
-      text += `<text x="${LX + 24}" y="${cy + 5}" font-size="15" font-weight="600">Checkpoint</text><text x="${W}" y="${cy + 5}" font-size="13" text-anchor="end" class="mut">${on ? (short ? 'Done' : `Done ${esc(fDay(c.doneAt || today()))}`) : 'Open'}</text>`;
-    }
-  }
-  if (todayY == null && pos.upcoming) todayY = rows.find(r => r.type === 'w')?.y + 14;
-  let over = '';
-  if (progY != null && todayY != null && Math.abs(progY - todayY) > 1) {
-    over += `<line x1="12" y1="${progY}" x2="12" y2="${todayY}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>`;
-    // the gap in words, read along the bracket; centred when it fits, else starting at the diamond and running past today
-    const len = pc.label.length * 7.2, gap = Math.abs(todayY - progY), dir = todayY > progY ? 1 : -1;
-    const [ty, anchor] = gap >= len + 24 ? [(progY + todayY) / 2, 'middle'] : [progY + dir * 14, dir > 0 ? 'end' : 'start'];
-    over += `<text x="4" y="${ty}" transform="rotate(-90 4 ${ty})" text-anchor="${anchor}" dominant-baseline="central" font-size="13" font-weight="600">${esc(pc.label)}</text>`;
-  }
-  if (progY != null) over += `<rect x="6" y="${progY - 6}" width="12" height="12" fill="var(--ink)" transform="rotate(45 12 ${progY})"><title>Your progress</title></rect>`;
-  if (todayY != null) over += `<circle id="today-dot" cx="${LX}" cy="${todayY}" r="9" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"><title>Today</title></circle>`;
-  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="group" aria-label="Roadmap line, December 2026 to December 2027"><g aria-hidden="true">${line}${marks}${over}${text}</g>${term}${hits}</svg>`;
-  host.dataset.todayY = todayY ?? '';
+  <ol class="path" aria-label="Roadmap, December 2026 to December 2027">${units}${term}</ol></div>`;
 }
 
 function viewSkills() {
@@ -724,6 +710,15 @@ function monthSheet(id) {
   openSheet(esc(m.heading), body());
   sheetRender = () => { const b = $('#sheet-body'); if (b && (!b.contains(document.activeElement) || document.activeElement.classList.contains('stop'))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
 }
+function weekSheet(id) {
+  const w = S.weeks[id]; if (!w) return;
+  const m = S.months[w.monthId], last = m && (m.weekIds || []).slice(-1)[0] === id;
+  const body = () => `<p class="meta">${esc(fRange(w.start, w.end))} ∙ ${esc(phaseName(w.phase))} ∙ ${esc(w.hoursTarget ?? hoursPlan(w.routine))} h plan</p>
+    ${w.canDo ? `<p style="margin-top:var(--s3)"><span class="strong">By Sunday you can:</span> ${esc(w.canDo)}</p>` : ''}
+    <ul class="rail" style="margin-top:var(--s4)">${tasksOf('weekId', id).map(t => stopRow(t)).join('')}${last ? cpRow({id: w.monthId, ...m}) : ''}</ul>`;
+  openSheet(`Week ${esc(w.number)}: ${esc(w.title)}`, body());
+  sheetRender = () => { const b = $('#sheet-body'); if (b && (!b.contains(document.activeElement) || document.activeElement.classList.contains('stop'))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
+}
 function bad(list) { document.querySelectorAll('#scrim [aria-invalid]').forEach(f => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }); list.forEach(([id]) => { const f = $(`#${id}`); f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${id}-err`); }); if (list.length) $(`#${list[0][0]}`).focus(); return list.length > 0; }
 function field(id, label, input, hint = '') { return `<label class="f" for="${id}">${label}${hint ? `<span class="hint">${hint}</span>` : ''}${input}<span class="err" id="${id}-err" role="alert"></span></label>`; }
 function hoursSheet() {
@@ -833,7 +828,7 @@ function paint() {
   const y = window.scrollY, fk = focusKey(main);
   main.innerHTML = html;
   window.scrollTo(0, y);
-  if (tab === 'roadmap') { drawMap(); if (!drawn && $('#today-dot')) { drawn = true; const ty = +$('#map').dataset.todayY, top = $('#map').getBoundingClientRect().top + window.scrollY; window.scrollTo(0, Math.max(0, top + ty - window.innerHeight / 2)); } }
+  if (tab === 'roadmap' && !drawn && $('#here-node')) { drawn = true; const r = $('#here-node').getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2)); }
   if (tab === 'profile') drawDsa();
   refocus(main, fk, fk?.act === 'rmlog' ? fallbackEl : null);
   if (sheetRender) sheetRender();
@@ -846,7 +841,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('focusout', () => setTimeout(() => { if (paint.pending && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { paint.pending = false; render(); } }, 0));
-const ro = new ResizeObserver(() => { if (tab === 'roadmap') drawMap(); if (tab === 'profile') drawDsa(); });
+const ro = new ResizeObserver(() => { if (tab === 'profile') drawDsa(); });
 ro.observe(document.body);
 
 /* ---------- events ---------- */
@@ -892,6 +887,7 @@ async function act(el) {
   if (a === 'metric') return metricSheet();
   if (a === 'skill') return skillSheet(id);
   if (a === 'month') return monthSheet(id);
+  if (a === 'week') return weekSheet(id);
   if (a === 'proj') { project = id; try { localStorage.setItem('rm-project', id); } catch {} return render(); }
   if (a === 'viewrep') { reportView = id; render(); return window.scrollTo(0, 0); }
   if (a === 'report') {
@@ -917,7 +913,6 @@ document.addEventListener('keydown', e => {
       if (e.shiftKey && (document.activeElement === first || !$('.sheet').contains(document.activeElement))) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && (document.activeElement === last || !$('.sheet').contains(document.activeElement))) { e.preventDefault(); first.focus(); } }
   }
-  const el = e.target.closest?.('g[data-act]'); if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act(el); }
 });
 let noteTimer;
 document.addEventListener('input', e => {
