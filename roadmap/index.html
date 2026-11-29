@@ -10,7 +10,13 @@
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="artifact-thumbnail" href="icons/thumb.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131f24" media="(prefers-color-scheme: dark)">
+<script src="store.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
@@ -397,7 +403,7 @@ function overdue(pos) {
   return arr('tasks').filter(t => t.status !== 'done' && t.weekId && S.weeks[t.weekId] && S.weeks[t.weekId].number < pos.K)
     .sort((a, b) => S.weeks[a.weekId].number - S.weeks[b.weekId].number || a.order - b.order);
 }
-const doneMeta = t => t.status === 'done' ? `<span class="when meta">Done ${t.doneAt ? esc(fDay(t.doneAt)) : ''}${t.by === 'claude' ? ' ∙ <span class="by">Claude</span>' : ''}</span>` : '';
+const doneMeta = t => t.status === 'done' ? `<span class="when meta">Done ${t.doneAt ? esc(fDay(t.doneAt)) : ''}</span>` : '';
 
 /* ---------- rendering ---------- */
 const segOf = t => routineOf(S.weeks[t.weekId] || S.months[t.monthId]) === 'sem' ? ' class="sem"' : '';
@@ -413,7 +419,7 @@ function stopRow(t, extra = '') {
 function cpRow(m) {
   const c = S.checkpoints[m.id]; if (!c) return '';
   const on = c.status === 'done', lw = S.weeks[(m.weekIds || []).slice(-1)[0]];
-  return `<li${routineOf(lw || m) === 'sem' ? ' class="sem"' : ''}><button class="stop cp" role="checkbox" aria-checked="${on}" data-act="cp" data-id="${esc(m.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(m.name)} checkpoint:</span> ${esc(c.text)}${on ? `<span class="when meta">Checked ${c.doneAt ? esc(fDay(c.doneAt)) : ''}${c.by === 'claude' ? ' ∙ <span class="by">Claude</span>' : ''}</span>` : ''}</span></button></li>`;
+  return `<li${routineOf(lw || m) === 'sem' ? ' class="sem"' : ''}><button class="stop cp" role="checkbox" aria-checked="${on}" data-act="cp" data-id="${esc(m.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(m.name)} checkpoint:</span> ${esc(c.text)}${on ? `<span class="when meta">Checked ${c.doneAt ? esc(fDay(c.doneAt)) : ''}</span>` : ''}</span></button></li>`;
 }
 
 function viewWeek() {
@@ -448,11 +454,11 @@ function viewWeek() {
   </section>
   <section class="sec" aria-labelledby="hours-h"><div class="row-between"><h2 id="hours-h" class="head">Hours this week</h2><span class="fig nowrap">${esc(n2(hrs))} <span class="small muted">of ${esc(target)} h</span></span></div>
   <div class="meter ${r === 'sem' ? 'sem' : ''}" style="--n:${Math.max(1, target)}" role="img" aria-label="${esc(n2(hrs))} of ${esc(target)} hours"><b style="width:${Math.min(100, hrs / target * 100)}%"></b><i></i></div>
-  ${wkLogs.length ? `<ul class="list small">${wkLogs.map(l => `<li class="row-between" style="min-height:var(--hit);align-items:center"><span>${esc(fDay(l.date))} ∙ ${esc(n2(l.hours))} h${l.dsa ? ` ∙ ${esc(plural(l.dsa, 'DSA problem'))}` : ''}${l.by === 'claude' ? ' ∙ <span class="by">Claude</span>' : ''}</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(l.id)}" aria-label="Remove ${esc(n2(l.hours))} h on ${esc(fDay(l.date))}">Remove</button>` : ''}</li>`).join('')}</ul>` : `<p class="small muted">No hours logged this week yet.</p>`}
+  ${wkLogs.length ? `<ul class="list small">${wkLogs.map(l => `<li class="row-between" style="min-height:var(--hit);align-items:center"><span>${esc(fDay(l.date))} ∙ ${esc(n2(l.hours))} h${l.dsa ? ` ∙ ${esc(plural(l.dsa, 'DSA problem'))}` : ''}</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(l.id)}" aria-label="Remove ${esc(n2(l.hours))} h on ${esc(fDay(l.date))}">Remove</button>` : ''}</li>`).join('')}</ul>` : `<p class="small muted">No hours logged this week yet.</p>`}
   <div class="actions"><button class="btn" data-act="loghours" ${S.canWrite ? '' : 'disabled'}>Log hours</button></div></section>
-  ${noteId ? `<section class="sec"><label class="f" style="margin-top:0"><span class="head">Note for this week</span><span class="hint">Blockers or anything Claude should know. Saved when you stop typing.</span>
+  ${noteId ? `<section class="sec"><label class="f" style="margin-top:0"><span class="head">Note for this week</span><span class="hint">Blockers or anything you want to remember. Saved when you stop typing.</span>
   <textarea class="in" id="note" data-id="${esc(noteId)}" ${S.canWrite ? '' : 'readonly'}>${esc(noteDoc.note || '')}</textarea></label>
-  <p class="meta" id="note-status" style="margin-top:6px">${noteDoc.noteAt ? `Saved ${esc(fWhen(noteDoc.noteAt))}${noteDoc.noteBy === 'claude' ? ' by Claude' : ''}` : ''}</p></section>` : ''}`;
+  <p class="meta" id="note-status" style="margin-top:6px">${noteDoc.noteAt ? `Saved ${esc(fWhen(noteDoc.noteAt))}` : ''}</p></section>` : ''}`;
 }
 
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>';
@@ -501,13 +507,13 @@ function viewRoadmap() {
 
 function viewSkills() {
   const sk = arr('skills').sort(byOrder);
-  if (!sk.length) return `<h1 class="title">Skills</h1><p class="state small">No skills in the db yet. Ask Claude to re-run the seed.</p>`;
+  if (!sk.length) return `<h1 class="title">Skills</h1><p class="state small">No skills in the plan data.</p>`;
   const cnt = k => sk.filter(s => (s.status || 'not-started') === k).length;
   const groups = [...new Map(sk.map(s => [s.group, s.groupName])).entries()];
   return `<h1 class="title">Skills</h1><p class="small muted" style="margin-top:var(--s2)">${cnt('proven')} of ${sk.length} proven ∙ ${cnt('can-explain')} can explain ∙ ${cnt('learning')} learning</p>
   ${groups.map(([g, name]) => { const gs = sk.filter(s => s.group === g); const pr = gs.filter(s => s.status === 'proven').length;
     return `<section class="sec"><div class="row-between" style="margin-bottom:var(--s2)"><h2 class="head">${esc(name)}</h2><span class="meta nowrap">${pr} of ${gs.length} proven</span></div>
-    <ul class="list">${gs.map(s => `<li><button class="item" data-act="skill" data-id="${esc(s.id)}">${glyph(s.status)}<span>${esc(s.name)}${s.evidence?.url || s.evidence?.note ? '<span class="meta"> ∙ evidence</span>' : ''}</span><span class="end small"><span class="${(s.status || 'not-started') === 'not-started' ? 'muted' : 'strong'}">${esc(statusName(s.status))}</span>${s.statusDate ? `<br><span class="meta">${esc(fDay(s.statusDate))}${s.by === 'claude' ? ' ∙ Claude' : ''}</span>` : ''}</span></button></li>`).join('')}</ul></section>`; }).join('')}`;
+    <ul class="list">${gs.map(s => `<li><button class="item" data-act="skill" data-id="${esc(s.id)}">${glyph(s.status)}<span>${esc(s.name)}${s.evidence?.url || s.evidence?.note ? '<span class="meta"> ∙ evidence</span>' : ''}</span><span class="end small"><span class="${(s.status || 'not-started') === 'not-started' ? 'muted' : 'strong'}">${esc(statusName(s.status))}</span>${s.statusDate ? `<br><span class="meta">${esc(fDay(s.statusDate))}</span>` : ''}</span></button></li>`).join('')}</ul></section>`; }).join('')}`;
 }
 
 function viewProjects() {
@@ -527,10 +533,10 @@ function viewProjects() {
   <ul class="rail">${stages.map(t => stopRow(t, `<span class="wtag">Week ${esc(S.weeks[t.weekId]?.number ?? '')}</span><br>`)).join('')}</ul></section>
   <section class="sec"><h2 class="head">Targets</h2>
   <table><thead><tr><th>Metric</th><th>Target in the plan</th><th class="num">Latest</th></tr></thead><tbody>
-  ${(p.metrics || []).map(m => { const l = latest(m.key); return `<tr><td class="strong">${esc(m.label)}</td><td>${m.target ? esc(m.target) : '<span class="muted">No target in the plan</span>'}</td><td class="num">${l ? `${esc(n2(l.value))}${esc(m.unit)}<br><span class="meta">${esc(fDay(l.date))}${l.by === 'claude' ? ' ∙ Claude' : ''}</span>` : '<span class="muted">None yet</span>'}</td></tr>`; }).join('')}
+  ${(p.metrics || []).map(m => { const l = latest(m.key); return `<tr><td class="strong">${esc(m.label)}</td><td>${m.target ? esc(m.target) : '<span class="muted">No target in the plan</span>'}</td><td class="num">${l ? `${esc(n2(l.value))}${esc(m.unit)}<br><span class="meta">${esc(fDay(l.date))}</span>` : '<span class="muted">None yet</span>'}</td></tr>`; }).join('')}
   </tbody></table><div class="actions"><button class="btn sec2" data-act="metric" ${S.canWrite ? '' : 'disabled'}>Record a result</button></div></section>
   <section class="sec"><div class="row-between"><h2 class="head">Legal guardrails</h2><span class="meta nowrap">${gd} of ${grs.length} met</span></div>
-  <ul class="rail quiet norail">${grs.map(g => { const c = g.checks?.[p.id] || {}; return `<li><button class="stop" role="checkbox" aria-checked="${!!c.done}" data-act="guard" data-id="${esc(g.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(g.label)}:</span> ${esc(g.text)}${c.done ? `<span class="when meta">Met ${c.at ? esc(fDay(c.at.slice(0, 10))) : ''}${c.by === 'claude' ? ' ∙ <span class="by">Claude</span>' : ''}</span>` : ''}</span></button>
+  <ul class="rail quiet norail">${grs.map(g => { const c = g.checks?.[p.id] || {}; return `<li><button class="stop" role="checkbox" aria-checked="${!!c.done}" data-act="guard" data-id="${esc(g.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(g.label)}:</span> ${esc(g.text)}${c.done ? `<span class="when meta">Met ${c.at ? esc(fDay(c.at.slice(0, 10))) : ''}</span>` : ''}</span></button>
   ${(g.sources || []).filter(s => safeUrl(s.url)).length ? `<p class="meta src">Sources: ${(g.sources || []).filter(s => safeUrl(s.url)).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.text)}</a>`).join(', ')}</p>` : ''}</li>`; }).join('')}</ul></section>`;
 }
 
@@ -562,7 +568,7 @@ function viewProfile() {
      <div class="actions"><button class="btn sec2" data-act="mark" ${S.canWrite ? '' : 'disabled'}>Add a mark</button></div></div>
   </div>
   <section class="sec"><h2 class="head">Recent changes</h2>
-  ${act.length ? `<ul class="list small">${act.map(a => `<li style="padding:var(--s3) 0"><span class="strong">${a.by === 'claude' ? 'Claude' : 'Kyle'}</span> ∙ ${esc(a.summary || a.action)}<br><span class="meta">${esc(fWhen(a.at))}</span></li>`).join('')}</ul>` : '<p class="small muted">Nothing changed yet. Ticks, logs and Claude’s edits show here.</p>'}</section>`;
+  ${act.length ? `<ul class="list small">${act.map(a => `<li style="padding:var(--s3) 0">${esc(a.summary || a.action)}<br><span class="meta">${esc(fWhen(a.at))}</span></li>`).join('')}</ul>` : '<p class="small muted">Nothing changed yet. Ticks and logs show here.</p>'}</section>`;
 }
 function drawDsa() {
   const host = $('#dsa-chart'); if (!host) return;
@@ -584,9 +590,9 @@ function drawDsa() {
 function viewReports() {
   const rs = arr('reports').sort((a, b) => a.generatedAt < b.generatedAt ? 1 : -1);
   const cur = rs.find(r => r.id === reportView) || rs[0];
-  return `<h1 class="title">Reports</h1><p class="small muted" style="margin-top:var(--s2)">Built from your ticks, hours and notes. Saved where Claude can read them.</p>
+  return `<h1 class="title">Reports</h1><p class="small muted" style="margin-top:var(--s2)">Built from your ticks, hours and notes. Saved on this device.</p>
   <div class="actions"><button class="btn" data-act="report" data-kind="weekly" ${S.canWrite ? '' : 'disabled'}>Write weekly report</button><button class="btn sec2" data-act="report" data-kind="monthly" ${S.canWrite ? '' : 'disabled'}>Write monthly report</button></div>
-  ${cur ? `<section class="sec" aria-labelledby="rep-h"><div class="row-between"><h2 id="rep-h" class="head">${esc(cur.title)}</h2></div><p class="meta" style="margin-top:4px">Written ${esc(fWhen(cur.generatedAt))} by ${cur.by === 'claude' ? 'Claude' : 'Kyle'}</p>
+  ${cur ? `<section class="sec" aria-labelledby="rep-h"><div class="row-between"><h2 id="rep-h" class="head">${esc(cur.title)}</h2></div><p class="meta" style="margin-top:4px">Written ${esc(fWhen(cur.generatedAt))}</p>
     <div class="slip" id="slip">${esc(cur.text)}</div><div class="actions"><button class="btn sec2" data-act="copy" data-id="${esc(cur.id)}">Copy as text</button></div></section>
     ${rs.length > 1 ? `<section class="sec"><h2 class="head">Earlier reports</h2><ul class="list">${rs.filter(r => r.id !== cur.id).map(r => `<li><button class="item" style="grid-template-columns:1fr auto" data-act="viewrep" data-id="${esc(r.id)}"><span>${esc(r.title)}</span><span class="meta">${esc(fWhen(r.generatedAt))}</span></button></li>`).join('')}</ul></section>` : ''}`
   : `<p class="state small muted">No reports yet. Write one on Sunday night after you tick off the week.</p>`}`;
@@ -682,7 +688,7 @@ async function attempt(fn, summary, retry) {
   try { await fn(); return true; } catch (e) {
     if (e?.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); try { await fn(); return true; } catch (e2) { e = e2; } }
     if (e?.code === 'invalid_argument' || e?.code === 'revoked') { S.canWrite = false; toast('This roadmap is read-only for you now.'); render(); }
-    else if (e?.code === 'quota_exceeded') toast('The roadmap’s storage is full. Ask Claude to prune old activity.');
+    else if (e?.code === 'quota_exceeded') toast('This device’s storage for the roadmap is full. Delete some old reports.');
     else toast(`Couldn’t save: ${summary}`, retry, 'Try again');
     return false;
   }
@@ -728,7 +734,7 @@ function taskDetails(t) {
     ${sec('Why it helps you later', t.why ? `<p>${esc(t.why)}</p>` : '')}
     ${sec('Links', links.length ? `<ul class="links">${links.map(l => `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : '')}
     ${sec('Steps', steps.length ? `<ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '')}
-    ${sec('Lesson code', `<p><span class="strong">${esc(lessonCode(t))}</span>. To learn it, open a chat with Claude about this roadmap and say “Teach me ${esc(lessonCode(t))}”.</p>`)}</div>`;
+    ${sec('Lesson code', `<p class="strong">${esc(lessonCode(t))}</p>`)}</div>`;
 }
 /* ---------- lessons: written content in lessons/<monthId>.json, loaded when a lesson opens ---------- */
 const lessonCache = {};
@@ -923,9 +929,9 @@ function paint() {
   const main = $('#main');
   if (main.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { paint.pending = true; return; }
   let html;
-  if (S.status === 'nodb') html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>This page saves to your Claude account. Open it in the Claude app while signed in.</p></div>`;
-  else if (S.status === 'error') html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>Can’t reach your saved data. Close and reopen the page to try again.</p></div>`;
-  else if (S.metaKnown && !S.meta) html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>Your plan isn’t loaded yet. Ask Claude to seed the roadmap from your doc.</p></div>`;
+  if (S.status === 'nodb') html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>Couldn’t load the plan or open storage on this device. Check your connection, make sure the browser allows site data (private browsing can block it), then reload.</p></div>`;
+  else if (S.status === 'error') html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>Something went wrong reading your saved progress. Reload to try again.</p></div>`;
+  else if (S.metaKnown && !S.meta) html = `<div class="state"><h1 class="title">Placement Roadmap</h1><p>The plan data is missing. Reload to try again.</p></div>`;
   else if (!weeks().length) html = `<div class="state"><p class="head">Opening your roadmap…</p>${S.slow ? `<p class="small">Can’t reach your saved data yet. Ticks will save once it connects.</p>` : ''}<div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:85%"></div></div>`;
   else html = VIEWS[tab]() + (S.slow ? `<p class="note-bar">Can’t reach your saved data right now. What you see may be out of date.</p>` : '') + (!S.canWrite ? `<p class="note-bar">You can view this roadmap but not change it.</p>` : '');
   const y = window.scrollY, fk = focusKey(main);
@@ -1041,23 +1047,19 @@ document.addEventListener('input', e => {
 /* ---------- data ---------- */
 async function start() {
   route();
-  const slow = setTimeout(() => { S.slow = true; render(); }, 10000);
-  const cl = window.claude;
-  const db = cl && typeof cl.use === 'function' ? await cl.use('db').catch(() => null) : null;
-  if (!db) { clearTimeout(slow); S.status = 'nodb'; return render(); }
+  let db;
+  try { db = await window.RoadmapStore.open(); } catch { S.status = 'nodb'; return render(); }
   S.db = db; S.status = 'live';
-  cl.use('user').then(async u => { if (!u) return; const can = await u.can('data.write').catch(() => null); if (can === false) { S.canWrite = false; render(); } }).catch(() => {});
-  const confirmed = new Set(), need = ['meta', ...COLS];
-  const settle = (name, snap) => { if (!snap.metadata.fromCache) { confirmed.add(name); if (need.every(n => confirmed.has(n))) { clearTimeout(slow); if (S.slow) { S.slow = false; } } } };
-  const fail = e => { clearTimeout(slow); if (e?.code === 'revoked') { S.canWrite = false; render(); return; } S.status = 'error'; render(); };
-  db.doc('meta/app').onSnapshot(s => { S.meta = s.exists ? s.data() : null; if (!s.metadata.fromCache) S.metaKnown = true; settle('meta', s); render(); }, fail);
+  const fail = () => { S.status = 'error'; render(); };
+  db.doc('meta/app').onSnapshot(s => { S.meta = s.exists ? s.data() : null; S.metaKnown = true; render(); }, fail);
   db.doc('profile/kyle').onSnapshot(s => { S.profile = s.exists ? s.data() : null; render(); }, fail);
   const q = {activity: c => c.orderBy('at', 'desc').limit(40), reports: c => c.orderBy('generatedAt', 'desc').limit(60)};
   for (const col of COLS) {
     const ref = (q[col] || (c => c))(db.collection(col));
-    ref.onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S[col] = o; settle(col, snap); render(); }, fail);
+    ref.onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = d.data(); }); S[col] = o; render(); }, fail);
   }
 }
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 start();
 }
 </script>

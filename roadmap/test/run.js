@@ -1,5 +1,5 @@
-// Local test of roadmap/index.html at 390 x 844 against mock-db.js.
-// node test/run.js [outdir]   (needs roadmap/seed/out/seed.json from seed/build_seed.py)
+// Local test of roadmap/index.html at 390 x 844. The plan is passed in as window.__seed and store.js keeps progress in memory/localStorage.
+// node test/run.js [outdir]   (needs roadmap/seed/out/seed.json: python3 -c "import json;d=json.load(open('data/plan.json'));json.dump({k:{'content':v,'progress':{}} for k,v in d.items()},open('seed/out/seed.json','w'))")
 const {chromium} = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
@@ -54,15 +54,15 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   const head = await page.textContent('.wk');
   ok(/Week 7/.test(head) && /pandas/.test(head), 'Week screen shows Week 7: pandas');
   ok(/2 weeks behind/.test(head), `pace label: ${(await page.textContent('.pace')).trim()}`);
-  const firstTask = await page.locator('.rail .stop').first().boundingBox();
+  const firstTask = await page.locator('.rail .tick').first().boundingBox();
   ok(firstTask && firstTask.y + firstTask.height < 844 - 56, `first task visible without scrolling (y=${Math.round(firstTask.y)})`);
   // 1. Tick a task
   const t0 = Date.now();
-  await page.locator('.rail .stop').first().tap();
+  await page.locator('.rail .tick').first().tap();
   await page.clock.runFor(100); await page.waitForTimeout(100);
   const task = await page.evaluate(() => window.__mock.get('tasks/w07-1'));
   ok(task.status === 'done' && task.by === 'kyle' && task.doneAt === '2027-01-14' && task.updatedAt, `tick saved: ${JSON.stringify({s: task.status, by: task.by, doneAt: task.doneAt})}`);
-  ok(await page.locator('.rail .stop').first().getAttribute('aria-checked') === 'true', 'ticked row shows checked');
+  ok(await page.locator('.rail .tick').first().getAttribute('aria-checked') === 'true', 'ticked row shows checked');
   const act1 = await page.evaluate(() => window.__mock.list('activity').map(x => x[1]).find(a => a.path === 'tasks/w07-1'));
   ok(act1 && act1.by === 'kyle' && /Ticked/.test(act1.summary), `activity entry: ${act1 && act1.summary}`);
   // 2. Log hours
@@ -113,7 +113,7 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   const prof = await page.textContent('#main');
   ok(/DSA problems\s*13/.test(prof), 'profile DSA total = 2+1+7+3 = 13');
   ok(/Uni average\s*74%/.test(prof), 'uni average 74%');
-  ok(/Claude/.test(prof), 'recent changes show a Claude entry');
+  ok(/Read a small/.test(prof) && !/Claude/.test(prof), 'recent changes list entries, with no Claude labels');
   // 7. Skill status
   await page.evaluate(() => { location.hash = 'skills'; }); await page.clock.runFor(100); await page.waitForTimeout(150);
   await page.locator('[data-act="skill"][data-id="big-o"]').tap();
@@ -144,7 +144,7 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
     await page.evaluate(() => { window.__failNext = 2; });
     await page.keyboard.press('Space'); await step(1500);
     ok(await focused() === 'BUTTON:Try again', `failed tick: Try again is focused (${await focused()})`);
-    ok((await page.evaluate(() => window.__mock.get('tasks/w07-2'))).status === 'todo', 'failed tick: still todo in the store');
+    ok((await page.evaluate(() => window.__mock.get('tasks/w07-2'))).status !== 'done', 'failed tick: still not done in the store');
     await page.keyboard.press('Enter'); await step(300);
     ok((await page.evaluate(() => window.__mock.get('tasks/w07-2'))).status === 'done', 'Try again: saved as done');
     ok(await focused() === 'tick:w07-2', `Try again: focus is back on the task row (${await focused()})`);
@@ -181,10 +181,11 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   r = await open(browser, {time: '2027-10-14T10:00:00+11:00'});
   ok(/October/.test(await r.page.textContent('.wk')) && /Interviews/.test(await r.page.textContent('.wk')), 'after Week 44: October month block');
   await r.page.screenshot({path: `${out}/state-october.png`}); await r.ctx.close();
-  r = await open(browser, {noDb: true});
-  ok(/Open it in the Claude app/.test(await r.page.textContent('#main')), 'no db: explains it needs the Claude app'); await r.ctx.close();
+  const ctxN = await browser.newContext({viewport: {width: 390, height: 844}}); const pn = await ctxN.newPage();
+  await pn.goto(url); await pn.waitForTimeout(600); // file:// so data/plan.json can't be fetched
+  ok(/Couldn’t load the plan/.test(await pn.textContent('#main')), 'plan fails to load: explains what to check'); await ctxN.close();
   const ctxU = await browser.newContext({viewport: {width: 390, height: 844}}); const pu = await ctxU.newPage();
   await pu.addInitScript(() => { window.__seed = {}; }); await pu.addInitScript(mock); await pu.goto(url); await pu.waitForTimeout(400);
-  ok(/Ask Claude to seed/.test(await pu.textContent('#main')), 'empty db: asks Claude to seed'); await ctxU.close();
+  ok(/plan data is missing/.test(await pu.textContent('#main')), 'empty plan: says the plan data is missing'); await ctxU.close();
   await browser.close();
 })();
