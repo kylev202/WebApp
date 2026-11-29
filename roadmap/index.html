@@ -23,7 +23,7 @@
 <style>
 /* VOICE: a friendly coach, a blunt tutor.
    IDEA: the year is a lesson path from Dec 2026 to the 2028 placement. Months are units, weeks are nodes, checkpoints are chests.
-   PICTURE: the lesson rail (Week) and the winding path (Roadmap), both drawn from the db.
+   PICTURE: the winding path (Roadmap, the home screen) with lesson rails in its sheets, both drawn from the db.
    COLOUR and TYPE: bright and chunky. Green = break routine and the main action, blue = semester routine and selection,
    gold = checkpoints and the goal, grey = still to do. Raised controls sit on a darker bottom edge. Nunito only.
    LAYOUT: one 600px column, bottom tab bar, sheets for detail. */
@@ -230,6 +230,18 @@ dl.spec dd{margin:2px 0 0}
 @keyframes bob{to{transform:translateY(-4px)}}
 .goal-txt{max-width:300px;text-align:center;margin-top:var(--s2);font-weight:700}
 
+/* Roadmap top bar: where you are and this week's hours, always in reach (like the stats bar in a lesson app) */
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:calc(-1 * max(var(--s4),env(safe-area-inset-top))) calc(-1 * var(--gutter)) 0;padding:calc(env(safe-area-inset-top) + var(--s2)) var(--gutter) var(--s2);background:var(--bg);border-bottom:2px solid var(--border)}
+.chip{min-height:var(--hit);display:inline-flex;align-items:center;gap:6px;padding:0 var(--s3);border-radius:12px;border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);font-weight:900;font-size:var(--t-small);white-space:nowrap}
+.chip .muted{font-weight:800}
+.chip svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--b-e);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip:active{transform:translateY(2px);border-bottom-width:2px}
+.rm>.title{margin-top:var(--s5)}
+.here-go{margin-top:var(--s3)}
+.here-next{max-width:180px;text-align:center;margin-top:-2px}
+.start-hero{margin:var(--s4) 0 0}
+.start-hero+.meta{margin-top:var(--s1)}
+
 /* Lesson player: full screen, one step at a time (teaching cards, then a quiz), like a lesson in a language app */
 .lesson{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto}
 .ls-top{display:flex;align-items:center;gap:var(--s3);max-width:var(--col);width:100%;margin:0 auto;padding:max(var(--s3),env(safe-area-inset-top)) var(--gutter) var(--s3)}
@@ -272,7 +284,7 @@ dl.spec dd{margin:2px 0 0}
 
 /* Tab bar */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs>div{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav.tabs>div{max-width:var(--col);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 nav.tabs a{min-height:var(--tab-h);display:grid;justify-items:center;align-content:center;gap:2px;text-decoration:none;font-size:var(--t-meta);font-weight:800;color:var(--ink-muted);position:relative;isolation:isolate}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a[aria-current=page]{color:var(--b-e)}
@@ -303,12 +315,10 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;inset:5px 3px
   <div class="state" id="boot"><p class="head">Opening your roadmap…</p><div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:70%"></div></div>
 </main>
 <nav class="tabs" aria-label="Screens"><div>
-  <a href="#week" data-tab="week"><svg viewBox="0 0 24 24"><path d="M6 3v18"/><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M12 7h8M12 17h8"/></svg>Week</a>
   <a href="#roadmap" data-tab="roadmap"><svg viewBox="0 0 24 24"><path d="M3 19h5l8-14h5"/><circle cx="3.5" cy="19" r="1.5"/><circle cx="12" cy="12" r="3"/><circle cx="20.5" cy="5" r="1.5"/></svg>Roadmap</a>
   <a href="#skills" data-tab="skills"><svg viewBox="0 0 24 24"><path d="M1 12h22"/><circle cx="4" cy="12" r="2.25" fill="var(--bg)"/><circle cx="12" cy="12" r="2.25" fill="var(--bg)"/><path d="M12 9.75a2.25 2.25 0 0 1 0 4.5z" fill="currentColor" stroke="none"/><circle cx="20" cy="12" r="2.25" fill="currentColor"/></svg>Skills</a>
   <a href="#projects" data-tab="projects"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 13c0-4 4-5 8-5h4"/><circle cx="6" cy="21" r="0.5"/><circle cx="18" cy="8" r="2.5"/></svg>Projects</a>
   <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24"><path d="M12 22v-9"/><circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/><path d="M7 22h10"/></svg>Profile</a>
-  <a href="#reports" data-tab="reports"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="8.5" cy="9" r="1.3" fill="currentColor"/><path d="M11.5 9h5"/><circle cx="8.5" cy="15" r="1.3" fill="currentColor"/><path d="M11.5 15h5"/></svg>Reports</a>
 </div></nav>
 <div class="toast" id="toast"></div>
 <p class="sr" id="sr" aria-live="polite"></p>
@@ -350,7 +360,7 @@ const glyph = k => {
 const COLS = ['months', 'weeks', 'tasks', 'checkpoints', 'skills', 'projects', 'guardrails', 'metrics', 'logs', 'reports', 'activity'];
 const S = {db: null, status: 'loading', canWrite: true, meta: null, profile: null, metaKnown: false, slow: false, error: null};
 COLS.forEach(c => S[c] = {});
-let tab = 'week', project = 'p1', reportView = null, drawn = false;
+let tab = 'roadmap', project = 'p1', reportView = null, drawn = false;
 try { project = localStorage.getItem('rm-project') || 'p1'; } catch {}
 
 const arr = col => Object.entries(S[col]).map(([id, d]) => ({id, ...d}));
@@ -422,44 +432,28 @@ function cpRow(m) {
   return `<li${routineOf(lw || m) === 'sem' ? ' class="sem"' : ''}><button class="stop cp" role="checkbox" aria-checked="${on}" data-act="cp" data-id="${esc(m.id)}" ${S.canWrite ? '' : 'disabled'}><span class="dot">${CHECK}</span><span class="txt"><span class="strong">${esc(m.name)} checkpoint:</span> ${esc(c.text)}${on ? `<span class="when meta">Checked ${c.doneAt ? esc(fDay(c.doneAt)) : ''}</span>` : ''}</span></button></li>`;
 }
 
-function viewWeek() {
-  const pos = position(); if (!pos) return '';
-  const pc = pace(pos);
-  let head, list, range, target, r, lastOfMonth = null, noteDoc = null, noteId = null;
-  if (pos.kind === 'week') {
-    const w = pos.week; r = routineOf(w); range = [w.start, w.end]; target = w.hoursTarget ?? hoursPlan(w.routine);
-    const m = S.months[w.monthId];
-    if (m && (m.weekIds || []).slice(-1)[0] === w.id) lastOfMonth = {id: w.monthId, ...m};
-    head = `<div class="wk"><h1><span class="wk-num">Week ${esc(w.number)}</span><span class="wk-goal">${esc(w.title)}</span></h1>
-      <p class="meta">${esc(fRange(w.start, w.end))} ∙ ${esc(phaseName(w.phase))} ∙ ${esc(target)} h plan</p>
-      ${w.canDo ? `<p class="wk-can"><span class="strong">By Sunday you can:</span> ${esc(w.canDo)}</p>` : ''}
-      ${w.why ? `<p class="small muted" style="margin-top:var(--s1)">Why it matters: ${esc(w.why)}</p>` : ''}
-      <p class="pace">${esc(pc.label)}</p></div>`;
-    list = tasksOf('weekId', w.id); noteDoc = w; noteId = w.id;
-  } else {
-    const m = pos.month; r = routineOf(m); range = [pos.start, pos.end]; target = hoursPlan(m.routine);
-    head = `<div class="wk"><h1><span class="wk-num">${esc(m.name.split(' ')[0])}</span><span class="wk-goal">${esc(m.theme)}</span></h1>
-      <p class="meta">This week ${esc(fRange(pos.start, pos.end))} ∙ ${esc(phaseName(m.phase))} ∙ ${esc(target)} h plan</p>
-      ${m.block?.goal ? `<p class="small muted" style="margin-top:var(--s1)">Goal: ${esc(m.block.goal)}</p>` : ''}</div>`;
-    list = tasksOf('monthId', m.id).filter(t => !t.weekId);
-  }
-  const done = list.filter(t => t.status === 'done').length;
-  const od = overdue(pos);
+/* This week (or this month after Week 44): its lessons, hours range and target */
+function current(pos) {
+  if (pos.kind === 'week') { const w = pos.week; return {r: routineOf(w), range: [w.start, w.end], target: w.hoursTarget ?? hoursPlan(w.routine), list: tasksOf('weekId', w.id)}; }
+  const m = pos.month; return {r: routineOf(m), range: [pos.start, pos.end], target: hoursPlan(m.routine), list: tasksOf('monthId', m.id).filter(t => !t.weekId)};
+}
+/* Every lesson in plan order */
+const allInOrder = () => months().flatMap(m => m.weekIds?.length ? m.weekIds.flatMap(id => tasksOf('weekId', id)) : tasksOf('monthId', m.id));
+/* The lesson Start opens: the next one this week, then anything overdue, then the next one in the plan */
+function nextLesson(pos) { return [...current(pos).list, ...overdue(pos), ...allInOrder()].find(t => t.status !== 'done') || null; }
+function hoursSec(range, target, r) {
   const hrs = hoursIn(range[0], range[1]);
   const wkLogs = logs('hours').filter(l => l.date >= range[0] && l.date <= range[1]).sort((a, b) => a.date < b.date ? -1 : 1);
-  return `${head}
-  <section aria-label="Lessons"><p class="meta" style="margin-top:var(--s5)">${done} of ${plural(list.length, 'lesson')} done${pos.upcoming ? ' ∙ you can tick early' : ''}</p>
-  <ul class="rail">${list.map(t => stopRow(t)).join('')}${lastOfMonth ? cpRow(lastOfMonth) : ''}</ul>
-  ${od.length ? `<details class="later"><summary class="small"><span class="muted">Still open from earlier weeks</span>&nbsp;<span class="danger">(${od.length})</span></summary><ul class="rail quiet">${od.map(t => stopRow(t, `<span class="wtag">Week ${esc(S.weeks[t.weekId].number)}</span><br>`)).join('')}</ul></details>` : ''}
-  </section>
-  <section class="sec" aria-labelledby="hours-h"><div class="row-between"><h2 id="hours-h" class="head">Hours this week</h2><span class="fig nowrap">${esc(n2(hrs))} <span class="small muted">of ${esc(target)} h</span></span></div>
+  return `<section class="sec" aria-labelledby="hours-h"><div class="row-between"><h3 id="hours-h" class="head">Hours</h3><span class="fig nowrap">${esc(n2(hrs))} <span class="small muted">of ${esc(target)} h</span></span></div>
   <div class="meter ${r === 'sem' ? 'sem' : ''}" style="--n:${Math.max(1, target)}" role="img" aria-label="${esc(n2(hrs))} of ${esc(target)} hours"><b style="width:${Math.min(100, hrs / target * 100)}%"></b><i></i></div>
-  ${wkLogs.length ? `<ul class="list small">${wkLogs.map(l => `<li class="row-between" style="min-height:var(--hit);align-items:center"><span>${esc(fDay(l.date))} ∙ ${esc(n2(l.hours))} h${l.dsa ? ` ∙ ${esc(plural(l.dsa, 'DSA problem'))}` : ''}</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(l.id)}" aria-label="Remove ${esc(n2(l.hours))} h on ${esc(fDay(l.date))}">Remove</button>` : ''}</li>`).join('')}</ul>` : `<p class="small muted">No hours logged this week yet.</p>`}
-  <div class="actions"><button class="btn" data-act="loghours" ${S.canWrite ? '' : 'disabled'}>Log hours</button></div></section>
-  ${noteId ? `<section class="sec"><label class="f" style="margin-top:0"><span class="head">Note for this week</span><span class="hint">Blockers or anything you want to remember. Saved when you stop typing.</span>
-  <textarea class="in" id="note" data-id="${esc(noteId)}" ${S.canWrite ? '' : 'readonly'}>${esc(noteDoc.note || '')}</textarea></label>
-  <p class="meta" id="note-status" style="margin-top:6px">${noteDoc.noteAt ? `Saved ${esc(fWhen(noteDoc.noteAt))}` : ''}</p></section>` : ''}`;
+  ${wkLogs.length ? `<ul class="list small">${wkLogs.map(l => `<li class="row-between" style="min-height:var(--hit);align-items:center"><span>${esc(fDay(l.date))} ∙ ${esc(n2(l.hours))} h${l.dsa ? ` ∙ ${esc(plural(l.dsa, 'DSA problem'))}` : ''}</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(l.id)}" aria-label="Remove ${esc(n2(l.hours))} h on ${esc(fDay(l.date))}">Remove</button>` : ''}</li>`).join('')}</ul>` : `<p class="small muted">No hours logged ${range[1] < today() ? 'that' : 'this'} week.</p>`}
+  <div class="actions"><button class="btn sec2" data-act="loghours" ${S.canWrite ? '' : 'disabled'}>Log hours</button></div></section>`;
 }
+function overdueSec(pos) {
+  const od = overdue(pos);
+  return od.length ? `<details class="later"><summary class="small"><span class="muted">Still open from earlier weeks</span>&nbsp;<span class="danger">(${od.length})</span></summary><ul class="rail quiet">${od.map(t => stopRow(t, `<span class="wtag">Week ${esc(S.weeks[t.weekId].number)}</span><br>`)).join('')}</ul></details>` : '';
+}
+const startBtn = (t, cls = 'start-hero') => t ? `<button class="btn wide ${cls}" data-act="lesson" data-id="${esc(t.id)}" aria-label="Start lesson ${esc(lessonCode(t))}: ${esc(label(t))}" ${S.canWrite ? '' : 'disabled'}>Start lesson</button><p class="meta">${esc(lessonCode(t))} ∙ ${esc(label(t))}</p>` : '';
 
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>';
 const DCHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -472,7 +466,8 @@ function viewRoadmap() {
   const hereTxt = pos.upcoming ? `Starts ${fDay(weeks()[0].start)}` : pos.kind === 'week' ? 'This week' : 'This month';
   // nodes zigzag: each month starts in the middle and swings right, then left
   const zig = i => Math.round(Math.sin(i * Math.PI / 4) * 100) / 100;
-  const node = ({cls, routine, p, inner, act, id, aria, title, sub, here}) => `<li style="--x:${zig(node.i++)}"${here ? ' class="is-here" id="here-node"' : ''}><button class="node ${cls}${routine === 'semester' ? ' sem' : ''}${here || (p > 0 && p < 100) ? ' ring' : ''}" style="--p:${p}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(aria)}">${here ? `<span class="here-tag" aria-hidden="true">${esc(hereTxt)}</span>` : ''}<span class="disc">${inner}</span></button><span class="nlabel" aria-hidden="true">${esc(title)}<span class="meta">${esc(sub)}</span></span></li>`;
+  const nx = nextLesson(pos);
+  const node = ({cls, routine, p, inner, act, id, aria, title, sub, here}) => `<li style="--x:${zig(node.i++)}"${here ? ' class="is-here" id="here-node"' : ''}><button class="node ${cls}${routine === 'semester' ? ' sem' : ''}${here || (p > 0 && p < 100) ? ' ring' : ''}" style="--p:${p}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(aria)}">${here ? `<span class="here-tag" aria-hidden="true">${esc(hereTxt)}</span>` : ''}<span class="disc">${inner}</span></button><span class="nlabel" aria-hidden="true">${esc(title)}<span class="meta">${esc(sub)}</span></span>${here ? startBtn(nx, 'here-go').replace('class="meta"', 'class="meta here-next"') : ''}</li>`;
   const state = (dn, n, here) => dn === n && n ? 'done' : here ? 'here' : dn ? 'started' : 'todo';
   const units = months().map(m => {
     node.i = 0;
@@ -499,7 +494,11 @@ function viewRoadmap() {
   }).join('');
   const goal = S.profile?.goals?.placement2028;
   const term = goal ? `<li class="unit"><ol class="nodes"><li style="--x:0"><div class="node goal" role="img" aria-label="End of the line: 2028 placement"><span class="disc">${TROPHY}</span></div><span class="nlabel" style="font-size:var(--t-body);font-weight:800">2028 placement</span><p class="small muted goal-txt">${esc(cap(goal))}</p></li></ol></li>` : '';
-  return `<div class="rm"><h1 class="title">Dec 2026 to Dec 2027</h1>
+  const cur = current(pos), hrs = hoursIn(cur.range[0], cur.range[1]);
+  const where = pos.kind === 'week' ? `Week ${pos.K}` : pos.month.name.split(' ')[0];
+  const bar = `<div class="topbar"><button class="chip" data-act="here" aria-label="${esc(`${where}, ${pc.label}. Show ${pos.kind === 'week' ? 'this week' : 'this month'}`)}">${esc(where)} <span class="muted">∙ ${esc(pc.label)}</span></button>
+    <button class="chip" data-act="loghours" aria-label="Log hours. ${esc(n2(hrs))} of ${esc(cur.target)} h this week" ${S.canWrite ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span>${esc(n2(hrs))}<span class="muted">/${esc(cur.target)} h</span></span></button></div>`;
+  return `${bar}<div class="rm"><h1 class="title">Dec 2026 to Dec 2027</h1>
   <p class="pace" style="font-size:var(--t-body)">${pos.kind === 'week' ? `Week ${esc(pos.K)} of ${weeks().length} ∙ ` : ''}${esc(pc.label)}</p>
   ${nextCp ? `<p class="small muted">Next checkpoint: end of ${esc(nextCp.name)}</p>` : ''}
   <ol class="path" aria-label="Roadmap, December 2026 to December 2027">${units}${term}</ol></div>`;
@@ -567,6 +566,7 @@ function viewProfile() {
      ${marks.length ? `<ul class="list small" style="margin-top:var(--s2)">${marks.map(m => `<li class="mark-row"><span>${esc(m.unit)} ∙ ${esc(m.assessment)}</span><span class="nowrap"><span class="strong">${esc(n2(m.mark))}%</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(m.id)}" aria-label="Remove mark ${esc(m.unit)} ${esc(m.assessment)}">Remove</button>` : ''}</span></li>`).join('')}</ul>` : `<p class="small muted" style="margin-top:var(--s2)">No marks yet. Add one when results come out.</p>`}
      <div class="actions"><button class="btn sec2" data-act="mark" ${S.canWrite ? '' : 'disabled'}>Add a mark</button></div></div>
   </div>
+  ${reportsSec()}
   <section class="sec"><h2 class="head">Recent changes</h2>
   ${act.length ? `<ul class="list small">${act.map(a => `<li style="padding:var(--s3) 0">${esc(a.summary || a.action)}<br><span class="meta">${esc(fWhen(a.at))}</span></li>`).join('')}</ul>` : '<p class="small muted">Nothing changed yet. Ticks and logs show here.</p>'}</section>`;
 }
@@ -587,15 +587,15 @@ function drawDsa() {
   host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" style="font-family:var(--font)">${grid}<path d="${step}" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5 4"/>${actual ? `<path d="${actual}" fill="none" stroke="var(--b)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>` + act.map(p => `<circle cx="${x(pts.indexOf(p))}" cy="${y(p.actual)}" r="5" fill="var(--b)"/>`).join('') : ''}${labels}</svg>`;
 }
 
-function viewReports() {
+function reportsSec() {
   const rs = arr('reports').sort((a, b) => a.generatedAt < b.generatedAt ? 1 : -1);
   const cur = rs.find(r => r.id === reportView) || rs[0];
-  return `<h1 class="title">Reports</h1><p class="small muted" style="margin-top:var(--s2)">Built from your ticks, hours and notes. Saved on this device.</p>
+  return `<section class="sec" aria-labelledby="reports-h"><h2 id="reports-h" class="head">Reports</h2><p class="small muted">Built from your ticks, hours and notes. Saved on this device.</p>
   <div class="actions"><button class="btn" data-act="report" data-kind="weekly" ${S.canWrite ? '' : 'disabled'}>Write weekly report</button><button class="btn sec2" data-act="report" data-kind="monthly" ${S.canWrite ? '' : 'disabled'}>Write monthly report</button></div>
-  ${cur ? `<section class="sec" aria-labelledby="rep-h"><div class="row-between"><h2 id="rep-h" class="head">${esc(cur.title)}</h2></div><p class="meta" style="margin-top:4px">Written ${esc(fWhen(cur.generatedAt))}</p>
-    <div class="slip" id="slip">${esc(cur.text)}</div><div class="actions"><button class="btn sec2" data-act="copy" data-id="${esc(cur.id)}">Copy as text</button></div></section>
-    ${rs.length > 1 ? `<section class="sec"><h2 class="head">Earlier reports</h2><ul class="list">${rs.filter(r => r.id !== cur.id).map(r => `<li><button class="item" style="grid-template-columns:1fr auto" data-act="viewrep" data-id="${esc(r.id)}"><span>${esc(r.title)}</span><span class="meta">${esc(fWhen(r.generatedAt))}</span></button></li>`).join('')}</ul></section>` : ''}`
-  : `<p class="state small muted">No reports yet. Write one on Sunday night after you tick off the week.</p>`}`;
+  ${cur ? `<div style="margin-top:var(--s5)"><h3 id="rep-h" class="head" tabindex="-1">${esc(cur.title)}</h3><p class="meta" style="margin-top:4px">Written ${esc(fWhen(cur.generatedAt))}</p>
+    <div class="slip" id="slip">${esc(cur.text)}</div><div class="actions"><button class="btn sec2" data-act="copy" data-id="${esc(cur.id)}">Copy as text</button></div></div>
+    ${rs.length > 1 ? `<div style="margin-top:var(--s5)"><h3 class="strong" style="margin-bottom:var(--s2)">Earlier reports</h3><ul class="list">${rs.filter(r => r.id !== cur.id).map(r => `<li><button class="item" style="grid-template-columns:1fr auto" data-act="viewrep" data-id="${esc(r.id)}"><span>${esc(r.title)}</span><span class="meta">${esc(fWhen(r.generatedAt))}</span></button></li>`).join('')}</ul></div>` : ''}`
+  : `<p class="small muted" style="margin-top:var(--s4)">No reports yet. Write one on Sunday night after you tick off the week.</p>`}</section>`;
 }
 
 /* ---------- reports ---------- */
@@ -653,7 +653,7 @@ function buildReport(kind) {
 /* ---------- writes: every write records by + updatedAt and adds an activity entry ---------- */
 const queues = {};
 // where focus goes when its control disappears: tried in this order (a selector list would pick document order)
-const fallbackEl = () => { for (const sel of ['[data-act="rmlog"]', '[data-act="loghours"]', '[data-act="mark"]']) { const el = $(`#main ${sel}`); if (el) return el; } const h = $('#main h1'); if (h) h.tabIndex = -1; return h; };
+const fallbackEl = () => { for (const root of ['#scrim', '#main']) for (const sel of ['[data-act="rmlog"]', '[data-act="loghours"]', '[data-act="mark"]']) { const el = $(`${root} ${sel}`); if (el) return el; } const h = $('#main h1'); if (h) h.tabIndex = -1; return h; };
 const toastEl = $('#toast');
 // the toast empties when it hides, so nothing invisible stays in the tab order; focus goes back to the control
 // that had it before the toast took it (the row whose save failed), else to the fallback
@@ -814,19 +814,31 @@ function monthSheet(id) {
     const blocks = (m.weekIds || []).map(wid => { const w = S.weeks[wid]; return `<section class="sec" style="margin-top:var(--s5)"><p class="strong">Week ${esc(w.number)}: ${esc(w.title)}</p><p class="meta">${esc(fRange(w.start, w.end))} ∙ ${esc(w.hoursTarget)} h plan</p><ul class="rail" style="margin-top:var(--s2)">${tasksOf('weekId', wid).map(t => stopRow(t)).join('')}</ul></section>`; }).join('');
     const loose = !(m.weekIds || []).length ? `<ul class="rail">${tasksOf('monthId', id).map(t => stopRow(t)).join('')}</ul>` : '';
     const cp = S.checkpoints[id] ? `<section class="sec" style="margin-top:var(--s5)"><ul class="rail">${cpRow(m)}</ul></section>` : '';
-    return `${m.block ? `<p class="small muted">${esc(m.block.heading)}</p><p style="margin-top:var(--s2)"><span class="strong">Goal:</span> ${esc(m.block.goal)}</p>` : `<p><span class="strong">Month goal:</span> ${esc(m.goal || '')}</p>`}${blocks}${loose}${cp}${m.ifNoOffer ? `<p class="note-bar"><span class="strong">If you don’t get an offer:</span> ${esc(m.ifNoOffer)}</p>` : ''}`;
+    const pos = position(), isNow = pos?.kind === 'month' && pos.month.id === id;
+    const nx = loose ? (isNow ? nextLesson(pos) : tasksOf('monthId', id).find(t => t.status !== 'done')) : null;
+    return `${m.block ? `<p class="small muted">${esc(m.block.heading)}</p><p style="margin-top:var(--s2)"><span class="strong">Goal:</span> ${esc(m.block.goal)}</p>` : `<p><span class="strong">Month goal:</span> ${esc(m.goal || '')}</p>`}${startBtn(nx)}${blocks}${loose}${cp}${isNow ? overdueSec(pos) + hoursSec([pos.start, pos.end], hoursPlan(m.routine), routineOf(m)) : ''}${m.ifNoOffer ? `<p class="note-bar"><span class="strong">If you don’t get an offer:</span> ${esc(m.ifNoOffer)}</p>` : ''}`;
   };
   openSheet(esc(m.heading), body());
-  sheetRender = () => { const b = $('#sheet-body'); if (b && (!b.contains(document.activeElement) || document.activeElement.classList.contains('stop'))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
+  sheetRender = () => { const b = $('#sheet-body'); if (b && !(b.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
 }
 function weekSheet(id) {
   const w = S.weeks[id]; if (!w) return;
   const m = S.months[w.monthId], last = m && (m.weekIds || []).slice(-1)[0] === id;
-  const body = () => `<p class="meta">${esc(fRange(w.start, w.end))} ∙ ${esc(phaseName(w.phase))} ∙ ${esc(w.hoursTarget ?? hoursPlan(w.routine))} h plan</p>
+  const body = () => { const w = S.weeks[id], pos = position(), isNow = pos?.kind === 'week' && pos.week.id === id, list = tasksOf('weekId', id);
+    const nx = isNow ? nextLesson(pos) : list.find(t => t.status !== 'done'), dn = list.filter(t => t.status === 'done').length;
+    return `<p class="meta">${esc(fRange(w.start, w.end))} ∙ ${esc(phaseName(w.phase))} ∙ ${esc(w.hoursTarget ?? hoursPlan(w.routine))} h plan</p>
     ${w.canDo ? `<p style="margin-top:var(--s3)"><span class="strong">By Sunday you can:</span> ${esc(w.canDo)}</p>` : ''}
-    <ul class="rail" style="margin-top:var(--s4)">${tasksOf('weekId', id).map(t => stopRow(t)).join('')}${last ? cpRow({id: w.monthId, ...m}) : ''}</ul>`;
+    ${isNow && w.why ? `<p class="small muted" style="margin-top:var(--s1)">Why it matters: ${esc(w.why)}</p>` : ''}
+    ${startBtn(nx)}
+    <p class="meta" style="margin-top:var(--s5)">${dn} of ${plural(list.length, 'lesson')} done${isNow && pos.upcoming ? ' ∙ you can tick early' : ''}</p>
+    <ul class="rail">${list.map(t => stopRow(t)).join('')}${last ? cpRow({id: w.monthId, ...m}) : ''}</ul>
+    ${isNow ? overdueSec(pos) : ''}
+    ${w.start <= today() ? hoursSec([w.start, w.end], w.hoursTarget ?? hoursPlan(w.routine), routineOf(w)) : ''}
+    <section class="sec"><label class="f" style="margin-top:0"><span class="head">Note for this week</span><span class="hint">Blockers or anything you want to remember. Saved when you stop typing.</span>
+    <textarea class="in" id="note" data-id="${esc(id)}" ${S.canWrite ? '' : 'readonly'}>${esc(w.note || '')}</textarea></label>
+    <p class="meta" id="note-status" style="margin-top:6px">${w.noteAt ? `Saved ${esc(fWhen(w.noteAt))}` : ''}</p></section>`; };
   openSheet(`Week ${esc(w.number)}: ${esc(w.title)}`, body());
-  sheetRender = () => { const b = $('#sheet-body'); if (b && (!b.contains(document.activeElement) || document.activeElement.classList.contains('stop'))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
+  sheetRender = () => { const b = $('#sheet-body'); if (b && !(b.contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) { const y = $('.sheet').scrollTop, k = focusKey(b); b.innerHTML = body(); $('.sheet').scrollTop = y; refocus(b, k); } };
 }
 function bad(list) { document.querySelectorAll('#scrim [aria-invalid]').forEach(f => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }); list.forEach(([id]) => { const f = $(`#${id}`); f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', `${id}-err`); }); if (list.length) $(`#${list[0][0]}`).focus(); return list.length > 0; }
 function field(id, label, input, hint = '') { return `<label class="f" for="${id}">${label}${hint ? `<span class="hint">${hint}</span>` : ''}${input}<span class="err" id="${id}-err" role="alert"></span></label>`; }
@@ -921,8 +933,9 @@ function skillSheet(id) {
 const focusKey = root => { const a = document.activeElement?.closest?.('[data-act]'); return a && root.contains(a) ? {act: a.dataset.act, id: a.dataset.id || '', kind: a.dataset.kind || ''} : null; };
 const keySel = k => `[data-act="${k.act}"]${k.id ? `[data-id="${CSS.escape(k.id)}"]` : ''}${k.kind ? `[data-kind="${k.kind}"]` : ''}`;
 function refocus(root, k, fallback) { if (!k) return; const el = root.querySelector(keySel(k)) || (fallback && fallback()); if (el && el !== document.activeElement) el.focus({preventScroll: true}); }
-const VIEWS = {week: viewWeek, roadmap: viewRoadmap, skills: viewSkills, projects: viewProjects, profile: viewProfile, reports: viewReports};
-let raf = 0;
+const VIEWS = {roadmap: viewRoadmap, skills: viewSkills, projects: viewProjects, profile: viewProfile};
+const OLD = {week: 'roadmap', reports: 'profile'}; // links saved before Week and Reports were folded in
+let raf = 0, showRep = false;
 function render() { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }
 function paint() {
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -939,12 +952,13 @@ function paint() {
   window.scrollTo(0, y);
   if (tab === 'roadmap' && !drawn && $('#here-node')) { drawn = true; const r = $('#here-node').getBoundingClientRect(); window.scrollTo(0, Math.max(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2)); }
   if (tab === 'profile') drawDsa();
-  refocus(main, fk, fk?.act === 'rmlog' ? fallbackEl : null);
+  if (showRep && $('#rep-h')) { showRep = false; $('#rep-h').scrollIntoView({block: 'start'}); $('#rep-h').focus({preventScroll: true}); }
+  else refocus(main, fk, fk?.act === 'rmlog' ? fallbackEl : null);
   if (sheetRender) sheetRender();
 }
 function route() {
   const h = location.hash.slice(1);
-  const next = VIEWS[h] ? h : 'week';
+  const next = VIEWS[h] ? h : OLD[h] || 'roadmap';
   if (next !== tab) { if (toastEl.classList.contains('act')) hideToast(); if ($('#main').contains(document.activeElement)) document.activeElement.blur(); paint.pending = false; tab = next; drawn = false; window.scrollTo(0, 0); }
   render();
 }
@@ -997,9 +1011,10 @@ async function act(el) {
   if (a === 'skill') return skillSheet(id);
   if (a === 'month') return monthSheet(id);
   if (a === 'week') return weekSheet(id);
+  if (a === 'here') { const pos = position(); return pos.kind === 'week' ? weekSheet(pos.week.id) : monthSheet(pos.month.id); }
   if (a === 'lesson') return openLesson(id);
   if (a === 'proj') { project = id; try { localStorage.setItem('rm-project', id); } catch {} return render(); }
-  if (a === 'viewrep') { reportView = id; render(); return window.scrollTo(0, 0); }
+  if (a === 'viewrep') { reportView = id; showRep = true; return render(); }
   if (a === 'report') {
     el.setAttribute('aria-busy', 'true');
     const r = buildReport(el.dataset.kind); const {id: rid, ...body} = r;

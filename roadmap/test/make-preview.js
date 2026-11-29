@@ -20,6 +20,6 @@ const clock = `<script>{const T=new Date('2027-01-14T21:30:00+11:00').getTime(),
 const inject = `${clock}<script>window.__seed=${JSON.stringify(seed).replace(/</g, '\\u003c')};window.__extra=${JSON.stringify(extra)};</script><script>${fs.readFileSync(path.join(__dirname, 'mock-db.js'), 'utf8')}</script>`;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace('<head>', '<head>' + inject);
 const out = path.join(root, '.unslop/preview'); fs.mkdirSync(out, {recursive: true});
-for (const s of ['week', 'roadmap', 'skills', 'projects', 'profile', 'reports'])
+for (const s of ['roadmap', 'skills', 'projects', 'profile'])
   fs.writeFileSync(path.join(out, `${s}.html`), html.replace('<script>\n{', `<script>\nif(!location.hash)location.hash='${s}';\n{`));
 console.log('wrote', out);
