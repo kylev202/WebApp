@@ -414,7 +414,6 @@ const n2 = n => String(Math.round(n * 100) / 100);
 const cap = s => (s = String(s || '')) && s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
-const STUDY_DAYS = [1, 2, 4, 6]; // Mon, Tue, Thu, Sat (doc's routine table)
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 const XICON = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>';
 const STATUS = [['not-started', 'Not started'], ['learning', 'Learning'], ['can-explain', 'Can explain it'], ['proven', 'Proven']];
@@ -467,13 +466,6 @@ function pace(pos) {
 }
 function hoursIn(a, b) { return sum(logs('hours').filter(l => l.date >= a && l.date <= b), l => l.hours); }
 function dsaIn(a, b) { return sum(logs('hours').filter(l => l.date >= a && l.date <= b), l => l.dsa); }
-function streak() {
-  const days = new Set(logs('hours').filter(l => l.hours > 0).map(l => l.date));
-  let d = today(), n = 0;
-  if (STUDY_DAYS.includes(dow(d)) && !days.has(d)) d = addDays(d, -1);
-  for (let i = 0; i < 800; i++) { if (STUDY_DAYS.includes(dow(d))) { if (days.has(d)) n++; else break; } d = addDays(d, -1); }
-  return n;
-}
 function dsaTargets() { return months().filter(m => m.dsaTarget != null).map(m => ({id: m.id, name: m.name, target: m.dsaTarget, approx: m.dsaApprox, end: weekEndOfMonth(m)})); }
 function weekEndOfMonth(m) { const ids = m.weekIds || []; return ids.length && S.weeks[ids[ids.length - 1]] ? S.weeks[ids[ids.length - 1]].end : monthEnd(m.id); }
 function monthRange(m) { const ids = m.weekIds || []; if (ids.length && S.weeks[ids[0]]) return [S.weeks[ids[0]].start, weekEndOfMonth(m)]; return [m.id + '-01', monthEnd(m.id)]; }
@@ -636,15 +628,10 @@ function viewProjects() {
 
 function viewProfile() {
   const pos = position(); if (!pos) return '';
-  const g = S.profile?.goals || {};
   const all = arr('tasks'), dn = all.filter(t => t.status === 'done').length;
   const pct = all.length ? Math.round(dn / all.length * 100) : 0;
   const dsa = sum(logs('hours'), l => l.dsa);
   const tg = dsaTargets(); const nt = tg.find(x => x.end >= pos.t);
-  const st = streak();
-  const marks = logs('mark').sort((a, b) => a.date < b.date ? 1 : -1);
-  const avg = marks.length ? sum(marks, m => m.mark) / marks.length : null;
-  const target = S.profile?.uniTarget ?? 70;
   const act = arr('activity').sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 12);
   return `<h1 class="title">Profile</h1>
   <section class="focal" aria-label="Plan complete"><p class="fig-xl">${pct}%<span class="head muted"> of the plan done</span></p><div class="meter plain"><b style="width:${pct}%"></b></div><p class="meta">${dn} of ${plural(all.length, 'lesson')} done</p></section>
@@ -653,13 +640,6 @@ function viewProfile() {
      <p class="meta">${nt ? `Target ${nt.approx ? 'about ' : ''}${esc(nt.target)} by ${esc(fDay(nt.end))}, the end of ${esc(nt.name.split(' ')[0])}` : 'All monthly targets have passed.'}</p>
      <div class="chart" id="dsa-chart" role="img" aria-label="DSA problems logged against the monthly targets"></div>
      <div class="legend"><span><i class="sw" style="background:var(--b)"></i>Logged</span><span><i class="sw dash"></i>Plan target</span></div></section>
-   <section><div class="row-between"><h2 class="head">Study streak</h2><span class="fig">${st}</span></div><p class="meta">Study days in a row with hours logged. Study days are Mon, Tue, Thu and Sat; Wed, Fri and Sun are work days and don’t break it.</p></section>
-   <section><div class="row-between"><h2 class="head">Uni average</h2><span class="fig">${avg == null ? '<span class="small muted">No marks</span>' : `${esc(n2(avg))}%`}</span></div>
-     <p class="meta">Target ${esc(target)}% or higher${avg != null ? (avg >= target ? ' ∙ above target' : ` ∙ ${esc(n2(target - avg))} points under`) : ''}</p>
-     ${marks.length ? `<ul class="list small" style="margin-top:var(--s2)">${marks.map(m => `<li class="mark-row"><span>${esc(m.unit)} ∙ ${esc(m.assessment)}</span><span class="nowrap"><span class="strong">${esc(n2(m.mark))}%</span>${S.canWrite ? `<button class="linkbtn small" data-act="rmlog" data-id="${esc(m.id)}" aria-label="Remove mark ${esc(m.unit)} ${esc(m.assessment)}">Remove</button>` : ''}</span></li>`).join('')}</ul>` : `<p class="small muted" style="margin-top:var(--s2)">No marks yet. Add one when results come out.</p>`}
-     <div class="actions"><button class="btn sec2" data-act="mark" ${S.canWrite ? '' : 'disabled'}>Add a mark</button></div></section>
-   <section><h2 class="head">Goals</h2><p class="meta" style="margin-top:var(--s3)">Long-term goal</p><p class="strong" style="margin-top:2px">${esc(cap(g.longTerm))}</p>
-   <p class="meta" style="margin-top:var(--s3)">2028 placement</p><p style="margin-top:2px">${esc(cap(g.placement2028))}</p></section>
   </div>
   ${reportsSec()}
   <section class="sec"><h2 class="head">Recent changes</h2>

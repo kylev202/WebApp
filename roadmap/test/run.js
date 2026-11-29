@@ -137,7 +137,6 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   await page.evaluate(() => { location.hash = 'profile'; }); await page.clock.runFor(100); await page.waitForTimeout(150);
   const prof = await page.textContent('#main');
   ok(/DSA problems\s*13/.test(prof), 'profile DSA total = 2+1+7+3 = 13');
-  ok(/Uni average\s*74%/.test(prof), 'uni average 74%');
   ok(/Read a small/.test(prof) && !/Claude/.test(prof), 'recent changes list entries, with no Claude labels');
   // 7. Skill status
   await page.evaluate(() => { location.hash = 'skills'; }); await page.clock.runFor(100); await page.waitForTimeout(150);
