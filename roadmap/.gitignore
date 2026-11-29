@@ -1,3 +1,4 @@
 seed/out/
 .unslop/preview/
 .unslop/shots/
+__pycache__/
