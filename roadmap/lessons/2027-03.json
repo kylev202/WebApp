@@ -1,0 +1,197 @@
+{
+"w14-1": {
+ "src": [
+  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"},
+  {"label": "Learning Scientists: spaced practice", "url": "https://www.learningscientists.org/spaced-practice"}
+ ],
+ "cards": [
+  {"h": "One calendar for everything", "p": "Every unit outline lists assessments, weights and due dates. Put them all in one calendar with a reminder a week before. Mark the heavy ones (30%+): they decide your average.", "src": 0},
+  {"h": "Start big tasks early", "p": "Splitting an assignment over several sessions beats one late-night push, for the same reason spaced practice beats cramming.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Which assessments deserve the earliest start?", "a": ["The lightest ones", "The heaviest-weighted ones", "Quizzes", "Whichever is first alphabetically"], "ok": 1, "why": "They move your average the most."}
+ ]
+},
+"w14-2": {
+ "src": [
+  {"label": "W3Schools DSA: linked lists", "url": "https://www.w3schools.com/dsa/dsa_theory_linkedlists.php"},
+  {"label": "LeetCode: Reverse Linked List", "url": "https://leetcode.com/problems/reverse-linked-list/"},
+  {"label": "LeetCode: Merge Two Sorted Lists", "url": "https://leetcode.com/problems/merge-two-sorted-lists/"}
+ ],
+ "cards": [
+  {"h": "Nodes that point onward", "p": "Each node holds a value and a pointer to the next node; the last points to None. Inserting at the front is O(1), but reaching item k takes k steps.", "code": "class ListNode:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next", "src": 0},
+  {"h": "Reverse with three pointers", "p": "Walk the list, flipping each next pointer backwards. Save the next node before you overwrite it.", "code": "def reverse(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev, head = head, nxt\n    return prev", "src": 1},
+  {"h": "Merge with a dummy head", "p": "Start with a dummy node and attach whichever list's head is smaller, step by step. Return dummy.next.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Getting the 1000th item of a linked list takes…", "a": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "ok": 2, "why": "You have to follow pointers one by one."},
+  {"q": "Why save head.next before flipping it?", "a": ["Python requires it", "Otherwise you lose the rest of the list", "To make it faster", "It isn't needed"], "ok": 1, "why": "After flipping, head.next points backwards."}
+ ]
+},
+"w15-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "Stanford CS229 cheatsheet: deep learning", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-deep-learning"},
+  {"label": "3Blue1Brown: Neural networks", "url": "https://www.3blue1brown.com/topics/neural-networks"},
+  {"label": "Google ML Crash Course: neural networks", "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"}
+ ],
+ "cards": [
+  {"h": "A layer = matrix multiply + activation", "p": "Each layer computes a = g(W·x + b): a matrix multiplication, a bias, then a non-linear activation g. Stacking layers lets the network learn curved, complex patterns.", "src": 1},
+  {"h": "Forward propagation in NumPy", "p": "Feed the input through each layer in turn. The last layer's output is the prediction.", "code": "def relu(z): return np.maximum(0, z)\ndef sigmoid(z): return 1 / (1 + np.exp(-z))\n\ndef forward(x, W1, b1, W2, b2):\n    a1 = relu(W1 @ x + b1)\n    return sigmoid(W2 @ a1 + b2)", "src": 0},
+  {"h": "Why the activation matters", "p": "Without a non-linear activation, stacked layers collapse into one big linear function, so depth would add nothing.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "A neural network layer computes…", "a": ["sort(x)", "g(W·x + b)", "x²", "mean(x)"], "ok": 1, "why": "Weights, bias, then activation."},
+  {"q": "Remove every activation function and the whole network becomes…", "a": ["more powerful", "equivalent to a single linear model", "faster to train and better", "unable to run"], "ok": 1, "why": "A chain of linear maps is still linear."}
+ ]
+},
+"w15-2": {
+ "src": [
+  {"label": "Google ML Crash Course: embeddings", "url": "https://developers.google.com/machine-learning/crash-course/embeddings"},
+  {"label": "Sentence Transformers documentation", "url": "https://www.sbert.net/"},
+  {"label": "NumPy: linear algebra (norm, dot)", "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"}
+ ],
+ "cards": [
+  {"h": "Embeddings put meaning on a map", "p": "An embedding model turns text into a vector (often 384–1536 numbers). Texts with similar meaning land close together, even with different words.", "src": 0},
+  {"h": "Cosine similarity measures closeness", "p": "It's the cosine of the angle between two vectors: 1 means the same direction, 0 unrelated. Normalise once, then it's just a dot product.", "code": "def cosine_top(q, docs):          # docs: (n, d) array\n    docs_n = docs / np.linalg.norm(docs, axis=1, keepdims=True)\n    q_n = q / np.linalg.norm(q)\n    scores = docs_n @ q_n\n    return scores.argsort()[::-1][:3]", "src": 2},
+  {"h": "Search = embed the question, find the nearest pages", "p": "Embed every page once and store the vectors. At question time, embed the question and return the most similar pages. This is the 'retrieval' in RAG.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Two sentences with the same meaning but different words will have embeddings that are…", "a": ["identical", "close together", "far apart", "random"], "ok": 1, "why": "Embeddings capture meaning, not exact words."},
+  {"q": "Cosine similarity of 1 means the vectors…", "a": ["are opposite", "point the same way", "are unrelated", "have length 1"], "ok": 1, "why": "The angle between them is 0."}
+ ]
+},
+"w15-3": {
+ "src": [
+  {"label": "LeetCode: Search in Rotated Sorted Array", "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"},
+  {"label": "LeetCode: Time Based Key-Value Store", "url": "https://leetcode.com/problems/time-based-key-value-store/"},
+  {"label": "NeetCode roadmap", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Name the pattern before coding", "p": "Sorted, or partly sorted, and 'find' → binary search. Contiguous range with a rule → sliding window. Saying it out loud first is what interviewers want to hear.", "src": 2},
+  {"h": "Rotated search: one half is always sorted", "p": "At mid, either the left half or the right half is in order. Check whether the target falls inside the sorted half; if so search there, else search the other.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "In a rotated sorted array, at any mid…", "a": ["both halves are unsorted", "at least one half is sorted", "the middle is the minimum", "binary search can't work"], "ok": 1, "why": "Only one break point exists."},
+  {"q": "Time Based Key-Value Store's get(key, t) is fast because each key's timestamps are…", "a": ["random", "stored in increasing order, so binary search works", "in a heap", "hashed"], "ok": 1, "why": "Timestamps arrive in increasing order."}
+ ]
+},
+"w16-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "Stanford CS230 cheatsheet: deep learning tips and tricks", "url": "https://stanford.edu/~shervine/teaching/cs-230/cheatsheet-deep-learning-tips-and-tricks"},
+  {"label": "PyTorch docs: torch.optim (Adam)", "url": "https://pytorch.org/docs/stable/optim.html"}
+ ],
+ "cards": [
+  {"h": "Pick the output activation by the task", "p": "Yes/no → sigmoid (one probability). One of many classes → softmax (probabilities that add to 1). Any real number → no activation (linear).", "src": 0},
+  {"h": "ReLU for hidden layers", "p": "ReLU = max(0, z). It's cheap and doesn't flatten out for big positive values, so gradients keep flowing and training is fast. It's the default for hidden layers.", "src": 1},
+  {"h": "Adam adapts the step size", "p": "Adam keeps running averages of each weight's gradients and their size, giving each weight its own step. It usually trains faster than plain gradient descent with less tuning.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Classify an image as one of 10 digits. Output activation?", "a": ["ReLU", "sigmoid", "softmax", "none"], "ok": 2, "why": "Softmax gives a probability for each class."},
+  {"q": "The usual default activation for hidden layers is…", "a": ["sigmoid", "ReLU", "softmax", "tanh only"], "ok": 1, "why": "Cheap and keeps gradients healthy."},
+  {"q": "What does Adam change compared with plain gradient descent?", "a": ["It removes the learning rate", "It adapts the step size per weight using gradient history", "It doesn't use gradients", "It only works on CPUs"], "ok": 1, "why": "Momentum plus per-parameter scaling."}
+ ]
+},
+"w16-2": {
+ "src": [
+  {"label": "Chroma documentation", "url": "https://docs.trychroma.com/"},
+  {"label": "Beautiful Soup documentation", "url": "https://www.crummy.com/software/BeautifulSoup/bs4/doc/"},
+  {"label": "Anthropic: contextual retrieval (chunking for RAG)", "url": "https://www.anthropic.com/news/contextual-retrieval"}
+ ],
+ "cards": [
+  {"h": "Chunk by meaning", "p": "Whole pages are too long and mix topics. Split at headings so each chunk covers one idea, and keep the page URL and heading with it so answers can cite the source.", "code": "from bs4 import BeautifulSoup\nsoup = BeautifulSoup(html, \"html.parser\")\nfor h in soup.find_all([\"h2\", \"h3\"]):\n    text = []\n    for sib in h.find_next_siblings():\n        if sib.name in (\"h2\", \"h3\"): break\n        text.append(sib.get_text(\" \", strip=True))", "src": 1},
+  {"h": "Store chunks in Chroma", "p": "Chroma embeds and stores documents with metadata, and finds the nearest ones to a query.", "code": "import chromadb\nclient = chromadb.PersistentClient(path=\"db\")\ncol = client.get_or_create_collection(\"pages\")\ncol.add(ids=ids, documents=chunks, metadatas=[{\"url\": u, \"heading\": h} for u, h in meta])\nres = col.query(query_texts=[\"Can I work 50 hours?\"], n_results=4)", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Why store the URL with each chunk?", "a": ["Chroma requires it", "So answers can link to their exact source", "To make search faster", "It isn't useful"], "ok": 1, "why": "Citations are what make Project 1 trustworthy."},
+  {"q": "Chunks that are far too big tend to…", "a": ["improve accuracy", "mix topics and dilute the match", "use less storage", "make the LLM faster"], "ok": 1, "why": "Focused chunks retrieve more precisely."}
+ ]
+},
+"w16-3": {
+ "src": [
+  {"label": "LeetCode: Linked List Cycle", "url": "https://leetcode.com/problems/linked-list-cycle/"},
+  {"label": "LeetCode: Remove Nth Node From End of List", "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"},
+  {"label": "NeetCode roadmap (linked list)", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Fast and slow pointers", "p": "Move slow one step and fast two steps. If there's a cycle, fast eventually laps slow and they meet. If fast reaches None, there's no cycle. O(1) space.", "code": "def has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast: return True\n    return False", "src": 0},
+  {"h": "A gap of n", "p": "To remove the nth node from the end, move one pointer n steps ahead, then move both until the lead reaches the end. The trailing pointer is just before the node to remove.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Fast-and-slow cycle detection uses how much extra space?", "a": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ok": 1, "why": "Just two pointers."},
+  {"q": "To find the middle of a list in one pass, when fast reaches the end, slow is…", "a": ["at the start", "in the middle", "at the end", "lost"], "ok": 1, "why": "It moved half as far."}
+ ]
+},
+"w17-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "Stanford CS229 cheatsheet: tips and tricks", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-machine-learning-tips-and-tricks"},
+  {"label": "W3Schools: ML train/test", "url": "https://www.w3schools.com/python/python_ml_train_test.asp"},
+  {"label": "scikit-learn: train_test_split", "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"}
+ ],
+ "cards": [
+  {"h": "Three splits, three jobs", "p": "Train on the training set. Tune choices (features, regularisation) on the validation set. Touch the test set once at the end for an honest score.", "code": "from sklearn.model_selection import train_test_split\nX_tr, X_tmp, y_tr, y_tmp = train_test_split(X, y, test_size=0.4, random_state=0)\nX_val, X_te, y_val, y_te = train_test_split(X_tmp, y_tmp, test_size=0.5, random_state=0)", "src": 3},
+  {"h": "Bias or variance?", "p": "High bias: training and validation error both high → model too simple; add features or capacity. High variance: training error low, validation high → model too complex; get more data or regularise.", "src": 1},
+  {"h": "Error analysis", "p": "Look at 50–100 examples the model got wrong and group them. Fix the biggest group first instead of guessing.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Training error 25%, validation error 26%. Most likely…", "a": ["high variance", "high bias", "a perfect model", "too much data"], "ok": 1, "why": "Both errors are high and close: the model is too simple."},
+  {"q": "Which set should you use to tune hyperparameters?", "a": ["test", "validation", "training", "any"], "ok": 1, "why": "Keep the test set untouched for the final score."},
+  {"q": "High variance is usually helped by…", "a": ["a bigger model", "more training data or more regularisation", "removing the validation set", "fewer examples"], "ok": 1, "why": "Both reduce overfitting."}
+ ]
+},
+"w17-2": {
+ "src": [
+  {"label": "Anthropic docs: reduce hallucinations", "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"},
+  {"label": "Chroma documentation", "url": "https://docs.trychroma.com/"},
+  {"label": "Stanford CS224N: NLP with deep learning", "url": "https://web.stanford.edu/class/cs224n/"}
+ ],
+ "cards": [
+  {"h": "RAG in four steps", "p": "1. Embed the question. 2. Retrieve the top chunks. 3. Put them in the prompt with the question. 4. The LLM answers from those chunks and cites them.", "src": 1},
+  {"h": "Write the rules into the prompt", "p": "Tell the model to use only the sources given, cite the URL for each claim, and say 'I don't know' when the sources don't cover it.", "code": "prompt = f\"\"\"Answer using ONLY the sources below.\nCite the URL after each fact.\nIf the sources don't answer it, say you don't know.\n\n{sources_text}\n\nQuestion: {question}\"\"\"", "src": 0}
+ ],
+ "quiz": [
+  {"q": "What does the 'R' in RAG do?", "a": ["Rewrites the question", "Retrieves relevant chunks for the prompt", "Reduces cost", "Refuses questions"], "ok": 1, "why": "Retrieval-augmented generation."},
+  {"q": "The sources don't cover the question. A good RAG system…", "a": ["guesses", "says it doesn't know", "answers from general knowledge without saying so", "returns an error page"], "ok": 1, "why": "Refusing beats a confident wrong answer."}
+ ]
+},
+"w17-3": {
+ "src": [
+  {"label": "LeetCode: Find the Duplicate Number", "url": "https://leetcode.com/problems/find-the-duplicate-number/"},
+  {"label": "LeetCode: Copy List with Random Pointer", "url": "https://leetcode.com/problems/copy-list-with-random-pointer/"},
+  {"label": "NeetCode roadmap (linked list)", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Copy with a map", "p": "First pass: make a copy of every node and store old → new in a dict. Second pass: set each copy's next and random using the dict.", "src": 1},
+  {"h": "An array can be a linked list", "p": "In Find the Duplicate Number, treat each value as a pointer to an index. The duplicate creates a cycle, so fast-and-slow pointers find it in O(1) space.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Copy List with Random Pointer: what does the dict map?", "a": ["values to counts", "original nodes to their copies", "indexes to values", "random to next"], "ok": 1, "why": "So you can look up where each pointer should go."},
+  {"q": "Find the Duplicate Number can be solved in O(1) space by…", "a": ["sorting a copy", "a set", "treating values as next pointers and finding the cycle", "a hash map"], "ok": 2, "why": "Floyd's cycle detection."}
+ ]
+},
+"w18-1": {
+ "src": [
+  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"}
+ ],
+ "cards": [
+  {"h": "Uni first this week", "p": "Your marks feed your 70% target and placement selection. List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson, and nothing new from the plan.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "You finish your assignment early this week. What next?", "a": ["Start next week's ML lesson", "Do the DSA lesson, nothing new", "Take the rest of the week off from everything", "Start Project 2"], "ok": 1, "why": "That's this week's rule: keep the plan light during assignment weeks."}
+ ]
+},
+"w18-2": {
+ "src": [
+  {"label": "Your LeetCode submissions", "url": "https://leetcode.com/submissions/"},
+  {"label": "Learning Scientists: spaced practice", "url": "https://www.learningscientists.org/spaced-practice"}
+ ],
+ "cards": [
+  {"h": "Your hardest two, again", "p": "Pick the two problems that cost you the most so far. Solve them from a blank editor with no notes. Coming back after weeks is what makes a pattern stick.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why redo old problems instead of always doing new ones?", "a": ["New ones are too hard", "Spaced repeats of weak spots build lasting recall", "LeetCode requires it", "It's quicker"], "ok": 1, "why": "Your weak spots are what come up under interview pressure."}
+ ]
+}
+}

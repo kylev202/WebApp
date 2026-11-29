@@ -1,0 +1,147 @@
+{
+"w19-1": {
+ "src": [
+  {"label": "scikit-learn: decision trees", "url": "https://scikit-learn.org/stable/modules/tree.html"},
+  {"label": "scikit-learn: ensembles (random forests)", "url": "https://scikit-learn.org/stable/modules/ensemble.html"},
+  {"label": "W3Schools: ML decision tree", "url": "https://www.w3schools.com/python/python_ml_decision_tree.asp"},
+  {"label": "Stanford CS229 cheatsheet: supervised learning", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-supervised-learning"}
+ ],
+ "cards": [
+  {"h": "A tree asks yes/no questions", "p": "At each node the tree picks the feature and threshold that best separate the classes (lowest impurity, such as Gini or entropy). Leaves give the prediction. Easy to explain, but a deep tree overfits.", "src": 0},
+  {"h": "A forest averages many trees", "p": "A random forest trains many trees on random samples of rows and features, then votes. The errors of individual trees cancel out, so it overfits much less.", "code": "from sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\ntree = DecisionTreeClassifier(max_depth=4).fit(X_tr, y_tr)\nforest = RandomForestClassifier(n_estimators=200).fit(X_tr, y_tr)\nprint(tree.score(X_te, y_te), forest.score(X_te, y_te))", "src": 1},
+  {"h": "Boosting fixes mistakes in sequence", "p": "Gradient boosting (XGBoost, LightGBM) adds small trees one at a time, each correcting the errors of the ones before. It often wins on table data.", "src": 3}
+ ],
+ "quiz": [
+  {"q": "Why does a random forest overfit less than one deep tree?", "a": ["It uses fewer features overall", "Averaging many different trees cancels their individual errors", "It's linear", "It ignores outliers"], "ok": 1, "why": "Ensembles reduce variance."},
+  {"q": "Setting max_depth=4 on a decision tree mainly…", "a": ["increases overfitting", "limits complexity to reduce overfitting", "speeds up predictions only", "changes the loss"], "ok": 1, "why": "Shallower trees are simpler."},
+  {"q": "Boosting builds trees…", "a": ["independently in parallel", "one after another, each fixing the last ones' errors", "only one tree", "from images"], "ok": 1, "why": "That's the difference from bagging (forests)."}
+ ]
+},
+"w19-2": {
+ "src": [
+  {"label": "Python docs: sqlite3", "url": "https://docs.python.org/3/library/sqlite3.html"},
+  {"label": "W3Schools: SQL tutorial", "url": "https://www.w3schools.com/sql/default.asp"},
+  {"label": "W3Schools: SQL foreign key", "url": "https://www.w3schools.com/sql/sql_foreignkey.asp"}
+ ],
+ "cards": [
+  {"h": "Two tables", "p": "conversations has one row per chat. messages has one row per message, with a foreign key to its conversation, the role (user or assistant), the text, the sources and a timestamp.", "code": "CREATE TABLE conversations (id INTEGER PRIMARY KEY, created_at TEXT);\nCREATE TABLE messages (\n  id INTEGER PRIMARY KEY,\n  conversation_id INTEGER REFERENCES conversations(id),\n  role TEXT, text TEXT, sources TEXT, created_at TEXT);", "src": 2},
+  {"h": "Always use parameters", "p": "Pass values with ? placeholders, never by building the SQL string yourself. That prevents SQL injection.", "code": "con.execute(\"INSERT INTO messages (conversation_id, role, text) VALUES (?, ?, ?)\",\n            (cid, \"user\", question))\nrows = con.execute(\"SELECT role, text FROM messages WHERE conversation_id = ? ORDER BY id DESC LIMIT 5\", (cid,)).fetchall()", "src": 0},
+  {"h": "Send recent history with each question", "p": "Load the last 5 messages and add them to the LLM call so 'what about renting?' makes sense after a visa question.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why use ? placeholders in SQL?", "a": ["They're faster to type", "They prevent SQL injection", "SQLite needs them for every query", "They sort results"], "ok": 1, "why": "Values are passed safely, never run as SQL."},
+  {"q": "messages.conversation_id is a…", "a": ["primary key", "foreign key", "index name", "timestamp"], "ok": 1, "why": "It points to a row in conversations."}
+ ]
+},
+"w19-3": {
+ "src": [
+  {"label": "W3Schools DSA: queues", "url": "https://www.w3schools.com/dsa/dsa_data_queues.php"},
+  {"label": "LeetCode: Generate Parentheses", "url": "https://leetcode.com/problems/generate-parentheses/"},
+  {"label": "LeetCode: Implement Queue using Stacks", "url": "https://leetcode.com/problems/implement-queue-using-stacks/"}
+ ],
+ "cards": [
+  {"h": "A queue from two stacks", "p": "Push onto an 'in' stack. To pop, if the 'out' stack is empty, move everything across (which reverses the order), then pop from 'out'. Each item moves once, so it's O(1) on average.", "src": 2},
+  {"h": "Generate Parentheses: build only valid strings", "p": "Add '(' while you have some left; add ')' only when there are more '(' than ')' so far. Draw the choices as a tree.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "A queue is…", "a": ["last in, first out", "first in, first out", "sorted", "random access"], "ok": 1, "why": "Like a line at a counter."},
+  {"q": "Queue using two stacks: amortised cost of pop?", "a": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ok": 1, "why": "Each item is moved between stacks only once."}
+ ]
+},
+"w20-1": {
+ "src": [
+  {"label": "Python docs: csv", "url": "https://docs.python.org/3/library/csv.html"},
+  {"label": "Anthropic docs: define success criteria and build evaluations", "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/define-success"},
+  {"label": "Google ML Crash Course: classification metrics", "url": "https://developers.google.com/machine-learning/crash-course/classification"}
+ ],
+ "cards": [
+  {"h": "A test set you trust", "p": "Each row: the question, its language, whether it should be answered (yes/no) and the expected source. 100 checked rows give you real numbers, not impressions.", "src": 0},
+  {"h": "Two numbers that matter", "p": "Accuracy: of the questions it should answer, how many it got right with the right source. Refusal rate: of the questions it should refuse (out of scope, personal visa cases), how many it refused.", "src": 1},
+  {"h": "Change one thing at a time", "p": "Try two chunk sizes, rerun the whole set and keep the better one. If you change several things together, you won't know which helped.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Why mark expected answers before running the test?", "a": ["To save time", "So you judge results against a fixed standard, not by feel", "The CSV module needs it", "It isn't necessary"], "ok": 1, "why": "Otherwise it's easy to fool yourself."},
+  {"q": "You change chunk size and the prompt together and accuracy rises. What do you know?", "a": ["Chunk size helped", "The prompt helped", "Something helped, but not which", "Nothing changed"], "ok": 2, "why": "Change one variable per experiment."}
+ ]
+},
+"w20-2": {
+ "src": [
+  {"label": "W3Schools DSA: binary trees", "url": "https://www.w3schools.com/dsa/dsa_data_binarytrees.php"},
+  {"label": "LeetCode: Maximum Depth of Binary Tree", "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"},
+  {"label": "LeetCode: Invert Binary Tree", "url": "https://leetcode.com/problems/invert-binary-tree/"}
+ ],
+ "cards": [
+  {"h": "Trees are recursive", "p": "A binary tree is a node with a left subtree and a right subtree, each a tree too. So most tree answers are: handle None, recurse on both sides, combine.", "code": "def max_depth(root):\n    if not root: return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))", "src": 0},
+  {"h": "Breadth-first with a queue", "p": "Process the tree level by level with collections.deque. Counting the levels gives the depth too.", "code": "from collections import deque\ndef depth_bfs(root):\n    if not root: return 0\n    q, d = deque([root]), 0\n    while q:\n        d += 1\n        for _ in range(len(q)):\n            n = q.popleft()\n            q.extend(c for c in (n.left, n.right) if c)\n    return d", "src": 1}
+ ],
+ "quiz": [
+  {"q": "The base case for most tree recursions is…", "a": ["a leaf with value 0", "an empty node (None)", "the root", "depth 10"], "ok": 1, "why": "Recursion stops at missing children."},
+  {"q": "Level-by-level traversal uses…", "a": ["a stack", "a queue", "a heap", "sorting"], "ok": 1, "why": "First in, first out keeps levels in order."}
+ ]
+},
+"w21-1": {
+ "src": [
+  {"label": "Docker: get started", "url": "https://docs.docker.com/get-started/"},
+  {"label": "FastAPI: in containers (Docker)", "url": "https://fastapi.tiangolo.com/deployment/docker/"},
+  {"label": "Docker docs: Dockerfile reference", "url": "https://docs.docker.com/reference/dockerfile/"}
+ ],
+ "cards": [
+  {"h": "An image is a recipe, a container is a running copy", "p": "The Dockerfile lists the steps to build an image: base system, dependencies, your code, the start command. docker run starts a container from it, the same on your laptop and on AWS.", "src": 0},
+  {"h": "A small FastAPI Dockerfile", "p": "Copy requirements first so Docker can cache the install step when only your code changes.", "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]", "src": 1},
+  {"h": "Secrets at run time, not build time", "p": "Never COPY .env into the image. Add it to .dockerignore and pass it when running.", "code": "docker build -t project1 .\ndocker run --env-file .env -p 8000:8000 project1", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Why copy requirements.txt before the rest of the code?", "a": ["Docker requires that order", "So the dependency install is cached when only code changes", "It makes the image smaller", "To hide the code"], "ok": 1, "why": "Layers are cached until something they depend on changes."},
+  {"q": "How should the API key reach the container?", "a": ["COPY .env into the image", "--env-file at docker run", "Hard-code it in main.py", "Put it in the Dockerfile"], "ok": 1, "why": "Keeps it out of the image and the repo."},
+  {"q": "Why --host 0.0.0.0 for uvicorn inside Docker?", "a": ["It's faster", "So it accepts connections from outside the container", "It enables HTTPS", "It isn't needed"], "ok": 1, "why": "127.0.0.1 would only listen inside the container."}
+ ]
+},
+"w21-2": {
+ "src": [
+  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employability/"},
+  {"label": "Harvard: resume action verbs", "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"}
+ ],
+ "cards": [
+  {"h": "One page, one column", "p": "Recruiters skim for seconds. Order: contact (with GitHub link), education, projects, skills, work. A plain one-column layout also reads well in applicant tracking systems.", "src": 0},
+  {"h": "Bullets start with a verb and end with a result", "p": "Built a bilingual RAG assistant over 30 official pages; 87% accuracy on 100 test questions. Verb, what, number. Unfinished projects are fine: say what works now.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Which bullet is stronger?", "a": ["Responsible for a chatbot project", "Built a RAG chatbot that answers 87% of 100 test questions correctly with sources", "Worked on AI stuff", "Chatbot (Python)"], "ok": 1, "why": "Action verb, specifics and a number."}
+ ]
+},
+"w21-3": {
+ "src": [
+  {"label": "LeetCode: Diameter of Binary Tree", "url": "https://leetcode.com/problems/diameter-of-binary-tree/"},
+  {"label": "LeetCode: Balanced Binary Tree", "url": "https://leetcode.com/problems/balanced-binary-tree/"}
+ ],
+ "cards": [
+  {"h": "Return one thing, track another", "p": "For the diameter, each call returns its height to its parent, while updating a best-so-far (left height + right height) on the side. Balanced works the same way: return height, or -1 to signal 'already unbalanced'.", "code": "def diameter(root):\n    best = 0\n    def h(n):\n        nonlocal best\n        if not n: return 0\n        l, r = h(n.left), h(n.right)\n        best = max(best, l + r)\n        return 1 + max(l, r)\n    h(root)\n    return best", "src": 0}
+ ],
+ "quiz": [
+  {"q": "In the diameter solution, what does each recursive call return?", "a": ["The diameter", "Its subtree's height", "The node count", "True or False"], "ok": 1, "why": "The diameter is tracked separately in best."},
+  {"q": "Both problems run in…", "a": ["O(n²)", "O(n)", "O(log n)", "O(1)"], "ok": 1, "why": "Each node is visited once."}
+ ]
+},
+"w22-1": {
+ "src": [
+  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"}
+ ],
+ "cards": [
+  {"h": "Uni first this week", "p": "List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson only.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "This week, plan work comes…", "a": ["before uni", "after uni assignments, and only the DSA lesson", "instead of uni", "never again"], "ok": 1, "why": "Marks matter for placement selection."}
+ ]
+},
+"w22-2": {
+ "src": [
+  {"label": "Your LeetCode submissions", "url": "https://leetcode.com/submissions/"}
+ ],
+ "cards": [
+  {"h": "Speed comes from repeats", "p": "Pick the two tree problems you were slowest on. Solve them again from a blank editor and time yourself. Aim to beat your first time.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "The goal of redoing slow problems is…", "a": ["memorising the code", "recognising the pattern faster under time pressure", "getting a badge", "nothing"], "ok": 1, "why": "Interviews are timed."}
+ ]
+}
+}

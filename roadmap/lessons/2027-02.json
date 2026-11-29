@@ -1,0 +1,198 @@
+{
+"w10-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization (Andrew Ng)", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "Stanford CS229 cheatsheet: supervised learning", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-supervised-learning"},
+  {"label": "Google ML Crash Course: linear regression", "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"},
+  {"label": "Stanford CS229 lectures (Andrew Ng, YouTube)", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"}
+ ],
+ "cards": [
+  {"h": "A model is a function with knobs", "p": "Linear regression predicts y from x with f(x) = w·x + b. Training means finding the w and b that fit the data best.", "src": 2},
+  {"h": "The cost function scores the fit", "p": "Mean squared error averages the squared gaps between predictions and real values. Lower is better; training tries to make it as small as possible.", "code": "import numpy as np\ndef cost(x, y, w, b):\n    pred = w * x + b\n    return ((pred - y) ** 2).mean() / 2", "src": 1},
+  {"h": "One gradient descent step", "p": "Work out how the cost changes with w and b (the gradients), then step both a little downhill. Repeat many times.", "code": "def step(x, y, w, b, lr=0.01):\n    err = (w * x + b) - y\n    dw = (err * x).mean()\n    db = err.mean()\n    return w - lr * dw, b - lr * db", "src": 0}
+ ],
+ "quiz": [
+  {"q": "In f(x) = w·x + b, what does training change?", "a": ["x", "y", "w and b", "The cost formula"], "ok": 2, "why": "x and y are the data; w and b are the parameters."},
+  {"q": "Why square the errors in MSE?", "a": ["So positive and negative errors don't cancel, and big errors count more", "To make it faster", "It's required by NumPy", "To keep values small"], "ok": 0, "why": "Squaring makes every error positive and penalises large ones."},
+  {"q": "After a good gradient descent step, the cost should…", "a": ["go up", "go down a little", "stay the same", "become zero"], "ok": 1, "why": "Each step moves downhill on the cost."}
+ ]
+},
+"w10-2": {
+ "src": [
+  {"label": "W3Schools DSA: stacks", "url": "https://www.w3schools.com/dsa/dsa_data_stacks.php"},
+  {"label": "LeetCode: Valid Parentheses", "url": "https://leetcode.com/problems/valid-parentheses/"},
+  {"label": "LeetCode: Min Stack", "url": "https://leetcode.com/problems/min-stack/"}
+ ],
+ "cards": [
+  {"h": "Last in, first out", "p": "A stack adds and removes at the same end. In Python, a list works: append() pushes, pop() removes the top, both O(1).", "src": 0},
+  {"h": "Matching brackets", "p": "Push each opening bracket. On a closing one, the top must be its partner; pop it. Valid if the stack is empty at the end.", "code": "def valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    st = []\n    for ch in s:\n        if ch in pairs:\n            if not st or st.pop() != pairs[ch]:\n                return False\n        else:\n            st.append(ch)\n    return not st", "src": 1},
+  {"h": "Min Stack in O(1)", "p": "Keep a second stack holding the minimum so far at each level. Push and pop both stacks together, and the top of the second is always the current minimum.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Which Python list methods give stack behaviour?", "a": ["insert(0) and pop(0)", "append() and pop()", "sort() and pop()", "add() and remove()"], "ok": 1, "why": "Both work at the end of the list in O(1)."},
+  {"q": "For \"(]\", Valid Parentheses returns…", "a": ["True", "False"], "ok": 1, "why": "] doesn't match the ( on top."},
+  {"q": "How does Min Stack return the minimum in O(1)?", "a": ["It sorts on every push", "It keeps a parallel stack of minimums", "It scans the stack", "It uses a heap"], "ok": 1, "why": "Each level stores the minimum up to that point."}
+ ]
+},
+"w11-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "W3Schools: ML scale (feature scaling)", "url": "https://www.w3schools.com/python/python_ml_scale.asp"},
+  {"label": "Google ML Crash Course: numerical data", "url": "https://developers.google.com/machine-learning/crash-course/numerical-data"},
+  {"label": "scikit-learn: preprocessing data", "url": "https://scikit-learn.org/stable/modules/preprocessing.html"}
+ ],
+ "cards": [
+  {"h": "Many inputs, one dot product", "p": "With several features, the prediction is w · x + b: multiply each feature by its weight and add. In NumPy that's X @ w + b for all rows at once.", "code": "X = np.array([[120, 3], [200, 4]])   # size m², rooms\nw = np.array([2000.0, 15000.0])\nprint(X @ w + 50000)", "src": 0},
+  {"h": "Why scaling helps", "p": "If one feature runs to thousands and another to single digits, the cost surface is a long thin valley and gradient descent zig-zags. Scaling features to similar ranges makes it round, so it converges in far fewer steps.", "src": 2},
+  {"h": "Standardise", "p": "Subtract each column's mean and divide by its standard deviation. Fit the scaler on training data only, then apply the same numbers to test data.", "code": "from sklearn.preprocessing import StandardScaler\nsc = StandardScaler().fit(X_train)\nX_train_s = sc.transform(X_train)\nX_test_s = sc.transform(X_test)", "src": 3}
+ ],
+ "quiz": [
+  {"q": "Feature A ranges 0–2000, feature B 0–5. Without scaling, gradient descent tends to…", "a": ["converge faster", "zig-zag and take many more steps", "ignore A", "crash"], "ok": 1, "why": "Uneven scales stretch the cost surface."},
+  {"q": "Fit the scaler on…", "a": ["all data including test", "training data only", "test data only", "each row separately"], "ok": 1, "why": "Using test data would leak information into training."},
+  {"q": "After standardising, each feature has…", "a": ["values 0 to 1", "mean 0 and standard deviation 1", "no negatives", "the same values"], "ok": 1, "why": "That's what (x - mean) / std does."}
+ ]
+},
+"w11-2": {
+ "src": [
+  {"label": "Andrej Karpathy: Intro to Large Language Models", "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"},
+  {"label": "OpenAI tokenizer tool", "url": "https://platform.openai.com/tokenizer"},
+  {"label": "Anthropic docs: reduce hallucinations", "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"},
+  {"label": "Stanford CS224N: NLP with deep learning", "url": "https://web.stanford.edu/class/cs224n/"}
+ ],
+ "cards": [
+  {"h": "Text becomes tokens", "p": "LLMs read and write tokens: common words, word pieces and symbols. Roughly 4 characters of English per token; other languages often need more. Pricing and limits are counted in tokens.", "src": 1},
+  {"h": "The context window", "p": "The model only sees what fits in its context window: your prompt, any documents and the conversation so far. Anything outside it simply doesn't exist for the model.", "src": 0},
+  {"h": "Temperature and made-up answers", "p": "The model predicts the next token from probabilities. Temperature 0 picks the most likely one (repeatable); higher values sample more freely (varied). It produces fluent text even when it doesn't know, which is why grounding answers in sources matters.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "An LLM 'hallucinates' mainly because…", "a": ["it's broken", "it predicts likely text, not checked facts", "temperature is 0", "the context window is empty"], "ok": 1, "why": "Fluent prediction isn't the same as verified knowledge."},
+  {"q": "You want the same answer every time for a test. Set temperature to…", "a": ["0", "1", "2", "It doesn't matter"], "ok": 0, "why": "Low temperature makes output close to deterministic."},
+  {"q": "A document longer than the context window…", "a": ["is summarised automatically", "can't be seen in full by the model at once", "is fine", "crashes the API"], "ok": 1, "why": "Hence RAG: fetch only the relevant parts."}
+ ]
+},
+"w11-3": {
+ "src": [
+  {"label": "LeetCode: Daily Temperatures", "url": "https://leetcode.com/problems/daily-temperatures/"},
+  {"label": "LeetCode: Evaluate Reverse Polish Notation", "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"},
+  {"label": "W3Schools DSA: stacks", "url": "https://www.w3schools.com/dsa/dsa_data_stacks.php"}
+ ],
+ "cards": [
+  {"h": "Reverse Polish Notation", "p": "Numbers go on the stack. An operator pops two, applies itself, and pushes the result. \"2 1 + 3 *\" is (2 + 1) × 3 = 9.", "src": 1},
+  {"h": "The monotonic stack", "p": "For 'next warmer day', keep a stack of indexes with falling temperatures. When a warmer day arrives, pop every cooler one and record the gap. O(n).", "code": "def daily(t):\n    ans, st = [0] * len(t), []\n    for i, x in enumerate(t):\n        while st and t[st[-1]] < x:\n            j = st.pop()\n            ans[j] = i - j\n        st.append(i)\n    return ans", "src": 0}
+ ],
+ "quiz": [
+  {"q": "\"4 2 - 3 *\" in RPN equals…", "a": ["6", "-2", "10", "2"], "ok": 0, "why": "(4 - 2) × 3 = 6."},
+  {"q": "Daily Temperatures with a monotonic stack runs in…", "a": ["O(n²)", "O(n log n)", "O(n)", "O(1)"], "ok": 2, "why": "Each index is pushed and popped at most once."}
+ ]
+},
+"w12-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "Google ML Crash Course: logistic regression", "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression"},
+  {"label": "Google ML Crash Course: overfitting", "url": "https://developers.google.com/machine-learning/crash-course/overfitting"},
+  {"label": "Stanford CS229 cheatsheet: tips and tricks", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-machine-learning-tips-and-tricks"}
+ ],
+ "cards": [
+  {"h": "Sigmoid turns a score into a probability", "p": "Logistic regression computes z = w·x + b, then squashes it with the sigmoid 1 / (1 + e^-z) into 0–1. Above 0.5 usually means 'yes'.", "code": "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))\nprint(sigmoid(0), sigmoid(4))  # 0.5 0.98", "src": 1},
+  {"h": "Overfitting: memorising, not learning", "p": "A very flexible model can pass through every training point and still predict new data badly. Signs: training error is low but validation error is high.", "src": 2},
+  {"h": "Regularisation keeps weights small", "p": "Add a penalty λ·Σw² to the cost. Large weights now cost something, so the model prefers simpler fits. Bigger λ means a smoother model.", "src": 3}
+ ],
+ "quiz": [
+  {"q": "sigmoid(0) equals…", "a": ["0", "0.5", "1", "e"], "ok": 1, "why": "1 / (1 + e⁰) = 1 / 2."},
+  {"q": "Training accuracy 99%, validation 70%. This is…", "a": ["underfitting", "overfitting", "a perfect model", "a data leak always"], "ok": 1, "why": "Great on seen data, poor on new data."},
+  {"q": "Increasing the regularisation strength λ makes the model…", "a": ["more complex", "simpler, with smaller weights", "train faster always", "ignore the data"], "ok": 1, "why": "Large weights are penalised more."}
+ ]
+},
+"w12-2": {
+ "src": [
+  {"label": "FastAPI tutorial: first steps", "url": "https://fastapi.tiangolo.com/tutorial/first-steps/"},
+  {"label": "FastAPI: middleware", "url": "https://fastapi.tiangolo.com/tutorial/middleware/"},
+  {"label": "FastAPI: dependencies", "url": "https://fastapi.tiangolo.com/tutorial/dependencies/"},
+  {"label": "MDN: an overview of HTTP", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"}
+ ],
+ "cards": [
+  {"h": "A request's journey", "p": "The browser sends an HTTP request. uvicorn (the server) receives it and hands it to FastAPI. Middleware runs first, then routing finds your function, dependencies run, Pydantic checks the input, your code runs, and the response goes back the same way.", "src": 3},
+  {"h": "A minimal app", "p": "Decorators map a method and path to a function. Type hints become validation and docs; /docs is generated for you.", "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\napp = FastAPI()\n\nclass Q(BaseModel):\n    text: str\n\n@app.post(\"/ask\")\ndef ask(q: Q):\n    return {\"answer\": q.text.upper()}\n# run: uvicorn main:app --reload", "src": 0},
+  {"h": "Middleware wraps every request", "p": "Use it for logging and timing. It runs before routing and after your function returns.", "code": "@app.middleware(\"http\")\nasync def log(request, call_next):\n    print(\"->\", request.url.path)\n    resp = await call_next(request)\n    print(\"<-\", resp.status_code)\n    return resp", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Which part rejects a POST whose body is missing a required field?", "a": ["uvicorn", "Pydantic validation", "middleware", "the browser"], "ok": 1, "why": "FastAPI validates the body against your Pydantic model and returns 422."},
+  {"q": "Middleware runs…", "a": ["only on errors", "around every request, before routing and after the response", "once at startup", "only for GET"], "ok": 1, "why": "It wraps the whole request/response cycle."},
+  {"q": "What serves the FastAPI app over HTTP?", "a": ["Pydantic", "uvicorn", "pip", "Jupyter"], "ok": 1, "why": "uvicorn is the ASGI server."}
+ ]
+},
+"w12-3": {
+ "src": [
+  {"label": "W3Schools DSA: binary search", "url": "https://www.w3schools.com/dsa/dsa_algo_binarysearch.php"},
+  {"label": "LeetCode: Binary Search", "url": "https://leetcode.com/problems/binary-search/"},
+  {"label": "LeetCode: Search a 2D Matrix", "url": "https://leetcode.com/problems/search-a-2d-matrix/"}
+ ],
+ "cards": [
+  {"h": "Halve the search space", "p": "On sorted data, look at the middle. If the target is bigger, discard the left half; if smaller, the right. O(log n): a million items need about 20 checks.", "code": "def search(nums, t):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == t: return mid\n        if nums[mid] < t: lo = mid + 1\n        else: hi = mid - 1\n    return -1", "src": 0},
+  {"h": "Where the bugs hide", "p": "Decide up front: is hi inclusive? Then the loop is lo <= hi and you move to mid ± 1. Mixing styles causes infinite loops or skipped items.", "src": 1},
+  {"h": "A sorted 2D matrix is one long list", "p": "If each row continues from the last, index k maps to row k // cols, column k % cols. Run normal binary search over 0..rows×cols - 1.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Binary search over 1,000,000 sorted items needs at most about…", "a": ["1,000 checks", "100 checks", "20 checks", "2 checks"], "ok": 2, "why": "log₂(1,000,000) ≈ 20."},
+  {"q": "With hi inclusive, the loop condition is…", "a": ["lo < hi", "lo <= hi", "lo != hi", "hi > 0"], "ok": 1, "why": "When lo == hi there is still one item to check."},
+  {"q": "In a 3×4 matrix treated as one list, index 7 is at…", "a": ["row 1, column 3", "row 2, column 1", "row 1, column 2", "row 0, column 7"], "ok": 0, "why": "7 // 4 = 1, 7 % 4 = 3."}
+ ]
+},
+"w13-1": {
+ "src": [
+  {"label": "Home Affairs: student visa (subclass 500)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"},
+  {"label": "Fair Work Ombudsman: international students", "url": "https://www.fairwork.gov.au/find-help-for/visa-holders-and-migrants"}
+ ],
+ "cards": [
+  {"h": "48 hours per fortnight in study periods", "p": "Student visa holders can work up to 48 hours per fortnight while their course is in session, and unlimited hours during official breaks. Check the Home Affairs page for the current rule, since it has changed before.", "src": 0},
+  {"h": "Check every fortnight, in writing", "p": "Add up each fortnight of your roster from 3 March. If one is over, ask your manager to change it now and keep their reply. Your workplace rights are the same as any worker's.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "During semester, the student visa work limit is…", "a": ["20 hours a week", "48 hours per fortnight", "unlimited", "40 hours a week"], "ok": 1, "why": "As listed on Home Affairs at the time of writing; always re-check the official page."},
+  {"q": "A roster has one 52-hour fortnight in April. Best action?", "a": ["Work it and hope", "Ask your manager now to change it, and keep the reply in writing", "Quit the job", "Ignore until April"], "ok": 1, "why": "Fixing it early protects your visa."}
+ ]
+},
+"w13-2": {
+ "src": [
+  {"label": "Learning Scientists: spaced practice", "url": "https://www.learningscientists.org/spaced-practice"}
+ ],
+ "cards": [
+  {"h": "Fixed times beat willpower", "p": "A year-long plan survives semester when study happens at the same times every week. Three 2–3 hour evenings, blocked in your calendar and protected from shifts, add up to the 8 hours the plan needs.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "What makes a study routine most likely to last through semester?", "a": ["Studying when you feel like it", "Fixed, repeating blocks in your calendar", "One long weekend session", "Studying only before exams"], "ok": 1, "why": "Routine removes the daily decision."}
+ ]
+},
+"w13-3": {
+ "src": [
+  {"label": "FastAPI tutorial", "url": "https://fastapi.tiangolo.com/tutorial/"},
+  {"label": "Anthropic docs: get started with the API", "url": "https://docs.anthropic.com/en/docs/get-started"},
+  {"label": "python-dotenv on PyPI", "url": "https://pypi.org/project/python-dotenv/"},
+  {"label": "GitHub Docs: ignoring files (.gitignore)", "url": "https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files"}
+ ],
+ "cards": [
+  {"h": "One endpoint, one job", "p": "POST /ask takes {\"question\": \"...\"} and returns {\"answer\": \"...\"}. Define both shapes with Pydantic so FastAPI validates and documents them.", "src": 0},
+  {"h": "Call the LLM with the official SDK", "p": "Create a client, send the question as a user message, and return the text. The SDK reads the API key from an environment variable.", "code": "import anthropic\nclient = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-5\", max_tokens=500,\n    messages=[{\"role\": \"user\", \"content\": question}])\nanswer = msg.content[0].text", "src": 1},
+  {"h": "Keep secrets out of git", "p": "Put the key in .env, load it with python-dotenv, and add .env to .gitignore before your first commit. A key pushed to GitHub must be revoked straight away.", "code": "# .env\nANTHROPIC_API_KEY=sk-...\n\n# main.py\nfrom dotenv import load_dotenv\nload_dotenv()", "src": 3}
+ ],
+ "quiz": [
+  {"q": "Where should the API key live?", "a": ["In main.py", "In a .env file listed in .gitignore", "In the README", "In the URL"], "ok": 1, "why": "Keeps it out of your repository."},
+  {"q": "You accidentally pushed a key to GitHub. First step?", "a": ["Delete the commit and carry on", "Revoke the key and make a new one", "Make the repo private and carry on", "Nothing"], "ok": 1, "why": "Assume it's already been copied."}
+ ]
+},
+"w13-4": {
+ "src": [
+  {"label": "LeetCode: Koko Eating Bananas", "url": "https://leetcode.com/problems/koko-eating-bananas/"},
+  {"label": "LeetCode: Find Minimum in Rotated Sorted Array", "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"},
+  {"label": "NeetCode roadmap (binary search)", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Binary search on the answer", "p": "Koko: if speed k works, every faster speed works too. That yes/no line is sorted, so binary search the smallest k that finishes in time, checking each guess in O(n).", "src": 0},
+  {"h": "Rotated arrays", "p": "Compare nums[mid] with nums[hi]. If mid is bigger, the minimum is to the right; otherwise it's at mid or to the left.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why can Koko Eating Bananas use binary search?", "a": ["The piles are sorted", "If a speed works, all faster speeds work", "It uses a heap", "Bananas are integers"], "ok": 1, "why": "A monotonic yes/no condition is searchable."},
+  {"q": "In [4,5,6,7,0,1,2], nums[mid] = 7 > nums[hi] = 2. The minimum is…", "a": ["left of mid", "right of mid", "at mid", "at index 0"], "ok": 1, "why": "The drop happens after mid."}
+ ]
+}
+}
