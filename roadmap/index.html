@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#fbfcf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121a15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131f24" media="(prefers-color-scheme: dark)">
 <script src="store.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,35 +23,36 @@
 <style>
 /* VOICE: a lesson app's path, a blunt tutor, a pilot's logbook (.unslop/brief.md, round 3).
    IDEA: the year is a lesson path from Dec 2026 to the 2028 placement. Months are units, weeks are stops on a drawn track, checkpoints are chests.
-   COLOUR: the app's own. Eucalyptus green = break routine and the one action colour; harbour blue = semester routine and selection;
-   wattle amber = checkpoints and the goal (dark ink on it, never white). Neutrals lean toward the green. Every text pair passes AA.
+   COLOUR: the lesson-app palette Kyle chose (bright green = break routine and the main action, blue = semester and selection,
+   gold = checkpoints and the goal). White labels on the bright fills are kept by Kyle's choice (below AA); coloured text on
+   light grounds uses deeper shades of the same hues so it passes.
    TYPE: Rubik only, tabular figures. LAYOUT: one 600px column, bottom tab bar, sheets for detail. */
 :root{
   color-scheme:light dark;
-  --g:#2f7d4a;--g-e:#23603a;--g-ink:light-dark(#2f7d4a,#7cc596);
-  --b:#2463a6;--b-e:#1b4d82;--b-ink:light-dark(#2463a6,#8db8ea);
-  --sel-bg:light-dark(#e3eefa,#1d3350);--sel-ink:light-dark(#1b4d82,#a9cdf5);--sel-line:light-dark(#8db8ea,#3f6ea6);
-  --gold:#f2b705;--gold-e:#c48f00;--on-gold:#3a2a00;
-  --ok-bg:light-dark(#e3f3e8,#1a3324);--ok-ink:light-dark(#1f5f35,#8fd6a6);
-  --no-bg:light-dark(#fbe4e1,#3d1a17);--no-ink:light-dark(#a3241a,#ffaaa0);--no-fill:#b42318;--no-edge:#8c1b12;
-  --idle:light-dark(#e3e8dd,#26332a);--idle-e:light-dark(#bcc5b3,#18211b);--idle-ic:light-dark(#5f6c61,#8a9c8e);
-  --bg:light-dark(#fbfcf8,#121a15);
-  --surface:light-dark(#f1f4ec,#1b251e);
-  --surface-2:light-dark(#e3e8dd,#26332a);
-  --ink:light-dark(#1f2a22,#eef3ec);
-  --ink-muted:light-dark(#5a665d,#a9b6ab);
-  --border:light-dark(#dfe5d8,#2f3d33);
-  --border-strong:light-dark(#a9b3a0,#4b5b50);
+  --g:#58cc02;--g-e:#58a700;--g-ink:light-dark(#357a00,#7ed957);
+  --b:#1cb0f6;--b-e:#1899d6;--b-ink:light-dark(#0b6ea8,#5fc7ff);
+  --sel-bg:light-dark(#ddf4ff,#1b3a4b);--sel-ink:light-dark(#0b6ea8,#7fd3ff);--sel-line:light-dark(#84d8ff,#3f85a7);
+  --gold:#ffc800;--gold-e:#e0a800;--on-gold:#fff;
+  --ok-bg:light-dark(#d7ffb8,#1f3a14);--ok-ink:light-dark(#2f6e00,#9be26a);
+  --no-bg:light-dark(#ffdfe0,#3d1a1c);--no-ink:light-dark(#c42b2b,#ff8a8a);--no-fill:#ff4b4b;--no-edge:#ea2b2b;
+  --idle:light-dark(#e5e5e5,#37464f);--idle-e:light-dark(#afafaf,#202f36);--idle-ic:light-dark(#afafaf,#52656d);
+  --bg:light-dark(#fff,#131f24);
+  --surface:light-dark(#f7f7f7,#202f36);
+  --surface-2:light-dark(#e5e5e5,#37464f);
+  --ink:light-dark(#3c3c3c,#f1f7fb);
+  --ink-muted:light-dark(#6f6f6f,#a3b4bc);
+  --border:light-dark(#e5e5e5,#37464f);
+  --border-strong:light-dark(#afafaf,#52656d);
   --accent:var(--g);
   --on-accent:#fff;
   --focus:var(--b-ink);
-  --danger:light-dark(#b42318,#ff8f84);
+  --danger:light-dark(#c42b2b,#ff7a7a);
   --line-break:var(--g);
   --line-sem:var(--b);
   --on-line:#fff;
   --btn-bg:var(--g);--btn-edge:var(--g-e);
   --btn-ink:#fff;
-  --scrim:light-dark(rgb(20 30 22 / .45),rgb(0 0 0 / .6));
+  --scrim:light-dark(rgb(0 0 0 / .45),rgb(0 0 0 / .6));
   --font:"Rubik","Helvetica Neue",Arial,system-ui,sans-serif;
   --t-meta:0.8125rem;--t-small:0.9375rem;--t-body:1.0625rem;--t-head:1.375rem;--t-title:1.875rem;--t-display:3.5rem;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;
@@ -153,7 +154,7 @@ details.later[open]>summary::after{content:"Hide"}
 
 /* Controls */
 .btn{min-height:48px;margin-bottom:4px;padding:0 var(--s5);border-radius:var(--r-ctl);border:0;background:var(--btn-bg);color:var(--btn-ink);box-shadow:0 4px 0 var(--btn-edge);font-weight:700;font-size:var(--t-body);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2)}
-.btn.sec2{background:var(--bg);color:var(--g-ink);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
+.btn.sec2{background:var(--bg);color:var(--b-ink);border:2px solid var(--border);box-shadow:0 4px 0 var(--border)}
 .btn.wide{width:100%}
 .btn:active{transform:translateY(4px);box-shadow:none}
 .btn[aria-busy=true]{opacity:.6}
@@ -247,7 +248,7 @@ keyframes bob{to{transform:translateY(-4px)}}
 .topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin:calc(-1 * max(var(--s4),env(safe-area-inset-top))) calc(-1 * var(--gutter)) 0;padding:calc(env(safe-area-inset-top) + var(--s2)) var(--gutter) var(--s2);background:var(--bg);border-bottom:2px solid var(--border)}
 .chip{min-height:var(--hit);display:inline-flex;align-items:center;gap:6px;padding:0 var(--s3);border-radius:var(--r-ctl);border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);font-weight:800;font-size:var(--t-small);white-space:nowrap}
 .chip .muted{font-weight:700}
-.chip svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--g-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--b-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .chip:active{transform:translateY(2px);border-bottom-width:2px}
 .rm>.title{margin-top:var(--s5)}
 .here-go{margin-top:var(--s3)}
@@ -270,7 +271,7 @@ keyframes bob{to{transform:translateY(-4px)}}
 .opt{width:100%;min-height:56px;padding:var(--s3) var(--s4);border-radius:var(--r-ctl);border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);text-align:left;font-weight:500;line-height:1.3}
 .opt[aria-checked=true]{border-color:var(--sel-line);background:var(--sel-bg);color:var(--sel-ink)}
 .opt.right{border-color:var(--g);background:var(--ok-bg);color:var(--ok-ink)}
-.opt.wrong{border-color:var(--no-ink);background:var(--no-bg);color:var(--no-ink)}
+.opt.wrong{border-color:var(--no-fill);background:var(--no-bg);color:var(--no-ink)}
 .opt:disabled{cursor:default}
 .ls-foot{border-top:2px solid var(--border);padding:var(--s4) var(--gutter) max(var(--s4),env(safe-area-inset-bottom))}
 .ls-foot.ok{background:var(--ok-bg);border-color:transparent}

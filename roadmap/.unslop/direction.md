@@ -47,7 +47,7 @@ B and C lost: Kyle chose the evolve option; the bright lesson-app mood stays.
 ### Contract
 - Non-negotiables:
   1. Lesson-path mechanics stay (Roadmap home, week nodes, Start lesson on this week's node, card + quiz player, raised controls).
-  2. Palette is the app's own: eucalyptus green (break, and the one action colour), harbour blue (semester, selection), wattle amber (checkpoints, goal). No Duolingo hex values.
+  2. Palette: the lesson-app colours Kyle chose (round 3b; see color.md). Coloured text on light grounds uses deeper same-hue shades.
   3. Every text pair passes AA in both themes, filled controls included.
   4. One family (Rubik), tabular figures on every number.
   5. The path is a drawn track joining nodes in order: solid = break, cased = semester, done track coloured, the rest grey.

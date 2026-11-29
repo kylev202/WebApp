@@ -18,3 +18,8 @@ Strategy: tinted neutrals (toward eucalyptus) + one action colour + two coded ro
 | --danger | #b42318 [6.4] | #ff8f84 [8.0] | overdue count, errors |
 | --idle-ic | #5f6c61 [4.4 on face] | #8a9c8e | icon on an idle disc (UI ≥ 3:1) |
 Rules: green is the only fill a primary control uses. Blue never fills a button (it codes semester and selection). Gold never carries white text. Routine is also coded by track shape (solid vs cased), so it survives grayscale.
+
+## Round 3b (2026-11-29): Kyle's choice, the lesson-app palette is back
+Kyle: "i like the color of doulingo keep that". Fills and neutrals restored to the pre-round-3 values: --g #58cc02 / #58a700, --b #1cb0f6 / #1899d6, --gold #ffc800 / #e0a800, white #fff / #131f24 grounds, #3c3c3c ink, #6f6f6f muted, white icons on gold.
+Kept from round 3, because it doesn't change the look: coloured text on light grounds uses deeper shades of the same hues. Green text #357a00 (5.3:1), blue text and selection #0b6ea8 (4.8:1 on #ddf4ff), quiz right #2f6e00 on #d7ffb8 (5.6:1), quiz wrong #c42b2b on #ffdfe0 (4.5:1); dark-theme text tints all ≥ 6.8:1.
+Accepted below AA by Kyle's choice: white labels on the green (2.09:1), blue (2.44:1) and gold (1.55:1) fills (buttons, banners, the tick and checkpoint icons).
