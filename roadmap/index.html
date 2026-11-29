@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131f24" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <script src="store.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,7 @@
    light grounds uses deeper shades of the same hues so it passes.
    TYPE: Rubik only, tabular figures. LAYOUT: one 600px column, bottom tab bar, sheets for detail. */
 :root{
-  color-scheme:light dark;
+  color-scheme:light; /* light only, Kyle's choice: light-dark() below always resolves to its first value */
   --g:#58cc02;--g-e:#58a700;--g-ink:light-dark(#357a00,#7ed957);
   --b:#1cb0f6;--b-e:#1899d6;--b-ink:light-dark(#0b6ea8,#5fc7ff);
   --sel-bg:light-dark(#ddf4ff,#1b3a4b);--sel-ink:light-dark(#0b6ea8,#7fd3ff);--sel-line:light-dark(#84d8ff,#3f85a7);

@@ -59,3 +59,4 @@
 - Process note: round 1's critique files were renamed critique-r1-*.md so round 3 numbers from 0.
 - Logged with log.mjs add (score 39).
 - Round 3b: Kyle asked to keep the lesson-app (Duolingo) colours. Restored the fills, neutrals, icon and manifest colours; kept deeper same-hue shades for coloured text (color.md). Everything else from round 3 stays (Rubik, track, sticky month, screen changes). Consequence, recorded not hidden: contract item 2 and critique 0's R0-F1/R0-F2 are reopened by choice. White labels on bright fills are below AA, and the swap test fails on colour again (D1 and D4/D8 would score 2 on the rubric). Cache v1.1.1.
+- Round 3c: Kyle doesn't like the dark theme. The app is light only (color-scheme: light; one theme-color). The dark values stay in the light-dark() tokens but are never used. Cache v1.1.2.
