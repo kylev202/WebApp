@@ -1,61 +1,55 @@
-# Direction
+# Direction, round 3 (redesign, 2026-11-29)
+
+Fixed by Kyle's request, whatever the direction: the lesson-path mechanics. Roadmap is home; weeks are nodes on a path;
+"Start lesson" sits on this week's node; lessons play one card at a time with a quiz and right/wrong feedback; chunky,
+raised, tappable controls. What changes: the identity (critique 0, R0-F2) and the palette (R0-F1, AA fails).
 
 ## Seeds rolled (roll.mjs --n 3, no history)
-- A: Japanese minimal + Craft heritage, botanical rose/leaf, carved civic serif, triage inbox. **Discarded**: rose and leaf come from no part of Kyle's world, and a carved serif fights 5-second ticking at 390 px.
-- B: Data-dense terminal + Vaporwave, Barragán pink, newsprint serif, split view, constraint "borrow the structure of a printed object: timetable…". **Kept the constraint card** (Direction A is a timetable and line map). Pink drench and vaporwave irony discarded: the tutor voice is sincere.
-- C: Dithered low-tech + Documentary photo, International orange committed on fog gray, clinical neutral type, constraint "contrast scale violently: one huge element". **Kept the palette and type voice** (Direction B) and **the constraint** (Direction B's week plate). Dithering and photography discarded: there are no photos of this world to use.
+- A: HUD sci-fi + Pixel, Nighthawks neon-night (one pale yellow-green light source), mid-tone theme, condensed poster type, master-detail. Kept for Direction C.
+- B: Solarpunk + Transit wayfinding, Hockney pool blue as the accent, light theme, industrial grotesque, sticky action bar. Kept: transit wayfinding (Kyle's tram rides, round 1's reference) and the sticky action bar, for Direction B. Solarpunk and the pink/yellow planes discarded: nothing in Kyle's world.
+- C: Quiet luxury + Material, Morandi dust, constraint "the main number is the largest thing on the page". Kept the constraint for Direction C. Quiet luxury discarded: wrong energy for a study coach.
 
-## Direction A: Line 28
-Idea: the year is a tram line you ride from Dec 2026 to the 2028 placement; each week is a stretch of track, each task a stop, each checkpoint an interchange.
-- Voice words on screen: *tram timetable* = every row has a date or a week number, hanging left like departure times; *pilot's logbook* = done stops carry the date and who ticked them; *blunt tutor* = the status line says "1 week behind" in the line's own signage type.
-- Reference: Vignelli/Noorda NYC subway diagram and the PTV network map. Borrowed: line, stops, interchanges, "you are here".
-- Type class: signage sans, two weights, big numerals. Candidates: Overpass (US highway-sign lineage), Public Sans, Atkinson Hyperlegible.
-- Colour: neutral panels (white by day, graphite by night). Two **coded** line colours with one meaning each: Summer/Mid-year break (~14 h) and Semester (~8 h). One action accent, used only for ticks and the primary button.
-- Layouts: Week = a short vertical line with the tasks as stops (tap the stop or the row). Roadmap = one vertical line scrolling Dec → Dec, months as stations, checkpoints as interchange rings, a "today" dot and a "your progress" dot; the gap between them is ahead/behind. Skills = route lists per group. Projects = two branch lines with stages as stops. Profile and Reports = timetable rows.
-- Imagery: the line diagram itself, drawn from data. No illustration.
-- Motion: feedback only. The stop fills on tick; sheets slide along the direction of travel. Off under reduced motion.
-- Memorable thing: "My week is a stretch of tram line and ticking a task lights up the stop."
-- Risks: decorative line colours that encode nothing (every colour maps to a routine, defined once in tokens); a map that is pretty but slow (Week screen stays a plain checklist with the line as a 2 px rail beside it).
+## Direction A: Evolve. "Own path"
+Keep everything Kyle knows; replace the borrowed skin.
+- Palette: light ground, deeper own hues so white labels pass AA: eucalyptus green (break, ~5:1 with white), harbour blue (semester), wattle amber for checkpoints and the goal (dark ink label). One action colour: the green.
+- Type: Lexend (designed for reading ease) replaces Nunito; one family, tabular figures.
+- Path: a drawn track joins the nodes in order (solid for break, cased for semester, so it survives grayscale); done track is coloured, the rest grey.
+- Axes vs today: palette, type, path line. Layout, theme and motion stay.
+- Risk: still reads "lesson app"; distinct by colour and track, not by structure.
 
-## Direction B: Bench manual
-Idea: the plan as an engineering manual and spec sheet, Braun / Teenage Engineering style: one huge orange plate with the week number, then ruled spec rows.
-- Voice words: *timetable* = ruled rows with tabular figures; *logbook* = every row stamped with date and initials (K or C); *tutor* = blunt spec language ("Hours 6.5 / 14").
-- Reference: Teenage Engineering OP-1 field manual and Dieter Rams's Braun product sheets. Borrowed: numbers as the hero, one signal colour, labelled parts. Not copied: their product imagery or fonts.
-- Type class: DIN-like grotesque with real tabular figures, condensed cut for the giant numeral. Candidates: Barlow + Barlow Semi Condensed, Saira.
-- Colour: **committed** International orange carries the top plate of every screen (30–40% of the first view); fog gray ground; graphite ink. Night: graphite ground, the orange plate dims to a burnt orange.
-- Layouts: Week = orange plate (week number at ~120 px, goal, hours gauge) over a ruled checklist. Roadmap = an engineering schedule: months as columns of a horizontally scrolling chart, weeks as ruled ticks, plan vs done as two bars per month, checkpoints as rivets. Skills = spec table per group. Projects = parts list with stages and tolerances (targets). Profile = specification sheet. Reports = printed test report.
-- Imagery: schedule chart and gauges drawn from data.
-- Motion: none. States snap.
-- Memorable thing: "The giant orange week number."
-- Risks: fake serial numbers and mono costume (only the doc's real week numbers and dates appear; no part codes); density that slows the 5-second tick (the checklist sits directly under the plate, rows 52 px tall).
+## Direction B: Middle. "Night tram"
+The year is a tram line Kyle rides at night; stops are lessons. Dark-first (evenings dominate), light theme kept.
+- Palette: deep ink ground, one signal-amber accent for Start and "you are here" only; break vs semester coded by track style and two muted hues.
+- Type: Archivo (industrial grotesque, real tabular figures), wide cut for the week numeral.
+- Path: a continuous two-rail tram track; nodes are raised stop discs; the month is a platform sign that sticks under the top bar.
+- Wide screens: path left, this week's "departure board" right.
+- Axes vs today: theme, palette strategy, type class, path imagery, layout at width.
+- Risk: drifts from the bright, friendly feel Kyle chose.
 
-## Direction C: Graph-paper notebook
-Idea: a CS student's squared notebook marked by a strict tutor: graphite text on a faint grid, your ticks in pencil, checkpoints marked in red pen.
-- Voice words: *timetable* = a dated margin down the left like a ruled planner; *logbook* = pencil entries with dates; *tutor* = red-pen marks on checkpoints and on "behind".
-- Reference: a Rhodia dot/grid pad and a marked exam script. Borrowed: the grid as structure, the red pen as the only colour that judges. Not copied: Rhodia's orange cover.
-- Type class: humanist sans for text, a restrained hand for marks only (ticks, circled numbers). Candidates: Atkinson Hyperlegible + Caveat for marks.
-- Colour: **restrained**: white paper with a 4% blue grid, graphite ink, red pen as the one accent (< 8% of any screen). Night: blueprint, white lines on deep ink blue.
-- Layouts: Week = a notebook page with the date margin and hand-drawn tick boxes. Roadmap = a pencil timeline sketched across the grid, months as bracketed spans, the red pen circling where you are. Skills = a marked checklist. Projects = two worked pages. Profile = the cover sheet. Reports = a marked script.
-- Imagery: hand-drawn SVG marks generated from data (tick strokes, circles, underlines).
-- Motion: the pencil stroke draws the tick (180 ms); nothing else moves.
-- Memorable thing: "The red-pen circle around this week."
-- Risks: costume (hand marks only on ticks and circles, never on body text); cute instead of blunt (copy stays tutor-plain); cream-and-serif slop (paper is white, type is sans).
+## Direction C: Overhaul. "Level map"
+A game level map, honest numbers only (hours, lessons, DSA problems), no fake points.
+- Palette: mid-tone slate ground, one pale yellow-green light source for action and progress.
+- Type: Barlow Condensed for the huge week number (the largest thing on screen) with Barlow for text.
+- Path: square tile nodes on a pixel-step path; months are worlds; checkpoints are boss tiles.
+- Axes vs today: theme, type class, node shape, density, motion (tile flip on completion).
+- Risk: gamer costume; condensed type at small sizes on a tram.
 
 ## Repeat check
-`log.mjs check` for all three: no repeats (no history). Saturation: Transit wayfinding low, Industrial medium, Hand-drawn low. None is the category default for a study tracker (which would be a Dark SaaS or Bento dashboard with progress rings).
+`log.mjs check`: no history. None of the three uses the category default palette (which is today's).
 
 ## Recommendation
-**A: Line 28.** The roadmap is the screen that has to carry "where am I, ahead or behind", and a line you travel shows that without a chart legend. It comes from Kyle's own Melbourne, keeps interaction conventional (a checklist, a tab bar, sheets) and puts identity in the line, the signage type and the coded colours. B is the strongest for density but its plate pushes the tasks down on a 390 px screen; C is the warmest but hand marks at small sizes cost legibility on a tram at night.
+**A, with B's sticky month sign and wide-screen layout borrowed.** Kyle asked for the Duolingo feel; A keeps it,
+passes AA, and owns its identity through colour, type and the track. B is the most distinctive but changes the mood he chose.
 
-## Chosen: A, Line 28 (Kyle, 2026-11-26)
-B lost because its orange plate pushes the tasks below the fold at 390 px, against the 5-second tick. C lost because hand-drawn marks lose legibility at small sizes at night.
+## Chosen: A, Own path (Kyle, 2026-11-29), with B's sticky month sign. iPhone only: no wide-screen layout.
+B and C lost: Kyle chose the evolve option; the bright lesson-app mood stays.
 
 ### Contract
 - Non-negotiables:
-  1. The year is one line. Phases are line segments in two coded colours: break (~14 h) and semester (~8 h). These colours mean nothing else and never colour text.
-  2. One accent, signal yellow, for the primary action and "you are here" only. In light mode it sits on ink (button) or inside an ink ring (dot), never on the page ground.
-  3. Overpass is the only family. Every number uses tabular figures.
-  4. Doc text appears exactly as written. App copy follows content.md's voice rules.
-  5. The Week screen is a checklist first: the first task is visible without scrolling at 390 x 844, and one tap ticks it.
-  6. Every number on screen comes from the db; an empty value says it is empty.
-- This direction will not: use cards for grouping, gradients, glow, glass, badges, confetti, emoji, mono labels, decorative line colours, fake charts, or an eyebrow over every section.
+  1. Lesson-path mechanics stay (Roadmap home, week nodes, Start lesson on this week's node, card + quiz player, raised controls).
+  2. Palette is the app's own: eucalyptus green (break, and the one action colour), harbour blue (semester, selection), wattle amber (checkpoints, goal). No Duolingo hex values.
+  3. Every text pair passes AA in both themes, filled controls included.
+  4. One family (Rubik), tabular figures on every number.
+  5. The path is a drawn track joining nodes in order: solid = break, cased = semester, done track coloured, the rest grey.
+  6. Doc text word for word; every number from the plan or Kyle's progress.
+- Will not: copy another app's palette, mascot or uppercase-tracked button labels; gradients, glow, confetti, emoji, fake points or XP; repeat the routine on every month; loop an animation.

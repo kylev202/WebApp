@@ -1,12 +1,11 @@
-# Motion (stance: feedback only)
-
-| Trigger | Element | Communicates | Property | Duration / easing | Reduced motion |
-|---|---|---|---|---|---|
-| Tick a task, checkpoint or guardrail | stop dot + check | the stop is now visited (state change) | background-color, check opacity + scale .6 to 1 | 160ms ease-out | instant |
-| Press a stop | stop dot | the tap registered (feedback) | transform scale .92 | 160ms | none |
-| Log hours saved | hours meter fill | hours moved toward the plan | width (HTML meter; the only layout-ish property, on one small bar) | 300ms ease-out | instant |
-| Open a sheet | backdrop + sheet | a detail layer is above the screen (continuity) | backdrop colour, sheet translateY 24px to 0 | 200 / 220ms ease-out | instant |
-| Toast | toast | a save or copy finished | opacity, translateY 8px | 200ms | instant |
-
-Removed: page transitions between tabs (no information), line "drawing" animation on the roadmap (decorative), number count-ups (rule 18 jitter, and fake liveness).
-Nothing is hidden until an animation runs; `prefers-reduced-motion: reduce` sets every transition to none.
+# Motion, round 3 (every animation and its purpose)
+| What | Duration / easing | Purpose |
+|---|---|---|
+| Raised controls (buttons, banners, chips, stop discs) press down 2-6 px on :active | 100 ms, --ease | Feedback: the tap registered |
+| Tick dot fills and its check scales in | 160 ms | Feedback: the lesson is done |
+| Sheet slides up 24 px and the scrim fades | 220 ms | Spatial: the sheet comes from the bottom edge |
+| "This week" tag bobs 4 px twice on arrival, then rests | 2 x 500 ms | Attention: where you are, once; no loop |
+| Hours meter width | 300 ms | State change: the new total |
+| Toast fades and rises 8 px | 200 ms | State change |
+| Chevron rotates on expand | 160 ms | State: open or closed |
+Not animated: the drawn track (redrawn instantly on layout), screen changes, lesson steps. `prefers-reduced-motion: reduce` removes every transition and animation.

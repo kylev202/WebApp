@@ -68,3 +68,14 @@ Week · Roadmap · Skills · Projects · Profile · Reports
 
 ## Missing facts to request from the user
 - Accuracy and refusal-rate targets for both projects (the doc gives none; app shows measured values only).
+
+## Round 3 additions (budgets at 390 px)
+- Phase line on the path: "<phase> ∙ about <n> h a week" (≤ 40 chars; "Summer break ∙ about 14 h a week"). Once per phase change.
+- Month banner: "<Month YYYY>" + theme (theme may wrap to 2 lines), count "<done>/<total>" over "lessons".
+- Here stop: tag "This week" / "This month" / "Starts <day>"; button "Start lesson"; line "<code> ∙ <lesson title>" (≤ 280 px, wraps after).
+- Top bar: "<Week n | Month> ∙ <pace>" and "<hours>/<target> h" (aria: "Log hours. x of y h this week").
+- Skills: "<n> of <total> proven"; "<a> can explain ∙ <b> learning ∙ <c> not started". Rows show a status word only once started.
+- Projects: disclosure "About this project".
+- Profile: "<pct>% of the plan done", "<d> of <n> lessons done"; "Target <n> by <day>, the end of <month>"; "Study days in a row with hours logged. Study days are Mon, Tue, Thu and Sat; Wed, Fri and Sun are work days and don't break it."; section "Goals".
+- Week sheet: "<n> still open from earlier weeks".
+- Buttons: sentence case ("Start lesson", "Continue", "Check", "Log hours").

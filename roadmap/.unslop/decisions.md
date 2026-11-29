@@ -44,3 +44,17 @@
 - R4-F3 built: the line runs on as dashed planned track to a terminus bar labelled "2028 placement" with the profile goal in full (wrapped, never cut). The bracket between progress and today carries the pace words along it, centred when it fits, else starting at the diamond.
 - Checks: test/run.js 55/55 (new toast, terminus and bracket checks fail on the old page); lint clean; no overflow at 320/390/820, light and dark.
 - Still open: the Undo and failed-save check on Kyle's iPhone (WebKit not available here).
+
+## Round 3 (2026-11-29): redesign of the whole app
+- Mode: redesign. Size: L. Request: "optimise the design, ui and ux of the entire roadmap app" via frontend-web-design (runs unslop, installed at commit c2243d8).
+- Context: after round 2 the app became a standalone PWA (no Claude, progress on the device) and was restyled as a lesson-app path; Week was folded into Roadmap and Reports into Profile. The round 1 brief and direction no longer describe it (kept as brief-r1.md, direction-r1.md).
+- Team: solo. This session may not spawn subagents unless Kyle asks, so the creative director plays every role from its role file, critic included; the rubric is re-read before each critique and the shots are judged as if someone else made them.
+- Memory: log.mjs recent and lessons are empty in this environment (the round 1 log entry was not kept).
+- Critique 0 (baseline): 27/48, fix. P1: AA contrast fails on every filled control; swap/category fail (Duolingo's palette). Sent back to Phase 2.
+- Phase 2: three directions written (A evolve "Own path", B "Night tram", C "Level map"); recommendation A with B's sticky month sign and wide layout. Size L: Kyle chooses.
+- Kyle chose **A: Own path**, iPhone only (no wide layout). Contract in direction.md.
+- Phase 3 (Gate 3 pass): Rubik replaces the direction's Lexend, which has no tabular figures (measured). Palette in color.md, every pair computed. Radius rule 14 / 20 / full.
+- Build: tokens and palette, Rubik weights, sentence-case buttons, no shines, sticky compact month banner, phase line once per routine change, drawn track (solid = break, cased = semester), centred current stop, Skills progress first, Projects spec behind "About this project", Profile led by plan progress, icon recoloured (Kyle's star face kept), manifest and theme colours, cache v1.1.0.
+- Critique 1: 37/48, fix (P2: wide brackets in Rubik, here stop off-centre). Fix loop 1 -> critique 2: 39/48, ship. Open P3: doc brackets in Rubik, broken preview script, Safari check.
+- Process note: round 1's critique files were renamed critique-r1-*.md so round 3 numbers from 0.
+- Logged with log.mjs add (score 39).
