@@ -67,3 +67,7 @@
 - Player: rich text renderer (escaped first), card-type labels, output and tip blocks; persistent top bar so the progress bar animates; streak counter; feedback motion; finish screen with stat cards, count-up and a one-shot burst. Contract change by Kyle's request: "no confetti" relaxed to one short burst on lesson completion.
 - Found and fixed a round 3 regression: all "@" had been stripped from the CSS (reduced-motion rule and bob keyframes dead). Test added.
 - Critique 3: two P1s and a P2 fixed in one loop; 38/48, ship.
+
+## Round 5 (2026-11-29): diagrams in lessons
+- Kyle asked for diagrams and images that illustrate the lessons and set their pace; internet images or generated ones allowed (personal use). Chosen: hand-built SVG diagrams from each card's own numbers, in the app's colours and font, offline, with a staged reveal. Generated images were not used because they get numbers, labels and arrows wrong; no internet images were needed.
+- 21 figures across January's 12 lessons (1-3 each). Sources in seed/lessons-src/. Critique 4: 38/48, ship.

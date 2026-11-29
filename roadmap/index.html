@@ -300,6 +300,14 @@ dl.spec dd{margin:2px 0 0}
 .ls-kicker.k-example{color:var(--g-ink)}
 .ls-kicker.k-mistake{color:var(--danger)}
 .ls-kicker.k-real{color:var(--b-ink)}
+.ls-fig{margin:var(--s4) 0 0;padding:var(--s3) var(--s3) var(--s2);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--bg)}
+.ls-fig svg{display:block;width:100%;height:auto;font-family:var(--font);overflow:visible}
+.ls-fig figcaption{margin-top:var(--s2);text-wrap:pretty}
+.ls-fig .s1{animation:fig-in .35s var(--ease) .15s both}
+.ls-fig .s2{animation:fig-in .35s var(--ease) .75s both}
+.ls-fig .s3{animation:fig-in .35s var(--ease) 1.35s both}
+.ls-fig .s4{animation:fig-in .35s var(--ease) 1.95s both}
+@keyframes fig-in{from{opacity:0}}
 /* Lesson motion: each one answers "what just happened" (.unslop/motion.md) */
 .ls-top{position:relative}
 .ls-streak{position:absolute;left:calc(var(--gutter) + var(--hit) + var(--s3));top:calc(100% - var(--s2));font-size:var(--t-meta);font-weight:700;color:var(--g-ink);opacity:0;transition:opacity .2s var(--ease)}
@@ -858,6 +866,9 @@ function rich(text) {
     flush(); return html;
   }).join('');
 }
+/* Lesson figures: simple SVG diagrams shipped in the lesson JSON. Parts marked s1-s4 appear in turn, so the picture builds with the idea. */
+const safeSvg = x => typeof x === 'string' && /^<svg[\s>]/.test(x) && !/<script|<foreignObject|\son\w+\s*=|javascript:|href\s*=/i.test(x) ? x : '';
+const figure = f => f && safeSvg(f.svg) ? `<figure class="ls-fig"><div role="img" aria-label="${esc(f.alt || f.cap || 'Diagram')}">${f.svg}</div>${f.cap ? `<figcaption class="meta">${inline(f.cap)}</figcaption>` : ''}</figure>` : '';
 const KIND = {example: 'Worked example', mistake: 'Common mistake', real: 'In real AI work'};
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtTime = ms => { const s = Math.max(1, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -878,7 +889,7 @@ function drawLesson() {
   let body = '', foot = '', cls = '';
   if (st.kind === 'card') {
     const c = L.cards[st.k], kind = KIND[c.k];
-    body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
+    body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
     foot = `<button class="btn wide" data-ls="next">Continue</button>`;
   } else if (st.kind === 'quiz') {
     const q = L.quiz[st.k], chk = LS.checked;

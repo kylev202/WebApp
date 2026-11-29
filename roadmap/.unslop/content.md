@@ -87,3 +87,4 @@ Week · Roadmap · Skills · Projects · Profile · Reports
 - `tip`: one sentence, a practical warning or habit.
 - Budget: 4-6 cards, 40-110 words of `p` per card, one idea per card. Pattern: idea(s) -> worked example -> common mistake -> real AI use.
 - Done so far: January 2027 (12 lessons, 200-370 words each, 20 executed outputs).
+- Round 5: optional `fig: {svg, alt, cap}` on a card. `svg` = a simple inline diagram (viewBox width 340) drawn with the app's colour tokens, built by seed/lessons-src/figs*.py. Parts with class s1-s4 appear in turn. `alt` = what the picture shows, for screen readers; `cap` = one sentence on what to notice. Use a figure only where it carries the card's idea faster than text; 1-3 per lesson. Every number in a figure comes from the card's own example.

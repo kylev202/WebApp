@@ -23,3 +23,4 @@ Not animated: the drawn track (redrawn instantly on layout), screen changes, les
 | Finish: trophy lands (scale 0.4 to 1.12 to 1), 12 dots fly out once, stat cards rise in turn, numbers count up | 500 / 700 / 400 ms, 700 ms count | Reward and summary: the lesson is done and here is how it went |
 All are one-shot, transform and opacity only (plus the bar's width and colour). Under reduced motion, every animation and transition is off and the numbers show their final values at once.
 Fixed in this round: since round 3 the stylesheet had lost every "@" (a weight-remapping script used "@" as a placeholder), so the reduced-motion rule and the bob keyframes were not parsing. Both restored; test/run.js now checks they parse.
+| Lesson figure parts (s1-s4) fade in at 0.15 / 0.75 / 1.35 / 1.95 s, 350 ms each | Pacing: the diagram builds in the order the card explains it |
