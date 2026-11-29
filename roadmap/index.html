@@ -224,6 +224,37 @@ dl.spec dd{margin:2px 0 0}
 @keyframes bob{to{transform:translateY(-4px)}}
 .goal-txt{max-width:300px;text-align:center;margin-top:var(--s2);font-weight:700}
 
+/* Lesson player: full screen, one step at a time (teaching cards, then a quiz), like a lesson in a language app */
+.lesson{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto}
+.ls-top{display:flex;align-items:center;gap:var(--s3);max-width:var(--col);width:100%;margin:0 auto;padding:max(var(--s3),env(safe-area-inset-top)) var(--gutter) var(--s3)}
+.ls-top .x{border:0}
+.ls-top .meter{flex:1;margin:0}
+.ls-body{overflow:auto;max-width:var(--col);width:100%;margin:0 auto;padding:var(--s4) var(--gutter) var(--s6)}
+.ls-kicker{font-size:var(--t-meta);font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--b-e)}
+.ls-body h2{font-size:var(--t-head);line-height:1.2;margin:var(--s2) 0 var(--s4)}
+.ls-body p+p{margin-top:var(--s3)}
+.ls-code{margin:var(--s4) 0 0;padding:var(--s4);border-radius:var(--r-ctl);background:var(--surface);border:2px solid var(--border);overflow-x:auto;font:600 0.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.ls-src{margin-top:var(--s4);font-size:var(--t-meta);color:var(--ink-muted)}
+.opts{display:grid;gap:var(--s3);margin-top:var(--s2)}
+.opt{width:100%;min-height:56px;padding:var(--s3) var(--s4);border-radius:var(--r-ctl);border:2px solid var(--border);border-bottom-width:4px;background:var(--bg);text-align:left;font-weight:700;line-height:1.3}
+.opt[aria-checked=true]{border-color:var(--b-line);background:var(--b-soft);color:var(--b-e)}
+.opt.right{border-color:var(--g);background:light-dark(#d7ffb8,#1f3a14);color:var(--g-e)}
+.opt.wrong{border-color:#ff4b4b;background:light-dark(#ffdfe0,#3d1a1c);color:light-dark(#d33131,#ff8a8a)}
+.opt:disabled{cursor:default}
+.ls-foot{border-top:2px solid var(--border);padding:var(--s4) var(--gutter) max(var(--s4),env(safe-area-inset-bottom))}
+.ls-foot.ok{background:light-dark(#d7ffb8,#1f3a14);border-color:transparent}
+.ls-foot.no{background:light-dark(#ffdfe0,#3d1a1c);border-color:transparent}
+.ls-foot>div{max-width:var(--col);margin:0 auto;display:grid;gap:var(--s3)}
+.ls-fb h3{font-size:var(--t-head);color:var(--g-e)}
+.ls-foot.no .ls-fb h3,.ls-foot.no .ls-fb p{color:light-dark(#d33131,#ff8a8a)}
+.ls-foot.ok .ls-fb p{color:var(--g-e)}
+.ls-foot.no .btn{--btn-bg:#ff4b4b;--btn-edge:#ea2b2b}
+.ls-end{text-align:center;display:grid;justify-items:center;gap:var(--s3);padding-top:var(--s6)}
+.ls-end .disc{width:96px;height:88px;border-radius:50%;background:var(--gold);box-shadow:0 8px 0 var(--gold-e);display:grid;place-items:center;color:#fff}
+.ls-end .disc svg{width:48px;height:48px}
+.ls-end ul{text-align:left;width:100%}
+.start-ls{margin-bottom:var(--s4)}
+
 /* Report slip */
 .slip{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sheet);white-space:pre-wrap;font-size:var(--t-small);line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
@@ -692,13 +723,85 @@ function taskDetails(t) {
   const sec = (h, inner) => inner ? `<section class="tsec"><h3>${h}</h3>${inner}</section>` : '';
   const links = (t.links || []).filter(l => safeUrl(l.url));
   const steps = Array.isArray(t.steps) ? t.steps : [];
-  return `<div class="tdet" id="td-${esc(t.id)}">${sec('What you’ll learn', t.learn ? `<p>${esc(t.learn)}</p>` : '')}
+  return `<div class="tdet" id="td-${esc(t.id)}"><button class="btn wide start-ls" data-act="lesson" data-id="${esc(t.id)}">Start lesson</button>${sec('What you’ll learn', t.learn ? `<p>${esc(t.learn)}</p>` : '')}
     ${sec('You’ll be able to', t.outcome ? `<p>${esc(t.outcome)}</p>` : '')}
     ${sec('Why it helps you later', t.why ? `<p>${esc(t.why)}</p>` : '')}
     ${sec('Links', links.length ? `<ul class="links">${links.map(l => `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>` : '')}
     ${sec('Steps', steps.length ? `<ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '')}
     ${sec('Lesson code', `<p><span class="strong">${esc(lessonCode(t))}</span>. To learn it, open a chat with Claude about this roadmap and say “Teach me ${esc(lessonCode(t))}”.</p>`)}</div>`;
 }
+/* ---------- lessons: written content in lessons/<monthId>.json, loaded when a lesson opens ---------- */
+const lessonCache = {};
+async function lessonFor(t) {
+  const f = t.monthId; if (!f) return null;
+  if (!(f in lessonCache)) lessonCache[f] = fetch(`lessons/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await lessonCache[f])[t.id] || null;
+}
+let LS = null; // {t, L, steps, i, picked, checked, firstTry, retried}
+async function openLesson(id) {
+  const t = S.tasks[id]; if (!t) return;
+  const L = await lessonFor({id, ...t});
+  if (!L) return toast('This lesson isn’t written yet. Use the links in its details for now.');
+  const steps = [...(L.cards || []).map((c, k) => ({kind: 'card', k})), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
+  LS = {t: {id, ...t}, L, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement};
+  const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
+  document.body.appendChild(el); document.body.style.overflow = 'hidden';
+  drawLesson();
+}
+function closeLesson() {
+  const el = $('#lesson'); if (!el) return; el.remove(); document.body.style.overflow = '';
+  const o = LS?.opener; LS = null; if (o && document.contains(o)) o.focus({preventScroll: true});
+}
+const srcLine = (L, i) => { const s = (L.src || [])[i]; return s && safeUrl(s.url) ? `<p class="ls-src">Source: <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></p>` : ''; };
+function drawLesson() {
+  const el = $('#lesson'); if (!el || !LS) return;
+  const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1;
+  let body = '', foot = '', cls = '';
+  if (st.kind === 'card') {
+    const c = L.cards[st.k];
+    body = `<p class="ls-kicker">${esc(lessonCode(t))} ∙ ${esc(label(t))}</p><h2 tabindex="-1">${esc(c.h)}</h2>${String(c.p || '').split('\n\n').map(x => `<p>${esc(x)}</p>`).join('')}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${srcLine(L, c.src)}`;
+    foot = `<button class="btn wide" data-ls="next">Continue</button>`;
+  } else if (st.kind === 'quiz') {
+    const q = L.quiz[st.k], chk = LS.checked;
+    body = `<p class="ls-kicker">Question</p><h2 tabindex="-1">${esc(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
+      const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : '';
+      return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${esc(a)}</button>`; }).join('')}</div>`;
+    if (!chk) foot = `<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`;
+    else { const ok = LS.picked === q.ok; cls = ok ? 'ok' : 'no';
+      foot = `<div class="ls-fb" role="status"><h3>${ok ? 'Nice!' : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div><button class="btn wide" data-ls="next">Continue</button>`; }
+  } else {
+    const isDone = S.tasks[t.id]?.status === 'done';
+    const srcs = (L.src || []).filter(s => safeUrl(s.url));
+    body = `<div class="ls-end"><span class="disc">${TROPHY}</span><h2 tabindex="-1">Lesson complete!</h2>${LS.total ? `<p class="strong">${LS.right} of ${LS.total} right first time</p>` : ''}
+      <p class="small muted">Next, do the steps in this lesson’s details. That’s where the real practice is.</p>
+      ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">Learn more from the sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
+    foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`;
+  }
+  const pct = Math.round(i / done * 100);
+  el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain" role="progressbar" aria-label="Lesson progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><b style="width:${pct}%"></b></div></div>
+    <div class="ls-body">${body}</div><div class="ls-foot ${cls}"><div>${foot}</div></div>`;
+  (el.querySelector('.ls-foot .btn:not(:disabled)') && st.kind !== 'card' && LS.checked ? el.querySelector('.ls-foot .btn') : el.querySelector('h2')).focus({preventScroll: true});
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ls]'); if (!b || !LS || b.disabled) return;
+  const a = b.dataset.ls, st = LS.steps[LS.i];
+  if (a === 'close') return closeLesson();
+  if (a === 'pick') { LS.picked = +b.dataset.n; return drawLesson(); }
+  if (a === 'check') {
+    const q = LS.L.quiz[st.k]; LS.checked = true;
+    if (LS.picked === q.ok) { if (!LS.missed.has(st.k)) LS.right++; }
+    else if (!LS.missed.has(st.k)) { LS.missed.add(st.k); LS.steps.splice(LS.steps.length - 1, 0, {kind: 'quiz', k: st.k}); } // ask it again before the end
+    announce(LS.picked === q.ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`);
+    return drawLesson();
+  }
+  if (a === 'next') { LS.i++; LS.picked = null; LS.checked = false; $('#lesson .ls-body') && ($('#lesson .ls-body').scrollTop = 0); return drawLesson(); }
+  if (a === 'done') {
+    const t = LS.t; b.setAttribute('aria-busy', 'true');
+    if (await write(`tasks/${t.id}`, {status: 'done', doneAt: today()}, `Ticked: ${label(t)}`)) { closeLesson(); toast(`${lessonCode(t)} done`); }
+    else b.removeAttribute('aria-busy');
+  }
+});
 function monthSheet(id) {
   const m = {id, ...S.months[id]};
   const body = () => {
@@ -879,7 +982,7 @@ async function act(el) {
     el.setAttribute('aria-expanded', open);
     const li = el.closest('li'), cur = li.querySelector(':scope > .tdet');
     if (cur) cur.remove();
-    if (open) li.insertAdjacentHTML('beforeend', taskDetails(t));
+    if (open) li.insertAdjacentHTML('beforeend', taskDetails({id, ...t}));
     return;
   }
   if (a === 'loghours') return hoursSheet();
@@ -888,6 +991,7 @@ async function act(el) {
   if (a === 'skill') return skillSheet(id);
   if (a === 'month') return monthSheet(id);
   if (a === 'week') return weekSheet(id);
+  if (a === 'lesson') return openLesson(id);
   if (a === 'proj') { project = id; try { localStorage.setItem('rm-project', id); } catch {} return render(); }
   if (a === 'viewrep') { reportView = id; render(); return window.scrollTo(0, 0); }
   if (a === 'report') {
@@ -906,6 +1010,14 @@ async function act(el) {
 }
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) { e.preventDefault(); act(el); } });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#lesson')) return closeLesson();
+  if (e.key === 'Tab' && $('#lesson')) {
+    const f = [...$('#lesson').querySelectorAll('button:not([disabled]),a[href]')]; if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], inside = $('#lesson').contains(document.activeElement);
+    if (e.shiftKey && (document.activeElement === first || !inside)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !inside)) { e.preventDefault(); first.focus(); }
+    return;
+  }
   if (e.key === 'Escape' && $('#scrim')) return closeSheet();
   if (e.key === 'Tab' && $('#scrim')) {
     const f = [...$('.sheet').querySelectorAll('button:not([disabled]),input,select,textarea,a[href],[tabindex="0"]')];

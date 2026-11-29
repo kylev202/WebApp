@@ -1,0 +1,312 @@
+{
+"w01-1": {
+ "src": [
+  {"label": "Python tutorial, ch. 3: An informal introduction", "url": "https://docs.python.org/3/tutorial/introduction.html"},
+  {"label": "Python tutorial, ch. 4: More control flow tools", "url": "https://docs.python.org/3/tutorial/controlflow.html"},
+  {"label": "W3Schools: Python for loops", "url": "https://www.w3schools.com/python/python_for_loops.asp"},
+  {"label": "W3Schools: Python functions", "url": "https://www.w3schools.com/python/python_functions.asp"},
+  {"label": "MIT 6.0001: Intro to CS and programming in Python", "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"}
+ ],
+ "cards": [
+  {"h": "Values have types", "p": "Python works with numbers (int and float), text (str) and lists. The type decides what you can do: you can add numbers, join strings with +, and index a list from 0.\n\nDivision with / always gives a float. Use // when you want a whole number.", "code": "hours = 7.5\nname = \"Kyle\"\nshifts = [4, 6, 5]\nprint(17 / 5, 17 // 5)   # 3.4 3\nprint(shifts[0], shifts[-1])  # 4 5", "src": 0},
+  {"h": "Decide with if, repeat with for", "p": "if / elif / else runs a block only when its condition is true. for walks through every item in a list (or anything you can loop over). range(n) gives 0 up to n - 1.\n\nIndentation is the syntax: the indented lines are the block.", "code": "for h in shifts:\n    if h >= 6:\n        print(h, \"long shift\")\n    else:\n        print(h, \"short shift\")\n\nfor i in range(3):\n    print(i)   # 0 1 2", "src": 2},
+  {"h": "while repeats until a condition is false", "p": "Use while when you don't know in advance how many times to loop. break leaves the loop early; continue skips to the next round. Make sure something inside changes the condition, or it never stops.", "code": "total = 0\nwhile total < 20:\n    total += 6\nprint(total)  # 24", "src": 1},
+  {"h": "Functions package a step you reuse", "p": "def names a block of code. Parameters can have defaults, and callers can pass arguments by name. return sends a value back; without it the function returns None.", "code": "def pay(hours, rate=28.0):\n    return hours * rate\n\nprint(pay(5))            # 140.0\nprint(pay(5, rate=30))   # 150", "src": 3}
+ ],
+ "quiz": [
+  {"q": "What does 17 // 5 give in Python?", "a": ["3.4", "3", "2", "4"], "ok": 1, "why": "// is floor division: it drops the fractional part."},
+  {"q": "What does range(3) produce when you loop over it?", "a": ["1, 2, 3", "0, 1, 2, 3", "0, 1, 2", "3, 2, 1"], "ok": 2, "why": "range(n) starts at 0 and stops before n."},
+  {"q": "A function has no return statement. What does calling it give back?", "a": ["0", "An error", "None", "An empty string"], "ok": 2, "why": "Every Python function returns None unless it returns something else."},
+  {"q": "In def pay(hours, rate=28.0), what is rate=28.0?", "a": ["A global variable", "A default value for rate", "A type hint", "A required argument"], "ok": 1, "why": "If the caller leaves rate out, it is 28.0."}
+ ]
+},
+"w01-2": {
+ "src": [
+  {"label": "Python tutorial, ch. 5: Data structures", "url": "https://docs.python.org/3/tutorial/datastructures.html"},
+  {"label": "W3Schools: Python dictionaries", "url": "https://www.w3schools.com/python/python_dictionaries.asp"},
+  {"label": "W3Schools: Python sets", "url": "https://www.w3schools.com/python/python_sets.asp"},
+  {"label": "W3Schools: Python tuples", "url": "https://www.w3schools.com/python/python_tuples.asp"}
+ ],
+ "cards": [
+  {"h": "Lists: ordered and changeable", "p": "A list keeps items in order and you can change it: append, insert, remove, sort. Use it when order matters or items repeat.", "code": "marks = [72, 65, 80]\nmarks.append(91)\nmarks.sort()\nprint(marks)  # [65, 72, 80, 91]", "src": 0},
+  {"h": "Tuples: fixed groups", "p": "A tuple is like a list you can't change. Use it for a small fixed record, such as (date, hours), or to return two values from a function. Tuples can be dictionary keys; lists can't.", "code": "shift = (\"2026-12-03\", 6)\ndate, hours = shift   # unpacking", "src": 3},
+  {"h": "Dicts look things up by key", "p": "A dictionary maps keys to values. Looking up a key is fast no matter how big the dict is. get() returns a default instead of crashing when the key is missing.", "code": "units = {\"COS10009\": 74, \"COS20007\": 81}\nprint(units[\"COS20007\"])     # 81\nprint(units.get(\"MAT1\", 0))  # 0\nfor code, mark in units.items():\n    print(code, mark)", "src": 1},
+  {"h": "Sets keep unique items; comprehensions build collections", "p": "A set drops duplicates and checks membership fast. A comprehension builds a list, dict or set in one line from a loop.", "code": "days = {\"Mon\", \"Tue\", \"Mon\"}\nprint(len(days))  # 2\nlong = [h for h in [4, 6, 8] if h > 5]  # [6, 8]\nsq = {n: n * n for n in range(4)}", "src": 2}
+ ],
+ "quiz": [
+  {"q": "You need to look up a unit's mark by its unit code, fast. Which type fits best?", "a": ["list", "tuple", "dict", "set"], "ok": 2, "why": "A dict maps a key (the code) to a value (the mark) with fast lookups."},
+  {"q": "What is len({\"Mon\", \"Tue\", \"Mon\"})?", "a": ["3", "2", "1", "An error"], "ok": 1, "why": "Sets keep only unique items, so \"Mon\" is stored once."},
+  {"q": "Which of these can be a dictionary key?", "a": ["[1, 2]", "(1, 2)", "{1, 2}", "{\"a\": 1}"], "ok": 1, "why": "Keys must be immutable (hashable). Tuples are; lists, sets and dicts are not."},
+  {"q": "What does [h for h in [4, 6, 8] if h > 5] give?", "a": ["[4]", "[6, 8]", "[True, True]", "[4, 6, 8]"], "ok": 1, "why": "The comprehension keeps only items where the condition is true."}
+ ]
+},
+"w01-3": {
+ "src": [
+  {"label": "Python tutorial, ch. 6: Modules", "url": "https://docs.python.org/3/tutorial/modules.html"},
+  {"label": "Python tutorial, ch. 7: Input and output", "url": "https://docs.python.org/3/tutorial/inputoutput.html"},
+  {"label": "Python tutorial, ch. 8: Errors and exceptions", "url": "https://docs.python.org/3/tutorial/errors.html"},
+  {"label": "W3Schools: Python JSON", "url": "https://www.w3schools.com/python/python_json.asp"},
+  {"label": "W3Schools: Python try/except", "url": "https://www.w3schools.com/python/python_try_except.asp"}
+ ],
+ "cards": [
+  {"h": "Modules split code into files", "p": "Any .py file is a module you can import. Code under if __name__ == \"__main__\": runs only when you run that file directly, not when another file imports it.", "code": "# money.py\ndef gst(x):\n    return x * 0.1\n\nif __name__ == \"__main__\":\n    print(gst(50))\n\n# main.py\nfrom money import gst", "src": 0},
+  {"h": "f-strings and files", "p": "f-strings put values straight into text, with formatting after a colon. Open files in a with block: it closes the file for you, even if an error happens.", "code": "total = 1234.5\nprint(f\"Total: ${total:,.2f}\")  # Total: $1,234.50\n\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"first line\\n\")\nwith open(\"notes.txt\") as f:\n    for line in f:\n        print(line.strip())", "src": 1},
+  {"h": "JSON saves your data", "p": "json.dump writes Python dicts and lists to a file as JSON; json.load reads them back. That's how a small app remembers things between runs.", "code": "import json\nwith open(\"todo.json\", \"w\") as f:\n    json.dump({\"tasks\": [\"study\"]}, f)\nwith open(\"todo.json\") as f:\n    data = json.load(f)", "src": 3},
+  {"h": "try / except keeps you running", "p": "Wrap code that can fail. Catch the specific error you expect, not every error. finally runs whatever happens.", "code": "try:\n    with open(\"missing.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"No file yet. Create one first.\")\nfinally:\n    print(\"done\")", "src": 4}
+ ],
+ "quiz": [
+  {"q": "Why open files with a with block?", "a": ["It's faster", "It closes the file automatically, even after an error", "It's the only way to read text", "It makes the file read-only"], "ok": 1, "why": "with calls close() for you when the block ends."},
+  {"q": "What does f\"{1234.5:,.2f}\" produce?", "a": ["1234.5", "1,234.50", "1234.50", "1,234.5"], "ok": 1, "why": ", adds thousands separators and .2f gives 2 decimal places."},
+  {"q": "Code under if __name__ == \"__main__\": runs when…", "a": ["the file is imported", "the file is run directly", "always", "never"], "ok": 1, "why": "On import, __name__ is the module's name, so the block is skipped."},
+  {"q": "Which is better practice?", "a": ["except: (catch everything)", "except FileNotFoundError:", "No try at all", "except Exception: pass"], "ok": 1, "why": "Catch the specific error you expect so real bugs still show up."}
+ ]
+},
+"w01-4": {
+ "src": [
+  {"label": "Python tutorial, ch. 9: Classes", "url": "https://docs.python.org/3/tutorial/classes.html"},
+  {"label": "W3Schools: Python classes and objects", "url": "https://www.w3schools.com/python/python_classes.asp"},
+  {"label": "W3Schools: Python inheritance", "url": "https://www.w3schools.com/python/python_inheritance.asp"}
+ ],
+ "cards": [
+  {"h": "A class is a blueprint", "p": "A class bundles data (attributes) with the functions that use it (methods). Each object you make from it has its own data. __init__ runs when you create one, and self is the object itself.", "code": "class Shift:\n    def __init__(self, date, start, end):\n        self.date = date\n        self.start = start\n        self.end = end\n\n    def hours(self):\n        return self.end - self.start\n\ns = Shift(\"2026-12-03\", 9, 15)\nprint(s.hours())  # 6", "src": 0},
+  {"h": "Objects work well in lists", "p": "Once a shift is an object, a list of shifts is easy to total, sort or filter.", "code": "week = [Shift(\"Mon\", 9, 15), Shift(\"Wed\", 12, 17)]\nprint(sum(s.hours() for s in week))  # 11", "src": 1},
+  {"h": "Inheritance reuses a class", "p": "A subclass gets everything from its parent and can add or change methods. super() calls the parent's version.", "code": "class NightShift(Shift):\n    def pay(self, rate):\n        return self.hours() * rate * 1.25", "src": 2}
+ ],
+ "quiz": [
+  {"q": "What is self inside a method?", "a": ["The class itself", "The object the method was called on", "A keyword for private data", "The parent class"], "ok": 1, "why": "Python passes the object as the first argument, named self by convention."},
+  {"q": "When does __init__ run?", "a": ["When the class is defined", "When you create a new object", "When the program ends", "Only if you call it by name"], "ok": 1, "why": "Shift(...) creates an object and calls __init__ to set it up."},
+  {"q": "NightShift(Shift) means NightShift…", "a": ["replaces Shift", "inherits Shift's attributes and methods", "can't call hours()", "is a list of shifts"], "ok": 1, "why": "A subclass inherits from its parent and can add more."}
+ ]
+},
+"w01-5": {
+ "src": [
+  {"label": "Python documentation", "url": "https://docs.python.org/3/"},
+  {"label": "GitHub Docs: quickstart for repositories", "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories"},
+  {"label": "Python docs: random module", "url": "https://docs.python.org/3/library/random.html"},
+  {"label": "Pro Git book, ch. 2: Git basics", "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"}
+ ],
+ "cards": [
+  {"h": "Plan before you type", "p": "For each program, write in plain words: what goes in, what it does, what comes out. Then list the functions you need. Small functions are easier to test and fix.\n\nWord counter: read file, lowercase, split, count with a dict, print the top 10.", "src": 0},
+  {"h": "Useful tools for this build", "p": "sorted() with key= sorts a dict's items by count. random.randint(1, 100) picks the secret number. int(input()) inside try/except ValueError stops a crash when someone types a word.", "code": "top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:10]\n\nimport random\nsecret = random.randint(1, 100)\ntry:\n    guess = int(input(\"Guess: \"))\nexcept ValueError:\n    print(\"Type a number\")", "src": 2},
+  {"h": "Put it on GitHub", "p": "Create a repo, then commit each program with a clear message and push. A short README saying what each script does turns it into proof of skill.", "code": "git init\ngit add .\ngit commit -m \"Add word counter, to-do list and guessing game\"\ngit branch -M main\ngit remote add origin https://github.com/<you>/python-basics.git\ngit push -u origin main", "src": 3}
+ ],
+ "quiz": [
+  {"q": "Which call stops int(input()) crashing when the user types \"ten\"?", "a": ["if/else", "try/except ValueError", "while True", "str()"], "ok": 1, "why": "int(\"ten\") raises ValueError, which you can catch."},
+  {"q": "random.randint(1, 100) can return…", "a": ["1 to 99", "0 to 100", "1 to 100, both included", "a float"], "ok": 2, "why": "randint includes both ends."},
+  {"q": "Why build these without AI?", "a": ["AI can't write Python", "It shows what you really know and builds recall", "GitHub blocks AI code", "It's faster"], "ok": 1, "why": "Struggling a little is what makes the skill stick."}
+ ]
+},
+"w02-1": {
+ "src": [
+  {"label": "Ned Batchelder: Facts and myths about Python names and values", "url": "https://nedbatchelder.com/text/names1.html"},
+  {"label": "Python wiki: time complexity", "url": "https://wiki.python.org/moin/TimeComplexity"},
+  {"label": "Python docs: copy (shallow and deep)", "url": "https://docs.python.org/3/library/copy.html"},
+  {"label": "Python docs: timeit", "url": "https://docs.python.org/3/library/timeit.html"}
+ ],
+ "cards": [
+  {"h": "Names point at values", "p": "Assignment never copies. b = a makes b another name for the same list, so changing it through b changes it for a too. Lists, dicts and sets are mutable; ints, strings and tuples are not.", "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)       # [1, 2, 3]\nprint(a is b)  # True", "src": 0},
+  {"h": "is versus ==, copy versus deepcopy", "p": "== asks: same value? is asks: same object? copy() makes a new outer list but shares the inner ones; deepcopy() copies everything.", "code": "import copy\ngrid = [[0, 0], [0, 0]]\nshallow = copy.copy(grid)\ndeep = copy.deepcopy(grid)\ngrid[0][0] = 9\nprint(shallow[0][0], deep[0][0])  # 9 0", "src": 2},
+  {"h": "Some operations are slow", "p": "append is O(1), but insert(0, x) shifts every item, so it's O(n). Checking x in a list is O(n); in a set or dict it's O(1) on average. Measure with timeit before guessing.", "code": "import timeit\nprint(timeit.timeit(\"l.append(1)\", \"l=[]\", number=100_000))\nprint(timeit.timeit(\"l.insert(0, 1)\", \"l=[]\", number=100_000))", "src": 1}
+ ],
+ "quiz": [
+  {"q": "a = [1]; b = a; b.append(2). What is a?", "a": ["[1]", "[1, 2]", "[2]", "An error"], "ok": 1, "why": "a and b name the same list."},
+  {"q": "Average cost of x in some_set?", "a": ["O(n)", "O(log n)", "O(1)", "O(n²)"], "ok": 2, "why": "Sets are hash tables, so membership is constant time on average."},
+  {"q": "Which call is O(n) on a Python list?", "a": ["append(x)", "insert(0, x)", "len(l)", "l[-1]"], "ok": 1, "why": "Inserting at the front moves every other item."},
+  {"q": "After shallow = copy.copy(grid), changing grid[0][0]…", "a": ["changes shallow too", "never affects shallow", "raises an error", "deletes grid"], "ok": 0, "why": "A shallow copy shares the inner lists."}
+ ]
+},
+"w02-2": {
+ "src": [
+  {"label": "python-dotenv on GitHub", "url": "https://github.com/theskumar/python-dotenv"},
+  {"label": "tabulate on PyPI", "url": "https://pypi.org/project/tabulate/"},
+  {"label": "Pro Git book: getting a Git repository (clone)", "url": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"},
+  {"label": "pytest: get started", "url": "https://docs.pytest.org/en/stable/getting-started.html"}
+ ],
+ "cards": [
+  {"h": "Start from the outside", "p": "Read the README first: what problem it solves and how people use it. Then find the entry point, usually the package's __init__.py or a main function, and the public functions it exposes.", "src": 0},
+  {"h": "Run the tests before reading deeply", "p": "Clone the repo, install it in a virtual environment and run its tests. Passing tests prove your setup works, and each test is a small example of how the code is meant to be used.", "code": "git clone https://github.com/theskumar/python-dotenv.git\ncd python-dotenv\npython -m venv .venv && source .venv/bin/activate\npip install -e . pytest\npytest", "src": 3},
+  {"h": "Follow one call all the way down", "p": "Pick one public function, such as load_dotenv(), and trace it: what it calls, what data passes through, where it returns. Write one paragraph per module: what it does, its main functions, one thing you didn't know.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "What should you read first in an unfamiliar repo?", "a": ["The longest file", "The README", "The git history", "The licence"], "ok": 1, "why": "The README tells you the purpose and the public API."},
+  {"q": "Why run the tests early?", "a": ["To make them faster", "They confirm your setup works and show intended usage", "Tests change the code", "GitHub requires it"], "ok": 1, "why": "Tests are working examples of the code's behaviour."},
+  {"q": "A good way to understand a library is to…", "a": ["read every file alphabetically", "trace one public function from call to return", "rewrite it first", "only read comments"], "ok": 1, "why": "Following one real path gives you a map of the code."}
+ ]
+},
+"w02-3": {
+ "src": [
+  {"label": "Make It Stick (retrieval practice) summary, Learning Scientists", "url": "https://www.learningscientists.org/retrieval-practice"},
+  {"label": "Python documentation", "url": "https://docs.python.org/3/"}
+ ],
+ "cards": [
+  {"h": "Testing yourself beats re-reading", "p": "Pulling an answer out of memory strengthens it far more than reading the same page again. That's retrieval practice, one of the best-supported study methods.\n\nSo after reading a module, close it and answer questions about it.", "src": 0},
+  {"h": "How to run the quiz", "p": "Paste one module into a chat with Claude and say “Quiz me on W2-L3”. Ask for one question at a time and no answers until you reply. Answer from memory, then check the code. Re-read only the parts you missed, then ask for 5 more questions on them.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Which study method is most effective for remembering code?", "a": ["Re-reading the file", "Highlighting", "Answering questions from memory", "Copying it out"], "ok": 2, "why": "Retrieval practice (self-testing) beats passive review."},
+  {"q": "When you get a question wrong, you should…", "a": ["skip it", "re-read that part, then get quizzed on it again", "start the whole module again", "look up the answer and move on"], "ok": 1, "why": "Focused repeats on weak spots are where learning happens."}
+ ]
+},
+"w02-4": {
+ "src": [
+  {"label": "NeetCode roadmap (Big O and arrays)", "url": "https://neetcode.io/roadmap"},
+  {"label": "W3Schools DSA: time complexity", "url": "https://www.w3schools.com/dsa/dsa_timecomplexity_theory.php"},
+  {"label": "MIT 6.006 Introduction to Algorithms (lectures)", "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"},
+  {"label": "LeetCode: Move Zeroes", "url": "https://leetcode.com/problems/move-zeroes/"}
+ ],
+ "cards": [
+  {"h": "Big O: how work grows", "p": "Big O describes how running time (or memory) grows as the input size n grows, ignoring constants. O(1) stays flat, O(n) grows in step with n, O(n²) grows with the square: doubling n makes it 4 times slower.", "src": 1},
+  {"h": "Count the loops", "p": "One loop over the input is O(n). A loop inside a loop over the same input is O(n²). Halving the input each step is O(log n). Extra space works the same way: a new list of size n is O(n) space.", "code": "def has_dup_slow(nums):      # O(n²) time\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] == nums[j]:\n                return True\n    return False", "src": 2},
+  {"h": "In-place with two indexes", "p": "Many array problems want O(1) extra space. Keep a write index and move good items forward as you read. That's how Move Zeroes and Remove Duplicates work.", "code": "def move_zeroes(nums):        # O(n) time, O(1) space\n    w = 0\n    for r in range(len(nums)):\n        if nums[r] != 0:\n            nums[w], nums[r] = nums[r], nums[w]\n            w += 1", "src": 3}
+ ],
+ "quiz": [
+  {"q": "A loop inside a loop, both over n items, is…", "a": ["O(n)", "O(2n)", "O(n²)", "O(log n)"], "ok": 2, "why": "n iterations, each doing n work."},
+  {"q": "If an O(n²) algorithm takes 1 s for n = 1,000, roughly how long for n = 2,000?", "a": ["1 s", "2 s", "4 s", "8 s"], "ok": 2, "why": "Doubling n multiplies n² by 4."},
+  {"q": "Why does Big O drop constants (O(2n) becomes O(n))?", "a": ["Constants are always small", "It describes growth as n gets large, not exact time", "Computers ignore them", "It's a convention with no reason"], "ok": 1, "why": "For large n the growth rate dominates."},
+  {"q": "Move Zeroes in place uses how much extra space?", "a": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ok": 1, "why": "Only two index variables, whatever the input size."}
+ ]
+},
+"w03-1": {
+ "src": [
+  {"label": "Real Python: decorators", "url": "https://realpython.com/primer-on-python-decorators/"},
+  {"label": "Real Python: generators", "url": "https://realpython.com/introduction-to-python-generators/"},
+  {"label": "Python docs: contextlib", "url": "https://docs.python.org/3/library/contextlib.html"},
+  {"label": "Python docs: typing", "url": "https://docs.python.org/3/library/typing.html"},
+  {"label": "Python docs: asyncio", "url": "https://docs.python.org/3/library/asyncio.html"}
+ ],
+ "cards": [
+  {"h": "Decorators wrap a function", "p": "A decorator takes a function and returns a new one that adds behaviour before or after it. @timer above def is shorthand for f = timer(f). FastAPI's @app.get is a decorator.", "code": "import time, functools\ndef timer(fn):\n    @functools.wraps(fn)\n    def wrapper(*args, **kwargs):\n        t = time.perf_counter()\n        out = fn(*args, **kwargs)\n        print(fn.__name__, time.perf_counter() - t)\n        return out\n    return wrapper", "src": 0},
+  {"h": "Generators make values one at a time", "p": "A function with yield returns a generator. It pauses at each yield and resumes on the next request, so it can stream a huge file without loading it all.", "code": "def lines(path):\n    with open(path) as f:\n        for line in f:\n            yield line.rstrip()", "src": 1},
+  {"h": "Context managers set up and clean up", "p": "with runs setup code, your block, then cleanup, even after an error. contextlib.contextmanager turns a generator into one.", "code": "from contextlib import contextmanager\n@contextmanager\ndef timed(label):\n    t = time.perf_counter()\n    yield\n    print(label, time.perf_counter() - t)\n\nwith timed(\"load\"):\n    data = list(lines(\"big.txt\"))", "src": 2},
+  {"h": "Type hints and async", "p": "Type hints document what goes in and out; mypy checks them. async def plus await lets one thread juggle many waiting tasks; asyncio.gather runs them together.", "code": "import asyncio\nasync def job(n: int) -> int:\n    await asyncio.sleep(1)\n    return n\n\nasync def main() -> None:\n    print(await asyncio.gather(job(1), job(2), job(3)))  # ~1 s, not 3\n\nasyncio.run(main())", "src": 4}
+ ],
+ "quiz": [
+  {"q": "@timer above def f(): is the same as…", "a": ["f = timer", "f = timer(f)", "timer = f(timer)", "f(timer)"], "ok": 1, "why": "The decorator receives the function and returns its replacement."},
+  {"q": "Why use a generator to read a 5 GB log file?", "a": ["It's the only way to open files", "It yields one line at a time, so memory stays small", "It makes the file smaller", "It runs in parallel"], "ok": 1, "why": "Generators produce values lazily."},
+  {"q": "asyncio.gather of 3 tasks that each sleep 1 s takes about…", "a": ["3 s", "1 s", "0 s", "it depends on CPU cores"], "ok": 1, "why": "The waits overlap, because await hands control to the other tasks."},
+  {"q": "Do Python type hints stop wrong types at runtime?", "a": ["Yes, always", "No, tools like mypy check them before running", "Only in classes", "Only for ints"], "ok": 1, "why": "Hints are not enforced by the interpreter."}
+ ]
+},
+"w03-2": {
+ "src": [
+  {"label": "Python docs: argparse tutorial", "url": "https://docs.python.org/3/howto/argparse.html"},
+  {"label": "Python docs: pathlib", "url": "https://docs.python.org/3/library/pathlib.html"},
+  {"label": "Python docs: shutil (moving files)", "url": "https://docs.python.org/3/library/shutil.html"}
+ ],
+ "cards": [
+  {"h": "argparse reads command-line options", "p": "argparse turns python organise.py ~/Downloads --dry-run into named values, and writes --help for you.", "code": "import argparse\np = argparse.ArgumentParser(description=\"Sort files by type\")\np.add_argument(\"folder\")\np.add_argument(\"--dry-run\", action=\"store_true\")\nargs = p.parse_args()", "src": 0},
+  {"h": "pathlib handles paths", "p": "Path objects join with /, give you .suffix and .name, and can iterate a folder. They work on Windows, macOS and Linux alike.", "code": "from pathlib import Path\nfor f in Path(args.folder).iterdir():\n    if f.is_file():\n        dest = f.parent / f.suffix.lstrip(\".\").lower()\n        dest.mkdir(exist_ok=True)", "src": 1},
+  {"h": "Move safely", "p": "Test on a copy of a folder. Support --dry-run that only prints what would happen. shutil.move does the real move.", "code": "import shutil\nif args.dry_run:\n    print(f\"{f.name} -> {dest}\")\nelse:\n    shutil.move(str(f), dest / f.name)", "src": 2}
+ ],
+ "quiz": [
+  {"q": "What does action=\"store_true\" do for --dry-run?", "a": ["Requires a value after the flag", "Sets it to True when the flag is present", "Makes the flag mandatory", "Stores the text 'true'"], "ok": 1, "why": "It's a simple on/off switch."},
+  {"q": "Path(\"photo.JPG\").suffix is…", "a": ["\"photo\"", "\"JPG\"", "\".JPG\"", "\"jpg\""], "ok": 2, "why": "suffix includes the dot and keeps the case."},
+  {"q": "Why add a --dry-run option?", "a": ["It's faster", "You can see what would move before anything changes", "argparse needs it", "It deletes duplicates"], "ok": 1, "why": "It protects real files while you test."}
+ ]
+},
+"w03-3": {
+ "src": [
+  {"label": "LeetCode: Two Sum", "url": "https://leetcode.com/problems/two-sum/"},
+  {"label": "W3Schools DSA: hash tables", "url": "https://www.w3schools.com/dsa/dsa_theory_hashtables.php"},
+  {"label": "NeetCode roadmap (arrays and hashing)", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Trade memory for speed", "p": "Checking every pair is O(n²). If you remember what you've seen in a dict or set, each check is O(1), so the whole thing is O(n) time and O(n) space.", "src": 1},
+  {"h": "Two Sum in one pass", "p": "For each number, the partner you need is target - x. Look it up in a dict of numbers you've already seen.", "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i", "src": 0},
+  {"h": "Group by a key", "p": "Anagrams share the same letters, so sorted(word) or a 26-letter count is the same for all of them. Use it as a dict key and append words to its list.", "code": "from collections import defaultdict\ngroups = defaultdict(list)\nfor w in [\"eat\", \"tea\", \"tan\"]:\n    groups[\"\".join(sorted(w))].append(w)\n# {'aet': ['eat', 'tea'], 'ant': ['tan']}", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Two Sum with a dict runs in…", "a": ["O(n²) time", "O(n) time, O(n) space", "O(log n) time", "O(1) space"], "ok": 1, "why": "One pass with O(1) lookups, storing up to n numbers."},
+  {"q": "What key groups anagrams together?", "a": ["The word's length", "The first letter", "The sorted letters of the word", "The word reversed"], "ok": 2, "why": "All anagrams sort to the same string."},
+  {"q": "Contains Duplicate: simplest O(n) check?", "a": ["Sort, then nested loop", "Compare len(set(nums)) with len(nums)", "Binary search each item", "Use a stack"], "ok": 1, "why": "A set drops duplicates, so a smaller length means there was one."}
+ ]
+},
+"w04-1": {
+ "src": [
+  {"label": "3Blue1Brown: Essence of linear algebra", "url": "https://www.3blue1brown.com/topics/linear-algebra"},
+  {"label": "Stanford CS229 refresher: linear algebra and calculus", "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus"},
+  {"label": "MIT 18.06 Linear Algebra (Gilbert Strang)", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
+  {"label": "NumPy: the absolute basics", "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"}
+ ],
+ "cards": [
+  {"h": "A vector is an arrow, or a list of numbers", "p": "[3, 2] means 3 right and 2 up. Adding vectors puts arrows tip to tail; multiplying by a number (a scalar) stretches or shrinks the arrow.", "code": "import numpy as np\nv = np.array([3, 2])\nw = np.array([1, -1])\nprint(v + w, 2 * v)  # [4 1] [6 4]", "src": 0},
+  {"h": "Linear combinations and span", "p": "a·v + b·w is a linear combination. All the places you can reach that way are the span. Two arrows that don't point the same way span the whole 2D plane.", "src": 0},
+  {"h": "A matrix moves space", "p": "A 2x2 matrix's columns say where the basis arrows [1, 0] and [0, 1] land. Multiplying a vector by the matrix moves it the same way. Neural network layers do exactly this, in many dimensions.", "code": "A = np.array([[0, -1],\n              [1,  0]])   # rotate 90°\nprint(A @ np.array([1, 0]))  # [0 1]", "src": 1}
+ ],
+ "quiz": [
+  {"q": "What is [3, 2] + [1, -1]?", "a": ["[4, 1]", "[3, -2]", "[2, 3]", "[4, 3]"], "ok": 0, "why": "Add component by component."},
+  {"q": "The columns of a 2x2 matrix tell you…", "a": ["its determinant", "where the two basis vectors land", "its inverse", "the vector's length"], "ok": 1, "why": "That's the picture from 3Blue1Brown episode 3."},
+  {"q": "In NumPy, which operator does matrix multiplication?", "a": ["*", "@", "**", "x"], "ok": 1, "why": "* multiplies element by element; @ is the matrix product."}
+ ]
+},
+"w04-2": {
+ "src": [
+  {"label": "LeetCode: Majority Element", "url": "https://leetcode.com/problems/majority-element/"},
+  {"label": "LeetCode: Missing Number", "url": "https://leetcode.com/problems/missing-number/"},
+  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
+ ],
+ "cards": [
+  {"h": "Majority Element: let votes cancel", "p": "Boyer–Moore voting: keep a candidate and a count. Matching items add 1, others subtract 1, and at 0 you switch candidate. The majority survives. O(n) time, O(1) space.", "code": "def majority(nums):\n    cand, count = None, 0\n    for x in nums:\n        if count == 0:\n            cand = x\n        count += 1 if x == cand else -1\n    return cand", "src": 0},
+  {"h": "Missing Number: use maths", "p": "The numbers 0..n should add up to n(n+1)/2. Subtract the actual sum and what's left is the missing one.", "code": "def missing(nums):\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Sum of 0..n is…", "a": ["n²", "n(n+1)/2", "2n", "n(n-1)"], "ok": 1, "why": "Gauss's formula."},
+  {"q": "Boyer–Moore voting uses how much extra space?", "a": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ok": 1, "why": "Just a candidate and a counter."}
+ ]
+},
+"w04-3": {
+ "src": [
+  {"label": "Learning Scientists: retrieval practice", "url": "https://www.learningscientists.org/retrieval-practice"},
+  {"label": "Python documentation", "url": "https://docs.python.org/3/"}
+ ],
+ "cards": [
+  {"h": "Rebuilding shows the real gaps", "p": "Rewriting from a blank folder is a test, not a copy. Each time you get stuck, you've found something you only thought you knew. Note it down: those notes are your revision list.", "src": 0},
+  {"h": "Compare, then improve", "p": "When each script runs, put it next to the Week 1 version. Is it shorter? Clearer names? Better error handling? Write 3 things you now do better and 3 you forgot.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "You get stuck rewriting the to-do list's save step. Best next move?", "a": ["Open your Week 1 file", "Check the Python docs for json, then note the gap", "Ask AI to write it", "Skip saving"], "ok": 1, "why": "The docs are allowed; the note turns a gap into a revision item."},
+  {"q": "Why compare with your Week 1 version?", "a": ["To copy missing lines", "To see what you forgot and what you now do better", "Git needs it", "It isn't useful"], "ok": 1, "why": "It measures your progress honestly."}
+ ]
+},
+"w05-1": {
+ "src": [
+  {"label": "Python documentation", "url": "https://docs.python.org/3/"},
+  {"label": "PEP 8: style guide for Python code", "url": "https://peps.python.org/pep-0008/"},
+  {"label": "Python docs: datetime", "url": "https://docs.python.org/3/library/datetime.html"}
+ ],
+ "cards": [
+  {"h": "Design the functions first", "p": "A budget tracker might need: add_expense(), load(), save(), monthly_summary(). Each does one job. main() reads the command and calls the right one. Sketch this on paper before coding.", "code": "def load(path) -> list[dict]: ...\ndef save(path, expenses) -> None: ...\ndef add_expense(expenses, amount, category, date) -> None: ...\ndef monthly_summary(expenses, month) -> dict[str, float]: ...", "src": 0},
+  {"h": "Keep data simple", "p": "Store each expense as a dict with date, amount and category, in a list saved to JSON. Group by category with a dict. datetime.date.fromisoformat() turns \"2026-12-20\" into a date.", "src": 2},
+  {"h": "Use the review well", "p": "Paste your code to Claude with “Review my code for W5-L1”. Fix the top 3 issues yourself, in your own words. Follow PEP 8 for names and layout so others can read it.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why plan the functions on paper first?", "a": ["Python requires it", "It gives each piece one clear job before code gets tangled", "It's faster to type", "Reviewers ask for it"], "ok": 1, "why": "Structure first keeps a 150-line program readable."},
+  {"q": "PEP 8 recommends function names like…", "a": ["MonthlySummary", "monthlySummary", "monthly_summary", "MONTHLY_SUMMARY"], "ok": 2, "why": "Functions and variables use lowercase with underscores."}
+ ]
+},
+"w05-2": {
+ "src": [
+  {"label": "Your LeetCode submissions", "url": "https://leetcode.com/submissions/"},
+  {"label": "Learning Scientists: spaced practice", "url": "https://www.learningscientists.org/spaced-practice"}
+ ],
+ "cards": [
+  {"h": "Spaced repeats beat cramming", "p": "Coming back to a problem after a gap makes it stick far better than solving it twice in a row. The ones you failed in December are exactly the ones worth repeating now.", "src": 1},
+  {"h": "Blank editor, no notes", "p": "Redo each failed problem from scratch. Say the pattern out loud first (hash map? two pointers?). Only count it when it passes on the first submit.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Which problems are most worth redoing?", "a": ["Ones you solved fast", "Ones you failed or needed the solution for", "Random new ones", "Only hard ones"], "ok": 1, "why": "Failed problems mark your real gaps."},
+  {"q": "Spaced practice means…", "a": ["practising in long blocks", "revisiting material after gaps of time", "studying with breaks every 5 minutes", "skipping revision"], "ok": 1, "why": "Gaps between repeats strengthen memory."}
+ ]
+},
+"w05-3": {
+ "src": [
+  {"label": "Learning Scientists: retrieval practice", "url": "https://www.learningscientists.org/retrieval-practice"}
+ ],
+ "cards": [
+  {"h": "Tick it only if it's true", "p": "The checkpoint is a test, not a formality. Do each part for real, without notes. If one part fails, write the gap in this week's note and plan it into the first January week.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "You can do 4 of the 5 checkpoint parts. What do you do?", "a": ["Tick it anyway", "Leave it open, note the gap and fix it in January", "Skip January", "Delete the checkpoint"], "ok": 1, "why": "An honest checkpoint stops small gaps from growing."}
+ ]
+}
+}
