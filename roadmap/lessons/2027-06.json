@@ -1,0 +1,103 @@
+{
+"w28-1": {
+ "src": [
+  {"label": "Learning Scientists: downloadable study strategies", "url": "https://www.learningscientists.org/downloadable-materials"}
+ ],
+ "cards": [
+  {"h": "Exams only", "p": "Sleep, eat and follow your revision timetable. Sleep is when memories consolidate, so an all-nighter costs more than it gains. The plan waits.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "The night before an exam, the better choice is usually…", "a": ["an all-nighter", "a short review and a full night's sleep", "starting a new topic", "a LeetCode session"], "ok": 1, "why": "Sleep helps you recall what you studied."}
+ ]
+},
+"w29-1": {
+ "src": [
+  {"label": "Swinburne: health and wellbeing", "url": "https://www.swinburne.edu.au/life-at-swinburne/student-support-services/health-wellbeing/"}
+ ],
+ "cards": [
+  {"h": "Rest is part of the plan", "p": "Two or three days fully off after exams stops burnout halfway through the year. On day 3, spend 15 minutes looking at what's next, then start fresh.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Why schedule rest after exams?", "a": ["It's lazy", "It prevents burnout so the second half of the year goes well", "Uni requires it", "No reason"], "ok": 1, "why": "A year-long plan needs recovery."}
+ ]
+},
+"w29-2": {
+ "src": [
+  {"label": "Swinburne: work-integrated learning placements", "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"}
+ ],
+ "cards": [
+  {"h": "The one date you can't miss", "p": "Email profplacements@swinburne.edu.au with your student ID, course and the 2028 start you want. Ask for the registration deadline and every step after it, then put the deadline in your calendar with reminders 2 weeks and 2 days before.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "What three things should your email to the placements team include?", "a": ["Your resume, transcript and photo", "Your student ID, course and wanted start", "Your visa number, address and phone", "Nothing, just ask"], "ok": 1, "why": "That's what they need to find your record and answer."}
+ ]
+},
+"w30-1": {
+ "src": [
+  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
+  {"label": "MovieLens datasets (GroupLens)", "url": "https://grouplens.org/datasets/movielens/"},
+  {"label": "Google: recommendation systems course", "url": "https://developers.google.com/machine-learning/recommendation"}
+ ],
+ "cards": [
+  {"h": "Two ways to recommend", "p": "Content-based: recommend items similar to what you liked (genre, actors). Collaborative filtering: recommend what people with similar ratings liked, without knowing anything about the items.", "src": 2},
+  {"h": "Collaborative filtering learns vectors", "p": "Give each user and each movie a small vector. A rating is predicted as their dot product. Training adjusts the vectors so predictions match known ratings, which is the same gradient descent idea as before.", "code": "pred = user_vecs @ movie_vecs.T          # every user × every movie\nmask = ~np.isnan(R)\nloss = ((pred - R)[mask] ** 2).mean()", "src": 0},
+  {"h": "The cold-start problem", "p": "A brand-new movie has no ratings, so collaborative filtering can't place it. Content features fill that gap; real systems mix both.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Collaborative filtering recommends based on…", "a": ["item descriptions only", "patterns in what similar users rated", "price", "release date"], "ok": 1, "why": "It uses the ratings matrix, not item content."},
+  {"q": "A new movie with zero ratings is hard for collaborative filtering because of…", "a": ["overfitting", "the cold-start problem", "feature scaling", "softmax"], "ok": 1, "why": "No ratings, no learned vector."}
+ ]
+},
+"w30-2": {
+ "src": [
+  {"label": "LeetCode: Validate Binary Search Tree", "url": "https://leetcode.com/problems/validate-binary-search-tree/"},
+  {"label": "LeetCode: Lowest Common Ancestor of a BST", "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"},
+  {"label": "NeetCode roadmap (trees)", "url": "https://neetcode.io/roadmap"}
+ ],
+ "cards": [
+  {"h": "Validate a BST with bounds", "p": "Checking each node against its children isn't enough. Pass down a (low, high) range: every node must sit strictly inside it, and the range narrows as you go down.", "code": "def valid(n, lo=float('-inf'), hi=float('inf')):\n    if not n: return True\n    if not lo < n.val < hi: return False\n    return valid(n.left, lo, n.val) and valid(n.right, n.val, hi)", "src": 0},
+  {"h": "LCA in a BST: follow the values", "p": "If both targets are smaller, go left; both bigger, go right. Where they split is the lowest common ancestor.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why isn't comparing a node with its two children enough to validate a BST?", "a": ["It is enough", "A deeper node can break the rule relative to an ancestor", "Children can be None", "BSTs have no rule"], "ok": 1, "why": "Every node must respect all its ancestors' bounds."},
+  {"q": "LCA in a BST: both targets are larger than the current node. Go…", "a": ["left", "right", "stop here", "up"], "ok": 1, "why": "Both live in the right subtree."}
+ ]
+},
+"w31-1": {
+ "src": [
+  {"label": "Harvard: create a strong resume", "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"},
+  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"}
+ ],
+ "cards": [
+  {"h": "Lead with your best evidence", "p": "Put Project 1 at the top with three bullets: what it does, the results (accuracy, testers, languages) and the stack. Add the live link and the GitHub link.", "src": 0},
+  {"h": "Skills you can prove", "p": "List only tools you've used in a project: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. An interviewer may ask about any of them.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Which skills belong on your resume?", "a": ["Everything you've heard of", "Tools you've actually used in projects", "Only languages", "None, let projects speak"], "ok": 1, "why": "You must be able to talk about each one."}
+ ]
+},
+"w31-2": {
+ "src": [
+  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"}
+ ],
+ "cards": [
+  {"h": "A second pair of eyes", "p": "Book a resume check with Swinburne Careers, send the PDF ahead and say it's for AI placement roles. Make their changes the same week while the advice is fresh.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "When you book the review, tell them…", "a": ["nothing", "the kind of role it's for (AI placements)", "your marks", "your visa type"], "ok": 1, "why": "Advice depends on the target role."}
+ ]
+},
+"w31-3": {
+ "src": [
+  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"},
+  {"label": "Learning Scientists: interleaving", "url": "https://www.learningscientists.org/blog/2016/8/11-1"}
+ ],
+ "cards": [
+  {"h": "Mix the topics", "p": "Interleaving, mixing problem types in one session, is harder than practising one type at a time, but it trains the real interview skill: spotting which pattern a new problem needs.", "src": 1},
+  {"h": "Timed like the real thing", "p": "One problem each from arrays, two pointers, sliding window, stacks, binary search and linked lists. 30 minutes each, no AI.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Why mix topics instead of doing six of one type?", "a": ["It's easier", "It trains you to recognise which pattern a problem needs", "LeetCode requires it", "It's faster"], "ok": 1, "why": "Interviews don't label the pattern."}
+ ]
+}
+}

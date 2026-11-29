@@ -1,0 +1,28 @@
+{
+"m2027-12-1": {
+ "src": [
+  {"label": "LinkedIn Jobs", "url": "https://www.linkedin.com/jobs/"},
+  {"label": "Developer-Y: CS video courses (pick a course for a Project 3 idea)", "url": "https://github.com/Developer-Y/cs-video-courses"}
+ ],
+ "cards": [
+  {"h": "Pick one stretch goal", "p": "By early December choose one: a short AI internship (LinkedIn, Swinburne's job board), small freelance data or automation jobs, or a Project 3 extending one of your projects. You can work unlimited hours during the break.", "src": 0},
+  {"h": "Keep learning from real courses", "p": "The cs-video-courses list collects free university lectures (Stanford, MIT, CMU and more). Pick one that matches your placement team's work.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "During the official break, student visa work hours are…", "a": ["48 per fortnight", "unlimited", "20 per week", "zero"], "ok": 1, "why": "The limit applies only while your course is in session."}
+ ]
+},
+"m2027-12-2": {
+ "src": [
+  {"label": "Tunguyenn99: data road map by roles", "url": "https://github.com/tunguyenn99/data-road-map-by-roles"},
+  {"label": "Developer-Y: CS video courses", "url": "https://github.com/Developer-Y/cs-video-courses"}
+ ],
+ "cards": [
+  {"h": "Ask, then learn the top two", "p": "A week into the break, email your placement manager asking which languages, tools and systems the team uses. Spend 3–4 hours a week on the top two before you start.", "src": 0},
+  {"h": "Roadmaps by role", "p": "The data road map by roles lists what data engineers, analysts and ML engineers use day to day. Use it to fill gaps once you know your team's stack.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Best way to know what to learn before the placement starts?", "a": ["Guess", "Ask your placement manager which tools the team uses", "Learn everything", "Wait until day one"], "ok": 1, "why": "Targeted preparation makes the strongest first impression."}
+ ]
+}
+}

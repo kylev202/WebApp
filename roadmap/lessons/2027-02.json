@@ -4,7 +4,7 @@
   {"label": "Coursera: Machine Learning Specialization (Andrew Ng)", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
   {"label": "Stanford CS229 cheatsheet: supervised learning", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-supervised-learning"},
   {"label": "Google ML Crash Course: linear regression", "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"},
-  {"label": "Stanford CS229 lectures (Andrew Ng, YouTube)", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"}
+  {"label": "Stanford CS229: Machine Learning (course site, lecture notes)", "url": "https://cs229.stanford.edu/"}
  ],
  "cards": [
   {"h": "A model is a function with knobs", "p": "Linear regression predicts y from x with f(x) = w·x + b. Training means finding the w and b that fit the data best.", "src": 2},

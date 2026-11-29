@@ -1,0 +1,36 @@
+{
+"m2027-10-1": {
+ "src": [
+  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
+ ],
+ "cards": [
+  {"h": "Ready at short notice", "p": "Interviews can land with a few days' warning. Two fixed 40-minute DSA slots and one recorded 2-minute project explanation each week keep you ready without burning out.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Why keep practising while waiting for interviews?", "a": ["To fill time", "Interviews can come at short notice", "It's required", "No reason"], "ok": 1, "why": "Skills fade fast without use."}
+ ]
+},
+"m2027-10-2": {
+ "src": [
+  {"label": "Tech Interview Handbook: questions to ask", "url": "https://www.techinterviewhandbook.org/final-questions/"}
+ ],
+ "cards": [
+  {"h": "Research the company", "p": "Read their site, products, recent news and the role ad. Prepare 3 questions that show you did, such as: What would a placement student work on in the first month?", "src": 0},
+  {"h": "The night before", "p": "Re-read your project READMEs and say your STAR stories aloud once. Then sleep.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "A good question to ask an interviewer is…", "a": ["What does your company do?", "What would a placement student work on in the first month?", "How much leave do I get?", "None, don't ask"], "ok": 1, "why": "Specific and shows real interest."}
+ ]
+},
+"m2027-10-3": {
+ "src": [
+  {"label": "Tech Interview Handbook: after the interview", "url": "https://www.techinterviewhandbook.org/behavioral-interview/"}
+ ],
+ "cards": [
+  {"h": "Thank, then reflect", "p": "Send a 2–3 line thank-you within 24 hours. Then write down every question and how you answered, and practise your weakest answer before the next interview.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "When should you send a thank-you email?", "a": ["Within 24 hours", "After a week", "Only if you get the job", "Never"], "ok": 0, "why": "Prompt and short."}
+ ]
+}
+}

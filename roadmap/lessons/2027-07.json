@@ -1,0 +1,155 @@
+{
+"w32-1": {
+ "src": [
+  {"label": "PyTorch: Learn the Basics", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html"},
+  {"label": "Stanford CS230: Deep Learning", "url": "https://cs230.stanford.edu/"},
+  {"label": "Stanford CS230 lectures (YouTube)", "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOABXSygHTsbvUz4G_YQhOb"},
+  {"label": "Kaggle Learn: intro to deep learning", "url": "https://www.kaggle.com/learn/intro-to-deep-learning"}
+ ],
+ "cards": [
+  {"h": "Tensors are NumPy arrays that can use a GPU", "p": "A tensor is a multi-dimensional array that can live on a GPU and remember how it was computed, so PyTorch can work out gradients for you.", "code": "import torch\nx = torch.tensor([[1., 2.], [3., 4.]])\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nx = x.to(device)", "src": 0},
+  {"h": "A model is an nn.Module", "p": "Define the layers in __init__ and how data flows in forward().", "code": "from torch import nn\nclass Net(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.layers = nn.Sequential(nn.Flatten(), nn.Linear(28*28, 128), nn.ReLU(), nn.Linear(128, 10))\n    def forward(self, x):\n        return self.layers(x)", "src": 0},
+  {"h": "The training loop", "p": "For each batch: predict, compute the loss, zero old gradients, backpropagate, step the optimiser. Those five lines are the heart of all deep learning.", "code": "for X, y in train_loader:\n    pred = model(X)\n    loss = loss_fn(pred, y)\n    opt.zero_grad()\n    loss.backward()\n    opt.step()", "src": 1}
+ ],
+ "quiz": [
+  {"q": "What does loss.backward() do?", "a": ["Updates the weights", "Computes gradients of the loss for every parameter", "Resets the model", "Loads data"], "ok": 1, "why": "opt.step() then uses those gradients to update."},
+  {"q": "Why call opt.zero_grad() each batch?", "a": ["To save memory only", "PyTorch adds gradients up by default, so old ones must be cleared", "To reset the learning rate", "It's optional style"], "ok": 1, "why": "Otherwise gradients from previous batches accumulate."},
+  {"q": "Where do you define how data flows through an nn.Module?", "a": ["__init__", "forward()", "train()", "backward()"], "ok": 1, "why": "__init__ creates layers; forward uses them."}
+ ]
+},
+"w32-2": {
+ "src": [
+  {"label": "W3Schools DSA: graphs", "url": "https://www.w3schools.com/dsa/dsa_theory_graphs.php"},
+  {"label": "W3Schools DSA: graph traversal", "url": "https://www.w3schools.com/dsa/dsa_algo_graphs_traversal.php"},
+  {"label": "LeetCode: Number of Islands", "url": "https://leetcode.com/problems/number-of-islands/"},
+  {"label": "LeetCode: Rotting Oranges", "url": "https://leetcode.com/problems/rotting-oranges/"}
+ ],
+ "cards": [
+  {"h": "A grid is a graph", "p": "Each cell is a node; up, down, left and right are its edges. Number of Islands = count how many times you start a new search on unvisited land.", "src": 0},
+  {"h": "DFS goes deep, BFS goes wide", "p": "DFS (recursion or a stack) follows one path as far as it can. BFS (a queue) visits neighbours ring by ring, so it finds shortest paths in unweighted graphs.", "code": "def islands(grid):\n    R, C, n = len(grid), len(grid[0]), 0\n    def sink(r, c):\n        if 0 <= r < R and 0 <= c < C and grid[r][c] == \"1\":\n            grid[r][c] = \"0\"\n            for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)): sink(r+dr, c+dc)\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == \"1\": n += 1; sink(r, c)\n    return n", "src": 1},
+  {"h": "Rotting Oranges needs BFS", "p": "Rot spreads one ring per minute from every rotten orange at once. Start BFS with all rotten oranges in the queue; the number of rings is the answer.", "src": 3}
+ ],
+ "quiz": [
+  {"q": "Which search finds the shortest path in an unweighted grid?", "a": ["DFS", "BFS", "binary search", "sorting"], "ok": 1, "why": "BFS explores by distance."},
+  {"q": "Rotting Oranges starts BFS from…", "a": ["the top-left cell", "all rotten oranges at once", "one random orange", "the fresh oranges"], "ok": 1, "why": "Multi-source BFS models rot spreading simultaneously."}
+ ]
+},
+"w33-1": {
+ "src": [
+  {"label": "Anthropic docs: tool use overview", "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"},
+  {"label": "Anthropic: building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"}
+ ],
+ "cards": [
+  {"h": "The model doesn't run your tools", "p": "You describe tools (name, purpose, input schema). The model replies with a request to call one. Your code runs it and sends the result back. The model never executes anything itself.", "src": 0},
+  {"h": "The cycle in 4 steps", "p": "1. Send messages + tool definitions. 2. The reply contains a tool_use block (name + input) and stop_reason \"tool_use\". 3. Your code runs the tool. 4. Send a tool_result with the same id; the model continues or answers.", "code": "tools = [{\"name\": \"calc\", \"description\": \"Evaluate arithmetic\",\n          \"input_schema\": {\"type\": \"object\", \"properties\": {\"expr\": {\"type\": \"string\"}}, \"required\": [\"expr\"]}}]", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Who actually executes a tool call?", "a": ["The model", "Your code", "The API server", "The browser"], "ok": 1, "why": "The model only asks; your program runs it."},
+  {"q": "How does the model know which result belongs to which call?", "a": ["Order only", "The tool_result carries the matching tool_use id", "By the tool's name", "It guesses"], "ok": 1, "why": "Ids link requests and results."}
+ ]
+},
+"w33-2": {
+ "src": [
+  {"label": "Anthropic: building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"},
+  {"label": "Anthropic docs: tool use overview", "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"}
+ ],
+ "cards": [
+  {"h": "An agent is a loop", "p": "Call the model. If it asks for a tool, run it, append the result, and call again. Stop when it gives a final answer, or after a step limit so a confused agent can't loop forever.", "code": "for step in range(5):\n    resp = client.messages.create(model=M, max_tokens=800, tools=tools, messages=msgs)\n    msgs.append({\"role\": \"assistant\", \"content\": resp.content})\n    if resp.stop_reason != \"tool_use\":\n        break\n    results = [run_tool(b) for b in resp.content if b.type == \"tool_use\"]\n    msgs.append({\"role\": \"user\", \"content\": results})", "src": 0},
+  {"h": "Errors are results too", "p": "When a tool fails, catch the exception and send the error text back as the tool_result (with is_error set). The model can then retry, try another tool or explain the problem.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why cap the loop at a few steps?", "a": ["To save typing", "So a confused agent can't loop forever and run up costs", "The API requires it", "It improves accuracy"], "ok": 1, "why": "Always bound an agent loop."},
+  {"q": "A tool raises an exception. Best handling?", "a": ["Crash the program", "Send the error back as the tool result", "Silently return nothing", "Restart the conversation"], "ok": 1, "why": "The model can recover if it knows what went wrong."}
+ ]
+},
+"w33-3": {
+ "src": [
+  {"label": "LeetCode: Course Schedule", "url": "https://leetcode.com/problems/course-schedule/"},
+  {"label": "W3Schools DSA: graph cycle detection", "url": "https://www.w3schools.com/dsa/dsa_algo_graphs_cycledetection.php"}
+ ],
+ "cards": [
+  {"h": "Prerequisites are a directed graph", "p": "Course Schedule asks: can you finish every course? Only if the prerequisite graph has no cycle. Kahn's algorithm repeatedly takes courses with no remaining prerequisites; if some are never freed, there's a cycle.", "src": 0},
+  {"h": "Start from the edges", "p": "Pacific Atlantic and Surrounded Regions are easier backwards: search inward from the border instead of outward from every cell.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Course Schedule is impossible exactly when the graph…", "a": ["is disconnected", "has a cycle", "has more than 100 nodes", "is a tree"], "ok": 1, "why": "A cycle means courses that each wait for the other."}
+ ]
+},
+"w34-1": {
+ "src": [
+  {"label": "Federal Register of Legislation", "url": "https://www.legislation.gov.au/"},
+  {"label": "Python Requests: quickstart", "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"}
+ ],
+ "cards": [
+  {"h": "Read the terms before the data", "p": "Check the Federal Register's terms of use and API documentation first: what you may download, how often, and how to attribute it.", "src": 0},
+  {"h": "A first request", "p": "Start small: fetch one Act's metadata, print the status code and the JSON keys, and save the raw response to a file so you can study it offline.", "code": "import requests, json\nr = requests.get(API_URL, params={...}, timeout=30)\nprint(r.status_code)\njson.dump(r.json(), open(\"sample.json\", \"w\"), indent=2)", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Before storing text from a government site, you should…", "a": ["just download everything", "read its terms of use", "email the minister", "translate it"], "ok": 1, "why": "Know what you're allowed to do with it."}
+ ]
+},
+"w34-2": {
+ "src": [
+  {"label": "Federal Register of Legislation", "url": "https://www.legislation.gov.au/"},
+  {"label": "Python docs: re (regular expressions)", "url": "https://docs.python.org/3/library/re.html"}
+ ],
+ "cards": [
+  {"h": "Sections are the unit of meaning", "p": "Store each section with its number, heading, text and the compilation date. Then an answer can cite 's 65 Fair Work Act 2009 (compilation of ...)' exactly.", "src": 0},
+  {"h": "Check your parser", "p": "Compare your section count with the Act's contents page. A mismatch means your split pattern missed or merged sections.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Why keep the compilation date with each section?", "a": ["For sorting only", "Laws change; the date shows which version an answer used", "The API requires it", "No reason"], "ok": 1, "why": "Legal answers must say which version they rely on."}
+ ]
+},
+"w34-3": {
+ "src": [
+  {"label": "Python docs: heapq", "url": "https://docs.python.org/3/library/heapq.html"},
+  {"label": "LeetCode: K Closest Points to Origin", "url": "https://leetcode.com/problems/k-closest-points-to-origin/"}
+ ],
+ "cards": [
+  {"h": "A heap always knows its smallest", "p": "heapq keeps a list arranged so the smallest item is at index 0. Push and pop are O(log n); peeking at the smallest is O(1).", "code": "import heapq\nh = []\nfor x in [5, 1, 8, 3]:\n    heapq.heappush(h, x)\nprint(heapq.heappop(h))  # 1", "src": 0},
+  {"h": "Top k with a size-k heap", "p": "For the k largest, keep a min-heap of size k: push each item and pop when it grows past k. What remains are the k largest, in O(n log k).", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Python's heapq is a…", "a": ["max-heap", "min-heap", "sorted list", "queue"], "ok": 1, "why": "The smallest item is at index 0; negate values for a max-heap."},
+  {"q": "Keeping the k largest with a size-k min-heap costs…", "a": ["O(n log n)", "O(n log k)", "O(k)", "O(n²)"], "ok": 1, "why": "Each of n pushes or pops is O(log k)."}
+ ]
+},
+"w35-1": {
+ "src": [
+  {"label": "Python docs: logging HOWTO", "url": "https://docs.python.org/3/howto/logging.html"},
+  {"label": "Anthropic docs: define success criteria and build evaluations", "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/define-success"}
+ ],
+ "cards": [
+  {"h": "Top-5 accuracy", "p": "For each test question you know the correct section. Count how often it appears in the top 5 results. 80% or more is the target; below that, improve retrieval before touching the prompt.", "src": 1},
+  {"h": "Log every query", "p": "Use the logging module, not print. Record the query, the returned sections and the time taken, so you can find slow or wrong answers later.", "code": "import logging\nlogging.basicConfig(filename=\"queries.log\", level=logging.INFO, format=\"%(asctime)s %(message)s\")\nlogging.info(\"q=%r top=%s ms=%d\", q, ids, ms)", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Top-5 accuracy measures…", "a": ["how fast search is", "how often the correct section is among the first 5 results", "the LLM's grammar", "the number of sections"], "ok": 1, "why": "It isolates retrieval quality."},
+  {"q": "Why logging instead of print?", "a": ["It's shorter", "Levels, timestamps and files, and it can be turned up or down without code changes", "print is deprecated", "No difference"], "ok": 1, "why": "Logs are made for running systems."}
+ ]
+},
+"w35-2": {
+ "src": [
+  {"label": "Home Affairs: student visa (subclass 500)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"}
+ ],
+ "cards": [
+  {"h": "Back to semester mode", "p": "Put about 8 study hours into your three fixed evenings, and check your roster keeps paid work at 48 hours per fortnight or less once semester 2 starts.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "When semester 2 starts, what changes?", "a": ["Nothing", "Study drops to about 8 hours a week and the 48-hour fortnight work limit applies again", "Work hours become unlimited", "The plan stops"], "ok": 1, "why": "Break and semester routines differ."}
+ ]
+},
+"w35-3": {
+ "src": [
+  {"label": "LeetCode: Task Scheduler", "url": "https://leetcode.com/problems/task-scheduler/"},
+  {"label": "LeetCode: Kth Largest Element in an Array", "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"}
+ ],
+ "cards": [
+  {"h": "Task Scheduler: most frequent first", "p": "Always run the task with the most remaining copies that isn't cooling down. A max-heap of counts plus a queue of cooling tasks simulates it; there's also a neat counting formula.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "In Task Scheduler, which task should run next?", "a": ["The least frequent", "The most frequent one that's not cooling down", "Alphabetical order", "Random"], "ok": 1, "why": "Greedy on frequency minimises idle time."}
+ ]
+}
+}

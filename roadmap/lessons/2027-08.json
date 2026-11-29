@@ -1,0 +1,155 @@
+{
+"w36-1": {
+ "src": [
+  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"}
+ ],
+ "cards": [
+  {"h": "Map semester 2 on day one", "p": "Read every unit outline, list each assessment with its weight and due date, and add them all to your calendar with a reminder a week before. Mark the heavy ones.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "When is the best time to put all due dates in your calendar?", "a": ["The week before exams", "In week 1 of semester", "When each is announced in class", "Never, Canvas is enough"], "ok": 1, "why": "You can plan around clashes early."}
+ ]
+},
+"w36-2": {
+ "src": [
+  {"label": "Swinburne: work-integrated learning placements", "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"}
+ ],
+ "cards": [
+  {"h": "Confirm it in writing", "p": "Swinburne asks for registration at least 6 months before your start. Email the placements team to confirm yours is complete for 2028, finish anything missing this week, and keep their confirmation email.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Why keep the confirmation email?", "a": ["For your resume", "It's proof your registration was complete if anything is questioned later", "To reply all", "No reason"], "ok": 1, "why": "Written records protect you."}
+ ]
+},
+"w36-3": {
+ "src": [
+  {"label": "W3Schools DSA: dynamic programming", "url": "https://www.w3schools.com/dsa/dsa_ref_dynamic_programming.php"},
+  {"label": "LeetCode: Climbing Stairs", "url": "https://leetcode.com/problems/climbing-stairs/"},
+  {"label": "MIT 6.006: dynamic programming lectures", "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"}
+ ],
+ "cards": [
+  {"h": "Reuse answers to smaller problems", "p": "To reach step n you come from n - 1 or n - 2, so ways(n) = ways(n - 1) + ways(n - 2). Plain recursion recomputes the same values over and over (exponential time).", "src": 0},
+  {"h": "Memoise, then go bottom-up", "p": "Cache each answer once (memoisation), or build from the smallest case upwards in a loop. Both are O(n); the loop needs only two variables.", "code": "from functools import cache\n@cache\ndef ways(n):\n    return 1 if n <= 1 else ways(n - 1) + ways(n - 2)\n\ndef ways_loop(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Plain recursive Climbing Stairs is slow because…", "a": ["recursion is slow in Python", "it recomputes the same subproblems many times", "n is large", "it uses a loop"], "ok": 1, "why": "Overlapping subproblems are what DP removes."},
+  {"q": "Two things a problem needs for dynamic programming:", "a": ["sorted input and a heap", "overlapping subproblems and optimal substructure", "a graph and a queue", "recursion and strings"], "ok": 1, "why": "Reusable smaller answers that combine into the full one."}
+ ]
+},
+"w37-1": {
+ "src": [
+  {"label": "FastAPI: OAuth2 with password and JWT", "url": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"},
+  {"label": "OWASP Top 10", "url": "https://owasp.org/www-project-top-ten/"}
+ ],
+ "cards": [
+  {"h": "Authentication vs authorisation", "p": "Authentication: who are you? (login, JWT token). Authorisation: what may you do? (member or admin of this organisation). Check both on every endpoint.", "src": 0},
+  {"h": "Never trust the client", "p": "Read the user and organisation from the verified token, not from the request body. Broken access control is the number one risk on the OWASP Top 10.", "code": "@app.get(\"/orgs/{org_id}/audit\")\ndef audit(org_id: int, user=Depends(current_user)):\n    if not is_admin(user, org_id):\n        raise HTTPException(status_code=403)\n    return load_audit(org_id)", "src": 1},
+  {"h": "An audit log answers 'who saw what'", "p": "Record each question, answer, sources, user and time in an append-only table that only admins can read. Businesses need this for compliance.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "A logged-in member calls an admin-only endpoint. Correct response?", "a": ["200 with data", "401 Unauthorized", "403 Forbidden", "500 Error"], "ok": 2, "why": "They're authenticated but not allowed."},
+  {"q": "Where should the API read the user's organisation from?", "a": ["A form field the client sends", "The verified token or the database", "A cookie the client can edit", "The URL only"], "ok": 1, "why": "Client-supplied identity can be faked."}
+ ]
+},
+"w37-2": {
+ "src": [
+  {"label": "LeetCode: House Robber", "url": "https://leetcode.com/problems/house-robber/"},
+  {"label": "LeetCode: Coin Change", "url": "https://leetcode.com/problems/coin-change/"}
+ ],
+ "cards": [
+  {"h": "Write the recurrence first", "p": "House Robber: best(i) = max(best(i - 1), best(i - 2) + nums[i]): skip this house, or rob it and the best from two back. Coin Change: fewest(a) = 1 + min(fewest(a - c)) over each coin c.", "code": "def coin_change(coins, amount):\n    dp = [0] + [float('inf')] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a: dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amount] if dp[amount] != float('inf') else -1", "src": 1}
+ ],
+ "quiz": [
+  {"q": "House Robber: best(i) = max(best(i - 1), …)?", "a": ["best(i + 1)", "best(i - 2) + nums[i]", "nums[i] * 2", "0"], "ok": 1, "why": "Robbing house i means you can't rob i - 1."},
+  {"q": "Why doesn't greedily taking the biggest coin always work for Coin Change?", "a": ["It always works", "Some coin sets need smaller coins for the fewest total (e.g. coins 1, 3, 4 for 6)", "Coins must be sorted", "It's too slow"], "ok": 1, "why": "Greedy gives 4+1+1; the best is 3+3."}
+ ]
+},
+"w38-1": {
+ "src": [
+  {"label": "Docker: get started", "url": "https://docs.docker.com/get-started/"},
+  {"label": "AWS Free Tier", "url": "https://aws.amazon.com/free/"},
+  {"label": "The Twelve-Factor App: config", "url": "https://12factor.net/config"}
+ ],
+ "cards": [
+  {"h": "Same recipe, second app", "p": "Reuse your Project 1 Dockerfile and AWS steps. Check the billing alert is still on before launching anything.", "src": 1},
+  {"h": "Config in the environment", "p": "Keep secrets and settings in environment variables, not in code, so the same image runs locally and in the cloud. That's a core rule of the Twelve-Factor App.", "src": 2}
+ ],
+ "quiz": [
+  {"q": "Where should database passwords and API keys live in a deployed app?", "a": ["In the code", "In environment variables", "In the README", "In the Docker image"], "ok": 1, "why": "Config that changes per environment belongs outside the code."}
+ ]
+},
+"w38-2": {
+ "src": [
+  {"label": "LeetCode: Longest Increasing Subsequence", "url": "https://leetcode.com/problems/longest-increasing-subsequence/"},
+  {"label": "LeetCode: Word Break", "url": "https://leetcode.com/problems/word-break/"}
+ ],
+ "cards": [
+  {"h": "Define what dp[i] means", "p": "LIS: dp[i] = length of the longest increasing run ending at i = 1 + max(dp[j]) for j < i with nums[j] < nums[i]. Word Break: dp[i] = can s[:i] be split into words? True if some dp[j] is True and s[j:i] is a word.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "In Word Break, dp[i] means…", "a": ["the number of words", "whether the first i characters can be split into dictionary words", "the longest word", "the index of a space"], "ok": 1, "why": "Then dp[len(s)] is the answer."}
+ ]
+},
+"w39-1": {
+ "src": [
+  {"label": "GitHub Docs: creating diagrams (Mermaid)", "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"},
+  {"label": "Google: technical writing courses", "url": "https://developers.google.com/tech-writing"}
+ ],
+ "cards": [
+  {"h": "Show the hard parts", "p": "Project 2's interesting bits are search over long Acts, accounts and audit logging. Explain each in a few numbered steps, with the architecture diagram and the results table (top-5 accuracy, refusal rate).", "src": 0}
+ ],
+ "quiz": [
+  {"q": "What should a recruiter learn in the first screen of the README?", "a": ["Every dependency", "What it does, for whom, and how well it works", "Your commit history", "The licence"], "ok": 1, "why": "Problem, demo, results."}
+ ]
+},
+"w39-2": {
+ "src": [
+  {"label": "The Muse: the STAR interview method", "url": "https://www.themuse.com/advice/star-interview-method"},
+  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"}
+ ],
+ "cards": [
+  {"h": "Situation, Task, Action, Result", "p": "Situation and Task in two sentences of context. Action is the longest part: what you did, using 'I'. Result: what changed, with a number if you can.", "src": 0},
+  {"h": "Four stories cover most questions", "p": "Teamwork, a problem you solved, a mistake you learned from, and working under pressure. Each can be bent to fit many questions. Say them aloud and keep each under 2 minutes.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Which part of a STAR answer should be longest?", "a": ["Situation", "Task", "Action", "Result"], "ok": 2, "why": "Interviewers want to hear what you did."},
+  {"q": "In the Action part, say…", "a": ["'we' throughout", "'I' for what you personally did", "nothing about yourself", "only the result"], "ok": 1, "why": "They're assessing you, not the team."}
+ ]
+},
+"w39-3": {
+ "src": [
+  {"label": "LeetCode: Merge Intervals", "url": "https://leetcode.com/problems/merge-intervals/"},
+  {"label": "LeetCode: Insert Interval", "url": "https://leetcode.com/problems/insert-interval/"}
+ ],
+ "cards": [
+  {"h": "Sort by start, then sweep", "p": "After sorting, an interval overlaps the last merged one if its start ≤ that one's end. Then extend the end; otherwise start a new interval.", "code": "def merge(iv):\n    iv.sort()\n    out = [iv[0]]\n    for s, e in iv[1:]:\n        if s <= out[-1][1]: out[-1][1] = max(out[-1][1], e)\n        else: out.append([s, e])\n    return out", "src": 0}
+ ],
+ "quiz": [
+  {"q": "Merge Intervals runs in…", "a": ["O(n)", "O(n log n)", "O(n²)", "O(log n)"], "ok": 1, "why": "Sorting dominates; the sweep is O(n)."}
+ ]
+},
+"w40-1": {
+ "src": [
+  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"},
+  {"label": "LinkedIn", "url": "https://www.linkedin.com/"}
+ ],
+ "cards": [
+  {"h": "A 30-second intro", "p": "Name, course, what you're looking for (a 2028 AI placement), then one line on each project with a result. End with a question for them: Do you take placement students, and how do you recruit?", "src": 0},
+  {"h": "Follow up the same day", "p": "Connect on LinkedIn with a short note mentioning where you met and what you talked about. People remember a quick, specific follow-up.", "src": 1}
+ ],
+ "quiz": [
+  {"q": "Best way to end a conversation with an employer at a careers event?", "a": ["Hand over your resume and leave", "Ask how they recruit placement students, then connect on LinkedIn that day", "Ask about salary", "Say nothing"], "ok": 1, "why": "A question plus a follow-up keeps the door open."}
+ ]
+},
+"w40-2": {
+ "src": [
+  {"label": "LeetCode: Non-overlapping Intervals", "url": "https://leetcode.com/problems/non-overlapping-intervals/"}
+ ],
+ "cards": [
+  {"h": "Keep the one that ends first", "p": "Sort by end time. Greedily keep each interval that starts after the last kept one ends; everything else is removed. Ending early leaves the most room for the rest.", "src": 0}
+ ],
+ "quiz": [
+  {"q": "For Non-overlapping Intervals, sort by…", "a": ["start time", "end time", "length", "nothing"], "ok": 1, "why": "Keeping the earliest finisher is the greedy choice that works."}
+ ]
+}
+}
