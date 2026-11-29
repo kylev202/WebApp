@@ -58,6 +58,7 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > wi
   const bar = await page.textContent('.topbar');
   ok(/Week 7/.test(bar) && /2 weeks behind/.test(bar), `top bar: ${bar.replace(/\s+/g, ' ').trim()}`);
   ok(await page.evaluate(() => location.hash === '' && document.querySelector('nav.tabs [aria-current=page]').dataset.tab === 'roadmap'), 'roadmap is the home screen');
+  ok(await page.evaluate(() => { const r = [...document.styleSheets[document.styleSheets.length - 1].cssRules]; return r.some(x => x.media && /reduced-motion/.test(x.media.mediaText)) && r.filter(x => x.type === CSSRule.KEYFRAMES_RULE).length >= 10; }), 'reduced-motion and keyframe rules parse');
   ok(await page.locator('nav.tabs a').count() === 4 && !(await page.locator('nav.tabs [data-tab="week"], nav.tabs [data-tab="reports"]').count()), 'four tabs: no Week or Reports');
   const go = await page.locator('#here-node [data-act="lesson"]').boundingBox();
   ok(go && go.y > 56 && go.y + go.height < 844 - 60, `Start lesson on this week's node is on screen (y=${go && Math.round(go.y)})`);

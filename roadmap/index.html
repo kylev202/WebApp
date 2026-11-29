@@ -241,7 +241,7 @@ dl.spec dd{margin:2px 0 0}
 .nlabel .meta{display:block;font-weight:500;margin-top:2px}
 .here-tag{position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;white-space:nowrap;padding:6px var(--s3);border-radius:var(--r-ctl);background:var(--bg);border:2px solid var(--idle);color:var(--uink);font-size:var(--t-small);font-weight:700;animation:bob .5s var(--ease) 2 alternate}
 .here-tag::after{content:"";position:absolute;top:100%;left:50%;width:11px;height:11px;background:var(--bg);border:2px solid var(--idle);border-width:0 2px 2px 0;translate:-50% -5px;rotate:45deg}
-keyframes bob{to{transform:translateY(-4px)}}
+@keyframes bob{to{transform:translateY(-4px)}}
 .goal-txt{max-width:300px;text-align:center;margin-top:var(--s2);font-weight:500}
 
 /* Roadmap top bar: where you are and this week's hours, always in reach (like the stats bar in a lesson app) */
@@ -286,6 +286,53 @@ keyframes bob{to{transform:translateY(-4px)}}
 .ls-end .disc svg{width:48px;height:48px}
 .ls-end ul{text-align:left;width:100%}
 .start-ls{margin-bottom:var(--s4)}
+/* Lesson text: formatted paragraphs, lists, inline code, output and tips */
+.ls-text p+p,.ls-text p+.ls-list,.ls-text .ls-list+p{margin-top:var(--s3)}
+.ls-list{margin:var(--s2) 0 0;padding-left:1.2em}
+.ls-list li+li{margin-top:var(--s2)}
+.ls-list li::marker{color:var(--g)}
+.ls-text strong,.ls-tip strong{font-weight:700}
+.ls-body :not(pre)>code{font:500 .9em/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 5px;border-radius:6px;background:var(--surface);border:1px solid var(--border);overflow-wrap:anywhere}
+.ls-out{margin-top:var(--s2);padding:var(--s2) var(--s4) var(--s3);border-radius:var(--r-ctl);background:var(--surface-2)}
+.ls-out pre{margin:var(--s1) 0 0;overflow-x:auto;font:600 0.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ls-tip{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--sel-bg);color:var(--ink);border:2px solid var(--sel-line);font-size:var(--t-small)}
+.ls-tip>strong:first-child{color:var(--sel-ink);margin-right:var(--s1)}
+.ls-kicker.k-example{color:var(--g-ink)}
+.ls-kicker.k-mistake{color:var(--danger)}
+.ls-kicker.k-real{color:var(--b-ink)}
+/* Lesson motion: each one answers "what just happened" (.unslop/motion.md) */
+.ls-top{position:relative}
+.ls-streak{position:absolute;left:calc(var(--gutter) + var(--hit) + var(--s3));top:calc(100% - var(--s2));font-size:var(--t-meta);font-weight:700;color:var(--g-ink);opacity:0;transition:opacity .2s var(--ease)}
+.ls-streak.on{opacity:1}
+.ls-streak.pop{animation:streak .4s var(--ease)}
+.ls-bar>b{transition:width .45s var(--ease),background-color .3s var(--ease)}
+.ls-bar.hot>b{background:var(--gold)}
+.ls-body.slide{animation:slide-in .26s var(--ease)}
+.opt.pop{animation:press .18s var(--ease)}
+.opt.right{animation:bounce .32s var(--ease)}
+.opt.wrong{animation:shake .34s var(--ease)}
+.ls-foot.ok,.ls-foot.no{animation:rise-up .22s var(--ease)}
+@keyframes slide-in{from{opacity:0;transform:translateX(28px)}}
+@keyframes press{45%{transform:scale(.96)}}
+@keyframes bounce{40%{transform:scale(1.04)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes rise-up{from{transform:translateY(100%)}}
+@keyframes streak{40%{transform:scale(1.3)}}
+/* Finish: the trophy lands, a short burst, stats rise and count up */
+.burst{position:relative;display:grid;place-items:center}
+.burst i{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0;animation:fly .7s var(--ease) .2s}
+.burst i:nth-child(3n+1){background:var(--g)}.burst i:nth-child(3n+2){background:var(--b)}
+.ls-end .disc{animation:land .5s var(--ease)}
+@keyframes fly{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.5)}100%{opacity:0;transform:rotate(var(--a)) translateY(-96px) scale(1)}}
+@keyframes land{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}}
+.stats{list-style:none;margin:var(--s2) 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.stats li{--c:var(--g);--ci:var(--g-ink);text-align:center;border:2px solid var(--c);border-radius:var(--r-ctl);overflow:hidden;animation:rise .4s var(--ease) both}
+.stats li:nth-child(2){--c:var(--b);--ci:var(--b-ink);animation-delay:.08s}
+.stats li:nth-child(3){--c:var(--gold);--ci:var(--ink);animation-delay:.16s}
+.stats .st-h{display:block;padding:var(--s1);background:var(--c);color:#fff;font-size:var(--t-meta);font-weight:700}
+.stats li:nth-child(3) .st-h{color:var(--ink)}
+.stats b{display:block;padding:var(--s3) var(--s1);font-size:var(--t-head);font-weight:800;color:var(--ci)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 /* Report slip */
 .slip{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sheet);white-space:pre-wrap;font-size:var(--t-small);line-height:1.5}
@@ -321,7 +368,7 @@ nav.tabs a[aria-current=page]::before{content:"";position:absolute;inset:5px 3px
 .mark-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:var(--hit)}
 .mark-row .nowrap{display:flex;align-items:center;gap:var(--s4)}
 .src{margin:calc(-1 * var(--s1)) 0 var(--s3);padding-left:calc(30px + var(--s3))}
-media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -789,7 +836,8 @@ async function openLesson(id) {
   const L = await lessonFor({id, ...t});
   if (!L) return toast('This lesson isn’t written yet. Use the links in its details for now.');
   const steps = [...(L.cards || []).map((c, k) => ({kind: 'card', k})), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
-  LS = {t: {id, ...t}, L, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement};
+  LS = {t: {id, ...t}, L, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement,
+    streak: 0, best: 0, t0: performance.now(), anim: 'next'};
   const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
@@ -800,48 +848,84 @@ function closeLesson() {
   const o = LS?.opener; LS = null; if (o && document.contains(o)) o.focus({preventScroll: true});
 }
 const srcLine = (L, i) => { const s = (L.src || [])[i]; return s && safeUrl(s.url) ? `<p class="ls-src">Source: <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></p>` : ''; };
+/* Lesson text: blank lines split paragraphs, "- " lines make a list, **bold** and `code` inline. Escaped first, so nothing in the JSON becomes markup. */
+const inline = x => esc(x).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+function rich(text) {
+  return String(text || '').split('\n\n').map(block => {
+    let html = '', list = [];
+    const flush = () => { if (list.length) { html += `<ul class="ls-list">${list.map(li => `<li>${inline(li)}</li>`).join('')}</ul>`; list = []; } };
+    for (const line of block.split('\n')) { if (line.startsWith('- ')) list.push(line.slice(2)); else { flush(); html += `<p>${inline(line)}</p>`; } }
+    flush(); return html;
+  }).join('');
+}
+const KIND = {example: 'Worked example', mistake: 'Common mistake', real: 'In real AI work'};
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtTime = ms => { const s = Math.max(1, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/* numbers on the finish screen count up from 0 (shown at once under reduced motion) */
+function countUp(root) {
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, fmt = el.dataset.fmt, show = v => { el.textContent = fmt === 'time' ? fmtTime(v) : fmt === 'pct' ? `${Math.round(v)}%` : String(Math.round(v)); };
+    if (reduced()) return show(end);
+    const t0 = performance.now(), dur = 700, tick = now => { const k = Math.min(1, (now - t0) / dur); show(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    show(0); requestAnimationFrame(tick);
+  });
+}
 function drawLesson() {
   const el = $('#lesson'); if (!el || !LS) return;
-  const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1;
+  const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1, anim = LS.anim; LS.anim = '';
+  // the top bar stays put between steps, so the progress bar can fill smoothly
+  if (!el.querySelector('.ls-top')) el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain ls-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><b></b></div><span class="ls-streak" aria-live="polite"></span></div><div class="ls-body"></div><div class="ls-foot"><div></div></div>`;
   let body = '', foot = '', cls = '';
   if (st.kind === 'card') {
-    const c = L.cards[st.k];
-    body = `<p class="ls-kicker">${esc(lessonCode(t))} ∙ ${esc(label(t))}</p><h2 tabindex="-1">${esc(c.h)}</h2>${String(c.p || '').split('\n\n').map(x => `<p>${esc(x)}</p>`).join('')}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${srcLine(L, c.src)}`;
+    const c = L.cards[st.k], kind = KIND[c.k];
+    body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
     foot = `<button class="btn wide" data-ls="next">Continue</button>`;
   } else if (st.kind === 'quiz') {
     const q = L.quiz[st.k], chk = LS.checked;
     body = `<p class="ls-kicker">Question</p><h2 tabindex="-1">${esc(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
-      const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : '';
+      const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : (anim === 'pick' && n === LS.picked ? ' pop' : '');
       return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${esc(a)}</button>`; }).join('')}</div>`;
     if (!chk) foot = `<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`;
     else { const ok = LS.picked === q.ok; cls = ok ? 'ok' : 'no';
-      foot = `<div class="ls-fb" role="status"><h3>${ok ? 'Nice!' : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div><button class="btn wide" data-ls="next">Continue</button>`; }
+      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div><button class="btn wide" data-ls="next">Continue</button>`; }
   } else {
     const isDone = S.tasks[t.id]?.status === 'done';
     const srcs = (L.src || []).filter(s => safeUrl(s.url));
-    body = `<div class="ls-end"><span class="disc">${TROPHY}</span><h2 tabindex="-1">Lesson complete!</h2>${LS.total ? `<p class="strong">${LS.right} of ${LS.total} right first time</p>` : ''}
-      <p class="small muted">Next, do the steps in this lesson’s details. That’s where the real practice is.</p>
+    const acc = LS.total ? Math.round(LS.right / LS.total * 100) : 100, ms = performance.now() - LS.t0;
+    body = `<div class="ls-end"><div class="burst" aria-hidden="true">${Array.from({length: 12}, (_, n) => `<i style="--a:${n * 30}deg"></i>`).join('')}<span class="disc">${TROPHY}</span></div><h2 tabindex="-1">Lesson complete!</h2>
+      <ul class="stats" aria-label="Lesson results">
+        <li class="st-acc"><span class="st-h">Accuracy</span><b data-count="${acc}" data-fmt="pct">${acc}%</b></li>
+        <li class="st-time"><span class="st-h">Time</span><b data-count="${Math.round(ms)}" data-fmt="time">${fmtTime(ms)}</b></li>
+        <li class="st-row"><span class="st-h">Best streak</span><b data-count="${LS.best}">${LS.best}</b></li></ul>
+      ${LS.total ? `<p class="small muted">${LS.right} of ${LS.total} right first time. Next, do the steps in this lesson’s details: that’s where the real practice is.</p>` : ''}
       ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">Learn more from the sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
     foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`;
   }
-  const pct = Math.round(i / done * 100);
-  el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain" role="progressbar" aria-label="Lesson progress" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><b style="width:${pct}%"></b></div></div>
-    <div class="ls-body">${body}</div><div class="ls-foot ${cls}"><div>${foot}</div></div>`;
+  const pct = Math.round(i / done * 100), bar = el.querySelector('.ls-bar');
+  bar.setAttribute('aria-valuenow', pct); bar.querySelector('b').style.width = `${pct}%`;
+  const sk = el.querySelector('.ls-streak'), showStreak = LS.streak >= 2 && st.kind !== 'end';
+  sk.textContent = showStreak ? `${LS.streak} in a row` : ''; sk.classList.toggle('on', showStreak); bar.classList.toggle('hot', showStreak);
+  if (anim === 'right' && showStreak) { sk.classList.remove('pop'); void sk.offsetWidth; sk.classList.add('pop'); }
+  const bd = el.querySelector('.ls-body'), ft = el.querySelector('.ls-foot');
+  bd.innerHTML = body; bd.classList.toggle('slide', anim === 'next'); if (anim === 'next') bd.scrollTop = 0;
+  ft.className = `ls-foot ${cls}`; ft.firstElementChild.innerHTML = foot;
+  if (st.kind === 'end') countUp(bd);
   (el.querySelector('.ls-foot .btn:not(:disabled)') && st.kind !== 'card' && LS.checked ? el.querySelector('.ls-foot .btn') : el.querySelector('h2')).focus({preventScroll: true});
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-ls]'); if (!b || !LS || b.disabled) return;
   const a = b.dataset.ls, st = LS.steps[LS.i];
   if (a === 'close') return closeLesson();
-  if (a === 'pick') { LS.picked = +b.dataset.n; return drawLesson(); }
+  if (a === 'pick') { LS.picked = +b.dataset.n; LS.anim = 'pick'; return drawLesson(); }
   if (a === 'check') {
     const q = LS.L.quiz[st.k]; LS.checked = true;
-    if (LS.picked === q.ok) { if (!LS.missed.has(st.k)) LS.right++; }
-    else if (!LS.missed.has(st.k)) { LS.missed.add(st.k); LS.steps.splice(LS.steps.length - 1, 0, {kind: 'quiz', k: st.k}); } // ask it again before the end
+    if (LS.picked === q.ok) { if (!LS.missed.has(st.k)) LS.right++; LS.streak++; LS.best = Math.max(LS.best, LS.streak); LS.anim = 'right'; }
+    else { LS.streak = 0; LS.anim = 'wrong'; }
+    if (LS.picked !== q.ok && !LS.missed.has(st.k)) { LS.missed.add(st.k); LS.steps.splice(LS.steps.length - 1, 0, {kind: 'quiz', k: st.k}); } // ask it again before the end
     announce(LS.picked === q.ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`);
     return drawLesson();
   }
-  if (a === 'next') { LS.i++; LS.picked = null; LS.checked = false; $('#lesson .ls-body') && ($('#lesson .ls-body').scrollTop = 0); return drawLesson(); }
+  if (a === 'next') { LS.i++; LS.picked = null; LS.checked = false; LS.anim = 'next'; return drawLesson(); }
   if (a === 'done') {
     const t = LS.t; b.setAttribute('aria-busy', 'true');
     if (await write(`tasks/${t.id}`, {status: 'done', doneAt: today()}, `Ticked: ${label(t)}`)) { closeLesson(); toast(`${lessonCode(t)} done`); }

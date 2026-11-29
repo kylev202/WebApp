@@ -79,3 +79,11 @@ Week · Roadmap · Skills · Projects · Profile · Reports
 - Profile: "<pct>% of the plan done", "<d> of <n> lessons done"; "Target <n> by <day>, the end of <month>"; "Study days in a row with hours logged. Study days are Mon, Tue, Thu and Sat; Wed, Fri and Sun are work days and don't break it."; section "Goals".
 - Week sheet: "<n> still open from earlier weeks".
 - Buttons: sentence case ("Start lesson", "Continue", "Check", "Log hours").
+
+## Round 4: lesson content format (lessons/<month>.json)
+- Card: `{k, h, p, code?, out?, tip?, src}`. `k` = idea | example | mistake | real (labels: none / "Worked example" / "Common mistake" / "In real AI work"); cards without `k` render as idea.
+- `p`: blank line = new paragraph; lines starting "- " = a list; `**bold**` for the key term (once or twice per card); `` `code` `` for anything you'd type. No italics.
+- `out`: the real output of `code`, produced by running it (never hand-written). Display lines in `code` are `print(...)` so the output matches.
+- `tip`: one sentence, a practical warning or habit.
+- Budget: 4-6 cards, 40-110 words of `p` per card, one idea per card. Pattern: idea(s) -> worked example -> common mistake -> real AI use.
+- Done so far: January 2027 (12 lessons, 200-370 words each, 20 executed outputs).

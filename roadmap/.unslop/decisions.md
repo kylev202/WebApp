@@ -60,3 +60,10 @@
 - Logged with log.mjs add (score 39).
 - Round 3b: Kyle asked to keep the lesson-app (Duolingo) colours. Restored the fills, neutrals, icon and manifest colours; kept deeper same-hue shades for coloured text (color.md). Everything else from round 3 stays (Rubik, track, sticky month, screen changes). Consequence, recorded not hidden: contract item 2 and critique 0's R0-F1/R0-F2 are reopened by choice. White labels on bright fills are below AA, and the swap test fails on colour again (D1 and D4/D8 would score 2 on the rubric). Cache v1.1.1.
 - Round 3c: Kyle doesn't like the dark theme. The app is light only (color-scheme: light; one theme-color). The dark values stay in the light-dark() tokens but are never used. Cache v1.1.2.
+
+## Round 4 (2026-11-29): deeper lessons and lesson-app effects
+- Kyle: "improve the text format and detail and depth of lesson... replicate the douligo animation and effect". Choices: pilot on January 2027; more teaching cards + richer text format; answer feedback motion, progress + streak, lesson-complete screen (no sounds, no new question types).
+- Content: 12 January lessons rewritten as 4-6 typed cards (idea, worked example, common mistake, real AI use), 200-370 words each (was ~58). Every displayed output was produced by executing the code. Quizzes and sources unchanged.
+- Player: rich text renderer (escaped first), card-type labels, output and tip blocks; persistent top bar so the progress bar animates; streak counter; feedback motion; finish screen with stat cards, count-up and a one-shot burst. Contract change by Kyle's request: "no confetti" relaxed to one short burst on lesson completion.
+- Found and fixed a round 3 regression: all "@" had been stripped from the CSS (reduced-motion rule and bob keyframes dead). Test added.
+- Critique 3: two P1s and a P2 fixed in one loop; 38/48, ship.

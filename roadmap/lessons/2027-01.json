@@ -1,206 +1,1086 @@
 {
-"w06-1": {
- "src": [
-  {"label": "NumPy: the absolute basics for beginners", "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"},
-  {"label": "W3Schools: NumPy tutorial", "url": "https://www.w3schools.com/python/numpy/default.asp"},
-  {"label": "Kaggle Learn: Python", "url": "https://www.kaggle.com/learn/python"}
- ],
- "cards": [
-  {"h": "Arrays hold one type, fast", "p": "A NumPy array is a grid of numbers of one type, stored in one block of memory. That's why maths on it runs in compiled code, often 50–100x faster than a Python loop.", "code": "import numpy as np\na = np.array([1, 2, 3])\nm = np.zeros((2, 3))\nprint(a.shape, m.shape, a.dtype)  # (3,) (2, 3) int64", "src": 0},
-  {"h": "Index and slice like lists, in more dimensions", "p": "a[1:3] slices. For 2D, m[row, col]; m[:, 0] is the first column. A boolean mask picks matching items.", "code": "m = np.arange(6).reshape(2, 3)   # [[0 1 2] [3 4 5]]\nprint(m[1, 2], m[:, 0])          # 5 [0 3]\nprint(m[m > 2])                  # [3 4 5]", "src": 1},
-  {"h": "Vectorise instead of looping", "p": "Operations apply to every element at once. Broadcasting stretches a smaller array (or a single number) to match a bigger one.", "code": "x = np.array([1.0, 2.0, 3.0])\ny = np.array([10.0, 20.0, 30.0])\nprint(x + y, x * 2, (x - x.mean()) / x.std())", "src": 0}
- ],
- "quiz": [
-  {"q": "Why is NumPy faster than a Python loop for adding two lists of numbers?", "a": ["It uses more CPU cores always", "It runs the loop in compiled code over one typed block of memory", "It skips some numbers", "Python lists can't hold numbers"], "ok": 1, "why": "Vectorised operations avoid Python's per-item overhead."},
-  {"q": "For m = np.arange(6).reshape(2, 3), what is m[:, 0]?", "a": ["[0 1 2]", "[0 3]", "[3 4 5]", "0"], "ok": 1, "why": ": means every row; 0 is the first column."},
-  {"q": "What does np.array([1, 2, 3]) * 2 give?", "a": ["[1 2 3 1 2 3]", "[2 4 6]", "An error", "12"], "ok": 1, "why": "Arithmetic is element by element (lists would repeat instead)."}
- ]
-},
-"w06-2": {
- "src": [
-  {"label": "3Blue1Brown: Essence of linear algebra", "url": "https://www.3blue1brown.com/topics/linear-algebra"},
-  {"label": "Stanford CS229 refresher: linear algebra and calculus", "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus"},
-  {"label": "MIT 18.06 Linear Algebra", "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"},
-  {"label": "NumPy: linear algebra (numpy.linalg)", "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"}
- ],
- "cards": [
-  {"h": "Multiplying matrices = doing one move after another", "p": "A @ B means: apply B first, then A. Each entry is a row of A dotted with a column of B, so the inner sizes must match: (m×n) @ (n×p) gives (m×p).", "code": "A = np.array([[1, 2], [3, 4]])\nB = np.array([[0, 1], [1, 0]])\nprint(A @ B)   # [[2 1] [4 3]]\nprint(B @ A)   # [[3 4] [1 2]]", "src": 0},
-  {"h": "Order matters", "p": "Rotating then shearing is not the same as shearing then rotating, so A @ B usually differs from B @ A. Matrix multiplication is not commutative.", "src": 1},
-  {"h": "Determinant and inverse", "p": "The determinant is how much a matrix scales area. If it's 0, the matrix squashes space into a line or point, information is lost, and there's no inverse.", "code": "print(np.linalg.det(A))       # -2.0\nprint(np.linalg.inv(A) @ A)   # identity (up to rounding)", "src": 3}
- ],
- "quiz": [
-  {"q": "A is 3×2 and B is 2×4. What shape is A @ B?", "a": ["2×2", "3×4", "4×3", "Not allowed"], "ok": 1, "why": "Inner sizes (2) match; the result takes the outer sizes."},
-  {"q": "In general, A @ B equals B @ A.", "a": ["True", "False"], "ok": 1, "why": "The order of transformations changes the result."},
-  {"q": "A determinant of 0 means the matrix…", "a": ["is the identity", "flattens space and has no inverse", "doubles every vector", "is symmetric"], "ok": 1, "why": "Area goes to zero, so you can't undo it."}
- ]
-},
-"w06-3": {
- "src": [
-  {"label": "NeetCode roadmap (two pointers)", "url": "https://neetcode.io/roadmap"},
-  {"label": "LeetCode: Two Sum II", "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"},
-  {"label": "LeetCode: 3Sum", "url": "https://leetcode.com/problems/3sum/"}
- ],
- "cards": [
-  {"h": "Two pointers from both ends", "p": "On a sorted array, start one pointer at each end. If the sum is too small, move the left one right; too big, move the right one left. Each step rules out a whole row of pairs, so it's O(n) instead of O(n²).", "code": "def two_sum_sorted(nums, target):\n    l, r = 0, len(nums) - 1\n    while l < r:\n        s = nums[l] + nums[r]\n        if s == target: return [l + 1, r + 1]\n        if s < target: l += 1\n        else: r -= 1", "src": 1},
-  {"h": "Palindromes: walk inward", "p": "Compare the outer characters and step inward, skipping anything that isn't a letter or digit.", "src": 0},
-  {"h": "3Sum: sort, fix one, two-pointer the rest", "p": "Sort first. For each i, run two pointers on the part after it to find pairs summing to -nums[i]. Skip equal neighbours to avoid duplicate triples. O(n²) overall.", "src": 2}
- ],
- "quiz": [
-  {"q": "Two pointers on a sorted array: the sum is too small. You move…", "a": ["the right pointer left", "the left pointer right", "both pointers", "neither, restart"], "ok": 1, "why": "Moving left right increases the sum."},
-  {"q": "What must you do before two pointers on 3Sum?", "a": ["Reverse the array", "Sort it", "Put it in a set", "Nothing"], "ok": 1, "why": "Two pointers rely on sorted order."},
-  {"q": "Time complexity of the 3Sum approach above?", "a": ["O(n)", "O(n log n)", "O(n²)", "O(n³)"], "ok": 2, "why": "An O(n) pointer sweep for each of n starting points."}
- ]
-},
-"w07-1": {
- "src": [
-  {"label": "Kaggle Learn: pandas", "url": "https://www.kaggle.com/learn/pandas"},
-  {"label": "pandas: 10 minutes to pandas", "url": "https://pandas.pydata.org/docs/user_guide/10min.html"},
-  {"label": "W3Schools: pandas tutorial", "url": "https://www.w3schools.com/python/pandas/default.asp"}
- ],
- "cards": [
-  {"h": "A DataFrame is a table", "p": "Rows have an index, columns have names, and each column is a Series. read_csv loads a file; head(), info() and describe() give a first look.", "code": "import pandas as pd\ndf = pd.read_csv(\"melb_housing.csv\")\ndf.head()\ndf.info()\ndf.describe()", "src": 1},
-  {"h": "Pick rows and columns", "p": "df[\"Price\"] is one column. df.loc[rows, cols] selects by label; a condition selects rows.", "code": "cheap = df[df[\"Price\"] < 600_000]\ndf.loc[df[\"Rooms\"] >= 3, [\"Suburb\", \"Price\"]]", "src": 0},
-  {"h": "Group and summarise", "p": "groupby splits the table by a column, applies a summary and combines the results. It's the pandas version of SQL's GROUP BY.", "code": "df.groupby(\"Suburb\")[\"Price\"].median().sort_values().head(10)", "src": 2}
- ],
- "quiz": [
-  {"q": "Which call gives column types and missing-value counts?", "a": ["df.head()", "df.info()", "df.shape", "df.columns"], "ok": 1, "why": "info() lists each column's dtype and non-null count."},
-  {"q": "df[df[\"Price\"] < 600_000] returns…", "a": ["a True/False column", "only the rows where Price is under 600,000", "the Price column", "an error"], "ok": 1, "why": "A boolean condition inside [] filters rows."},
-  {"q": "Median price per suburb is…", "a": ["df.median(\"Suburb\")", "df.groupby(\"Suburb\")[\"Price\"].median()", "df[\"Suburb\"].median()", "df.sort_values(\"Price\")"], "ok": 1, "why": "Group by suburb, then summarise the Price column."}
- ]
-},
-"w07-2": {
- "src": [
-  {"label": "Kaggle Learn: data visualization", "url": "https://www.kaggle.com/learn/data-visualization"},
-  {"label": "Matplotlib: quick start guide", "url": "https://matplotlib.org/stable/users/explain/quick_start.html"},
-  {"label": "Kaggle Learn: data cleaning", "url": "https://www.kaggle.com/learn/data-cleaning"},
-  {"label": "Kaggle datasets", "url": "https://www.kaggle.com/datasets"}
- ],
- "cards": [
-  {"h": "Start with one question", "p": "Write it at the top of the notebook, for example: Which Melbourne suburbs under $800k have the most 3-bedroom houses? Every cleaning step and chart should serve that question.", "src": 3},
-  {"h": "Clean before you count", "p": "Check missing values with isna().sum(). Drop or fill them on purpose and note why. Fix types: dates with pd.to_datetime, numbers with pd.to_numeric.", "code": "df.isna().sum()\ndf = df.dropna(subset=[\"Price\"])\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], dayfirst=True)", "src": 2},
-  {"h": "Pick the chart for the job", "p": "Bar: compare categories. Line: change over time. Histogram: how values are spread. Always add a title and axis labels.", "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\ndf[\"Price\"].plot.hist(bins=40, ax=ax)\nax.set(title=\"House prices\", xlabel=\"Price (AUD)\", ylabel=\"Count\")", "src": 1}
- ],
- "quiz": [
-  {"q": "Best chart for monthly median price over two years?", "a": ["Pie", "Line", "Histogram", "Scatter of suburbs"], "ok": 1, "why": "Line charts show change over time."},
-  {"q": "df.isna().sum() tells you…", "a": ["the total of each column", "how many missing values each column has", "duplicate rows", "the data types"], "ok": 1, "why": "isna() marks missing cells; sum() counts them per column."},
-  {"q": "A histogram shows…", "a": ["categories side by side", "how one numeric variable is distributed", "a trend over time", "parts of a whole"], "ok": 1, "why": "It counts values falling into bins."}
- ]
-},
-"w07-3": {
- "src": [
-  {"label": "LeetCode: Top K Frequent Elements", "url": "https://leetcode.com/problems/top-k-frequent-elements/"},
-  {"label": "LeetCode: Product of Array Except Self", "url": "https://leetcode.com/problems/product-of-array-except-self/"},
-  {"label": "NeetCode roadmap (arrays and hashing)", "url": "https://neetcode.io/roadmap"}
- ],
- "cards": [
-  {"h": "Top K: count, then bucket", "p": "Count with a dict, then put each number in a bucket by its count (index = count). Read buckets from the top until you have k. O(n), beating the O(n log n) sort.", "code": "from collections import Counter\ndef top_k(nums, k):\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for x, c in Counter(nums).items():\n        buckets[c].append(x)\n    out = []\n    for b in reversed(buckets):\n        out += b\n        if len(out) >= k: return out[:k]", "src": 0},
-  {"h": "Product except self: prefix and suffix", "p": "The answer at i is (product of everything left of i) × (product of everything right of i). Two passes, no division, O(n) time.", "src": 1},
-  {"h": "Longest consecutive: start only at starts", "p": "Put everything in a set. Only begin counting at x when x - 1 isn't in the set. Each number is visited a constant number of times, so it's O(n).", "src": 2}
- ],
- "quiz": [
-  {"q": "Why does Longest Consecutive only start counting when x - 1 is missing?", "a": ["To save memory", "So each run is counted once, keeping it O(n)", "Because sets are sorted", "To skip negatives"], "ok": 1, "why": "Starting mid-run would recount the same numbers."},
-  {"q": "Product of Array Except Self without division uses…", "a": ["a heap", "prefix and suffix products", "sorting", "binary search"], "ok": 1, "why": "Left products times right products."},
-  {"q": "Bucket sort for Top K works because a count can be at most…", "a": ["k", "n", "log n", "10"], "ok": 1, "why": "No number appears more than n times, so n + 1 buckets suffice."}
- ]
-},
-"w08-1": {
- "src": [
-  {"label": "Khan Academy: Statistics and probability", "url": "https://www.khanacademy.org/math/statistics-probability"},
-  {"label": "Stanford CS229 refresher: probabilities and statistics", "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-probabilities-statistics"},
-  {"label": "W3Schools: ML standard deviation", "url": "https://www.w3schools.com/python/python_ml_standard_deviation.asp"},
-  {"label": "W3Schools: ML normal data distribution", "url": "https://www.w3schools.com/python/python_ml_normal_data_distribution.asp"}
- ],
- "cards": [
-  {"h": "Centre and spread", "p": "The mean is the average; the median is the middle value and ignores extremes. Variance is the average squared distance from the mean; standard deviation is its square root, in the original units.", "src": 2},
-  {"h": "The normal distribution", "p": "Many measurements cluster in a bell shape. About 68% fall within 1 standard deviation of the mean, 95% within 2, and 99.7% within 3.", "src": 3},
-  {"h": "Bayes' rule flips a probability", "p": "P(A | B) = P(B | A) × P(A) / P(B). It turns how likely the evidence is given a cause into how likely the cause is given the evidence. Rare causes stay unlikely even after strong evidence.", "src": 1}
- ],
- "quiz": [
-  {"q": "House prices have a few huge mansions. Which better describes a typical price?", "a": ["Mean", "Median", "Maximum", "Variance"], "ok": 1, "why": "The median isn't pulled up by extreme values."},
-  {"q": "In a normal distribution, about how much data lies within 2 standard deviations of the mean?", "a": ["50%", "68%", "95%", "100%"], "ok": 2, "why": "The 68–95–99.7 rule."},
-  {"q": "Standard deviation is…", "a": ["the mean squared", "the square root of the variance", "the middle value", "the range divided by 2"], "ok": 1, "why": "It brings variance back to the original units."}
- ]
-},
-"w08-2": {
- "src": [
-  {"label": "LeetCode: Best Time to Buy and Sell Stock", "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"},
-  {"label": "LeetCode: Longest Substring Without Repeating Characters", "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"},
-  {"label": "NeetCode roadmap (sliding window)", "url": "https://neetcode.io/roadmap"}
- ],
- "cards": [
-  {"h": "A window that slides", "p": "Keep a range [left, right] over the array. Grow it by moving right; shrink it from the left when it breaks a rule. Each index enters and leaves once, so it's O(n).", "src": 2},
-  {"h": "Longest substring without repeats", "p": "Grow the window one character at a time. When a character repeats, move left past its last position. Track the best length.", "code": "def longest(s):\n    last, left, best = {}, 0, 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best", "src": 1},
-  {"h": "Buy and sell: track the lowest so far", "p": "Walk once, remembering the cheapest price seen. At each day, profit = price - cheapest. Keep the max.", "src": 0}
- ],
- "quiz": [
-  {"q": "Why is sliding window O(n)?", "a": ["It sorts first", "Each index is added and removed at most once", "It uses binary search", "It only looks at half the array"], "ok": 1, "why": "Both ends only move forward."},
-  {"q": "In Longest Substring, a character repeats inside the window. You…", "a": ["restart from the next index", "move left just past its last position", "skip the character", "stop"], "ok": 1, "why": "That keeps the window valid without losing progress."},
-  {"q": "Best Time to Buy and Sell needs how much extra space?", "a": ["O(n)", "O(1)", "O(log n)", "O(n²)"], "ok": 1, "why": "Just the lowest price and the best profit."}
- ]
-},
-"w08-3": {
- "src": [
-  {"label": "NumPy: statistics functions", "url": "https://numpy.org/doc/stable/reference/routines.statistics.html"},
-  {"label": "Khan Academy: conditional probability", "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"},
-  {"label": "Stanford CS229 refresher: probabilities and statistics", "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-probabilities-statistics"}
- ],
- "cards": [
-  {"h": "Variance by hand", "p": "Subtract the mean from each value, square the differences, then average them. np.var does this by dividing by n; pass ddof=1 for the sample variance, which divides by n - 1.", "code": "import numpy as np\nh = np.array([10, 14, 12, 8, 16])\nprint(h.mean(), np.var(h), np.var(h, ddof=1))  # 12.0 8.0 10.0", "src": 0},
-  {"h": "The 1% test problem", "p": "1% of people have the condition. The test is 99% accurate both ways. Out of 10,000 people: 100 are sick and 99 test positive; 9,900 are well and 99 test positive anyway. So a positive is real only 99 / 198 = 50% of the time.", "src": 2}
- ],
- "quiz": [
-  {"q": "In the 1% / 99% test example, a positive result is real about…", "a": ["99% of the time", "90% of the time", "50% of the time", "1% of the time"], "ok": 2, "why": "False positives from the large healthy group equal the true positives."},
-  {"q": "np.var(x, ddof=1) divides by…", "a": ["n", "n - 1", "n + 1", "2n"], "ok": 1, "why": "ddof=1 gives the sample variance."}
- ]
-},
-"w09-1": {
- "src": [
-  {"label": "3Blue1Brown: Essence of calculus", "url": "https://www.3blue1brown.com/topics/calculus"},
-  {"label": "3Blue1Brown: Neural networks", "url": "https://www.3blue1brown.com/topics/neural-networks"},
-  {"label": "Google ML Crash Course: gradient descent", "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"},
-  {"label": "Stanford CS229 refresher: linear algebra and calculus", "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus"}
- ],
- "cards": [
-  {"h": "A derivative is a slope", "p": "The derivative of f at x says how fast f changes when x changes a tiny bit. You can estimate it in code with a small step h.", "code": "f = lambda x: x ** 2\nh = 1e-5\nprint((f(3 + h) - f(3)) / h)   # ~6.0, and d/dx x² = 2x = 6", "src": 0},
-  {"h": "Gradient descent walks downhill", "p": "A model's loss measures how wrong it is. The gradient points uphill, so step the opposite way: w = w - learning_rate × gradient. Repeat until the loss stops falling.", "code": "w = 10.0\nfor _ in range(50):\n    grad = 2 * w          # derivative of w²\n    w -= 0.1 * grad\nprint(w)                  # close to 0, the minimum", "src": 2},
-  {"h": "The learning rate matters", "p": "Too small and training crawls. Too big and each step overshoots the bottom, so the loss bounces or explodes.", "src": 1}
- ],
- "quiz": [
-  {"q": "Gradient descent updates a weight by…", "a": ["adding the gradient", "subtracting learning rate × gradient", "setting it to zero", "multiplying by the loss"], "ok": 1, "why": "The gradient points uphill; we go the other way."},
-  {"q": "Loss jumps around and grows each step. Most likely cause?", "a": ["Learning rate too small", "Learning rate too large", "Too much data", "Too few features"], "ok": 1, "why": "Big steps overshoot the minimum."},
-  {"q": "The derivative of x² at x = 3 is…", "a": ["3", "6", "9", "2"], "ok": 1, "why": "d/dx x² = 2x."}
- ]
-},
-"w09-2": {
- "src": [
-  {"label": "Home Affairs: visas and work rights", "url": "https://immi.homeaffairs.gov.au/"},
-  {"label": "Consumer Affairs Victoria: renting", "url": "https://www.consumer.vic.gov.au/housing/renting"},
-  {"label": "Fair Work Ombudsman", "url": "https://www.fairwork.gov.au/"},
-  {"label": "Google: People + AI Guidebook", "url": "https://pair.withgoogle.com/guidebook/"}
- ],
- "cards": [
-  {"h": "Scope before code", "p": "Decide who it's for (international students in Victoria), what it answers (3 topics) and what it refuses (personal visa advice). A tight scope makes the project finishable and testable.", "src": 3},
-  {"h": "Only official sources", "p": "Answers must come from government pages so they can be cited and trusted. For each topic, list 3–5 pages on Home Affairs, Consumer Affairs Victoria and Fair Work.", "src": 0},
-  {"h": "Test questions are your measuring stick", "p": "Collect 30 real questions in English and Vietnamese with the page that answers each. Later you'll run them all to get an accuracy number for your resume.", "src": 2}
- ],
- "quiz": [
-  {"q": "Why write test questions before building?", "a": ["They're needed to install Python", "They define what 'working' means and let you measure accuracy", "Recruiters ask for them", "To train the LLM"], "ok": 1, "why": "Without them you can't prove the system works."},
-  {"q": "Someone asks, 'Will my visa be cancelled if I work 50 hours?' The app should…", "a": ["answer yes or no", "explain the general rule from the source and refuse personal advice", "guess", "ignore it"], "ok": 1, "why": "General rules with sources are fine; individual legal advice is not."}
- ]
-},
-"w09-3": {
- "src": [
-  {"label": "LeetCode: Container With Most Water", "url": "https://leetcode.com/problems/container-with-most-water/"},
-  {"label": "LeetCode: Minimum Size Subarray Sum", "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"},
-  {"label": "NeetCode roadmap", "url": "https://neetcode.io/roadmap"}
- ],
- "cards": [
-  {"h": "Spot the pattern first", "p": "Ask: is the input sorted, or can I sort it? Am I comparing pairs from both ends (two pointers)? Am I looking for the best contiguous range (sliding window)? Write your guess before coding.", "src": 2},
-  {"h": "Container With Most Water", "p": "Start with the widest container. The shorter wall limits the height, so moving the taller wall can never help: always move the shorter one inward.", "src": 0}
- ],
- "quiz": [
-  {"q": "In Container With Most Water, which pointer do you move?", "a": ["The taller wall", "The shorter wall", "Both", "Whichever is on the left"], "ok": 1, "why": "Only a taller replacement for the short wall can increase the area."},
-  {"q": "'Smallest contiguous subarray with sum ≥ target' suggests…", "a": ["binary search", "sliding window", "a stack", "sorting"], "ok": 1, "why": "Contiguous range + grow/shrink condition = sliding window."}
- ]
-}
+ "w06-1": {
+  "src": [
+   {
+    "label": "NumPy: the absolute basics for beginners",
+    "url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+   },
+   {
+    "label": "W3Schools: NumPy tutorial",
+    "url": "https://www.w3schools.com/python/numpy/default.asp"
+   },
+   {
+    "label": "Kaggle Learn: Python",
+    "url": "https://www.kaggle.com/learn/python"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Arrays hold one type, fast",
+    "src": 0,
+    "p": "A NumPy array is a grid of values of **one type** (its `dtype`), stored in one block of memory. Maths on it runs in compiled code instead of the Python interpreter, so whole-array work is often tens of times faster than a loop.\n\nThree attributes tell you what you're holding:\n- `a.shape`: the size along each axis, like `(2, 3)`\n- `a.dtype`: the type of every value, like `int64` or `float64`\n- `a.ndim`: how many axes (1 for a list, 2 for a table)",
+    "code": "import numpy as np\nm = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape, m.dtype, m.ndim)",
+    "out": "(2, 3) int64 2"
+   },
+   {
+    "k": "idea",
+    "h": "Index and slice in any dimension",
+    "src": 0,
+    "p": "Slicing works like lists: `a[1:3]` takes items 1 and 2 (the end is excluded). With two axes you write `m[row, col]`, and a bare `:` means **all of that axis**.\n\n- `m[1]` is the second row\n- `m[:, 0]` is the first column\n- `m[m > 2]` keeps only the values that pass the test (a **boolean mask**)",
+    "code": "m[1]        # array([4, 5, 6])\nm[:, 0]     # array([1, 4])\nm[m > 2]    # array([3, 4, 5, 6])",
+    "tip": "A slice is a **view** of the same memory: changing it changes the original. Call `.copy()` when you need a separate array."
+   },
+   {
+    "k": "idea",
+    "h": "Vectorise instead of looping",
+    "src": 1,
+    "p": "Operators apply to **every element at once**: `prices * 1.1` raises every price by 10% in one line.\n\n**Broadcasting** lets arrays of different shapes work together. NumPy lines the shapes up from the right; each pair of sizes must be equal, or one of them must be 1. A single number broadcasts to anything.",
+    "code": "prices = np.array([500, 650, 820])\nprint(prices * 1.1)\n\nprint(m + np.array([10, 20, 30]))  # added to each row",
+    "out": "[550. 715. 902.]\n[[11 22 33]\n [14 25 36]]"
+   },
+   {
+    "k": "example",
+    "h": "A loop against one line",
+    "src": 0,
+    "p": "Add two lists of a million numbers. The loop visits each pair in Python; NumPy does the whole job in compiled code. Time both in Jupyter with `%timeit` (that's step 2 of this lesson) and write the two numbers down.",
+    "code": "a = list(range(1_000_000))\nb = list(range(1_000_000))\n%timeit [x + y for x, y in zip(a, b)]\n\nA, B = np.array(a), np.array(b)\n%timeit A + B"
+   },
+   {
+    "k": "mistake",
+    "h": "The * sign is not matrix multiplication",
+    "src": 1,
+    "p": "On arrays, `*` multiplies **element by element**. The matrix product is `@` (next lesson).\n\nPlain lists behave differently again: `[1, 2] * 2` repeats the list, while `np.array([1, 2]) * 2` doubles each number. When a result looks odd, check whether you're holding a list or an array.",
+    "code": "[1, 2] * 2              # [1, 2, 1, 2]\nnp.array([1, 2]) * 2    # array([2, 4])"
+   },
+   {
+    "k": "real",
+    "h": "Every AI library speaks arrays",
+    "src": 2,
+    "p": "NumPy's shapes are the shared language of data work:\n- scikit-learn takes a table `X` of shape `(n_samples, n_features)`\n- a batch of colour images is often `(batch, height, width, 3)`\n- pandas columns and PyTorch tensors follow the same indexing ideas\n\nReading a shape and knowing what each axis means is a skill you'll use every week."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why is NumPy faster than a Python loop for adding two lists of numbers?",
+    "a": [
+     "It uses more CPU cores always",
+     "It runs the loop in compiled code over one typed block of memory",
+     "It skips some numbers",
+     "Python lists can't hold numbers"
+    ],
+    "ok": 1,
+    "why": "Vectorised operations avoid Python's per-item overhead."
+   },
+   {
+    "q": "For m = np.arange(6).reshape(2, 3), what is m[:, 0]?",
+    "a": [
+     "[0 1 2]",
+     "[0 3]",
+     "[3 4 5]",
+     "0"
+    ],
+    "ok": 1,
+    "why": ": means every row; 0 is the first column."
+   },
+   {
+    "q": "What does np.array([1, 2, 3]) * 2 give?",
+    "a": [
+     "[1 2 3 1 2 3]",
+     "[2 4 6]",
+     "An error",
+     "12"
+    ],
+    "ok": 1,
+    "why": "Arithmetic is element by element (lists would repeat instead)."
+   }
+  ]
+ },
+ "w06-2": {
+  "src": [
+   {
+    "label": "3Blue1Brown: Essence of linear algebra",
+    "url": "https://www.3blue1brown.com/topics/linear-algebra"
+   },
+   {
+    "label": "Stanford CS229 refresher: linear algebra and calculus",
+    "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus"
+   },
+   {
+    "label": "MIT 18.06 Linear Algebra",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+   },
+   {
+    "label": "NumPy: linear algebra (numpy.linalg)",
+    "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "A matrix is a move",
+    "src": 0,
+    "p": "A 2×2 matrix describes a transformation of the plane. Its **columns** say where the two basis arrows land: the first column is where (1, 0) goes, the second is where (0, 1) goes.\n\nMultiplying the matrix by a vector moves that vector. The matrix below rotates everything 90° anticlockwise.",
+    "code": "R = np.array([[0, -1],\n              [1,  0]])\nprint(R @ np.array([1, 0]))",
+    "out": "[0 1]"
+   },
+   {
+    "k": "idea",
+    "h": "Multiplying = one move after another",
+    "src": 1,
+    "p": "`A @ B` means **apply B first, then A**. Each entry of the result is a row of A dotted with a column of B, so the inner sizes must match:\n- (m×**n**) @ (**n**×p) gives (m×p)\n- (3×2) @ (2×4) gives (3×4)\n\nOrder matters: rotating then shearing is not shearing then rotating, so `A @ B` usually differs from `B @ A`. It is associative, though: `(A @ B) @ C` equals `A @ (B @ C)`."
+   },
+   {
+    "k": "example",
+    "h": "Two 2×2 matrices by hand",
+    "src": 1,
+    "p": "Take A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Top-left of `A @ B` is row 1 of A with column 1 of B: 1×5 + 2×7 = **19**. Doing all four gives [[19, 22], [43, 50]].\n\nNow `B @ A`: top-left is 5×1 + 6×3 = **23**. Different already, which is the proof that order matters.",
+    "code": "A = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nprint(A @ B)\nprint(B @ A)",
+    "out": "[[19 22]\n [43 50]]\n[[23 34]\n [31 46]]"
+   },
+   {
+    "k": "idea",
+    "h": "Determinant and inverse",
+    "src": 3,
+    "p": "The **determinant** is how much the matrix scales area. For [[a, b], [c, d]] it is a×d − b×c. For A above: 1×4 − 2×3 = −2, so areas double and the plane flips over (the minus sign).\n\nIf the determinant is **0**, the matrix squashes the plane onto a line or a point. Information is lost, so there is no inverse that can undo it.",
+    "code": "print(np.linalg.det(A))\nprint(np.linalg.inv(A))",
+    "out": "-2.0000000000000004\n[[-2.   1. ]\n [ 1.5 -0.5]]",
+    "tip": "The tiny error in −2.0000000000000004 is normal floating-point rounding. Compare with `np.isclose`, not `==`."
+   },
+   {
+    "k": "mistake",
+    "h": "Shapes that don't line up",
+    "src": 3,
+    "p": "`(3×2) @ (3×2)` fails: the inner sizes are 2 and 3. NumPy raises a `ValueError` naming the mismatch.\n\nBefore multiplying, write the shapes side by side and check the middle pair. Often the fix is a **transpose**: `X.T` turns a (3×2) into a (2×3)."
+   },
+   {
+    "k": "real",
+    "h": "Neural networks are mostly matrix products",
+    "src": 1,
+    "p": "One layer of a neural network computes `W @ x + b`: a matrix of learned weights times the input, plus a bias. A model with millions of weights is, underneath, a long chain of these products.\n\nAttention in a language model starts with `Q @ K.T`, a matrix of how much each word should look at every other word. That's why GPUs, which multiply matrices fast, run AI."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "A is 3×2 and B is 2×4. What shape is A @ B?",
+    "a": [
+     "2×2",
+     "3×4",
+     "4×3",
+     "Not allowed"
+    ],
+    "ok": 1,
+    "why": "Inner sizes (2) match; the result takes the outer sizes."
+   },
+   {
+    "q": "In general, A @ B equals B @ A.",
+    "a": [
+     "True",
+     "False"
+    ],
+    "ok": 1,
+    "why": "The order of transformations changes the result."
+   },
+   {
+    "q": "A determinant of 0 means the matrix…",
+    "a": [
+     "is the identity",
+     "flattens space and has no inverse",
+     "doubles every vector",
+     "is symmetric"
+    ],
+    "ok": 1,
+    "why": "Area goes to zero, so you can't undo it."
+   }
+  ]
+ },
+ "w06-3": {
+  "src": [
+   {
+    "label": "NeetCode roadmap (two pointers)",
+    "url": "https://neetcode.io/roadmap"
+   },
+   {
+    "label": "LeetCode: Two Sum II",
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+   },
+   {
+    "label": "LeetCode: 3Sum",
+    "url": "https://leetcode.com/problems/3sum/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Stop checking every pair",
+    "src": 0,
+    "p": "Checking every pair in a list of n items takes about n²/2 comparisons: **O(n²)**. On a **sorted** array you can do better.\n\nPut one pointer at each end. If their sum is too small, move the left pointer right (to a bigger number). If it's too big, move the right pointer left. Each move rules out a whole row of pairs, so one pass is enough: **O(n)**."
+   },
+   {
+    "k": "example",
+    "h": "Two Sum II, step by step",
+    "src": 1,
+    "p": "numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: sum 17, too big, so right moves left\n- left = 2, right = 11: sum 13, still too big\n- left = 2, right = 7: sum **9**, found\n\nThe problem counts positions from 1, so the answer is [1, 2].",
+    "code": "def two_sum(numbers, target):\n    l, r = 0, len(numbers) - 1\n    while l < r:\n        s = numbers[l] + numbers[r]\n        if s == target:\n            return [l + 1, r + 1]\n        if s < target:\n            l += 1\n        else:\n            r -= 1\n\nprint(two_sum([2, 7, 11, 15], 9))",
+    "out": "[1, 2]"
+   },
+   {
+    "k": "idea",
+    "h": "Palindromes: walk inward",
+    "src": 0,
+    "p": "Compare the outer characters and step both pointers inward. Skip anything that isn't a letter or digit, and compare in lower case. If every pair matches before the pointers meet, it's a palindrome.",
+    "code": "def is_pal(s):\n    l, r = 0, len(s) - 1\n    while l < r:\n        if not s[l].isalnum(): l += 1; continue\n        if not s[r].isalnum(): r -= 1; continue\n        if s[l].lower() != s[r].lower(): return False\n        l += 1; r -= 1\n    return True\n\nprint(is_pal(\"A man, a plan, a canal: Panama\"))",
+    "out": "True"
+   },
+   {
+    "k": "idea",
+    "h": "3Sum: sort, fix one, two-pointer the rest",
+    "src": 2,
+    "p": "Sort first. For each index i, run two pointers on the part **after** i, looking for a pair that sums to −nums[i].\n\nTo avoid duplicate triples, skip a value of i that equals the one before it, and after a match move both pointers past equal neighbours. That's O(n) per i, so **O(n²)** overall, down from O(n³) for checking every triple."
+   },
+   {
+    "k": "mistake",
+    "h": "Pointers on unsorted data",
+    "src": 0,
+    "p": "Two pointers from both ends only work because the array is sorted: moving left always makes the sum bigger. On unsorted data that promise is gone and you'll miss answers.\n\n- Sort first (O(n log n)) when the problem lets you\n- Or use a hash map instead, like the original Two Sum\n- Loop with `while l < r`, not `<=`, so a number is never paired with itself"
+   },
+   {
+    "k": "real",
+    "h": "Where the pattern shows up",
+    "src": 0,
+    "p": "Merging two sorted lists (the heart of merge sort), removing duplicates from sorted data, and comparing two ranked result lists all walk two pointers. In interviews it's one of the first patterns tested, because it shows you can trade a nested loop for a single pass."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Two pointers on a sorted array: the sum is too small. You move…",
+    "a": [
+     "the right pointer left",
+     "the left pointer right",
+     "both pointers",
+     "neither, restart"
+    ],
+    "ok": 1,
+    "why": "Moving left right increases the sum."
+   },
+   {
+    "q": "What must you do before two pointers on 3Sum?",
+    "a": [
+     "Reverse the array",
+     "Sort it",
+     "Put it in a set",
+     "Nothing"
+    ],
+    "ok": 1,
+    "why": "Two pointers rely on sorted order."
+   },
+   {
+    "q": "Time complexity of the 3Sum approach above?",
+    "a": [
+     "O(n)",
+     "O(n log n)",
+     "O(n²)",
+     "O(n³)"
+    ],
+    "ok": 2,
+    "why": "An O(n) pointer sweep for each of n starting points."
+   }
+  ]
+ },
+ "w07-1": {
+  "src": [
+   {
+    "label": "Kaggle Learn: pandas",
+    "url": "https://www.kaggle.com/learn/pandas"
+   },
+   {
+    "label": "pandas: 10 minutes to pandas",
+    "url": "https://pandas.pydata.org/docs/user_guide/10min.html"
+   },
+   {
+    "label": "W3Schools: pandas tutorial",
+    "url": "https://www.w3schools.com/python/pandas/default.asp"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "A DataFrame is a table",
+    "src": 1,
+    "p": "A **DataFrame** has rows and named columns. Each column is a **Series**: one type of value, with the row labels (the **index**) on the side. `pd.read_csv` turns a CSV file into a DataFrame.",
+    "code": "import pandas as pd\ndf = pd.read_csv(\"melb_housing.csv\")\ntype(df[\"Price\"])"
+   },
+   {
+    "k": "idea",
+    "h": "Take a first look",
+    "src": 0,
+    "p": "Before any question, spend a minute on four calls:\n- `df.shape`: how many rows and columns\n- `df.head()`: the first five rows, to see real values\n- `df.info()`: each column's type and how many values are **not missing**\n- `df.describe()`: count, mean, spread and quartiles of the number columns",
+    "tip": "If a number column shows up as `object` in `info()`, some rows hold text (like \"$1,200\"). Fix it before doing maths."
+   },
+   {
+    "k": "idea",
+    "h": "Pick rows and columns",
+    "src": 1,
+    "p": "- `df[\"Price\"]` is one column (a Series)\n- `df[[\"Suburb\", \"Price\"]]` is a smaller DataFrame (note the double brackets)\n- `df.loc[rows, cols]` selects by **label**; `df.iloc[rows, cols]` by **position**\n- a condition selects rows: `df[df[\"Price\"] < 600_000]`",
+    "code": "three_bed = df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 800_000)]\nthree_bed.loc[:, [\"Suburb\", \"Price\"]].head()"
+   },
+   {
+    "k": "idea",
+    "h": "Group and summarise",
+    "src": 2,
+    "p": "`groupby` **splits** the table by a column, **applies** a summary to each group and **combines** the results. It's pandas' version of SQL's `GROUP BY`.",
+    "code": "df.groupby(\"Suburb\")[\"Price\"].median()\ndf.groupby(\"Rooms\").agg(count=(\"Price\", \"size\"),\n                       median=(\"Price\", \"median\"))"
+   },
+   {
+    "k": "example",
+    "h": "Answer one question in four lines",
+    "src": 0,
+    "p": "Question: “which five suburbs have the cheapest median 3-bedroom house?” Filter, group, summarise, sort:",
+    "code": "(df[df[\"Rooms\"] == 3]\n   .groupby(\"Suburb\")[\"Price\"]\n   .median()\n   .sort_values()\n   .head(5))"
+   },
+   {
+    "k": "mistake",
+    "h": "and, or and missing brackets",
+    "src": 1,
+    "p": "Python's `and` and `or` don't work on whole columns. Use `&` (and), `|` (or) and `~` (not), and wrap **each condition in brackets**, because `&` binds tighter than `<`.\n\n- Wrong: `df[df[\"Rooms\"] == 3 and df[\"Price\"] < 8e5]`\n- Right: `df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 8e5)]`"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which call gives column types and missing-value counts?",
+    "a": [
+     "df.head()",
+     "df.info()",
+     "df.shape",
+     "df.columns"
+    ],
+    "ok": 1,
+    "why": "info() lists each column's dtype and non-null count."
+   },
+   {
+    "q": "df[df[\"Price\"] < 600_000] returns…",
+    "a": [
+     "a True/False column",
+     "only the rows where Price is under 600,000",
+     "the Price column",
+     "an error"
+    ],
+    "ok": 1,
+    "why": "A boolean condition inside [] filters rows."
+   },
+   {
+    "q": "Median price per suburb is…",
+    "a": [
+     "df.median(\"Suburb\")",
+     "df.groupby(\"Suburb\")[\"Price\"].median()",
+     "df[\"Suburb\"].median()",
+     "df.sort_values(\"Price\")"
+    ],
+    "ok": 1,
+    "why": "Group by suburb, then summarise the Price column."
+   }
+  ]
+ },
+ "w07-2": {
+  "src": [
+   {
+    "label": "Kaggle Learn: data visualization",
+    "url": "https://www.kaggle.com/learn/data-visualization"
+   },
+   {
+    "label": "Matplotlib: quick start guide",
+    "url": "https://matplotlib.org/stable/users/explain/quick_start.html"
+   },
+   {
+    "label": "Kaggle Learn: data cleaning",
+    "url": "https://www.kaggle.com/learn/data-cleaning"
+   },
+   {
+    "label": "Kaggle datasets",
+    "url": "https://www.kaggle.com/datasets"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Start with one question",
+    "src": 3,
+    "p": "Write it at the top of the notebook. A good question names **what**, **where** and **how you'll measure it**.\n- Vague: “What's going on with Melbourne housing?”\n- Answerable: “Which Melbourne suburbs under $800k have the most 3-bedroom houses?”\n\nEvery cleaning step and every chart should serve that one question."
+   },
+   {
+    "k": "idea",
+    "h": "Clean before you count",
+    "src": 2,
+    "p": "- **Missing values:** `df.isna().sum()` counts them per column. Drop or fill them on purpose, and write one line saying why.\n- **Types:** dates with `pd.to_datetime`, numbers with `pd.to_numeric(errors=\"coerce\")`\n- **Duplicates:** `df.duplicated().sum()`, then `df.drop_duplicates()`",
+    "code": "df.isna().sum()\ndf = df.dropna(subset=[\"Price\"])          # no price, no use\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], dayfirst=True)"
+   },
+   {
+    "k": "example",
+    "h": "From question to answer",
+    "src": 2,
+    "p": "Filter to what the question asks, then count. The result is a short Series you can chart straight away.",
+    "code": "answer = (df[(df[\"Price\"] < 800_000) & (df[\"Rooms\"] == 3)]\n          .groupby(\"Suburb\")\n          .size()\n          .sort_values(ascending=False)\n          .head(10))"
+   },
+   {
+    "k": "idea",
+    "h": "Pick the chart for the job",
+    "src": 1,
+    "p": "- **Bar:** compare categories (houses per suburb)\n- **Line:** change over time (median price by month)\n- **Histogram:** how values are spread (all prices)\n\nEvery chart gets a title and labelled axes, with units.",
+    "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.barh(answer.index, answer.values)\nax.set_title(\"3-bedroom houses under $800k, top 10 suburbs\")\nax.set_xlabel(\"Number of houses\")\nplt.show()"
+   },
+   {
+    "k": "mistake",
+    "h": "Charts that mislead",
+    "src": 0,
+    "p": "- Bars that don't start at **zero** make small differences look huge\n- Unsorted bars hide the ranking: sort them\n- A pie chart with twelve slices can't be read: use bars\n- No units on an axis: is that dollars or thousands of dollars?"
+   },
+   {
+    "k": "real",
+    "h": "Finish like a professional",
+    "src": 3,
+    "p": "End with **three sentences of findings** that a non-coder could read, each backed by a chart. Then push the notebook to GitHub with a short README: the question, the dataset link and how to run it.\n\nDon't commit a large CSV: link to the dataset instead. This notebook is your first piece of proof for employers."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Best chart for monthly median price over two years?",
+    "a": [
+     "Pie",
+     "Line",
+     "Histogram",
+     "Scatter of suburbs"
+    ],
+    "ok": 1,
+    "why": "Line charts show change over time."
+   },
+   {
+    "q": "df.isna().sum() tells you…",
+    "a": [
+     "the total of each column",
+     "how many missing values each column has",
+     "duplicate rows",
+     "the data types"
+    ],
+    "ok": 1,
+    "why": "isna() marks missing cells; sum() counts them per column."
+   },
+   {
+    "q": "A histogram shows…",
+    "a": [
+     "categories side by side",
+     "how one numeric variable is distributed",
+     "a trend over time",
+     "parts of a whole"
+    ],
+    "ok": 1,
+    "why": "It counts values falling into bins."
+   }
+  ]
+ },
+ "w07-3": {
+  "src": [
+   {
+    "label": "LeetCode: Top K Frequent Elements",
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+   },
+   {
+    "label": "LeetCode: Product of Array Except Self",
+    "url": "https://leetcode.com/problems/product-of-array-except-self/"
+   },
+   {
+    "label": "NeetCode roadmap (arrays and hashing)",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Hash maps trade memory for speed",
+    "src": 2,
+    "p": "A Python `dict` or `set` finds a key in **O(1)** on average, where searching a list is O(n). Many medium problems become one pass once you store what you've seen.\n\n`collections.Counter` counts in one line.",
+    "code": "from collections import Counter\nprint(Counter([1, 1, 1, 2, 2, 3]))",
+    "out": "Counter({1: 3, 2: 2, 3: 1})"
+   },
+   {
+    "k": "example",
+    "h": "Top K Frequent: count, then bucket",
+    "src": 0,
+    "p": "Count each number, then put it in a bucket by its count (bucket index = count). A count can't exceed n, so there are n + 1 buckets. Read them from the top until you have k numbers: **O(n)**, beating the O(n log n) sort.",
+    "code": "def top_k(nums, k):\n    buckets = [[] for _ in range(len(nums) + 1)]\n    for x, c in Counter(nums).items():\n        buckets[c].append(x)\n    out = []\n    for c in range(len(buckets) - 1, 0, -1):\n        out += buckets[c]\n        if len(out) >= k:\n            return out[:k]\n\nprint(top_k([1, 1, 1, 2, 2, 3], 2))",
+    "out": "[1, 2]"
+   },
+   {
+    "k": "example",
+    "h": "Product of Array Except Self",
+    "src": 1,
+    "p": "The answer at i is (product of everything **left** of i) × (product of everything **right** of i). For [1, 2, 3, 4]:\n- left products: [1, 1, 2, 6]\n- right products: [24, 12, 4, 1]\n- multiply them: [**24, 12, 8, 6**]\n\nTwo passes, no division, O(n) time.",
+    "code": "def product_except_self(nums):\n    n = len(nums); out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left; left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right; right *= nums[i]\n    return out\n\nprint(product_except_self([1, 2, 3, 4]))",
+    "out": "[24, 12, 8, 6]"
+   },
+   {
+    "k": "idea",
+    "h": "Longest Consecutive: start only at starts",
+    "src": 2,
+    "p": "Put every number in a set. Only start counting at x when **x − 1 is not in the set**: that x begins a run. Then count up while x + 1, x + 2… exist.\n\nFor [100, 4, 200, 1, 3, 2], only 1, 100 and 200 are starts, and the run from 1 has length **4**. Each number is visited a constant number of times: O(n)."
+   },
+   {
+    "k": "mistake",
+    "h": "A list where you needed a set",
+    "src": 2,
+    "p": "`x in my_list` scans the whole list: O(n). Inside a loop that's O(n²) without you noticing. Turn the list into a set first and the same line is O(1).\n\nAnd when the problem says **O(n)**, sorting (O(n log n)) is the answer it's asking you to beat."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does Longest Consecutive only start counting when x - 1 is missing?",
+    "a": [
+     "To save memory",
+     "So each run is counted once, keeping it O(n)",
+     "Because sets are sorted",
+     "To skip negatives"
+    ],
+    "ok": 1,
+    "why": "Starting mid-run would recount the same numbers."
+   },
+   {
+    "q": "Product of Array Except Self without division uses…",
+    "a": [
+     "a heap",
+     "prefix and suffix products",
+     "sorting",
+     "binary search"
+    ],
+    "ok": 1,
+    "why": "Left products times right products."
+   },
+   {
+    "q": "Bucket sort for Top K works because a count can be at most…",
+    "a": [
+     "k",
+     "n",
+     "log n",
+     "10"
+    ],
+    "ok": 1,
+    "why": "No number appears more than n times, so n + 1 buckets suffice."
+   }
+  ]
+ },
+ "w08-1": {
+  "src": [
+   {
+    "label": "Khan Academy: Statistics and probability",
+    "url": "https://www.khanacademy.org/math/statistics-probability"
+   },
+   {
+    "label": "Stanford CS229 refresher: probabilities and statistics",
+    "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-probabilities-statistics"
+   },
+   {
+    "label": "W3Schools: ML standard deviation",
+    "url": "https://www.w3schools.com/python/python_ml_standard_deviation.asp"
+   },
+   {
+    "label": "W3Schools: ML normal data distribution",
+    "url": "https://www.w3schools.com/python/python_ml_normal_data_distribution.asp"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Centre: mean or median?",
+    "src": 0,
+    "p": "The **mean** is the sum divided by the count. The **median** is the middle value once sorted, so extreme values barely move it.\n\nFive weekly incomes: 40, 45, 50, 55 and 1,000 (in $ hundreds). The mean is 1,190 ÷ 5 = **238**; the median is **50**. For skewed data like prices and incomes, the median describes a typical value better."
+   },
+   {
+    "k": "idea",
+    "h": "Spread: variance and standard deviation",
+    "src": 2,
+    "p": "**Variance** is the average squared distance from the mean. **Standard deviation** is its square root, back in the original units.\n\nFor 2, 4, 4, 4, 5, 5, 7, 9: the mean is 5, the squared distances add to 32, so the variance is 32 ÷ 8 = **4** and the standard deviation is **2**.",
+    "code": "import numpy as np\nx = np.array([2, 4, 4, 4, 5, 5, 7, 9])\nprint(x.mean(), x.var(), x.std())",
+    "out": "5.0 4.0 2.0"
+   },
+   {
+    "k": "idea",
+    "h": "The normal distribution",
+    "src": 3,
+    "p": "Many measurements cluster in a symmetric bell shape around the mean. The **68–95–99.7 rule**:\n- about 68% of values lie within 1 standard deviation of the mean\n- about 95% within 2\n- about 99.7% within 3\n\nSo a value 3 standard deviations out is rare enough to check for an error."
+   },
+   {
+    "k": "idea",
+    "h": "Bayes' rule flips a probability",
+    "src": 1,
+    "p": "P(A | B) reads \"the probability of A **given** B\". Bayes' rule turns one direction into the other:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nIt turns \"how likely is this evidence if the cause is true\" into \"how likely is the cause, now that I've seen the evidence\". A rare cause (small P(A)) stays fairly unlikely even after strong evidence."
+   },
+   {
+    "k": "mistake",
+    "h": "Swapping the condition",
+    "src": 1,
+    "p": "P(positive test | sick) is not P(sick | positive test). The first can be 99% while the second is 50%, as you'll work out in the next statistics lesson.\n\nWhenever you read a probability, say the \"given\" part out loud and check which way round it is."
+   },
+   {
+    "k": "real",
+    "h": "Where AI uses this",
+    "src": 1,
+    "p": "- **Standardising features:** subtract the mean, divide by the standard deviation, so every input is on the same scale\n- **Loss:** a model's error is usually a mean over many examples\n- **Classifiers** output probabilities, and Naive Bayes is Bayes' rule applied directly\n- **Outliers:** values far from the mean are often data errors worth checking"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "House prices have a few huge mansions. Which better describes a typical price?",
+    "a": [
+     "Mean",
+     "Median",
+     "Maximum",
+     "Variance"
+    ],
+    "ok": 1,
+    "why": "The median isn't pulled up by extreme values."
+   },
+   {
+    "q": "In a normal distribution, about how much data lies within 2 standard deviations of the mean?",
+    "a": [
+     "50%",
+     "68%",
+     "95%",
+     "100%"
+    ],
+    "ok": 2,
+    "why": "The 68–95–99.7 rule."
+   },
+   {
+    "q": "Standard deviation is…",
+    "a": [
+     "the mean squared",
+     "the square root of the variance",
+     "the middle value",
+     "the range divided by 2"
+    ],
+    "ok": 1,
+    "why": "It brings variance back to the original units."
+   }
+  ]
+ },
+ "w08-2": {
+  "src": [
+   {
+    "label": "LeetCode: Best Time to Buy and Sell Stock",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+   },
+   {
+    "label": "LeetCode: Longest Substring Without Repeating Characters",
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+   },
+   {
+    "label": "NeetCode roadmap (sliding window)",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "A window that slides",
+    "src": 2,
+    "p": "Keep a range [left, right] over the array. **Grow** it by moving right one step at a time. **Shrink** it from the left when it breaks the rule. Each index enters the window once and leaves once, so the whole walk is **O(n)** instead of checking every sub-range."
+   },
+   {
+    "k": "example",
+    "h": "Longest substring without repeats",
+    "src": 1,
+    "p": "For \"abcabcbb\": the window grows to \"abc\" (length 3). The next \"a\" repeats, so left jumps past the old \"a\". The window never beats 3, so the answer is **3**.\n\nRemember where each character was last seen, and only jump left forward when that spot is inside the window.",
+    "code": "def longest(s):\n    last, l, best = {}, 0, 0\n    for r, ch in enumerate(s):\n        if ch in last and last[ch] >= l:\n            l = last[ch] + 1\n        last[ch] = r\n        best = max(best, r - l + 1)\n    return best\n\nprint(longest(\"abcabcbb\"))",
+    "out": "3"
+   },
+   {
+    "k": "example",
+    "h": "Buy and sell: track the lowest so far",
+    "src": 0,
+    "p": "Walk once, remembering the cheapest price seen so far. Each day, the best you could make by selling today is price − cheapest. Keep the maximum.\n\nFor [7, 1, 5, 3, 6, 4]: buy at 1, sell at 6, profit **5**. One pass, O(1) extra space.",
+    "code": "def max_profit(prices):\n    low, best = float(\"inf\"), 0\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\n\nprint(max_profit([7, 1, 5, 3, 6, 4]))",
+    "out": "5"
+   },
+   {
+    "k": "idea",
+    "h": "Fixed-size windows",
+    "src": 2,
+    "p": "When the window has a set size k (\"best sum of 3 days in a row\"), don't re-add all k numbers each step. **Add the one entering, subtract the one leaving.** The sum updates in O(1).",
+    "code": "def best_k_sum(xs, k):\n    s = sum(xs[:k]); best = s\n    for i in range(k, len(xs)):\n        s += xs[i] - xs[i - k]\n        best = max(best, s)\n    return best\n\nprint(best_k_sum([2, 1, 5, 1, 3, 2], 3))",
+    "out": "9"
+   },
+   {
+    "k": "mistake",
+    "h": "Moving left backwards",
+    "src": 1,
+    "p": "In Longest Substring, a character's last position can be **before** the window starts. Jumping left back to it would re-open part of the string you already ruled out. That's why the check is `last[ch] >= l`: left only ever moves forward."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why is sliding window O(n)?",
+    "a": [
+     "It sorts first",
+     "Each index is added and removed at most once",
+     "It uses binary search",
+     "It only looks at half the array"
+    ],
+    "ok": 1,
+    "why": "Both ends only move forward."
+   },
+   {
+    "q": "In Longest Substring, a character repeats inside the window. You…",
+    "a": [
+     "restart from the next index",
+     "move left just past its last position",
+     "skip the character",
+     "stop"
+    ],
+    "ok": 1,
+    "why": "That keeps the window valid without losing progress."
+   },
+   {
+    "q": "Best Time to Buy and Sell needs how much extra space?",
+    "a": [
+     "O(n)",
+     "O(1)",
+     "O(log n)",
+     "O(n²)"
+    ],
+    "ok": 1,
+    "why": "Just the lowest price and the best profit."
+   }
+  ]
+ },
+ "w08-3": {
+  "src": [
+   {
+    "label": "NumPy: statistics functions",
+    "url": "https://numpy.org/doc/stable/reference/routines.statistics.html"
+   },
+   {
+    "label": "Khan Academy: conditional probability",
+    "url": "https://www.khanacademy.org/math/statistics-probability/probability-library"
+   },
+   {
+    "label": "Stanford CS229 refresher: probabilities and statistics",
+    "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-probabilities-statistics"
+   }
+  ],
+  "cards": [
+   {
+    "k": "example",
+    "h": "Variance by hand",
+    "src": 0,
+    "p": "Five weeks of study hours: 10, 12, 14, 8, 6.\n- mean: 50 ÷ 5 = **10**\n- differences from the mean: 0, 2, 4, −2, −4\n- squared: 0, 4, 16, 4, 16, which add to **40**\n- divide by n: 40 ÷ 5 = **8** (population variance)\n- divide by n − 1: 40 ÷ 4 = **10** (sample variance)",
+    "code": "import numpy as np\nh = np.array([10, 12, 14, 8, 6])\nprint(np.mean(h), np.var(h), np.var(h, ddof=1))",
+    "out": "10.0 8.0 10.0"
+   },
+   {
+    "k": "idea",
+    "h": "Why divide by n − 1?",
+    "src": 2,
+    "p": "When your numbers are a **sample** of something bigger, their own mean sits closer to them than the true mean does, so dividing by n underestimates the spread. Dividing by n − 1 corrects for that.\n\n`np.var` divides by n by default; pass `ddof=1` for the sample version. pandas' `.var()` already uses n − 1, so the two libraries disagree unless you say which you want."
+   },
+   {
+    "k": "example",
+    "h": "The 1% test problem",
+    "src": 1,
+    "p": "1% of people have a condition. The test is 99% accurate both ways. Picture **10,000 people**:\n- 100 are sick, and 99 of them test positive\n- 9,900 are well, and 1% of them, **99**, test positive anyway\n\nThat's 198 positives, of which 99 are real: a positive result is right only **50%** of the time.",
+    "code": "sick, well = 100, 9_900\ntrue_pos = 0.99 * sick\nfalse_pos = 0.01 * well\nprint(true_pos / (true_pos + false_pos))",
+    "out": "0.5"
+   },
+   {
+    "k": "mistake",
+    "h": "Ignoring the base rate",
+    "src": 1,
+    "p": "\"99% accurate\" sounds like \"99% chance you have it\". It isn't, because the condition is rare: the few true positives are matched by false positives from the huge healthy group. Always ask how common the thing is **before** the test."
+   },
+   {
+    "k": "real",
+    "h": "Rare events in AI",
+    "src": 2,
+    "p": "Spam filters, fraud detection and medical AI all hunt for rare positives. A model can be 99% accurate and still flag mostly false alarms. That's why AI teams report **precision** (of the flagged ones, how many were real) next to accuracy."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In the 1% / 99% test example, a positive result is real about…",
+    "a": [
+     "99% of the time",
+     "90% of the time",
+     "50% of the time",
+     "1% of the time"
+    ],
+    "ok": 2,
+    "why": "False positives from the large healthy group equal the true positives."
+   },
+   {
+    "q": "np.var(x, ddof=1) divides by…",
+    "a": [
+     "n",
+     "n - 1",
+     "n + 1",
+     "2n"
+    ],
+    "ok": 1,
+    "why": "ddof=1 gives the sample variance."
+   }
+  ]
+ },
+ "w09-1": {
+  "src": [
+   {
+    "label": "3Blue1Brown: Essence of calculus",
+    "url": "https://www.3blue1brown.com/topics/calculus"
+   },
+   {
+    "label": "3Blue1Brown: Neural networks",
+    "url": "https://www.3blue1brown.com/topics/neural-networks"
+   },
+   {
+    "label": "Google ML Crash Course: gradient descent",
+    "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+   },
+   {
+    "label": "Stanford CS229 refresher: linear algebra and calculus",
+    "url": "https://stanford.edu/~shervine/teaching/cs-229/refresher-algebra-calculus"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "A derivative is a slope",
+    "src": 0,
+    "p": "The derivative of f at x says how fast f changes when x moves a tiny bit. For f(x) = x², the derivative is 2x, so at x = 3 the slope is **6**.\n\nYou can estimate it without any calculus: nudge x by a small h and divide the change by h.",
+    "code": "f = lambda x: x ** 2\nh = 1e-5\nprint((f(3 + h) - f(3)) / h)",
+    "out": "6.000009999951316"
+   },
+   {
+    "k": "idea",
+    "h": "The gradient points uphill",
+    "src": 2,
+    "p": "A model has many weights, not one x. The **gradient** collects the slope with respect to each weight into one vector. It points in the direction where the **loss** (how wrong the model is) rises fastest.\n\nTo reduce the loss, step the opposite way."
+   },
+   {
+    "k": "example",
+    "h": "Gradient descent by hand",
+    "src": 2,
+    "p": "Minimise loss(w) = (w − 4)². Its slope is 2(w − 4). Start at w = 0 with learning rate 0.1:\n- step 1: w = 0 − 0.1 × (−8) = **0.8**\n- step 2: w = 0.8 − 0.1 × (−6.4) = **1.44**\n- each step closes 20% of the gap to 4",
+    "code": "w, lr = 0.0, 0.1\nfor step in range(100):\n    grad = 2 * (w - 4)\n    w = w - lr * grad\nprint(round(w, 4))",
+    "out": "4.0"
+   },
+   {
+    "k": "idea",
+    "h": "The learning rate matters",
+    "src": 1,
+    "p": "- **Too small:** every step is tiny and training crawls\n- **Too big:** each step overshoots the bottom, so the loss bounces or grows\n\nIn the example above, a learning rate of 1.1 multiplies the gap by −1.2 each step: w swings past 4 further every time and never settles.",
+    "tip": "If the loss gets bigger each epoch, try a learning rate 10 times smaller before changing anything else."
+   },
+   {
+    "k": "mistake",
+    "h": "Stepping the wrong way",
+    "src": 3,
+    "p": "The update is `w = w - lr * grad`. Writing `+` climbs **up** the loss and makes the model worse each step. When a training loop gets steadily worse from the very first step, check the sign before anything else."
+   },
+   {
+    "k": "real",
+    "h": "How every neural network learns",
+    "src": 1,
+    "p": "Training a neural network is gradient descent on millions of weights. **Backpropagation** works out every weight's slope efficiently; **mini-batches** estimate the gradient from a handful of examples at a time; optimisers like Adam adjust the step size per weight. The idea underneath is this lesson's loop."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Gradient descent updates a weight by…",
+    "a": [
+     "adding the gradient",
+     "subtracting learning rate × gradient",
+     "setting it to zero",
+     "multiplying by the loss"
+    ],
+    "ok": 1,
+    "why": "The gradient points uphill; we go the other way."
+   },
+   {
+    "q": "Loss jumps around and grows each step. Most likely cause?",
+    "a": [
+     "Learning rate too small",
+     "Learning rate too large",
+     "Too much data",
+     "Too few features"
+    ],
+    "ok": 1,
+    "why": "Big steps overshoot the minimum."
+   },
+   {
+    "q": "The derivative of x² at x = 3 is…",
+    "a": [
+     "3",
+     "6",
+     "9",
+     "2"
+    ],
+    "ok": 1,
+    "why": "d/dx x² = 2x."
+   }
+  ]
+ },
+ "w09-2": {
+  "src": [
+   {
+    "label": "Home Affairs: visas and work rights",
+    "url": "https://immi.homeaffairs.gov.au/"
+   },
+   {
+    "label": "Consumer Affairs Victoria: renting",
+    "url": "https://www.consumer.vic.gov.au/housing/renting"
+   },
+   {
+    "label": "Fair Work Ombudsman",
+    "url": "https://www.fairwork.gov.au/"
+   },
+   {
+    "label": "Google: People + AI Guidebook",
+    "url": "https://pair.withgoogle.com/guidebook/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Scope before code",
+    "src": 3,
+    "p": "Decide three things before writing any code:\n- **Who** it's for: international students in Victoria\n- **What** it answers: student visa work rights, renting in Victoria, Fair Work pay\n- **What it refuses:** personal visa advice, which only registered migration agents and lawyers can give\n\nA tight scope makes the project finishable and its answers checkable."
+   },
+   {
+    "k": "idea",
+    "h": "Only official sources",
+    "src": 0,
+    "p": "Answers must come from government pages so they can be cited and trusted. For each topic, list 3–5 pages:\n- Home Affairs for visas and work rights\n- Consumer Affairs Victoria for renting\n- the Fair Work Ombudsman for pay\n\nForums and Reddit are where you find **questions**, never answers."
+   },
+   {
+    "k": "idea",
+    "h": "Test questions are your measuring stick",
+    "src": 3,
+    "p": "Collect **30 real questions** in English and Vietnamese, each with the page that answers it. Later you'll run all 30 through the app to get an accuracy number, the kind of result that goes on a resume.\n\nAI teams call a set like this an **evaluation set**, and they build it first, before the model."
+   },
+   {
+    "k": "example",
+    "h": "One row of the sheet",
+    "src": 1,
+    "p": "Each question gets one row with five columns:\n- **Question (English):** \"Can my landlord put the rent up whenever they like?\"\n- **Question (Vietnamese):** the same question, as a student would write it\n- **Topic:** Renting\n- **Source page:** the Consumer Affairs Victoria page on rent increases\n- **Expected answer:** the page's rule in one sentence, with the link",
+    "tip": "Write the expected answer from the page itself, not from memory. Rules change; the link lets you re-check."
+   },
+   {
+    "k": "mistake",
+    "h": "Questions that are too easy",
+    "src": 3,
+    "p": "If you write questions by copying the page's own headings, the app will look perfect and prove nothing. Real students ask in their own words, mix topics and leave out details. Collect questions from friends and student groups, and keep the messy wording."
+   },
+   {
+    "k": "real",
+    "h": "Refusing is a feature",
+    "src": 3,
+    "p": "When someone asks \"Will my visa be cancelled if I work 50 hours?\", the right answer is general information from the official page plus a pointer to a registered migration agent. Knowing what an AI product **must not** answer is part of the design, and employers look for it."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why write test questions before building?",
+    "a": [
+     "They're needed to install Python",
+     "They define what 'working' means and let you measure accuracy",
+     "Recruiters ask for them",
+     "To train the LLM"
+    ],
+    "ok": 1,
+    "why": "Without them you can't prove the system works."
+   },
+   {
+    "q": "Someone asks, 'Will my visa be cancelled if I work 50 hours?' The app should…",
+    "a": [
+     "answer yes or no",
+     "explain the general rule from the source and refuse personal advice",
+     "guess",
+     "ignore it"
+    ],
+    "ok": 1,
+    "why": "General rules with sources are fine; individual legal advice is not."
+   }
+  ]
+ },
+ "w09-3": {
+  "src": [
+   {
+    "label": "LeetCode: Container With Most Water",
+    "url": "https://leetcode.com/problems/container-with-most-water/"
+   },
+   {
+    "label": "LeetCode: Minimum Size Subarray Sum",
+    "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+   },
+   {
+    "label": "NeetCode roadmap",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Spot the pattern first",
+    "src": 2,
+    "p": "Before coding, ask:\n- Is the input sorted, or can I sort it? Am I comparing **pairs from both ends**? → two pointers\n- Am I looking for the best **contiguous range**? → sliding window\n- Do I need to remember what I've seen? → hash map\n\nWrite your guess and the reason as a comment, then code it."
+   },
+   {
+    "k": "example",
+    "h": "Container With Most Water",
+    "src": 0,
+    "p": "Water held = width × the **shorter** wall. Start with the widest container. Moving the taller wall inward can only shrink the width without raising the limit, so **always move the shorter wall**.\n\nFor [1, 8, 6, 2, 5, 4, 8, 3, 7], the best pair is 8 and 7, seven apart: 7 × 7 = **49**.",
+    "code": "def max_area(h):\n    l, r, best = 0, len(h) - 1, 0\n    while l < r:\n        best = max(best, (r - l) * min(h[l], h[r]))\n        if h[l] < h[r]: l += 1\n        else: r -= 1\n    return best\n\nprint(max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]))",
+    "out": "49"
+   },
+   {
+    "k": "example",
+    "h": "Minimum Size Subarray Sum",
+    "src": 1,
+    "p": "Find the shortest run of numbers adding to at least the target. Grow the window to the right; **while** the sum is big enough, record the length and shrink from the left.\n\nFor target 7 and [2, 3, 1, 2, 4, 3], the answer is **2**: the run [4, 3].",
+    "code": "def min_len(target, nums):\n    l, s, best = 0, 0, float(\"inf\")\n    for r, x in enumerate(nums):\n        s += x\n        while s >= target:\n            best = min(best, r - l + 1)\n            s -= nums[l]; l += 1\n    return 0 if best == float(\"inf\") else best\n\nprint(min_len(7, [2, 3, 1, 2, 4, 3]))",
+    "out": "2"
+   },
+   {
+    "k": "mistake",
+    "h": "A window over negative numbers",
+    "src": 2,
+    "p": "Shrinking the window works only because every number is **positive**: removing one always lowers the sum. With negative numbers that's no longer true, and the sliding window can miss the answer. Those problems need prefix sums with a hash map instead."
+   },
+   {
+    "k": "real",
+    "h": "Explain your choice out loud",
+    "src": 2,
+    "p": "In a technical interview, saying \"it's sorted, so two pointers, O(n)\" before you code is worth as much as the code. Practise it here: one comment with the pattern, one with the Big O, on every problem."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In Container With Most Water, which pointer do you move?",
+    "a": [
+     "The taller wall",
+     "The shorter wall",
+     "Both",
+     "Whichever is on the left"
+    ],
+    "ok": 1,
+    "why": "Only a taller replacement for the short wall can increase the area."
+   },
+   {
+    "q": "'Smallest contiguous subarray with sum ≥ target' suggests…",
+    "a": [
+     "binary search",
+     "sliding window",
+     "a stack",
+     "sorting"
+    ],
+    "ok": 1,
+    "why": "Contiguous range + grow/shrink condition = sliding window."
+   }
+  ]
+ }
 }
