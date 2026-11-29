@@ -1,25 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="15" fill="#58a700"/><rect width="64" height="60" rx="15" fill="#58cc02"/>
-<path d="M15 31 L46 31 L48 26 L50 31 Z" fill="none"/>
-<!-- hoodie -->
-<path d="M12 64 C12 56 18 52 24 51 L40 51 C46 52 52 56 52 64 Z" fill="#1cb0f6"/>
-<path d="M24 51 C26 56 38 56 40 51" fill="#1899d6"/>
-<path d="M28.5 54 v5 M35.5 54 v5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><circle cx="28.5" cy="59.6" r="1" fill="#fff"/><circle cx="35.5" cy="59.6" r="1" fill="#fff"/>
-<!-- hair back -->
-<ellipse cx="32" cy="35" rx="17.5" ry="16.5" fill="#2b2d42"/>
-<!-- face -->
-<ellipse cx="32" cy="38" rx="14" ry="13" fill="#ffe0c7"/>
-<!-- bangs -->
-<path d="M14.6 37 Q13 21 32 20 Q51 21 49.4 37 L46.5 30.5 L43.5 35 L41 27.5 L37 33.5 L33.5 26.5 L30 33.5 L26.5 27.5 L23 34.5 L20.5 29.5 L17.5 35.5 Z" fill="#2b2d42"/>
-<path d="M18 33 q1 -5 4 -8" stroke="#565a80" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-<ellipse cx="26" cy="39.5" rx="3.7" ry="4.8" fill="#2a1d4d"/><ellipse cx="26" cy="41.3" rx="2.9" ry="2.6" fill="#5b8cff"/><ellipse cx="24.8" cy="37.8" rx="1.5" ry="1.9" fill="#fff"/><circle cx="27.4" cy="41.7" r=".8" fill="#fff"/><path d="M21.8 37.3 Q26 32.3 30.2 37.3" stroke="#1d1433" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="39.5" rx="3.7" ry="4.8" fill="#2a1d4d"/><ellipse cx="38" cy="41.3" rx="2.9" ry="2.6" fill="#5b8cff"/><ellipse cx="36.8" cy="37.8" rx="1.5" ry="1.9" fill="#fff"/><circle cx="39.4" cy="41.7" r=".8" fill="#fff"/><path d="M33.8 37.3 Q38 32.3 42.2 37.3" stroke="#1d1433" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M19.3 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/><path d="M20.900000000000002 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/><path d="M22.5 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/><path d="M40.3 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/><path d="M41.9 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/><path d="M43.5 45.4 l1.2 -2.4" stroke="#ff7b93" stroke-width="1" stroke-linecap="round"/>
-<path d="M29.8 45 Q32 49.2 34.2 45 Z" fill="#8a3a2e"/><path d="M30.9 46.8 Q32 48.4 33.1 46.8 Q32 46 30.9 46.8 Z" fill="#ff8fa3"/>
-<!-- graduation cap -->
-<path d="M22 19.5 L22 15.5 L42 15.5 L42 19.5 Q32 23 22 19.5 Z" fill="#2f2f3a"/>
-<path d="M32 6.5 L53 13.5 L32 20.5 L11 13.5 Z" fill="#3c3c4a"/>
-<path d="M32 13.5 L48.5 16 L48.5 24" stroke="#ffc800" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-<path d="M47 24 h3 l-.6 4 h-1.8 Z" fill="#ffc800"/>
-<circle cx="32" cy="13.5" r="1.3" fill="#ffc800"/>
-<!-- sparkle -->
-<path d="M8.5 23 Q8.5 26 11.5 26 Q8.5 26 8.5 29 Q8.5 26 5.5 26 Q8.5 26 8.5 23 Z" fill="#fff"/>
+<rect width="64" height="64" rx="15" fill="#58a700"/>
+<rect width="64" height="60" rx="15" fill="#58cc02"/>
+<ellipse cx="20" cy="11" rx="9" ry="4" fill="#fff" opacity=".18" transform="rotate(-20 20 11)"/>
+<path d="M32 11.5l6.2 12.6 13.9 2-10 9.8 2.4 13.8L32 43.2l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z" fill="#e5e5e5" stroke="#e5e5e5" stroke-width="6" stroke-linejoin="round" transform="translate(0 2.2)"/>
+<path d="M32 11.5l6.2 12.6 13.9 2-10 9.8 2.4 13.8L32 43.2l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="27" cy="30" r="2.9" fill="#3c3c3c"/><circle cx="37" cy="30" r="2.9" fill="#3c3c3c"/>
+<circle cx="27.9" cy="29" r="1" fill="#fff"/><circle cx="37.9" cy="29" r="1" fill="#fff"/>
+<path d="M29.2 35.2q2.8 2.6 5.6 0" fill="none" stroke="#3c3c3c" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="22.6" cy="35" rx="2.6" ry="1.6" fill="#ff9fb0"/><ellipse cx="41.4" cy="35" rx="2.6" ry="1.6" fill="#ff9fb0"/>
 </svg>
