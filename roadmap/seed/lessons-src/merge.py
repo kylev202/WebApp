@@ -11,7 +11,7 @@ def printify(code):
         body, _, com = ln.partition('  #')
         b = body.rstrip()
         top = b and not b[0].isspace()
-        if top and not re.match(r'(def|for|import|from|if|while|return|class|with|assert|try|except|else|elif|raise|print|%)\b', b) and not assign.match(b) and not b.endswith((':', ',', '(', '[')) and b.count('(') == b.count(')') and b.count('[') == b.count(']'):
+        if top and not re.match(r'(def|for|import|from|if|while|return|class|with|assert|try|except|else|elif|raise|print|global|%)\b|@', b) and not assign.match(b) and not b.endswith((':', ',', '(', '[')) and b.count('(') == b.count(')') and b.count('[') == b.count(']'):
             ln = f'print({b})' + (('  #' + com) if com else '')
         out.append(ln)
     return '\n'.join(out)
