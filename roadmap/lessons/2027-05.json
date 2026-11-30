@@ -1,143 +1,682 @@
 {
-"w23-1": {
- "src": [
-  {"label": "AWS Budgets: managing costs", "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"},
-  {"label": "Amazon EC2 documentation", "url": "https://docs.aws.amazon.com/ec2/"},
-  {"label": "AWS Free Tier", "url": "https://aws.amazon.com/free/"},
-  {"label": "Amazon EC2: security groups", "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html"}
- ],
- "cards": [
-  {"h": "Billing alert first", "p": "Before launching anything, create a zero-spend budget in AWS Budgets with an email alert. A forgotten instance or a leaked key can run up a bill fast.", "src": 0},
-  {"h": "A server you rent by the hour", "p": "EC2 gives you a virtual Linux machine. Pick a free-tier-eligible type, connect with SSH, install Docker and run your container exactly as you did locally.", "code": "sudo dnf install -y docker   # Amazon Linux\nsudo systemctl start docker\nsudo docker run -d --env-file .env -p 80:8000 project1", "src": 1},
-  {"h": "Open only what you need", "p": "A security group is the firewall. Allow port 80 (or 443) from anywhere and SSH (22) only from your own IP. Everything else stays closed.", "src": 3}
- ],
- "quiz": [
-  {"q": "What should you set up before launching an EC2 instance?", "a": ["A domain name", "A billing alert", "Kubernetes", "A database"], "ok": 1, "why": "It protects you from surprise charges."},
-  {"q": "SSH access (port 22) should be open to…", "a": ["everyone (0.0.0.0/0)", "only your own IP", "nobody ever", "port 80 users"], "ok": 1, "why": "Open SSH is a common attack target."},
-  {"q": "In -p 80:8000, which port is on the server?", "a": ["8000", "80", "both", "neither"], "ok": 1, "why": "host:container, so the public port is 80."}
- ]
-},
-"w23-2": {
- "src": [
-  {"label": "LeetCode: Count Good Nodes in Binary Tree", "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"},
-  {"label": "LeetCode: Subtree of Another Tree", "url": "https://leetcode.com/problems/subtree-of-another-tree/"}
- ],
- "cards": [
-  {"h": "Pass information down", "p": "Some answers depend on the path from the root. Pass it as an argument: for Good Nodes, carry the largest value seen so far; a node is good if it's at least that big.", "code": "def good(root):\n    def dfs(n, mx):\n        if not n: return 0\n        g = 1 if n.val >= mx else 0\n        mx = max(mx, n.val)\n        return g + dfs(n.left, mx) + dfs(n.right, mx)\n    return dfs(root, root.val)", "src": 0}
- ],
- "quiz": [
-  {"q": "In Count Good Nodes, what do you pass down the recursion?", "a": ["The node count", "The maximum value on the path so far", "The tree's height", "Nothing"], "ok": 1, "why": "Goodness depends on the path above the node."}
- ]
-},
-"w24-1": {
- "src": [
-  {"label": "GitHub Docs: creating diagrams (Mermaid)", "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"},
-  {"label": "GitHub Docs: about READMEs", "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"},
-  {"label": "Google: technical writing courses", "url": "https://developers.google.com/tech-writing"}
- ],
- "cards": [
-  {"h": "The first screen does the selling", "p": "Recruiters may read only the top of the README. Lead with the problem in one sentence, then a demo GIF, then the results table. Details go lower.", "src": 1},
-  {"h": "Diagrams GitHub draws for you", "p": "A mermaid code block becomes a diagram on GitHub.", "code": "```mermaid\nflowchart LR\n  Q[Question] --> E[Embed] --> C[(Chroma)]\n  C --> P[Prompt + top chunks] --> L[LLM] --> A[Answer + links]\n```", "src": 0},
-  {"h": "Write for a busy reader", "p": "Short sentences, numbered steps for how it works, a table for results. Google's free technical writing course covers exactly this.", "src": 2}
- ],
- "quiz": [
-  {"q": "What belongs at the very top of a project README?", "a": ["Installation steps", "The problem it solves and a quick demo", "The licence", "A list of every file"], "ok": 1, "why": "Hook the reader in seconds."},
-  {"q": "How do you get a diagram GitHub renders?", "a": ["Upload a PDF", "A ```mermaid code block", "ASCII art only", "It isn't possible"], "ok": 1, "why": "GitHub renders Mermaid natively."}
- ]
-},
-"w24-2": {
- "src": [
-  {"label": "Google Forms", "url": "https://docs.google.com/forms/"},
-  {"label": "Nielsen Norman Group: why you only need to test with 5 users", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"}
- ],
- "cards": [
-  {"h": "Script the 2 minutes", "p": "Problem (15 s), a question in English (30 s), one in Vietnamese (30 s), point at the sources (15 s), show a refusal (20 s), close. A script stops rambling.", "src": 0},
-  {"h": "Real users find real problems", "p": "Even a handful of testers surface most usability problems. Ask 3 short questions: Did it answer you? Did you trust it? What was missing? Then fix the top 3.", "src": 1}
- ],
- "quiz": [
-  {"q": "Why include a refusal in the demo?", "a": ["To fill time", "It shows the system knows its limits, which builds trust", "It's required by YouTube", "It hides bugs"], "ok": 1, "why": "Safe behaviour is a feature."}
- ]
-},
-"w24-3": {
- "src": [
-  {"label": "LeetCode: Binary Tree Right Side View", "url": "https://leetcode.com/problems/binary-tree-right-side-view/"},
-  {"label": "LeetCode: Kth Smallest Element in a BST", "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"},
-  {"label": "W3Schools DSA: binary search trees", "url": "https://www.w3schools.com/dsa/dsa_data_binarysearchtrees.php"}
- ],
- "cards": [
-  {"h": "Three orders", "p": "Pre-order: node, left, right. In-order: left, node, right. Level order: row by row with a queue. In a binary search tree, in-order visits values in sorted order.", "src": 2},
-  {"h": "Use the order that fits", "p": "Right Side View: level order, take the last node of each level. Kth Smallest in a BST: in-order, stop at the kth node.", "src": 0}
- ],
- "quiz": [
-  {"q": "In-order traversal of a binary search tree gives values…", "a": ["in random order", "in sorted order", "reversed", "level by level"], "ok": 1, "why": "Left subtree < node < right subtree."},
-  {"q": "Right Side View is easiest with…", "a": ["in-order", "level-order, taking the last node per level", "pre-order", "sorting"], "ok": 1, "why": "Each level's last node is the one you see from the right."}
- ]
-},
-"w25-1": {
- "src": [
-  {"label": "Stanford CS229 cheatsheet: unsupervised learning", "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-unsupervised-learning"},
-  {"label": "scikit-learn: clustering", "url": "https://scikit-learn.org/stable/modules/clustering.html"},
-  {"label": "W3Schools: ML k-means", "url": "https://www.w3schools.com/python/python_ml_k-means.asp"},
-  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"}
- ],
- "cards": [
-  {"h": "No labels, find groups", "p": "Unsupervised learning looks for structure in data without answers attached. Clustering groups similar points together.", "src": 0},
-  {"h": "k-means in two moves", "p": "Pick k centres. Repeat: assign each point to its nearest centre, then move each centre to the mean of its points. Stop when nothing changes.", "code": "from sklearn.cluster import KMeans\nfor k in (2, 3, 4):\n    km = KMeans(n_clusters=k, n_init=10, random_state=0).fit(X)\n    print(k, km.inertia_)", "src": 2},
-  {"h": "Choosing k", "p": "Plot inertia (total squared distance to centres) against k and look for the 'elbow' where adding clusters stops helping much. Then check the clusters make sense to a human.", "src": 1}
- ],
- "quiz": [
-  {"q": "k-means alternates between…", "a": ["sorting and merging", "assigning points to the nearest centre and moving centres to the mean", "splitting and pruning", "training and testing"], "ok": 1, "why": "That's the whole algorithm."},
-  {"q": "Inertia always drops as k grows. So how do you pick k?", "a": ["The largest k", "The elbow where gains flatten, plus common sense", "k = 1", "At random"], "ok": 1, "why": "More clusters always fit tighter; that doesn't make them useful."}
- ]
-},
-"w25-2": {
- "src": [
-  {"label": "LeetCode: Subsets", "url": "https://leetcode.com/problems/subsets/"},
-  {"label": "LeetCode: Permutations", "url": "https://leetcode.com/problems/permutations/"},
-  {"label": "NeetCode roadmap (backtracking)", "url": "https://neetcode.io/roadmap"}
- ],
- "cards": [
-  {"h": "Choose, explore, un-choose", "p": "Backtracking builds a solution step by step. At each step, make a choice, recurse, then undo the choice and try the next. It explores a tree of decisions.", "code": "def subsets(nums):\n    out, cur = [], []\n    def bt(i):\n        if i == len(nums):\n            out.append(cur[:]); return\n        cur.append(nums[i]); bt(i + 1)   # take it\n        cur.pop();           bt(i + 1)   # skip it\n    bt(0)\n    return out", "src": 0},
-  {"h": "Copy when you save", "p": "cur keeps changing, so append a copy (cur[:]) to the results, not cur itself.", "src": 2}
- ],
- "quiz": [
-  {"q": "How many subsets does a list of n items have?", "a": ["n", "n²", "2ⁿ", "n!"], "ok": 2, "why": "Each item is either in or out."},
-  {"q": "Why out.append(cur[:]) instead of out.append(cur)?", "a": ["It's faster", "cur changes later; a copy freezes the current subset", "Python requires it", "No reason"], "ok": 1, "why": "Otherwise every saved entry is the same list."}
- ]
-},
-"w26-1": {
- "src": [
-  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"}
- ],
- "cards": [
-  {"h": "Submit everything first", "p": "List what's due before exams and work only on that. The plan waits until it's all submitted.", "src": 0}
- ],
- "quiz": [
-  {"q": "This week the plan is…", "a": ["on hold until assignments are submitted", "more important than uni", "only for weekends", "cancelled"], "ok": 0, "why": "Marks first."}
- ]
-},
-"w26-2": {
- "src": [
-  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
- ],
- "cards": [
-  {"h": "Keep the habit alive", "p": "Two easy problems from topics you've done. 25 minutes each. The point is to keep the streak going in a busy week, not to learn something new.", "src": 0}
- ],
- "quiz": [
-  {"q": "In a busy week, light practice is useful because…", "a": ["it replaces study", "it keeps the habit and patterns fresh", "easy problems are interview questions", "it isn't useful"], "ok": 1, "why": "Small and regular beats big and rare."}
- ]
-},
-"w27-1": {
- "src": [
-  {"label": "Learning Scientists: six strategies for effective learning", "url": "https://www.learningscientists.org/downloadable-materials"},
-  {"label": "Swinburne Canvas", "url": "https://swinburne.instructure.com/"}
- ],
- "cards": [
-  {"h": "Revise by testing yourself", "p": "Past papers and practice questions beat re-reading notes. Space each unit over several days instead of one block, and mix topics within a session.", "src": 0},
-  {"h": "A timetable by exam date", "p": "Work backwards from each exam. Earliest exam and weakest unit get the most early slots.", "src": 1}
- ],
- "quiz": [
-  {"q": "The most effective revision method is usually…", "a": ["re-reading lecture notes", "doing past papers and practice questions", "highlighting", "making colourful notes"], "ok": 1, "why": "Retrieval practice under exam-like conditions."}
- ]
-}
+ "w23-1": {
+  "src": [
+   {
+    "label": "AWS Budgets: managing costs",
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   },
+   {
+    "label": "Amazon EC2 documentation",
+    "url": "https://docs.aws.amazon.com/ec2/"
+   },
+   {
+    "label": "AWS Free Tier",
+    "url": "https://aws.amazon.com/free/"
+   },
+   {
+    "label": "Amazon EC2: security groups",
+    "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Billing alert first",
+    "src": 0,
+    "p": "Before launching anything, create a **zero-spend budget** in AWS Budgets with an email alert. Free-tier limits are easy to pass by accident: a second instance left running, a bigger instance type, data leaving AWS.\n\nThe alert costs nothing and turns a surprise bill into an email on day one. Also turn on multi-factor sign-in for the root account, and do daily work as a separate, less powerful user."
+   },
+   {
+    "k": "idea",
+    "h": "A server you rent by the hour",
+    "src": 1,
+    "p": "An **EC2 instance** is a virtual machine in Amazon's data centre. You pick its size and operating system, connect with SSH, install Docker, and run your container the way you did on your laptop.\n\nThe container gets the API key from an environment file on the server, never from the image. Add `--restart unless-stopped` so it comes back by itself after a crash or a reboot.",
+    "code": "# on the server\nsudo dnf install -y docker && sudo systemctl enable --now docker\ndocker run -d --name project1 --restart unless-stopped \\\n  --env-file .env -p 80:8000 yourname/project1:1.0"
+   },
+   {
+    "k": "idea",
+    "h": "Open only what you need",
+    "src": 3,
+    "p": "A **security group** is a firewall around the instance. Allow exactly:\n- port 80 (or 443 for HTTPS) from anywhere, for the app\n- port 22 (SSH) from **your IP only**\n\nNothing else. Bots scan the whole internet for open ports within minutes of a server appearing. A database port left open to the world is how data leaks happen.",
+    "fig": {
+     "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"150\" y=\"20\" width=\"176\" height=\"112\" rx=\"10\" style=\"fill:var(--bg);stroke:var(--b);stroke-width:3px\" class=\"s1\"/><text x=\"238\" y=\"40\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s1\">security group</text><rect x=\"184\" y=\"56\" width=\"108\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"238.0\" y=\"75.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink)\" class=\"s1\">EC2: your app</text><g class=\"s2\"><line x1=\"20\" y1=\"50\" x2=\"148\" y2=\"66\" style=\"stroke:var(--g);stroke-width:3px;stroke-linecap:round\"/><path d=\"M148.0 66.0L140.0 68.7L140.9 61.4z\" style=\"fill:var(--g)\"/></g><text x=\"20\" y=\"40\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">anyone → port 80</text><g class=\"s3\"><line x1=\"20\" y1=\"98\" x2=\"148\" y2=\"86\" style=\"stroke:var(--g);stroke-width:3px;stroke-linecap:round\"/><path d=\"M148.0 86.0L140.8 90.3L140.1 83.1z\" style=\"fill:var(--g)\"/></g><text x=\"20\" y=\"116\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">your IP → port 22</text><text x=\"238\" y=\"120\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--no-ink)\" class=\"s4\">everything else: blocked</text></svg>",
+     "alt": "A box labelled security group around the EC2 app. Arrows allow anyone on port 80 and only your IP on port 22; everything else is blocked.",
+     "cap": "Allow the app’s port to the world and SSH to you; block the rest."
+    }
+   },
+   {
+    "k": "mistake",
+    "h": "One server is one point of failure",
+    "src": 1,
+    "p": "With one instance, any fault takes the whole service down: a hardware failure, a full disk, a bad deploy, or the process running out of memory. Hardware faults are rare per machine, but they're certain across many machines and many months.\n\nFor a student project, one server is fine, as long as you know it's a **single point of failure** and you can rebuild it quickly. Keep the setup steps in a script in the repo, so a dead server costs you 10 minutes, not a weekend."
+   },
+   {
+    "k": "real",
+    "h": "Know it is up without checking by hand",
+    "src": 1,
+    "p": "Software that's easy to run is software you can **see**. Add three small things:\n- a `GET /health` endpoint that returns 200 when the app and its database work\n- logs with one line per request: time, path, status code, duration\n- a free uptime checker that calls `/health` every few minutes and emails you when it fails\n\nThen you find out the site is down before your testers do.",
+    "code": "@app.get(\"/health\")\ndef health():\n    db.execute(\"SELECT 1\")\n    return {\"status\": \"ok\"}",
+    "tip": "Write down every command you ran on the server. That list becomes your setup script."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What do you set up before launching anything on AWS?",
+    "a": [
+     "A domain name",
+     "A zero-spend budget with an email alert",
+     "A load balancer",
+     "Nothing"
+    ],
+    "ok": 1,
+    "why": "It catches surprise costs early."
+   },
+   {
+    "q": "Port 22 (SSH) should be open to…",
+    "a": [
+     "everyone",
+     "your IP only",
+     "port 80",
+     "nobody, ever"
+    ],
+    "ok": 1,
+    "why": "Bots try SSH logins on every public server."
+   },
+   {
+    "q": "Why add --restart unless-stopped?",
+    "a": [
+     "Faster builds",
+     "The container restarts after a crash or reboot",
+     "It hides the API key",
+     "It opens ports"
+    ],
+    "ok": 1,
+    "why": "It recovers from the most common faults without you."
+   },
+   {
+    "q": "Your app runs on one EC2 instance. That instance is…",
+    "a": [
+     "highly available",
+     "a single point of failure",
+     "a load balancer",
+     "free forever"
+    ],
+    "ok": 1,
+    "why": "If it dies, the whole service stops."
+   }
+  ]
+ },
+ "w23-2": {
+  "src": [
+   {
+    "label": "LeetCode: Count Good Nodes in Binary Tree",
+    "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"
+   },
+   {
+    "label": "LeetCode: Subtree of Another Tree",
+    "url": "https://leetcode.com/problems/subtree-of-another-tree/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Pass information down",
+    "src": 0,
+    "p": "Some tree problems need to know about the path **above** a node, not the subtrees below it. Pass that information down as a parameter.\n\nCount Good Nodes: a node is good if no node on the path from the root to it has a bigger value. Carry the maximum seen so far down the recursion. The node is good if its value is at least that maximum; then recurse with the updated maximum.",
+    "code": "class T:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef good_nodes(root):\n    def go(n, best):\n        if not n:\n            return 0\n        good = 1 if n.val >= best else 0\n        best = max(best, n.val)\n        return good + go(n.left, best) + go(n.right, best)\n    return go(root, root.val)\n\nprint(good_nodes(T(3, T(1, T(3)), T(4, T(1), T(5)))))",
+    "out": "4"
+   },
+   {
+    "k": "example",
+    "h": "Subtree of Another Tree",
+    "src": 1,
+    "p": "Is `sub` an exact copy of some subtree of `root`? At each node of `root`, ask the Same Tree question; if it fails, try the left and right children.\n\nIn the worst case that compares about m nodes at each of n positions: **O(n · m)**. Fine for interviews. A faster trick serialises both trees to strings, with markers for empty children, and searches for one string inside the other.",
+    "code": "def same(a, b):\n    if not a or not b:\n        return a is b\n    return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)\ndef is_subtree(root, sub):\n    if not root:\n        return False\n    return same(root, sub) or is_subtree(root.left, sub) or is_subtree(root.right, sub)\n\nbig = T(3, T(4, T(1), T(2)), T(5))\nprint(is_subtree(big, T(4, T(1), T(2))), is_subtree(big, T(4, T(1))))",
+    "out": "True False"
+   },
+   {
+    "k": "example",
+    "h": "Validate a BST with bounds",
+    "src": 0,
+    "p": "Every node must be bigger than **all** ancestors it sits right of and smaller than all it sits left of, not just its parent. In the second tree below, 6 is fine as the right child of 4, but it sits in 5's left subtree, where everything must be under 5.\n\nPass an allowed range (low, high) down. Going left, the node's value becomes the new high; going right, it becomes the new low.",
+    "code": "def valid(n, low=float(\"-inf\"), high=float(\"inf\")):\n    if not n:\n        return True\n    if not (low < n.val < high):\n        return False\n    return valid(n.left, low, n.val) and valid(n.right, n.val, high)\n\nprint(valid(T(5, T(3, T(2), T(4)), T(7))), valid(T(5, T(4, None, T(6)), T(7))))",
+    "out": "True False"
+   },
+   {
+    "k": "mistake",
+    "h": "Down or up: decide first",
+    "src": 0,
+    "p": "Before writing a tree function, decide which way information flows:\n- **down** (parameters): path facts such as the max so far, the depth, or allowed value bounds\n- **up** (return values): subtree facts such as height, size or a sum\n\nMany wrong answers try to compute a path fact from return values, or the reverse. Validate BST, above, is the classic case: it only works with bounds passed **down**."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In Count Good Nodes, the recursion passes down…",
+    "a": [
+     "the height",
+     "the largest value on the path so far",
+     "the node count",
+     "the subtree sum"
+    ],
+    "ok": 1,
+    "why": "Whether a node is good depends on the path above it."
+   },
+   {
+    "q": "Subtree of Another Tree with the simple approach is…",
+    "a": [
+     "O(n)",
+     "O(n · m)",
+     "O(log n)",
+     "O(1)"
+    ],
+    "ok": 1,
+    "why": "A Same Tree check (up to m nodes) at each of n nodes."
+   },
+   {
+    "q": "Height is best computed by…",
+    "a": [
+     "passing it down",
+     "returning it up from children",
+     "a global list",
+     "sorting"
+    ],
+    "ok": 1,
+    "why": "It's a fact about the subtree below."
+   }
+  ]
+ },
+ "w24-1": {
+  "src": [
+   {
+    "label": "GitHub Docs: creating diagrams (Mermaid)",
+    "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"
+   },
+   {
+    "label": "GitHub Docs: about READMEs",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+   },
+   {
+    "label": "Google: technical writing courses",
+    "url": "https://developers.google.com/tech-writing"
+   }
+  ],
+  "cards": [
+   {
+    "h": "The first screen does the selling",
+    "p": "Recruiters may read only the top of the README. Lead with the problem in one sentence, then a demo GIF, then the results table. Details go lower.",
+    "src": 1
+   },
+   {
+    "h": "Diagrams GitHub draws for you",
+    "p": "A mermaid code block becomes a diagram on GitHub.",
+    "code": "```mermaid\nflowchart LR\n  Q[Question] --> E[Embed] --> C[(Chroma)]\n  C --> P[Prompt + top chunks] --> L[LLM] --> A[Answer + links]\n```",
+    "src": 0
+   },
+   {
+    "h": "Write for a busy reader",
+    "p": "Short sentences, numbered steps for how it works, a table for results. Google's free technical writing course covers exactly this.",
+    "src": 2
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What belongs at the very top of a project README?",
+    "a": [
+     "Installation steps",
+     "The problem it solves and a quick demo",
+     "The licence",
+     "A list of every file"
+    ],
+    "ok": 1,
+    "why": "Hook the reader in seconds."
+   },
+   {
+    "q": "How do you get a diagram GitHub renders?",
+    "a": [
+     "Upload a PDF",
+     "A ```mermaid code block",
+     "ASCII art only",
+     "It isn't possible"
+    ],
+    "ok": 1,
+    "why": "GitHub renders Mermaid natively."
+   }
+  ]
+ },
+ "w24-2": {
+  "src": [
+   {
+    "label": "Google Forms",
+    "url": "https://docs.google.com/forms/"
+   },
+   {
+    "label": "Nielsen Norman Group: why you only need to test with 5 users",
+    "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Script the 2 minutes",
+    "p": "Problem (15 s), a question in English (30 s), one in Vietnamese (30 s), point at the sources (15 s), show a refusal (20 s), close. A script stops rambling.",
+    "src": 0
+   },
+   {
+    "h": "Real users find real problems",
+    "p": "Even a handful of testers surface most usability problems. Ask 3 short questions: Did it answer you? Did you trust it? What was missing? Then fix the top 3.",
+    "src": 1
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why include a refusal in the demo?",
+    "a": [
+     "To fill time",
+     "It shows the system knows its limits, which builds trust",
+     "It's required by YouTube",
+     "It hides bugs"
+    ],
+    "ok": 1,
+    "why": "Safe behaviour is a feature."
+   }
+  ]
+ },
+ "w24-3": {
+  "src": [
+   {
+    "label": "LeetCode: Binary Tree Right Side View",
+    "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+   },
+   {
+    "label": "LeetCode: Kth Smallest Element in a BST",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+   },
+   {
+    "label": "W3Schools DSA: binary search trees",
+    "url": "https://www.w3schools.com/dsa/dsa_data_binarysearchtrees.php"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Three depth-first orders",
+    "src": 2,
+    "p": "Each order says when you visit the node relative to its children:\n- **pre-order**: node, left, right. Good for copying or serialising a tree\n- **in-order**: left, node, right\n- **post-order**: left, right, node. Good when children must be finished first, such as freeing memory or computing sizes\n\nOn a **binary search tree** (left subtree smaller, right subtree bigger), in-order visits the values in sorted order.",
+    "code": "class T:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef pre(n): return [n.val] + pre(n.left) + pre(n.right) if n else []\ndef ino(n): return ino(n.left) + [n.val] + ino(n.right) if n else []\ndef post(n): return post(n.left) + post(n.right) + [n.val] if n else []\nbst = T(5, T(3, T(2), T(4)), T(7, None, T(8)))\nprint(pre(bst), ino(bst), post(bst))",
+    "out": "[5, 3, 2, 4, 7, 8] [2, 3, 4, 5, 7, 8] [2, 4, 3, 8, 7, 5]",
+    "fig": {
+     "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"170\" y1=\"22\" x2=\"110\" y2=\"64\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"170\" y1=\"22\" x2=\"230\" y2=\"64\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"110\" y1=\"64\" x2=\"80\" y2=\"106\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"110\" y1=\"64\" x2=\"140\" y2=\"106\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"230\" y1=\"64\" x2=\"260\" y2=\"106\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><circle cx=\"170\" cy=\"22\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"170\" y=\"26.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><circle cx=\"110\" cy=\"64\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"110\" y=\"68.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><circle cx=\"230\" cy=\"64\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"230\" y=\"68.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">7</text><circle cx=\"80\" cy=\"106\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"80\" y=\"110.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><circle cx=\"140\" cy=\"106\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"140\" y=\"110.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><circle cx=\"260\" cy=\"106\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"260\" y=\"110.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">8</text><text x=\"10\" y=\"146\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">pre   5 3 2 4 7 8</text><text x=\"10\" y=\"164\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">in    2 3 4 5 7 8</text><text x=\"330\" y=\"164\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">sorted</text><text x=\"330\" y=\"146\" text-anchor=\"end\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">post  2 4 3 8 7 5</text></svg>",
+     "alt": "A binary search tree with root 5, left child 3 with children 2 and 4, right child 7 with right child 8. Pre-order 5 3 2 4 7 8, post-order 2 4 3 8 7 5, in-order 2 3 4 5 7 8, which is sorted.",
+     "cap": "In-order on a binary search tree comes out sorted."
+    }
+   },
+   {
+    "k": "example",
+    "h": "Kth Smallest in a BST",
+    "src": 1,
+    "p": "In-order gives sorted order, so the kth value visited is the answer. Do it with an explicit stack and stop the moment you reach k, so you never visit the rest of the tree.\n\nCost is O(h + k): go down the left edge, then step k times. For a balanced tree that's O(log n + k).",
+    "code": "def kth_smallest(root, k):\n    stack, n = [], root\n    while stack or n:\n        while n:\n            stack.append(n); n = n.left\n        n = stack.pop()\n        k -= 1\n        if k == 0:\n            return n.val\n        n = n.right\n\nprint(kth_smallest(bst, 1), kth_smallest(bst, 4))",
+    "out": "2 5"
+   },
+   {
+    "k": "example",
+    "h": "Right Side View",
+    "src": 0,
+    "p": "What do you see standing to the right of the tree? The **last** node of every level. That's a level-order (breadth-first) question, so use a queue and take the last node of each round.\n\nA depth-first version also works: visit right before left and record the first node you reach at each new depth.",
+    "code": "from collections import deque\ndef right_view(root):\n    out, q = [], deque([root] if root else [])\n    while q:\n        for i in range(len(q)):\n            n = q.popleft()\n            if i == 0:\n                out.append(n.val)\n            q.extend(c for c in (n.right, n.left) if c)\n    return out\n\nprint(right_view(T(1, T(2, None, T(5)), T(3, None, T(4)))))",
+    "out": "[1, 3, 4]"
+   },
+   {
+    "k": "mistake",
+    "h": "Picking an order at random",
+    "src": 2,
+    "p": "Choose the traversal from what the problem needs:\n- sorted order from a BST: **in-order**\n- something per level, or the nearest node: **breadth-first**\n- children's results needed first: **post-order**\n- parent's info needed by children: **pre-order**\n\nSay which one and why before coding. That sentence is often what the interviewer is listening for."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In-order traversal of a binary search tree gives…",
+    "a": [
+     "random order",
+     "sorted order",
+     "level order",
+     "reverse insertion order"
+    ],
+    "ok": 1,
+    "why": "Left (smaller), node, right (bigger)."
+   },
+   {
+    "q": "pre-order of T(5, T(3), T(7)) is…",
+    "a": [
+     "3 5 7",
+     "5 3 7",
+     "3 7 5",
+     "7 5 3"
+    ],
+    "ok": 1,
+    "why": "Node first, then left, then right."
+   },
+   {
+    "q": "Right Side View takes from each level the…",
+    "a": [
+     "first node from the left",
+     "last node from the left",
+     "largest value",
+     "leaf"
+    ],
+    "ok": 1,
+    "why": "The rightmost node blocks the view of the rest."
+   }
+  ]
+ },
+ "w25-1": {
+  "src": [
+   {
+    "label": "Stanford CS229 cheatsheet: unsupervised learning",
+    "url": "https://stanford.edu/~shervine/teaching/cs-229/cheatsheet-unsupervised-learning"
+   },
+   {
+    "label": "scikit-learn: clustering",
+    "url": "https://scikit-learn.org/stable/modules/clustering.html"
+   },
+   {
+    "label": "W3Schools: ML k-means",
+    "url": "https://www.w3schools.com/python/python_ml_k-means.asp"
+   },
+   {
+    "label": "Coursera: Machine Learning Specialization",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "No labels, find the groups",
+    "src": 0,
+    "p": "**Unsupervised learning** gets inputs with no answers attached, and looks for structure: groups of similar items, unusual items, or simpler ways to describe the data.\n\n**Clustering** splits data into groups whose members are close to each other. Examples: grouping users' questions into topics, finding customer segments, or spotting which source pages are near-duplicates."
+   },
+   {
+    "k": "idea",
+    "h": "k-means in two moves",
+    "src": 1,
+    "p": "Pick k starting centres, then repeat two steps until nothing changes:\n- **assign**: each point joins its nearest centre\n- **update**: each centre moves to the mean of its points\n\nEach step can only lower the total squared distance from points to their centres, so it always settles. But it can settle in a poor arrangement, so run it several times from different random starts and keep the best.",
+    "code": "pts = np.array([[1, 1], [1.5, 2], [1, 0.5], [8, 8], [9, 9.5], [8.5, 8]])\ncent = pts[[0, 1]].astype(float)   # deliberately bad start: both in one group\nfor step in range(3):\n    lab = np.argmin(((pts[:, None] - cent) ** 2).sum(-1), axis=1)\n    cent = np.array([pts[lab == j].mean(0) for j in range(2)])\n    print(step, lab, cent.round(2).tolist())",
+    "out": "0 [0 1 0 1 1 1] [[1.0, 0.75], [6.75, 6.88]]\n1 [0 0 0 1 1 1] [[1.17, 1.17], [8.5, 8.5]]\n2 [0 0 0 1 1 1] [[1.17, 1.17], [8.5, 8.5]]",
+    "fig": {
+     "svg": "<svg viewBox=\"0 0 340 162\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"150\" x2=\"330\" y2=\"150\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"20\" y1=\"150\" x2=\"20\" y2=\"10\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><circle cx=\"60\" cy=\"137\" r=\"6\" style=\"fill:var(--b)\" class=\"s1\"/><circle cx=\"75.0\" cy=\"124\" r=\"6\" style=\"fill:var(--b)\" class=\"s1\"/><circle cx=\"60\" cy=\"143.5\" r=\"6\" style=\"fill:var(--b)\" class=\"s1\"/><circle cx=\"270\" cy=\"46\" r=\"6\" style=\"fill:var(--g)\" class=\"s1\"/><circle cx=\"300\" cy=\"26.5\" r=\"6\" style=\"fill:var(--g)\" class=\"s1\"/><circle cx=\"285.0\" cy=\"46\" r=\"6\" style=\"fill:var(--g)\" class=\"s1\"/><text x=\"232.5\" y=\"46.56\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--no-ink)\" class=\"s2\">step 0 centre</text><path d=\"M226.5 54.56 l12 12 m0 -12 l-12 12\" style=\"fill:none;stroke:var(--no-ink);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M278.0 32.5 l14 14 m0 -14 l-14 14\" style=\"fill:none;stroke:var(--ink);stroke-width:3.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><path d=\"M58.099999999999994 127.78999999999999 l14 14 m0 -14 l-14 14\" style=\"fill:none;stroke:var(--ink);stroke-width:3.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><text x=\"285.0\" y=\"69.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">(8.5, 8.5)</text><text x=\"81.1\" y=\"112.78999999999999\" text-anchor=\"start\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">(1.17, 1.17)</text></svg>",
+     "alt": "Six points: three near (1, 1) and three near (8.5, 8.5). A bad first centre sits between the groups at (6.75, 6.88); after the next step the centres settle at (1.17, 1.17) and (8.5, 8.5).",
+     "cap": "Even from a bad start, assign-then-update pulls each centre into its group."
+    }
+   },
+   {
+    "k": "idea",
+    "h": "Clustering is a soft version of the same idea",
+    "src": 0,
+    "p": "k-means makes hard choices: each point belongs to exactly one cluster. A **Gaussian mixture** model makes soft ones: each point gets a probability for each cluster, and each cluster has its own centre **and** spread.\n\nIt's trained with the **EM** algorithm, which is k-means' two moves made soft: estimate each point's membership probabilities, then refit each cluster to those weighted points, and repeat."
+   },
+   {
+    "k": "example",
+    "h": "Choosing k",
+    "src": 2,
+    "p": "Total distance always drops as k grows (with k = n every point is its own centre), so you can't just minimise it. Plot it against k and look for the **elbow**, where adding a cluster stops helping much.\n\nOften the honest answer comes from the use: if you need 3 customer tiers, k = 3. Check by reading a few items from each cluster and asking whether the groups make sense.",
+    "code": "from sklearn.cluster import KMeans\nrng = np.random.default_rng(1)\nX = np.vstack([rng.normal(c, 0.5, (30, 2)) for c in [(0, 0), (5, 5), (0, 6)]])\nfor k in range(1, 6):\n    print(k, round(KMeans(k, n_init=10, random_state=0).fit(X).inertia_))",
+    "out": "1 1164\n2 431\n3 35\n4 29\n5 26"
+   },
+   {
+    "k": "mistake",
+    "h": "Forgetting to scale",
+    "src": 1,
+    "p": "k-means measures plain distance. If one feature is income in dollars and another is age in years, income dominates and age is effectively ignored.\n\nStandardise features first, as for gradient descent. And remember that k-means assumes round, similar-sized blobs; long thin or nested shapes need other methods."
+   },
+   {
+    "k": "real",
+    "h": "Anomaly detection: what doesn’t fit",
+    "src": 3,
+    "p": "The flip side of finding groups is finding what belongs to none. Fit a model of normal data, such as a Gaussian per feature, then flag new points whose probability is tiny.\n\nIt's used where bad cases are rare and varied: card fraud, failing machines, a sudden flood of strange questions to your app. You don't need examples of every kind of problem, only a good picture of normal."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "k-means alternates between…",
+    "a": [
+     "splitting and merging",
+     "assigning points to nearest centres and moving centres to the mean",
+     "sorting and searching",
+     "training and testing"
+    ],
+    "ok": 1,
+    "why": "Assign, update, repeat."
+   },
+   {
+    "q": "Why run k-means several times?",
+    "a": [
+     "It's random each time and may settle in a poor arrangement",
+     "To get more clusters",
+     "To use the GPU",
+     "It never converges"
+    ],
+    "ok": 0,
+    "why": "Keep the run with the lowest total distance."
+   },
+   {
+    "q": "Total within-cluster distance as k increases…",
+    "a": [
+     "always decreases",
+     "always increases",
+     "stays the same",
+     "is random"
+    ],
+    "ok": 0,
+    "why": "More centres means every point is closer to one; that's why you look for an elbow."
+   },
+   {
+    "q": "Income ($) and age (years) unscaled in k-means means…",
+    "a": [
+     "age dominates",
+     "income dominates distances",
+     "both count equally",
+     "nothing changes"
+    ],
+    "ok": 1,
+    "why": "Income's numbers are far bigger."
+   }
+  ]
+ },
+ "w25-2": {
+  "src": [
+   {
+    "label": "LeetCode: Subsets",
+    "url": "https://leetcode.com/problems/subsets/"
+   },
+   {
+    "label": "LeetCode: Permutations",
+    "url": "https://leetcode.com/problems/permutations/"
+   },
+   {
+    "label": "NeetCode roadmap (backtracking)",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Choose, explore, un-choose",
+    "src": 2,
+    "p": "**Backtracking** builds a solution one choice at a time. At each step it makes a choice, recurses to explore everything that follows, then **undoes** the choice and tries the next one.\n\nPicture the choices as a tree: the root is \"nothing chosen\", each level is one decision, and each leaf is a complete candidate. Backtracking is a depth-first walk of that tree.",
+    "fig": {
+     "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"146\" y=\"8\" width=\"48\" height=\"26\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"25.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">[ ]</text><line x1=\"170\" y1=\"34\" x2=\"60\" y2=\"62\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"170\" y1=\"34\" x2=\"170\" y2=\"62\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"170\" y1=\"34\" x2=\"280\" y2=\"62\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><rect x=\"36\" y=\"62\" width=\"48\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"60.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">[1]</text><rect x=\"146\" y=\"62\" width=\"48\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">[2]</text><rect x=\"256\" y=\"62\" width=\"48\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"280.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">[3]</text><line x1=\"60\" y1=\"88\" x2=\"30\" y2=\"116\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s3\"/><line x1=\"60\" y1=\"88\" x2=\"96\" y2=\"116\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s3\"/><line x1=\"170\" y1=\"88\" x2=\"170\" y2=\"116\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s3\"/><rect x=\"4\" y=\"116\" width=\"52\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"30.0\" y=\"133.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">[1,2]</text><rect x=\"72\" y=\"116\" width=\"52\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"98.0\" y=\"133.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">[1,3]</text><rect x=\"144\" y=\"116\" width=\"52\" height=\"26\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"170.0\" y=\"133.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">[2,3]</text><line x1=\"30\" y1=\"142\" x2=\"30\" y2=\"150\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s4\"/><rect x=\"2\" y=\"150\" width=\"60\" height=\"22\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"32.0\" y=\"165.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">[1,2,3]</text><text x=\"250\" y=\"130\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s4\">every node is</text><text x=\"250\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s4\">one subset: 8 total</text></svg>",
+     "alt": "A tree of choices starting at the empty set. Its children are [1], [2] and [3]; [1] leads to [1,2] and [1,3]; [2] leads to [2,3]; [1,2] leads to [1,2,3]. Every node is a subset, 8 in all.",
+     "cap": "Each path adds one later number; backtracking walks this tree depth first."
+    }
+   },
+   {
+    "k": "example",
+    "h": "Subsets",
+    "src": 0,
+    "p": "For each number, there are two choices: leave it out or take it. That's a decision tree with 2ⁿ leaves, one per subset, so the output alone is O(n · 2ⁿ).\n\nThe code appends the current path at every node and tries each later number in turn. `path.pop()` is the un-choose step.",
+    "code": "def subsets(nums):\n    out, path = [], []\n    def go(i):\n        out.append(path[:])\n        for j in range(i, len(nums)):\n            path.append(nums[j])\n            go(j + 1)\n            path.pop()\n    go(0)\n    return out\n\nprint(subsets([1, 2, 3]))",
+    "out": "[[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]"
+   },
+   {
+    "k": "example",
+    "h": "Permutations",
+    "src": 1,
+    "p": "Now order matters and every number is used once. At each level, pick any number not used yet. n choices, then n − 1, then n − 2: n! leaves.\n\nA `used` list tracks what's taken. Mark before recursing, unmark after.",
+    "code": "def permute(nums):\n    out, path, used = [], [], [False] * len(nums)\n    def go():\n        if len(path) == len(nums):\n            out.append(path[:]); return\n        for i, x in enumerate(nums):\n            if not used[i]:\n                used[i] = True; path.append(x)\n                go()\n                path.pop(); used[i] = False\n    go()\n    return out\n\nprint(permute([1, 2, 3]))",
+    "out": "[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]"
+   },
+   {
+    "k": "idea",
+    "h": "Prune early, fail fast",
+    "src": 2,
+    "p": "Backtracking gets fast by **not** exploring branches that can't work. Check the constraints as soon as you make a choice, and back up immediately if one is broken.\n\nGeneral solvers add two tricks: choose next the variable with the **fewest** legal options left (a dead end shows up sooner), and after each choice, cross off options it rules out for the remaining variables. Sudoku solvers and timetable schedulers work exactly this way."
+   },
+   {
+    "k": "mistake",
+    "h": "Saving the path, not a copy",
+    "src": 0,
+    "p": "`out.append(path)` stores a reference to the one list you keep changing. When backtracking finishes, `path` is empty, so every saved entry is empty too.\n\nSave a copy, `path[:]` or `list(path)`, at the moment you record it.",
+    "code": "out, path = [], []\nfor x in [1, 2]:\n    path.append(x)\n    out.append(path)      # bug: same list every time\nwhile path:\n    path.pop()\nprint(out)",
+    "out": "[[], []]",
+    "tip": "If every result looks the same, or empty, you saved a reference instead of a copy."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "How many subsets does a set of 4 items have?",
+    "a": [
+     "4",
+     "8",
+     "16",
+     "24"
+    ],
+    "ok": 2,
+    "why": "2⁴: each item is in or out."
+   },
+   {
+    "q": "How many permutations of 4 distinct items?",
+    "a": [
+     "16",
+     "24",
+     "4",
+     "12"
+    ],
+    "ok": 1,
+    "why": "4! = 24."
+   },
+   {
+    "q": "Every saved subset came out empty. The bug is…",
+    "a": [
+     "wrong base case",
+     "saving path instead of a copy",
+     "recursing too deep",
+     "sorting"
+    ],
+    "ok": 1,
+    "why": "All entries point at the same list, which ends empty."
+   },
+   {
+    "q": "Choosing the variable with the fewest legal options first helps because…",
+    "a": [
+     "it's alphabetical",
+     "dead ends are found sooner",
+     "it uses less memory",
+     "it avoids recursion"
+    ],
+    "ok": 1,
+    "why": "Failing early prunes huge parts of the tree."
+   }
+  ]
+ },
+ "w26-1": {
+  "src": [
+   {
+    "label": "Swinburne Canvas",
+    "url": "https://swinburne.instructure.com/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Submit everything first",
+    "p": "List what's due before exams and work only on that. The plan waits until it's all submitted.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "This week the plan is…",
+    "a": [
+     "on hold until assignments are submitted",
+     "more important than uni",
+     "only for weekends",
+     "cancelled"
+    ],
+    "ok": 0,
+    "why": "Marks first."
+   }
+  ]
+ },
+ "w26-2": {
+  "src": [
+   {
+    "label": "NeetCode practice",
+    "url": "https://neetcode.io/practice"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Keep the habit alive",
+    "p": "Two easy problems from topics you've done. 25 minutes each. The point is to keep the streak going in a busy week, not to learn something new.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "In a busy week, light practice is useful because…",
+    "a": [
+     "it replaces study",
+     "it keeps the habit and patterns fresh",
+     "easy problems are interview questions",
+     "it isn't useful"
+    ],
+    "ok": 1,
+    "why": "Small and regular beats big and rare."
+   }
+  ]
+ },
+ "w27-1": {
+  "src": [
+   {
+    "label": "Learning Scientists: six strategies for effective learning",
+    "url": "https://www.learningscientists.org/downloadable-materials"
+   },
+   {
+    "label": "Swinburne Canvas",
+    "url": "https://swinburne.instructure.com/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Revise by testing yourself",
+    "p": "Past papers and practice questions beat re-reading notes. Space each unit over several days instead of one block, and mix topics within a session.",
+    "src": 0
+   },
+   {
+    "h": "A timetable by exam date",
+    "p": "Work backwards from each exam. Earliest exam and weakest unit get the most early slots.",
+    "src": 1
+   }
+  ],
+  "quiz": [
+   {
+    "q": "The most effective revision method is usually…",
+    "a": [
+     "re-reading lecture notes",
+     "doing past papers and practice questions",
+     "highlighting",
+     "making colourful notes"
+    ],
+    "ok": 1,
+    "why": "Retrieval practice under exam-like conditions."
+   }
+  ]
+ }
 }
