@@ -133,7 +133,7 @@ C['w40-2'] = [
  dict(k='idea', h='Keep the one that ends first', src=0,
   p="Non-overlapping Intervals: remove the fewest intervals so the rest don't overlap. Turn it around: keep the **most** intervals that don't overlap, then subtract.\n\nThe greedy rule: sort by **end** time, and always keep the interval that finishes earliest among those that fit. Finishing early leaves the most room for everything after it."),
  dict(k='example', h='The code', src=0,
-  p="Track the end of the last kept interval. Each interval that starts at or after it is kept; anything else is removed. O(n log n) for the sort, O(n) for the sweep.",
+  p="Track the end of the last kept interval. Each interval that starts at or after it is kept and moves that end forward; anything that starts earlier would overlap, so it's removed. O(n log n) for the sort, O(n) for the sweep, O(1) extra space.",
   code='def erase_overlap(iv):\n    end, removed = float("-inf"), 0\n    for s, e in sorted(iv, key=lambda x: x[1]):\n        if s >= end:\n            end = e\n        else:\n            removed += 1\n    return removed\n\nerase_overlap([[1, 2], [2, 3], [3, 4], [1, 3]]), erase_overlap([[1, 2], [1, 2], [1, 2]])', out=''),
  dict(k='idea', h='Why greedy is safe here', src=0,
   p="Take any best solution. Swap its first interval for the one that ends earliest overall. That can't cause a new overlap, because the swapped-in interval ends no later. So some best solution starts with the earliest-ending interval, and the same argument repeats on what's left.\n\nThat's the shape of every greedy proof: show the greedy choice can always be swapped into an optimal answer without making it worse."),

@@ -1,97 +1,386 @@
 {
-"w41-1": {
- "src": [
-  {"label": "LinkedIn Jobs", "url": "https://www.linkedin.com/jobs/"},
-  {"label": "Harvard: create a strong resume", "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"}
- ],
- "cards": [
-  {"h": "Mirror the ad, honestly", "p": "Save 3 AI placement ads and list the skills they repeat. Where those words are true for you, use them in your resume: screening systems and busy recruiters both look for them.", "src": 0},
-  {"h": "One master, many tailored copies", "p": "Keep a master resume with everything. For each role, copy it and trim or reorder so the most relevant project and skills come first.", "src": 1}
- ],
- "quiz": [
-  {"q": "An ad asks for 'retrieval-augmented generation'. You built a RAG app. You should…", "a": ["write 'chatbot' only", "use the ad's term in your project bullet", "leave it out", "list it under hobbies"], "ok": 1, "why": "Matching the ad's language helps screening, as long as it's true."}
- ]
-},
-"w41-2": {
- "src": [
-  {"label": "NeetCode practice (Blind 75)", "url": "https://neetcode.io/practice"},
-  {"label": "Tech Interview Handbook: coding interview", "url": "https://www.techinterviewhandbook.org/coding-interview-prep/"}
- ],
- "cards": [
-  {"h": "Think out loud", "p": "Interviewers grade your reasoning, not just the code. Restate the problem, ask about edge cases, say a brute-force idea and its Big O, then improve it, narrating as you go.", "src": 1}
- ],
- "quiz": [
-  {"q": "You're stuck in a live coding interview. Best move?", "a": ["Go silent until you get it", "Say what you're thinking and try a brute-force approach first", "Ask for the answer", "Change the problem"], "ok": 1, "why": "Visible reasoning earns credit even before the optimal answer."}
- ]
-},
-"w42-1": {
- "src": [
-  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"},
-  {"label": "Harvard: cover letters", "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"}
- ],
- "cards": [
-  {"h": "Three short paragraphs", "p": "1. Why this company and role, specifically. 2. What you built and its results, linked to what they need. 3. Your 2028 availability and a polite close. Under one page.", "src": 0},
-  {"h": "Track every application", "p": "A sheet with company, role, deadline, date applied and status stops missed deadlines and duplicate applications.", "src": 0}
- ],
- "quiz": [
-  {"q": "The first paragraph of a cover letter should show…", "a": ["your life story", "why this specific company and role", "your marks", "your hobbies"], "ok": 1, "why": "Generic letters are easy to spot."}
- ]
-},
-"w42-2": {
- "src": [
-  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
- ],
- "cards": [
-  {"h": "One new medium, out loud", "p": "Pick a medium you haven't done. 25 minutes, explaining each step as if an interviewer were listening.", "src": 0}
- ],
- "quiz": [
-  {"q": "The point of explaining out loud during practice is…", "a": ["to go slower", "to build the habit live interviews need", "LeetCode records it", "none"], "ok": 1, "why": "Talking while coding is a skill of its own."}
- ]
-},
-"w43-1": {
- "src": [
-  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"},
-  {"label": "Tech Interview Handbook: behavioural interviews", "url": "https://www.techinterviewhandbook.org/behavioral-interview/"}
- ],
- "cards": [
-  {"h": "The 2-minute pitch", "p": "Problem (who struggles and why), what you built (the RAG flow in one sentence), results (accuracy, testers, languages), and what you'd do next.", "src": 1},
-  {"h": "Prepare the two big questions", "p": "'How does RAG work?': embed, retrieve, prompt with sources, answer with citations. 'How does it stay within the law?': official sources only, a link for every answer, and refusing personal visa questions.", "src": 0}
- ],
- "quiz": [
-  {"q": "A strong project pitch ends with…", "a": ["an apology", "results and what you'd improve next", "the tech stack only", "your marks"], "ok": 1, "why": "It shows impact and reflection."}
- ]
-},
-"w43-2": {
- "src": [
-  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
- ],
- "cards": [
-  {"h": "One new medium, out loud", "p": "Keep coding sharp between mocks: one new medium problem, 25 minutes, narrating your approach.", "src": 0}
- ],
- "quiz": [
-  {"q": "Before coding, say…", "a": ["nothing", "the pattern you think fits and its Big O", "the answer", "your name"], "ok": 1, "why": "It shows structured thinking."}
- ]
-},
-"w44-1": {
- "src": [
-  {"label": "Tech Interview Handbook: behavioural interviews", "url": "https://www.techinterviewhandbook.org/behavioral-interview/"}
- ],
- "cards": [
-  {"h": "Fix the three weakest things", "p": "Take the 3 issues from mock 1 and practise each three times. Do mock 2 with someone new if you can, then compare the two recordings.", "src": 0}
- ],
- "quiz": [
-  {"q": "Why compare the two recordings?", "a": ["For fun", "To see whether the weak spots actually improved", "To post online", "No reason"], "ok": 1, "why": "Evidence beats a feeling of improvement."}
- ]
-},
-"w44-2": {
- "src": [
-  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"}
- ],
- "cards": [
-  {"h": "Stay sharp", "p": "One more new medium, explained out loud. Small, steady practice keeps you ready when interviews come.", "src": 0}
- ],
- "quiz": [
-  {"q": "Interview prep works best as…", "a": ["one big cram", "small, steady sessions", "only reading solutions", "nothing until invited"], "ok": 1, "why": "Regular practice keeps patterns fresh."}
- ]
-}
+ "w41-1": {
+  "src": [
+   {
+    "label": "LinkedIn Jobs",
+    "url": "https://www.linkedin.com/jobs/"
+   },
+   {
+    "label": "Harvard: create a strong resume",
+    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Mirror the ad, honestly",
+    "p": "Save 3 AI placement ads and list the skills they repeat. Where those words are true for you, use them in your resume: screening systems and busy recruiters both look for them.",
+    "src": 0
+   },
+   {
+    "h": "One master, many tailored copies",
+    "p": "Keep a master resume with everything. For each role, copy it and trim or reorder so the most relevant project and skills come first.",
+    "src": 1
+   }
+  ],
+  "quiz": [
+   {
+    "q": "An ad asks for 'retrieval-augmented generation'. You built a RAG app. You should…",
+    "a": [
+     "write 'chatbot' only",
+     "use the ad's term in your project bullet",
+     "leave it out",
+     "list it under hobbies"
+    ],
+    "ok": 1,
+    "why": "Matching the ad's language helps screening, as long as it's true."
+   }
+  ]
+ },
+ "w41-2": {
+  "src": [
+   {
+    "label": "NeetCode practice (Blind 75)",
+    "url": "https://neetcode.io/practice"
+   },
+   {
+    "label": "Tech Interview Handbook: coding interview",
+    "url": "https://www.techinterviewhandbook.org/coding-interview-prep/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Think out loud, in order",
+    "src": 1,
+    "p": "In a coding interview the process is scored, not just the final code. Silence gives the interviewer nothing to score. Narrate the routine:\n- restate the problem and ask about input size, duplicates, empty input\n- work a small example by hand\n- say the brute force and its Big O\n- name the bottleneck and the idea that removes it\n- get agreement, then code\n- trace your example through the code and state the final complexity"
+   },
+   {
+    "k": "idea",
+    "h": "Know the best conceivable runtime",
+    "src": 0,
+    "p": "Early on, say the **best conceivable runtime**: the limit no solution can beat. If you must read every item, it's O(n). If the output itself has n² pairs, it's O(n²).\n\nIt tells you when to stop optimising and where the gap is. Brute force O(n²), best conceivable O(n): the job is to remove the inner loop, usually with a hash map, sorting, or two pointers."
+   },
+   {
+    "k": "example",
+    "h": "A narrated solution",
+    "src": 0,
+    "p": "\"Product of Array Except Self, without division.\"\n\n\"Brute force multiplies everything else for each index: O(n²). Best conceivable is O(n), since I must read every value. The repeated work is multiplying the same prefixes again. So I'll store the product of everything to the left of each index, then sweep from the right with a running product. Two passes, O(n) time, O(1) extra besides the output.\"",
+    "code": "def product_except_self(nums):\n    out, left = [1] * len(nums), 1\n    for i, x in enumerate(nums):\n        out[i] = left\n        left *= x\n    right = 1\n    for i in range(len(nums) - 1, -1, -1):\n        out[i] *= right\n        right *= nums[i]\n    return out\n\nprint(product_except_self([1, 2, 3, 4]))",
+    "out": "[24, 12, 8, 6]"
+   },
+   {
+    "k": "mistake",
+    "h": "Coding before agreeing on the plan",
+    "src": 1,
+    "p": "Jumping into code with a half-formed idea is the most common way to run out of time. If the idea is wrong, you discover it 15 minutes in, with nothing to show.\n\nSpend the first 5 to 10 minutes on examples and the plan. Then say \"I'll code this now; stop me if you see a problem.\" A clear plan with a small bug scores better than a fast start that goes nowhere.",
+    "tip": "Practise with a timer and a voice recorder; listening back shows where you went quiet."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What should you say before writing any code?",
+    "a": [
+     "Nothing",
+     "The brute force, its cost, and the improved plan",
+     "Your GPA",
+     "The final code"
+    ],
+    "ok": 1,
+    "why": "The interviewer scores your reasoning."
+   },
+   {
+    "q": "The best conceivable runtime for a problem where every input value must be read is at least…",
+    "a": [
+     "O(1)",
+     "O(log n)",
+     "O(n)",
+     "O(n²)"
+    ],
+    "ok": 2,
+    "why": "Reading n values takes n steps."
+   },
+   {
+    "q": "product_except_self([1, 2, 3, 4]) is…",
+    "a": [
+     "[24, 12, 8, 6]",
+     "[1, 2, 6, 24]",
+     "[24, 24, 24, 24]",
+     "[10, 9, 8, 7]"
+    ],
+    "ok": 0,
+    "why": "Each entry is the product of all the others."
+   }
+  ]
+ },
+ "w42-1": {
+  "src": [
+   {
+    "label": "Swinburne Careers and Employability",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"
+   },
+   {
+    "label": "Harvard: cover letters",
+    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Three short paragraphs",
+    "p": "1. Why this company and role, specifically. 2. What you built and its results, linked to what they need. 3. Your 2028 availability and a polite close. Under one page.",
+    "src": 0
+   },
+   {
+    "h": "Track every application",
+    "p": "A sheet with company, role, deadline, date applied and status stops missed deadlines and duplicate applications.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "The first paragraph of a cover letter should show…",
+    "a": [
+     "your life story",
+     "why this specific company and role",
+     "your marks",
+     "your hobbies"
+    ],
+    "ok": 1,
+    "why": "Generic letters are easy to spot."
+   }
+  ]
+ },
+ "w42-2": {
+  "src": [
+   {
+    "label": "NeetCode practice",
+    "url": "https://neetcode.io/practice"
+   }
+  ],
+  "cards": [
+   {
+    "h": "One new medium, out loud",
+    "p": "Pick a medium you haven't done. 25 minutes, explaining each step as if an interviewer were listening.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "The point of explaining out loud during practice is…",
+    "a": [
+     "to go slower",
+     "to build the habit live interviews need",
+     "LeetCode records it",
+     "none"
+    ],
+    "ok": 1,
+    "why": "Talking while coding is a skill of its own."
+   }
+  ]
+ },
+ "w43-1": {
+  "src": [
+   {
+    "label": "Swinburne Careers and Employability",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"
+   },
+   {
+    "label": "Tech Interview Handbook: behavioural interviews",
+    "url": "https://www.techinterviewhandbook.org/behavioral-interview/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "The 2-minute project pitch",
+    "src": 0,
+    "p": "Structure it like a story the interviewer can repeat to their manager:\n- **the problem**: who struggles, and why it matters\n- **what you built**: one sentence on the architecture\n- **how well it works**: your measured numbers\n- **your part**: the decisions you made and why\n- **what's next**: the limitation you'd fix first\n\nTwo minutes is about 250 spoken words. Write it, time it, then speak from bullet points so it doesn't sound recited."
+   },
+   {
+    "k": "idea",
+    "h": "Expect the deep dive",
+    "src": 0,
+    "p": "After the pitch comes \"tell me more\". Prepare the technical decisions and their trade-offs:\n- why chunk by heading, and what you tried first\n- why this embedding model and this vector store\n- how you measure accuracy and refusals, and their weak spots\n- what breaks when the official pages change, and how you'd notice\n- what it costs per question\n\nAnswer \"I don't know, but here's how I'd find out\" rather than guessing. Honest limits sound senior."
+   },
+   {
+    "k": "example",
+    "h": "The two big questions",
+    "src": 1,
+    "p": "\"**How does RAG work?**\" Embed the question, retrieve the most similar chunks, put them in the prompt with rules to answer only from them and cite, and the model writes a cited answer or says it doesn't know.\n\n\"**How does it stay within the law?**\" It uses only official public sources, links every claim to its page, refuses questions about someone's personal case, and says it isn't legal or migration advice. Then name one risk you still worry about."
+   },
+   {
+    "k": "idea",
+    "h": "Design questions: requirements first",
+    "src": 0,
+    "p": "If asked \"how would you scale it to 100,000 users?\", don't jump to tools. Ask about the requirements first: how many questions per second, how fresh answers must be, what failure is acceptable. Then sketch the API, the data, and the components, find the bottleneck, and talk trade-offs.\n\nFor Project 1, the likely bottlenecks are model calls (cost and rate limits) and re-indexing when sources change. Caching common questions is one honest answer."
+   },
+   {
+    "k": "mistake",
+    "h": "Not reviewing the recording",
+    "src": 1,
+    "p": "A mock only helps if you study it afterwards. Watch the recording within a day and write exactly three things to fix, each specific enough to practise: \"I said 'um' before every answer\" or \"I didn't give accuracy numbers in the pitch\", not \"be more confident\".\n\nThose three become next week's practice list.",
+    "tip": "Ask the mock interviewer one question at the end: what would make you hesitate to hire me?"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which belongs in a 2-minute project pitch?",
+    "a": [
+     "Every library used",
+     "The problem, what you built, measured results and your part",
+     "Your life story",
+     "The full code"
+    ],
+    "ok": 1,
+    "why": "A story the interviewer can retell."
+   },
+   {
+    "q": "Asked something you don't know about your own system, the best answer is…",
+    "a": [
+     "a confident guess",
+     "\"I don't know, but here's how I'd find out\"",
+     "changing the subject",
+     "silence"
+    ],
+    "ok": 1,
+    "why": "Honesty plus a method is credible."
+   },
+   {
+    "q": "Asked to scale a system, your first step is…",
+    "a": [
+     "name a database",
+     "ask about the requirements and load",
+     "draw microservices",
+     "add caching"
+    ],
+    "ok": 1,
+    "why": "The design depends on what it must handle."
+   }
+  ]
+ },
+ "w43-2": {
+  "src": [
+   {
+    "label": "NeetCode practice",
+    "url": "https://neetcode.io/practice"
+   }
+  ],
+  "cards": [
+   {
+    "h": "One new medium, out loud",
+    "p": "Keep coding sharp between mocks: one new medium problem, 25 minutes, narrating your approach.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Before coding, say…",
+    "a": [
+     "nothing",
+     "the pattern you think fits and its Big O",
+     "the answer",
+     "your name"
+    ],
+    "ok": 1,
+    "why": "It shows structured thinking."
+   }
+  ]
+ },
+ "w44-1": {
+  "src": [
+   {
+    "label": "Tech Interview Handbook: behavioural interviews",
+    "url": "https://www.techinterviewhandbook.org/behavioral-interview/"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Fix the three weakest things",
+    "src": 0,
+    "p": "Take the three fixes from the first mock and practise each one on its own, three times, before the second mock. A weak pitch gets rewritten and timed; a silent stretch during coding gets a narration drill; a rambling story gets cut to STAR.\n\nTargeted repetition beats doing another full mock straight away, the same way drilling one weak problem type beats random practice."
+   },
+   {
+    "k": "idea",
+    "h": "Taking hints well",
+    "src": 0,
+    "p": "Interviewers give hints on purpose; using one well is a skill they score. When one comes:\n- stop and take it seriously, even mid-idea\n- say what it changes: \"so if it's sorted, I can use two pointers here\"\n- adapt the plan out loud\n\nIgnoring a hint, or arguing with it, is a worse signal than needing one."
+   },
+   {
+    "k": "idea",
+    "h": "Handle the curveball calmly",
+    "src": 0,
+    "p": "Some questions are meant to be hard. When stuck:\n- go back to a small example and solve it by hand\n- solve a simpler version first (sorted input, no duplicates), then generalise\n- list data structures and ask what each would make cheap\n- say what you're trying, so the interviewer can steer\n\nA visible, organised struggle often scores better than a lucky quick answer."
+   },
+   {
+    "k": "mistake",
+    "h": "Only changing the mock partner",
+    "src": 0,
+    "p": "A different interviewer helps, but compare the two recordings side by side: same three fixes, better or not? If a fix didn't stick, practise it again before real interviews start.\n\nWrite the comparison down in two lines. It's evidence of improvement you can use in a \"how do you take feedback?\" answer.",
+    "tip": "Keep the recordings; watch the first one again before your first real interview."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "The interviewer hints that the input is sorted. You should…",
+    "a": [
+     "ignore it",
+     "say what it changes and adapt your plan out loud",
+     "argue",
+     "start over silently"
+    ],
+    "ok": 1,
+    "why": "Using hints well is part of the score."
+   },
+   {
+    "q": "Stuck on a hard problem, a good first move is…",
+    "a": [
+     "stay quiet until inspired",
+     "work a small example by hand",
+     "ask for the answer",
+     "write code anyway"
+    ],
+    "ok": 1,
+    "why": "Examples reveal the pattern."
+   },
+   {
+    "q": "Why practise each fix separately before the second mock?",
+    "a": [
+     "It's quicker",
+     "Targeted repetition fixes weaknesses faster than full mocks",
+     "Mocks are expensive",
+     "It isn't useful"
+    ],
+    "ok": 1,
+    "why": "Drill the weak spot, then test it in a full mock."
+   }
+  ]
+ },
+ "w44-2": {
+  "src": [
+   {
+    "label": "NeetCode practice",
+    "url": "https://neetcode.io/practice"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Stay sharp",
+    "p": "One more new medium, explained out loud. Small, steady practice keeps you ready when interviews come.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Interview prep works best as…",
+    "a": [
+     "one big cram",
+     "small, steady sessions",
+     "only reading solutions",
+     "nothing until invited"
+    ],
+    "ok": 1,
+    "why": "Regular practice keeps patterns fresh."
+   }
+  ]
+ }
 }
