@@ -1,103 +1,378 @@
 {
-"w28-1": {
- "src": [
-  {"label": "Learning Scientists: downloadable study strategies", "url": "https://www.learningscientists.org/downloadable-materials"}
- ],
- "cards": [
-  {"h": "Exams only", "p": "Sleep, eat and follow your revision timetable. Sleep is when memories consolidate, so an all-nighter costs more than it gains. The plan waits.", "src": 0}
- ],
- "quiz": [
-  {"q": "The night before an exam, the better choice is usually…", "a": ["an all-nighter", "a short review and a full night's sleep", "starting a new topic", "a LeetCode session"], "ok": 1, "why": "Sleep helps you recall what you studied."}
- ]
-},
-"w29-1": {
- "src": [
-  {"label": "Swinburne: health and wellbeing", "url": "https://www.swinburne.edu.au/life-at-swinburne/student-support-services/health-wellbeing/"}
- ],
- "cards": [
-  {"h": "Rest is part of the plan", "p": "Two or three days fully off after exams stops burnout halfway through the year. On day 3, spend 15 minutes looking at what's next, then start fresh.", "src": 0}
- ],
- "quiz": [
-  {"q": "Why schedule rest after exams?", "a": ["It's lazy", "It prevents burnout so the second half of the year goes well", "Uni requires it", "No reason"], "ok": 1, "why": "A year-long plan needs recovery."}
- ]
-},
-"w29-2": {
- "src": [
-  {"label": "Swinburne: work-integrated learning placements", "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"}
- ],
- "cards": [
-  {"h": "The one date you can't miss", "p": "Email profplacements@swinburne.edu.au with your student ID, course and the 2028 start you want. Ask for the registration deadline and every step after it, then put the deadline in your calendar with reminders 2 weeks and 2 days before.", "src": 0}
- ],
- "quiz": [
-  {"q": "What three things should your email to the placements team include?", "a": ["Your resume, transcript and photo", "Your student ID, course and wanted start", "Your visa number, address and phone", "Nothing, just ask"], "ok": 1, "why": "That's what they need to find your record and answer."}
- ]
-},
-"w30-1": {
- "src": [
-  {"label": "Coursera: Machine Learning Specialization", "url": "https://www.coursera.org/specializations/machine-learning-introduction"},
-  {"label": "MovieLens datasets (GroupLens)", "url": "https://grouplens.org/datasets/movielens/"},
-  {"label": "Google: recommendation systems course", "url": "https://developers.google.com/machine-learning/recommendation"}
- ],
- "cards": [
-  {"h": "Two ways to recommend", "p": "Content-based: recommend items similar to what you liked (genre, actors). Collaborative filtering: recommend what people with similar ratings liked, without knowing anything about the items.", "src": 2},
-  {"h": "Collaborative filtering learns vectors", "p": "Give each user and each movie a small vector. A rating is predicted as their dot product. Training adjusts the vectors so predictions match known ratings, which is the same gradient descent idea as before.", "code": "pred = user_vecs @ movie_vecs.T          # every user × every movie\nmask = ~np.isnan(R)\nloss = ((pred - R)[mask] ** 2).mean()", "src": 0},
-  {"h": "The cold-start problem", "p": "A brand-new movie has no ratings, so collaborative filtering can't place it. Content features fill that gap; real systems mix both.", "src": 2}
- ],
- "quiz": [
-  {"q": "Collaborative filtering recommends based on…", "a": ["item descriptions only", "patterns in what similar users rated", "price", "release date"], "ok": 1, "why": "It uses the ratings matrix, not item content."},
-  {"q": "A new movie with zero ratings is hard for collaborative filtering because of…", "a": ["overfitting", "the cold-start problem", "feature scaling", "softmax"], "ok": 1, "why": "No ratings, no learned vector."}
- ]
-},
-"w30-2": {
- "src": [
-  {"label": "LeetCode: Validate Binary Search Tree", "url": "https://leetcode.com/problems/validate-binary-search-tree/"},
-  {"label": "LeetCode: Lowest Common Ancestor of a BST", "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"},
-  {"label": "NeetCode roadmap (trees)", "url": "https://neetcode.io/roadmap"}
- ],
- "cards": [
-  {"h": "Validate a BST with bounds", "p": "Checking each node against its children isn't enough. Pass down a (low, high) range: every node must sit strictly inside it, and the range narrows as you go down.", "code": "def valid(n, lo=float('-inf'), hi=float('inf')):\n    if not n: return True\n    if not lo < n.val < hi: return False\n    return valid(n.left, lo, n.val) and valid(n.right, n.val, hi)", "src": 0},
-  {"h": "LCA in a BST: follow the values", "p": "If both targets are smaller, go left; both bigger, go right. Where they split is the lowest common ancestor.", "src": 1}
- ],
- "quiz": [
-  {"q": "Why isn't comparing a node with its two children enough to validate a BST?", "a": ["It is enough", "A deeper node can break the rule relative to an ancestor", "Children can be None", "BSTs have no rule"], "ok": 1, "why": "Every node must respect all its ancestors' bounds."},
-  {"q": "LCA in a BST: both targets are larger than the current node. Go…", "a": ["left", "right", "stop here", "up"], "ok": 1, "why": "Both live in the right subtree."}
- ]
-},
-"w31-1": {
- "src": [
-  {"label": "Harvard: create a strong resume", "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"},
-  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"}
- ],
- "cards": [
-  {"h": "Lead with your best evidence", "p": "Put Project 1 at the top with three bullets: what it does, the results (accuracy, testers, languages) and the stack. Add the live link and the GitHub link.", "src": 0},
-  {"h": "Skills you can prove", "p": "List only tools you've used in a project: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. An interviewer may ask about any of them.", "src": 1}
- ],
- "quiz": [
-  {"q": "Which skills belong on your resume?", "a": ["Everything you've heard of", "Tools you've actually used in projects", "Only languages", "None, let projects speak"], "ok": 1, "why": "You must be able to talk about each one."}
- ]
-},
-"w31-2": {
- "src": [
-  {"label": "Swinburne Careers and Employability", "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"}
- ],
- "cards": [
-  {"h": "A second pair of eyes", "p": "Book a resume check with Swinburne Careers, send the PDF ahead and say it's for AI placement roles. Make their changes the same week while the advice is fresh.", "src": 0}
- ],
- "quiz": [
-  {"q": "When you book the review, tell them…", "a": ["nothing", "the kind of role it's for (AI placements)", "your marks", "your visa type"], "ok": 1, "why": "Advice depends on the target role."}
- ]
-},
-"w31-3": {
- "src": [
-  {"label": "NeetCode practice", "url": "https://neetcode.io/practice"},
-  {"label": "Learning Scientists: interleaving", "url": "https://www.learningscientists.org/blog/2016/8/11-1"}
- ],
- "cards": [
-  {"h": "Mix the topics", "p": "Interleaving, mixing problem types in one session, is harder than practising one type at a time, but it trains the real interview skill: spotting which pattern a new problem needs.", "src": 1},
-  {"h": "Timed like the real thing", "p": "One problem each from arrays, two pointers, sliding window, stacks, binary search and linked lists. 30 minutes each, no AI.", "src": 0}
- ],
- "quiz": [
-  {"q": "Why mix topics instead of doing six of one type?", "a": ["It's easier", "It trains you to recognise which pattern a problem needs", "LeetCode requires it", "It's faster"], "ok": 1, "why": "Interviews don't label the pattern."}
- ]
-}
+ "w28-1": {
+  "src": [
+   {
+    "label": "Learning Scientists: downloadable study strategies",
+    "url": "https://www.learningscientists.org/downloadable-materials"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Exams only",
+    "p": "Sleep, eat and follow your revision timetable. Sleep is when memories consolidate, so an all-nighter costs more than it gains. The plan waits.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "The night before an exam, the better choice is usually…",
+    "a": [
+     "an all-nighter",
+     "a short review and a full night's sleep",
+     "starting a new topic",
+     "a LeetCode session"
+    ],
+    "ok": 1,
+    "why": "Sleep helps you recall what you studied."
+   }
+  ]
+ },
+ "w29-1": {
+  "src": [
+   {
+    "label": "Swinburne: health and wellbeing",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/student-support-services/health-wellbeing/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Rest is part of the plan",
+    "p": "Two or three days fully off after exams stops burnout halfway through the year. On day 3, spend 15 minutes looking at what's next, then start fresh.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why schedule rest after exams?",
+    "a": [
+     "It's lazy",
+     "It prevents burnout so the second half of the year goes well",
+     "Uni requires it",
+     "No reason"
+    ],
+    "ok": 1,
+    "why": "A year-long plan needs recovery."
+   }
+  ]
+ },
+ "w29-2": {
+  "src": [
+   {
+    "label": "Swinburne: work-integrated learning placements",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "The one date you can't miss",
+    "p": "Email profplacements@swinburne.edu.au with your student ID, course and the 2028 start you want. Ask for the registration deadline and every step after it, then put the deadline in your calendar with reminders 2 weeks and 2 days before.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "What three things should your email to the placements team include?",
+    "a": [
+     "Your resume, transcript and photo",
+     "Your student ID, course and wanted start",
+     "Your visa number, address and phone",
+     "Nothing, just ask"
+    ],
+    "ok": 1,
+    "why": "That's what they need to find your record and answer."
+   }
+  ]
+ },
+ "w30-1": {
+  "src": [
+   {
+    "label": "Coursera: Machine Learning Specialization",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction"
+   },
+   {
+    "label": "MovieLens datasets (GroupLens)",
+    "url": "https://grouplens.org/datasets/movielens/"
+   },
+   {
+    "label": "Google: recommendation systems course",
+    "url": "https://developers.google.com/machine-learning/recommendation"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Two ways to recommend",
+    "p": "Content-based: recommend items similar to what you liked (genre, actors). Collaborative filtering: recommend what people with similar ratings liked, without knowing anything about the items.",
+    "src": 2
+   },
+   {
+    "h": "Collaborative filtering learns vectors",
+    "p": "Give each user and each movie a small vector. A rating is predicted as their dot product. Training adjusts the vectors so predictions match known ratings, which is the same gradient descent idea as before.",
+    "code": "pred = user_vecs @ movie_vecs.T          # every user × every movie\nmask = ~np.isnan(R)\nloss = ((pred - R)[mask] ** 2).mean()",
+    "src": 0
+   },
+   {
+    "h": "The cold-start problem",
+    "p": "A brand-new movie has no ratings, so collaborative filtering can't place it. Content features fill that gap; real systems mix both.",
+    "src": 2
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Collaborative filtering recommends based on…",
+    "a": [
+     "item descriptions only",
+     "patterns in what similar users rated",
+     "price",
+     "release date"
+    ],
+    "ok": 1,
+    "why": "It uses the ratings matrix, not item content."
+   },
+   {
+    "q": "A new movie with zero ratings is hard for collaborative filtering because of…",
+    "a": [
+     "overfitting",
+     "the cold-start problem",
+     "feature scaling",
+     "softmax"
+    ],
+    "ok": 1,
+    "why": "No ratings, no learned vector."
+   }
+  ]
+ },
+ "w30-2": {
+  "src": [
+   {
+    "label": "LeetCode: Validate Binary Search Tree",
+    "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+   },
+   {
+    "label": "LeetCode: Lowest Common Ancestor of a BST",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+   },
+   {
+    "label": "NeetCode roadmap (trees)",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "The search tree rule",
+    "src": 0,
+    "p": "In a **binary search tree**, every value in a node's left subtree is smaller than the node, and every value in its right subtree is bigger. Not just the children: the **whole** subtree.\n\nThat rule makes search, insert and finding the minimum all O(h), where h is the height. You walk down one path, going left or right at each node by comparing values."
+   },
+   {
+    "k": "example",
+    "h": "Validate a BST with bounds",
+    "src": 0,
+    "p": "Checking only parent and child misses trees like 5 → left 4 → right 6: 6 is fine next to 4 but sits in 5's left subtree, where everything must be under 5.\n\nPass an allowed (low, high) range down. Going left, the node's value becomes the new high; going right, the new low. One visit per node: O(n).",
+    "code": "class T:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef valid(n, low=float(\"-inf\"), high=float(\"inf\")):\n    if not n:\n        return True\n    if not low < n.val < high:\n        return False\n    return valid(n.left, low, n.val) and valid(n.right, n.val, high)\n\nprint(valid(T(5, T(3, T(2), T(4)), T(7))), valid(T(5, T(4, None, T(6)), T(7))))",
+    "out": "True False"
+   },
+   {
+    "k": "example",
+    "h": "LCA in a BST: follow the values",
+    "src": 1,
+    "p": "The **lowest common ancestor** of p and q is the deepest node with both below it. In a BST you don't need to search both sides:\n- both values smaller than the node: go left\n- both bigger: go right\n- otherwise they split here (or one of them **is** this node), so this is the answer\n\nOne path down: O(h), no recursion needed.",
+    "code": "def lca(n, p, q):\n    while n:\n        if p < n.val and q < n.val:\n            n = n.left\n        elif p > n.val and q > n.val:\n            n = n.right\n        else:\n            return n.val\n\nbst = T(6, T(2, T(0), T(4, T(3), T(5))), T(8, T(7), T(9)))\nprint(lca(bst, 2, 8), lca(bst, 3, 5), lca(bst, 2, 4))",
+    "out": "6 4 2",
+    "fig": {
+     "svg": "<svg viewBox=\"0 0 340 162\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"170\" y1=\"22\" x2=\"100\" y2=\"62\" style=\"stroke:var(--g);stroke-width:3.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"170\" y1=\"22\" x2=\"240\" y2=\"62\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"100\" y1=\"62\" x2=\"60\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"100\" y1=\"62\" x2=\"140\" y2=\"102\" style=\"stroke:var(--g);stroke-width:3.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"240\" y1=\"62\" x2=\"210\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"240\" y1=\"62\" x2=\"270\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"140\" y1=\"102\" x2=\"115\" y2=\"142\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"140\" y1=\"102\" x2=\"165\" y2=\"142\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><circle cx=\"170\" cy=\"22\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"170\" y=\"26.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">6</text><circle cx=\"100\" cy=\"62\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"100\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">2</text><circle cx=\"240\" cy=\"62\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"240\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">8</text><circle cx=\"60\" cy=\"102\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"60\" y=\"106.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">0</text><circle cx=\"140\" cy=\"102\" r=\"15\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"140\" y=\"106.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">4</text><circle cx=\"210\" cy=\"102\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"210\" y=\"106.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">7</text><circle cx=\"270\" cy=\"102\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"270\" y=\"106.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">9</text><circle cx=\"115\" cy=\"142\" r=\"15\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s1\"/><text x=\"115\" y=\"146.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><circle cx=\"165\" cy=\"142\" r=\"15\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s1\"/><text x=\"165\" y=\"146.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><text x=\"330\" y=\"30\" text-anchor=\"end\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">3, 5 &lt; 6: left</text><text x=\"330\" y=\"46\" text-anchor=\"end\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">3, 5 &gt; 2: right</text><text x=\"330\" y=\"62\" text-anchor=\"end\" style=\"font-size:11px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">split at 4</text></svg>",
+     "alt": "A binary search tree rooted at 6. To find the common ancestor of 3 and 5, go left from 6 (both smaller), right from 2 (both bigger), and stop at 4, where they split.",
+     "cap": "Follow the values down one path; the answer is where p and q go different ways."
+    }
+   },
+   {
+    "k": "idea",
+    "h": "Deleting is the tricky operation",
+    "src": 0,
+    "p": "Deleting a node from a BST has three cases:\n- **no children**: just remove it\n- **one child**: let the child take its place\n- **two children**: replace its value with its **successor**, the smallest value in its right subtree, then delete that successor, which has at most one child\n\nThe successor works because it's bigger than everything on the left and smaller than everything else on the right. Interviewers like this one because it tests whether you really know the rule."
+   },
+   {
+    "k": "mistake",
+    "h": "Six problems, one pattern each",
+    "src": 2,
+    "p": "Doing six tree problems in a week only helps if you notice what each one taught. After each, write one line: \"passes bounds down\", \"returns height up\", \"in-order gives sorted\", \"level by level with a queue\".\n\nBy the end you should have four or five lines that cover nearly every tree problem you'll meet. That list is worth more than the six solutions.",
+    "tip": "Redo the slowest of the six in 3 days, from a blank editor."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why does checking only parent and child fail to validate a BST?",
+    "a": [
+     "It's too slow",
+     "A node must respect every ancestor, not just its parent",
+     "It needs a queue",
+     "It doesn't fail"
+    ],
+    "ok": 1,
+    "why": "The rule applies to whole subtrees."
+   },
+   {
+    "q": "In the BST above, lca(3, 5) is…",
+    "a": [
+     "6",
+     "2",
+     "4",
+     "3"
+    ],
+    "ok": 2,
+    "why": "3 and 5 split at 4."
+   },
+   {
+    "q": "Deleting a node with two children replaces it with…",
+    "a": [
+     "its parent",
+     "its successor, the smallest value in its right subtree",
+     "the root",
+     "its left child always"
+    ],
+    "ok": 1,
+    "why": "The successor keeps the BST rule intact."
+   }
+  ]
+ },
+ "w31-1": {
+  "src": [
+   {
+    "label": "Harvard: create a strong resume",
+    "url": "https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/"
+   },
+   {
+    "label": "Swinburne Careers and Employability",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Lead with your best evidence",
+    "p": "Put Project 1 at the top with three bullets: what it does, the results (accuracy, testers, languages) and the stack. Add the live link and the GitHub link.",
+    "src": 0
+   },
+   {
+    "h": "Skills you can prove",
+    "p": "List only tools you've used in a project: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. An interviewer may ask about any of them.",
+    "src": 1
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Which skills belong on your resume?",
+    "a": [
+     "Everything you've heard of",
+     "Tools you've actually used in projects",
+     "Only languages",
+     "None, let projects speak"
+    ],
+    "ok": 1,
+    "why": "You must be able to talk about each one."
+   }
+  ]
+ },
+ "w31-2": {
+  "src": [
+   {
+    "label": "Swinburne Careers and Employability",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/careers-employment/career-services/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "A second pair of eyes",
+    "p": "Book a resume check with Swinburne Careers, send the PDF ahead and say it's for AI placement roles. Make their changes the same week while the advice is fresh.",
+    "src": 0
+   }
+  ],
+  "quiz": [
+   {
+    "q": "When you book the review, tell them…",
+    "a": [
+     "nothing",
+     "the kind of role it's for (AI placements)",
+     "your marks",
+     "your visa type"
+    ],
+    "ok": 1,
+    "why": "Advice depends on the target role."
+   }
+  ]
+ },
+ "w31-3": {
+  "src": [
+   {
+    "label": "NeetCode practice",
+    "url": "https://neetcode.io/practice"
+   },
+   {
+    "label": "Learning Scientists: interleaving",
+    "url": "https://www.learningscientists.org/blog/2016/8/11-1"
+   }
+  ],
+  "cards": [
+   {
+    "k": "idea",
+    "h": "Mixing topics is harder, and that’s the point",
+    "src": 1,
+    "p": "Practising one topic at a time feels smooth because you already know which tool to use. In an interview nobody tells you the topic. **Interleaving**, mixing problem types in one session, trains the step that matters most: recognising the pattern.\n\nIt feels slower and you'll score worse in the session. Studies of learning keep finding that you remember more afterwards."
+   },
+   {
+    "k": "idea",
+    "h": "A routine for every problem",
+    "src": 0,
+    "p": "Use the same steps every time, especially when you're stuck:\n- restate the problem, and ask about input size and edge cases\n- make a small example by hand, including an awkward one\n- say the brute force and its Big O\n- find the bottleneck: what work is repeated or unnecessary?\n- pick a pattern or data structure that removes it\n- code it, then trace your example through the code\n- state the final time and space\n\nWhen you blank, go back one step."
+   },
+   {
+    "k": "example",
+    "h": "From brute force to O(n), out loud",
+    "src": 0,
+    "p": "\"Find the length of the longest substring without repeating characters.\"\n\nBrute force checks every substring: O(n³). The repeated work is rescanning characters already checked. A **sliding window** keeps the current substring; when a repeat arrives, jump the left edge past its last position. Each character enters and leaves once: O(n).",
+    "code": "def longest_unique(s):\n    last, left, best = {}, 0, 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\nprint(longest_unique(\"abcabcbb\"), longest_unique(\"pwwkew\"), longest_unique(\"\"))",
+    "out": "3 3 0"
+   },
+   {
+    "k": "mistake",
+    "h": "Measuring by problems seen",
+    "src": 0,
+    "p": "Counting problems you've looked at overstates what you can do. The honest measure is problems you can solve **alone, after a gap**.\n\nKeep a short log per problem: pattern, brute force, the key idea, time and space, and the mistake you made. Redo anything you needed help with after 2 to 7 days, and the hard ones again after a few weeks.",
+    "tip": "Time yourself at 30 minutes, the length of a real interview question."
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Why mix problem types in one session?",
+    "a": [
+     "It's faster",
+     "It trains spotting the pattern, which interviews require",
+     "It's easier",
+     "To finish more problems"
+    ],
+    "ok": 1,
+    "why": "Interviews don't tell you the topic."
+   },
+   {
+    "q": "Longest substring without repeats with a sliding window runs in…",
+    "a": [
+     "O(n³)",
+     "O(n²)",
+     "O(n)",
+     "O(log n)"
+    ],
+    "ok": 2,
+    "why": "Each character enters and leaves the window once."
+   },
+   {
+    "q": "The honest measure of progress is…",
+    "a": [
+     "problems read",
+     "problems solved alone after a gap",
+     "hours spent",
+     "videos watched"
+    ],
+    "ok": 1,
+    "why": "Recall after a gap is what an interview tests."
+   }
+  ]
+ }
 }
