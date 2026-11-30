@@ -1,7 +1,9 @@
 import json, re, io, contextlib, sys, os
-C = {}
-for f in ['cards1.py', 'cards2.py', 'cards3.py']:
-    ns = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(), ns); C.update(ns['C'])
+MONTH = sys.argv[1] if len(sys.argv) > 1 else '2027-01'
+FILES = ['cards1.py', 'cards2.py', 'cards3.py'] if MONTH == '2027-01' else [f"cards_{MONTH.replace('-', '_')}.py"]
+C = {}; Q = {}
+for f in FILES:
+    ns = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(), ns); C.update(ns['C']); Q.update(ns.get('Q', {}))
 assign = re.compile(r'^[\w\s,\[\]\.]+=(?!=)')
 def printify(code):
     out = []
@@ -9,7 +11,7 @@ def printify(code):
         body, _, com = ln.partition('  #')
         b = body.rstrip()
         top = b and not b[0].isspace()
-        if top and not re.match(r'(def|for|import|from|if|while|return|class|with|%)\b', b) and not assign.match(b) and not b.endswith((':', ',', '(', '[')) and b.count('(') == b.count(')') and b.count('[') == b.count(']'):
+        if top and not re.match(r'(def|for|import|from|if|while|return|class|with|assert|try|except|else|elif|raise|print|%)\b', b) and not assign.match(b) and not b.endswith((':', ',', '(', '[')) and b.count('(') == b.count(')') and b.count('[') == b.count(']'):
             ln = f'print({b})' + (('  #' + com) if com else '')
         out.append(ln)
     return '\n'.join(out)
@@ -27,13 +29,19 @@ for lid, cards in C.items():
             c['out'] = buf.getvalue().rstrip('\n')
             report.append((lid, c['h'], c['out']))
 for r in report: print('==', r[0], '|', r[1], '\n' + r[2])
-import os; path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lessons', '2027-01.json')
+import os; path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lessons', MONTH + '.json')
 L = json.load(open(path))
-assert set(L) == set(C), set(L) ^ set(C)
+assert set(C) <= set(L), set(C) - set(L)
+if MONTH == '2027-01': assert set(L) == set(C), set(L) ^ set(C)
 for lid, cards in C.items():
     n = len(L[lid]['src'])
     for c in cards: assert 0 <= c['src'] < n, (lid, c['h'])
     assert 4 <= len(cards) <= 6, (lid, len(cards))
     L[lid]['cards'] = cards
+for lid, qs in Q.items():
+    assert lid in L, lid
+    for q in qs: assert 0 <= q['ok'] < len(q['a']) and q['why'], (lid, q['q'])
+    assert 2 <= len(qs) <= 5, (lid, len(qs))
+    L[lid]['quiz'] = qs
 json.dump(L, open(path, 'w'), ensure_ascii=False, indent=1)
 print('words per lesson:', {k: sum(len(c['p'].split()) for c in v) for k, v in C.items()})
