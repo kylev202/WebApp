@@ -853,11 +853,18 @@ const safeSvg = x => typeof x === 'string' && /^<svg[\s>]/.test(x) && !/<script|
 const figure = f => f && safeSvg(f.svg) ? `<figure class="ls-fig"><div role="img" aria-label="${esc(f.alt || f.cap || 'Diagram')}">${f.svg}</div>${f.cap ? `<figcaption class="meta">${inline(f.cap)}</figcaption>` : ''}</figure>` : '';
 const KIND = {example: 'Worked example', mistake: 'Common mistake', real: 'In real AI work'};
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Sounds: original tones made with Web Audio (no audio files). Every control taps; ticks, sheets, saves and the lesson have their own sound. */
+/* Sounds: original tones made with Web Audio. Every control taps; ticks, sheets, saves and the lesson have their own sound. */
 /* Your own sound files: list them in sounds/sounds.json, e.g. {"right": "correct.mp3", "wrong": "wrong.mp3"}. A sound with no file uses the tone below. */
-let AC = null; const BUF = {};
+let AC = null, OUT = null; const BUF = {};
 const audio = () => {
-  try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); loadSounds(AC); } if (AC.state === 'suspended') AC.resume(); } catch { AC = null; }
+  try {
+    if (!AC) { // everything goes through one limiter, so stacked sounds stay clean
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      const lim = AC.createDynamicsCompressor(); lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = 0.002; lim.release.value = 0.1;
+      const up = AC.createGain(); up.gain.value = 2.6; OUT = AC.createGain(); OUT.connect(lim).connect(up).connect(AC.destination); loadSounds(AC);
+    }
+    if (AC.state === 'suspended') AC.resume();
+  } catch { AC = null; }
   return AC;
 };
 async function loadSounds(ac) {
@@ -869,25 +876,45 @@ async function loadSounds(ac) {
     }));
   } catch { /* no list: tones only */ }
 }
+/* Game-feel tones: a bubbly tap that varies a touch each time, a bright ping for a tick that climbs while you keep ticking (a combo),
+   an airy whoosh for sheets, and a quick power-up arpeggio for saves. */
+let NOISE = null;
 function sfx(kind) {
   sfx.at = performance.now(); // a specific sound in this tap replaces the generic tap
   const ac = audio(); if (!ac) return;
   try {
     if (BUF[kind]) { const src = ac.createBufferSource(); src.buffer = BUF[kind]; src.connect(ac.destination); src.start(); return; }
-    const t0 = ac.currentTime + 0.01;
-    const note = (f, at, dur, type = 'sine', vol = 0.18, to) => {
+    const t0 = ac.currentTime + 0.01, ST = 2 ** (1 / 12);
+    const note = (f, at, dur, type = 'sine', vol = 0.18, to, pan = 0) => {
       const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0 + at);
-      if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + at + dur);
-      g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
-      o.connect(g).connect(ac.destination); o.start(t0 + at); o.stop(t0 + at + dur + 0.02);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + at + dur * 0.8);
+      g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + dur);
+      let n = o.connect(g); if (pan && ac.createStereoPanner) { const sp = ac.createStereoPanner(); sp.pan.value = pan; n = n.connect(sp); }
+      n.connect(OUT); o.start(t0 + at); o.stop(t0 + at + dur + 0.03);
     };
-    if (kind === 'tap') note(900, 0, 0.05, 'triangle', 0.08, 700);
-    else if (kind === 'on') { note(660, 0, 0.08, 'triangle', 0.14); note(990, 0.06, 0.16, 'triangle', 0.14); }
-    else if (kind === 'off') note(520, 0, 0.12, 'triangle', 0.1, 380);
-    else if (kind === 'open') note(420, 0, 0.14, 'sine', 0.1, 840);
-    else if (kind === 'close') note(760, 0, 0.13, 'sine', 0.08, 380);
-    else if (kind === 'save') { note(784, 0, 0.12, 'triangle', 0.15); note(1174.7, 0.08, 0.26, 'triangle', 0.15); }
-    else if (kind === 'error') { note(233, 0, 0.12, 'square', 0.05); note(185, 0.1, 0.2, 'square', 0.05); }
+    const whoosh = (from, to, dur, vol) => { // filtered noise swept up or down
+      if (!NOISE) { NOISE = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = NOISE;
+      bp.type = 'bandpass'; bp.Q.value = 1.6; bp.frequency.setValueAtTime(from, t0); bp.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bp).connect(g).connect(OUT); src.start(t0); src.stop(t0 + dur + 0.03);
+    };
+    const jit = () => 1 + (Math.random() - 0.5) * 0.06;
+    if (kind === 'on') { // the combo: each tick within 2.5 s goes up a step, up to 8 steps
+      const now = performance.now(); sfx.combo = now - (sfx.comboAt || 0) < 2500 ? Math.min((sfx.combo || 0) + 1, 8) : 0; sfx.comboAt = now;
+      const k = ST ** (sfx.combo * 2);
+      note(740 * k, 0, 0.07, 'square', 0.07); note(1109 * k, 0.05, 0.22, 'square', 0.07);
+      note(2218 * k, 0.05, 0.16, 'sine', 0.05, 0, 0.3); note(2960 * k, 0.09, 0.14, 'sine', 0.035, 0, -0.3);
+    }
+    else if (kind === 'tap') { const f = 620 * jit(); note(f, 0, 0.07, 'sine', 0.09, f * 1.7); note(f * 3, 0, 0.025, 'triangle', 0.02); }
+    else if (kind === 'off') { note(560, 0, 0.16, 'triangle', 0.13, 240); note(280, 0.02, 0.12, 'sine', 0.08, 140); }
+    else if (kind === 'open') { whoosh(500, 3200, 0.2, 0.09); note(523, 0.03, 0.08, 'triangle', 0.07, 0, -0.2); note(784, 0.08, 0.12, 'triangle', 0.07, 0, 0.2); }
+    else if (kind === 'close') { whoosh(2800, 450, 0.18, 0.08); note(659, 0.02, 0.09, 'triangle', 0.06, 440); }
+    else if (kind === 'save') {
+      [587, 740, 880, 1175].forEach((f, n) => note(f, n * 0.055, n === 3 ? 0.34 : 0.1, 'square', 0.055, 0, (n - 1.5) * 0.15));
+      note(2350, 0.17, 0.3, 'sine', 0.05); note(3520, 0.21, 0.25, 'sine', 0.03);
+    }
+    else if (kind === 'error') { note(233, 0, 0.12, 'square', 0.06); note(185, 0.1, 0.22, 'square', 0.06, 165); }
     else if (kind === 'right') { note(880, 0, 0.16, 'triangle'); note(1318.5, 0.09, 0.32, 'triangle'); note(2637, 0.09, 0.22, 'sine', 0.04); }
     else if (kind === 'wrong') { note(196, 0, 0.18, 'square', 0.07); note(146.8, 0.13, 0.3, 'square', 0.07); }
     else if (kind === 'end') { [523.3, 659.3, 784, 1046.5].forEach((f, n) => note(f, n * 0.11, n === 3 ? 0.6 : 0.18, 'triangle', 0.16)); note(1568, 0.33, 0.5, 'sine', 0.05); }
