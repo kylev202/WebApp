@@ -1,1 +1,6 @@
-{}
+{
+  "right": "duolingo-correct.mp3",
+  "wrong": "duolingo-wrong.mp3",
+  "end": "duolingo-completed-lesson.mp3",
+  "error": "duolingo-failure.mp3"
+}
