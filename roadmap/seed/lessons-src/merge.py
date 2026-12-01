@@ -1,9 +1,16 @@
 import json, re, io, contextlib, sys, os, zlib
 MONTH = sys.argv[1] if len(sys.argv) > 1 else '2027-01'
 FILES = ['cards1.py', 'cards2.py', 'cards3.py'] if MONTH == '2027-01' else [f"cards_{MONTH.replace('-', '_')}.py"]
-C = {}; Q = {}; E = {}
+C = {}; Q = {}; E = {}; QFIX = {}; ROT = False
+def helpers(ns):  # /teach layer helpers a cards file can use on its own C (round 6, content.md)
+    card = lambda lid, h: next(c for c in ns['C'][lid] if c['h'] == h)
+    def lead(lid, h, text): card(lid, h)['p'] = text + ' ' + card(lid, h)['p']
+    def check(lid, h, *a): card(lid, h)['check'] = dict(zip(('q', 'a', 'ok', 'why'), a))
+    def try_after(lid, after, **c): ns['C'][lid].insert(ns['C'][lid].index(card(lid, after)) + 1, dict(k='try', **c))
+    def qfix(lid, j, a): QFIX.setdefault(lid, {})[j] = a  # new answers for quiz j, same right slot (before any rotation)
+    return dict(E={}, ck=lambda q, a, ok, why: dict(q=q, a=a, ok=ok, why=why), card=card, lead=lead, check=check, try_after=try_after, qfix=qfix)
 for f in FILES:
-    ns = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(), ns); C.update(ns['C']); Q.update(ns.get('Q', {})); E.update(ns.get('E', {}))
+    ns = {}; ns.update(helpers(ns)); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(), ns); C.update(ns['C']); Q.update(ns.get('Q', {})); E.update(ns.get('E', {})); ROT = ROT or ns.get('ROTATE_QUIZ', False)
 assign = re.compile(r'^[\w\s,\[\]\.]+=(?!=)')
 def printify(code):  # bare top-level expressions become print(...); mutating calls (append, sort, ...) return None, so they stay statements
     out = []
@@ -49,6 +56,12 @@ for lid, qs in Q.items():
     for q in qs: assert 0 <= q['ok'] < len(q['a']) and q['why'], (lid, q['q'])
     assert 1 <= len(qs) <= 5, (lid, len(qs))
     L[lid]['quiz'] = qs
+for lid, fx in QFIX.items():
+    for j, a in fx.items(): assert len(a) == len(L[lid]['quiz'][j]['a']), (lid, j); L[lid]['quiz'][j]['a'] = a
+if ROT:  # opt-in (ROTATE_QUIZ = True): move each quiz's right answer to a stable, question-dependent slot
+    for les in L.values():
+        for q in les.get('quiz', []):
+            right = q['a'][q['ok']]; r = zlib.crc32(q['q'].encode()) % len(q['a']); q['a'] = q['a'][r:] + q['a'][:r]; q['ok'] = q['a'].index(right)
 for lid, e in E.items():  # /teach: explain it back ({q, pts}) and the one source to read first
     assert lid in L and e['q'] and 2 <= len(e['pts']) <= 4, lid
     L[lid]['explain'] = {'q': e['q'], 'pts': e['pts']}

@@ -229,3 +229,121 @@ Q['w13-4'] = [
  dict(q="A boundary search sets hi = mid. The loop condition should be…", a=["lo <= hi", "lo < hi", "lo != 0", "hi > mid"], ok=1, why="With <= and hi = mid, lo == hi == mid repeats forever."),
  dict(q="Hours to eat a pile of 7 at speed 3 is…", a=["2", "3", "2.33", "1"], ok=1, why="Ceiling of 7 / 3 is 3; she can't start another pile in the same hour."),
 ]
+
+# ---------- /teach layer (round 6, content.md): openers, checks, Your turn cards, fixed quizzes, explain it back ----------
+ROTATE_QUIZ = True
+lead('w10-1', 'A model is a function with knobs', "Picture a radio with two dials: turn them until the music is clear.")
+check('w10-1', 'A model is a function with knobs', "f(x) = 2x + 1. What does the model predict for x = 3?", ["6", "7", "5"], 1, "2 × 3 + 1 = 7.")
+check('w10-1', 'The cost function scores a fit', "Errors are 1, −1 and 2. What's the mean squared error (without halving)?", ["2", "0.67", "6"], 0, "Square them: 1, 1, 4. Their mean is 6 / 3 = 2.")
+check('w10-1', 'Gradient descent walks downhill', "∂J/∂w is positive. Which way does w move?", ["Up", "Down", "It stays"], 1, "w ← w − α · (positive), so w goes down.")
+check('w10-1', 'A learning rate that is too big', "Cost for the first steps: 10, 14, 25, 61. What do you change?", ["Make α smaller", "Make α bigger", "Add more data"], 0, "Rising cost means the steps overshoot the bottom, so shrink α.")
+try_after('w10-1', 'One step by hand, then a thousand', h='Write the update for b', src=0,
+  p="The w update is done for you. Fill in the line that updates b, using the same pattern.",
+  code='err = (w * x + b) - y\nw_new = w - a * (err * x).mean()\nb_new = ____',
+  check=ck("What goes in the blank?", ["b - a * err.mean()", "b + a * err.mean()", "b - a * (err * x).mean()"], 0, "The slope for b is just the mean error, and you step against it."))
+qfix('w10-1', 3, ['the full dataset each time', 'one example or a small batch', 'every 1,000 epochs or so', 'only the test set at the end'])
+E['w10-1'] = dict(read=2, q="Explain what gradient descent is doing when it trains linear regression.",
+ pts=["The cost measures how far the line's predictions are from the true answers.", "The gradient says which way each knob (w and b) makes the cost go up.", "Step each knob a little the other way, by the learning rate, and repeat until the cost stops falling."])
+
+lead('w10-2', 'Last in, first out', "Think of a stack of plates: you put one on top and take one off the top.")
+check('w10-2', 'Last in, first out', "Push 1, push 2, push 3, then pop. What comes off?", ["1", "3", "2"], 1, "Last in, first out: 3 went on last, so it comes off first.")
+check('w10-2', 'Use the end of the list', "Which pair makes a fast stack with a Python list?", ["append() and pop()", "insert(0) and pop(0)", "append() and pop(0)"], 0, "Both work at the end of the list: O(1). The front is O(n).")
+check('w10-2', 'Valid Parentheses, traced', "Is `([)]` valid?", ["Yes", "No", "Only half"], 1, "When ) arrives, the top of the stack is [, not (, so it fails.")
+check('w10-2', 'Forgetting the two empty cases', "Which input crashes a solution that forgets the `not stack` check?", ["(()", ")(", "()"], 1, "The first character closes a bracket while the stack is empty, so pop() fails.")
+qfix('w10-2', 2, ['It sorts on every push', 'A parallel stack of minimums', 'It scans the whole stack', 'It keeps a heap inside'])
+qfix('w10-2', 3, ['the heap memory is full', 'the call stack is too deep', 'the lists are too long', 'there is a syntax error'])
+E['w10-2'] = dict(read=0, q="Explain how a stack checks that brackets are balanced.",
+ pts=["Push every opening bracket.", "On a closing bracket, the top of the stack must be its partner: pop it, or the string is invalid.", "At the end the stack must be empty; anything left was never closed."])
+
+lead('w11-1', 'Many inputs, one dot product', "A house price depends on more than size: bedrooms, distance to the city, age.")
+check('w11-1', 'Many inputs, one dot product', "w = [2, 3], x = [1, 4], b = 1. What's f(x)?", ["15", "14", "9"], 0, "2×1 + 3×4 + 1 = 15.")
+check('w11-1', 'The whole gradient in one line', "X has 100 rows and 3 features. What shape is `X.T @ err / m`?", ["(100,)", "(3,)", "(100, 3)"], 1, "One slope per weight: 3 numbers.")
+check('w11-1', 'Why unscaled features zig-zag', "Size ranges 50 to 500 m², bedrooms 1 to 5. Which weight's slope dominates?", ["Bedrooms", "Size", "Both equal"], 1, "The slope scales with the feature's values, so the big-number feature dominates.")
+check('w11-1', 'Scaling with the test data mixed in', "Where do the mean and standard deviation for scaling come from?", ["Training set only", "All the data", "Test set only"], 0, "Fit the scaler on training data, then apply the same numbers to the rest.")
+qfix('w11-1', 0, ['converge a lot faster', 'zig-zag and take more steps', 'ignore feature A entirely', 'crash straight away'])
+qfix('w11-1', 1, ['one prediction', 'one weight\'s slope', 'the total cost', 'one row of X'])
+qfix('w11-1', 3, ['values from 0 to 1', 'mean 0 and spread 1', 'no negative values', 'exactly the same values'])
+E['w11-1'] = dict(read=1, q="Explain why you standardise features before gradient descent.",
+ pts=["Features on very different scales make the cost a long, narrow valley.", "Gradient descent zig-zags across it and needs a tiny learning rate.", "Scaling every feature to mean 0, spread 1 makes the valley round, so it heads straight for the bottom."])
+
+lead('w11-2', 'A language model predicts what comes next', "Your phone's keyboard suggesting the next word is a tiny language model.")
+check('w11-2', 'A language model predicts what comes next', "\"The cat sat on the …\". What does a language model output?", ["One fixed word", "Odds for every token", "A search result"], 1, "It gives a probability to every possible next token, then one is picked.")
+check('w11-2', 'Text becomes tokens', "Roughly how many tokens is a 400-character English paragraph?", ["About 100", "About 400", "About 10"], 0, "About 4 characters per token in English: 400 / 4 = 100.")
+check('w11-2', 'The context window is all it sees', "You told the model your name in yesterday's chat. Does today's new chat know it?", ["Yes, it remembers", "No, it isn't in the window", "Only if it's short"], 1, "The model only sees what's in its context window right now.")
+check('w11-2', 'Temperature reshapes the odds', "You want the same answer every time for a test. Which temperature?", ["0", "1", "2"], 0, "Low temperature makes the top token win almost every time.")
+qfix('w11-2', 0, ["the model is broken", "it predicts likely text", "the temperature is 0", "its window is empty"])
+E['w11-2'] = dict(read=0, q="Explain why an LLM can sound confident and still be wrong.",
+ pts=["It's trained to predict likely next tokens, not to check facts.", "When it doesn't know, a confident-sounding answer is still the likeliest text.", "So you ground it in real sources and check its claims."])
+
+lead('w11-3', 'Reverse Polish Notation', "Old calculators made you type the numbers first and the operator after.")
+check('w11-3', 'Reverse Polish Notation', "What is \"3 4 + 2 *\"?", ["11", "14", "10"], 1, "3 + 4 = 7, then 7 × 2 = 14.")
+check('w11-3', 'The monotonic stack', "Temperatures [70, 75]. What's the answer for day 0?", ["1", "0", "75"], 0, "Day 1 is warmer, one day later.")
+check('w11-3', 'Operand order and division', "For \"9 3 /\", which pop gives 3?", ["The first pop", "The second pop", "Neither"], 0, "3 was pushed last, so it pops first: it's b, and the answer is 9 / 3.")
+try_after('w11-3', 'Daily Temperatures, traced', h='Next greater element', src=2,
+  p="Same monotonic stack, simpler job: for each number, find the next bigger number to its right (or −1). Fill in the loop condition.",
+  code='def next_greater(nums):\n    out, stack = [-1] * len(nums), []\n    for i, x in enumerate(nums):\n        while stack and ____:\n            out[stack.pop()] = x\n        stack.append(i)\n    return out',
+  check=ck("What goes in the blank?", ["nums[stack[-1]] < x", "nums[stack[-1]] > x", "stack[-1] < i"], 0, "Pop every waiting index whose number is smaller than x: x is their next greater."))
+qfix('w11-3', 1, ['the while loop never runs', 'each index is pushed and popped once', 'it sorts the array first', 'it uses a hash map'])
+E['w11-3'] = dict(read=0, q="Explain why the monotonic stack solves Daily Temperatures in O(n).",
+ pts=["The stack holds days still waiting for a warmer day.", "Each new day pops every colder waiting day and answers it.", "Every index is pushed once and popped at most once, so the total work is O(n)."])
+
+lead('w12-1', 'Sigmoid turns a score into a probability', "Is this email spam: yes or no? That's classification.")
+check('w12-1', 'Sigmoid turns a score into a probability', "What is σ(0)?", ["0", "0.5", "1"], 1, "1 / (1 + e⁰) = 1 / 2.")
+check('w12-1', 'Log loss punishes confident mistakes', "True answer is yes. Which prediction costs the most?", ["0.9", "0.5", "0.01"], 2, "−log(0.01) is huge: a confident wrong answer is punished hardest.")
+check('w12-1', 'Overfitting: memorising, not learning', "Training error 1%, validation error 30%. What's happening?", ["Overfitting", "Underfitting", "All good"], 0, "It fits the training data but fails on new data.")
+check('w12-1', 'Regularisation: pay for big weights', "You raise λ a lot. What happens to the weights?", ["They grow", "They shrink", "No change"], 1, "Big weights now cost more, so training keeps them smaller.")
+qfix('w12-1', 3, ['nothing at all', 'the test score is optimistic', 'λ now has to be 0', "the model can't train now"])
+E['w12-1'] = dict(read=2, q="Explain overfitting and one way to stop it.",
+ pts=["The model fits the noise in its training data, not just the pattern.", "Training error is tiny, but error on new data is high.", "Regularisation adds a penalty for big weights, which keeps the curve simpler; choose λ on a validation set, not the test set."])
+
+lead('w12-2', "A request's path through FastAPI", "Every time an app loads data, it's sending a request and waiting for a response.")
+check('w12-2', "A request's path through FastAPI", "Which program actually receives the HTTP request first?", ["Your function", "uvicorn", "Pydantic"], 1, "uvicorn is the server; it hands the request to FastAPI.")
+check('w12-2', 'A minimal app', "`/items/abc` hits a route with `item_id: int`. What happens?", ["It returns 200", "It returns 422", "Python crashes"], 1, "\"abc\" isn't an int, so validation fails with a 422.")
+check('w12-2', 'Status codes tell the client what happened', "A user asks for an item that doesn't exist. Which status?", ["404", "422", "201"], 0, "404 means not found.")
+qfix('w12-2', 0, ['uvicorn, the server', 'Pydantic, with a 422', 'the browser itself', 'the middleware layer'])
+qfix('w12-2', 1, ['only when errors happen', 'before and after each route', 'once when the app starts', 'only for GET requests'])
+qfix('w12-2', 2, ['retries are always slow', 'it may save the message twice', 'HTTP forbids any retry', 'the server forgets it all'])
+E['w12-2'] = dict(read=0, q="Explain what happens between a client sending POST /ask and getting a response from FastAPI.",
+ pts=["uvicorn receives the request and passes it to FastAPI; middleware runs on the way in.", "FastAPI matches the route and Pydantic validates the body, sending a 422 if it's wrong.", "Your function runs, its return value becomes JSON, and middleware runs again on the way out."])
+
+lead('w12-3', 'Halve the search space', "Guessing a number from 1 to 100 with \"higher or lower\"? Start at 50.")
+check('w12-3', 'Halve the search space', "About how many checks to search a sorted list of 1,000,000?", ["About 20", "About 1,000", "About 500,000"], 0, "Halving a million about 20 times gets you to 1: log₂ of a million is about 20.")
+check('w12-3', 'A sorted 2D matrix is one long list', "A matrix has 4 columns. Where is position 9?", ["Row 2, column 1", "Row 1, column 2", "Row 9, column 4"], 0, "9 // 4 = 2 and 9 % 4 = 1.")
+check('w12-3', 'Where the infinite loops come from', "Using `while lo <= hi`, the target is smaller than nums[mid]. What do you set?", ["hi = mid - 1", "hi = mid", "lo = mid"], 0, "mid is already ruled out, so drop it: hi = mid − 1.")
+qfix('w12-3', 2, ['the target is at lo', "the target isn't there", 'you should start again', 'hi holds the answer'])
+E['w12-3'] = dict(read=0, q="Explain how a loop invariant helps you write binary search without bugs.",
+ pts=["The invariant: if the target exists, it's inside nums[lo..hi].", "Every update must keep that true, which tells you whether to use mid, mid − 1 or mid + 1.", "When lo passes hi the range is empty, so by the invariant the target isn't there."])
+
+C['w13-1'] = [
+ dict(h='48 hours per fortnight in study periods', src=0,
+  p="Here's the rule that matters most this semester. Student visa holders can work up to **48 hours per fortnight** while their course is in session, and unlimited hours during official breaks. Check the Home Affairs page for the current wording, because rules can change.",
+  check=ck("Your course is in session. Which roster is over the limit?", ["24 + 24 hours", "30 + 20 hours", "20 + 20 hours"], 1, "Each fortnight is counted as a whole: 30 + 20 = 50, which is over 48.")),
+ dict(h='Check every fortnight, in writing', src=1,
+  p="Add up each fortnight of your roster from 3 March. If one is over, ask your manager to change it now, and keep their reply. Your workplace rights are the same as any other worker's."),
+]
+qfix('w13-1', 0, ['20 hours a week', '48 per fortnight', 'no limit at all', '40 hours a week'])
+qfix('w13-1', 1, ['Work it and hope', 'Ask now, keep the reply', 'Quit the job', 'Wait until April'])
+C['w13-2'] = [
+ dict(h='Fixed times beat willpower', src=0,
+  p="Semester gets busy fast, and \"I'll study when I feel like it\" stops happening. What survives is study at the **same times every week**: three 2–3 hour evenings, blocked in your calendar and protected from shifts."),
+]
+qfix('w13-2', 0, ['When you feel like it', 'Fixed weekly blocks', 'One long weekend', 'Only before exams'])
+
+lead('w13-3', 'One endpoint, two shapes', "This is your first real AI endpoint: a question goes in, an answer comes out.")
+check('w13-3', 'One endpoint, two shapes', "A client sends `{\"q\": \"hi\"}` instead of `question`. What does FastAPI return?", ["200", "422", "500"], 1, "The body doesn't match the Pydantic model, so validation rejects it.")
+check('w13-3', 'Keep secrets out of git', "When do you add `.env` to `.gitignore`?", ["Before the first commit", "After pushing", "Only if public"], 0, "Once a key is committed it lives in the history, so ignore the file first.")
+check('w13-3', 'Assuming the call always works', "The model call times out. What should your endpoint send back?", ["A 5xx error with a message", "200 with no answer", "A 422"], 0, "The problem is upstream, so a 502 or 503 with a clear message is honest.")
+qfix('w13-3', 0, ['Inside main.py', 'In an ignored .env', 'In the README file', 'In the request body'])
+qfix('w13-3', 1, ['Delete the commit', 'Revoke the key', 'Make it private', 'Wait and see'])
+qfix('w13-3', 2, ['200, empty answer', 'a clear 502 error', 'a 422 error', 'the stack trace'])
+qfix('w13-3', 3, ["FastAPI requires it", "It reuses connections", "Clients expire after use", "It hides the key"])
+E['w13-3'] = dict(read=0, q="Explain how you keep your API key safe in this project.",
+ pts=["The key lives in a `.env` file, loaded with python-dotenv.", "`.env` is in `.gitignore` before the first commit; a `.env.example` shows the variable name only.", "If a key ever gets pushed, revoke it in the provider's console straight away."])
+
+lead('w13-4', 'Search the answer, not the array', "Sometimes the thing you binary search isn't a list at all, it's the answer itself.")
+check('w13-4', 'Search the answer, not the array', "Which question has a yes/no line you can binary search?", ["Can I finish at speed k?", "Is k a prime number?", "Is k even?"], 0, "If speed k works, every faster speed works too: no below, yes above.")
+check('w13-4', 'Koko Eating Bananas', "A pile of 10 at speed 4 takes how many hours?", ["2", "3", "2.5"], 1, "Round up: ⌈10 / 4⌉ = 3.")
+check('w13-4', 'A rotated array has one sorted half', "In [6, 7, 1, 2, 3], mid holds 1 and the right end is 3. Where's the minimum?", ["Right of mid", "At mid or left", "At index 0"], 1, "nums[mid] ≤ nums[hi], so the right half is sorted and the minimum is at mid or to its left.")
+qfix('w13-4', 0, ['The piles are sorted', 'Faster speeds also work', 'Because h is small', "It actually can't"])
+E['w13-4'] = dict(read=2, q="Explain how you can binary search for Koko's speed when nothing is sorted.",
+ pts=["Ask a yes/no question: can she finish all piles in h hours at speed k?", "If speed k works, every faster speed works, so the answers flip once from no to yes.", "Binary search the speeds for the first yes, using hi = mid and lo < hi."])

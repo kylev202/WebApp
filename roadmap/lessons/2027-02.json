@@ -23,7 +23,17 @@
     "k": "idea",
     "h": "A model is a function with knobs",
     "src": 0,
-    "p": "Linear regression predicts y from x with f(x) = w·x + b. The **parameters** w and b are the knobs; the training set is a list of (x, y) pairs with known answers.\n\nEvery pair of values (w, b) is one possible model, so you can picture all of them as points on a flat map called **weight space**. Training is a search across that map for the point whose line fits the data best."
+    "p": "Picture a radio with two dials: turn them until the music is clear. Linear regression predicts y from x with f(x) = w·x + b. The **parameters** w and b are the knobs; the training set is a list of (x, y) pairs with known answers.\n\nEvery pair of values (w, b) is one possible model, so you can picture all of them as points on a flat map called **weight space**. Training is a search across that map for the point whose line fits the data best.",
+    "check": {
+     "q": "f(x) = 2x + 1. What does the model predict for x = 3?",
+     "a": [
+      "7",
+      "5",
+      "6"
+     ],
+     "ok": 0,
+     "why": "2 × 3 + 1 = 7."
+    }
    },
    {
     "k": "idea",
@@ -31,13 +41,33 @@
     "src": 3,
     "p": "The **cost** J(w, b) is the mean squared error: for each example, take the gap between prediction and truth, square it, then average (the course halves it too, to tidy the maths).\n\nSquaring stops positive and negative gaps cancelling and punishes big misses most. For linear regression this cost is a smooth **bowl** with exactly one lowest point, so there are no false bottoms to get stuck in.",
     "code": "x = np.array([1.0, 2.0, 3.0])\ny = np.array([2.5, 4.5, 6.5])\ndef cost(w, b):\n    err = (w * x + b) - y\n    return (err ** 2).mean() / 2\nprint(round(cost(0, 0), 3), round(cost(2, 0.5), 3))",
-    "out": "11.458 0.0"
+    "out": "11.458 0.0",
+    "check": {
+     "q": "Errors are 1, −1 and 2. What's the mean squared error (without halving)?",
+     "a": [
+      "2",
+      "0.67",
+      "6"
+     ],
+     "ok": 0,
+     "why": "Square them: 1, 1, 4. Their mean is 6 / 3 = 2."
+    }
    },
    {
     "k": "idea",
     "h": "Gradient descent walks downhill",
     "src": 0,
-    "p": "The **gradient** says which way is uphill and how steep it is. Step the other way:\n- w ← w − α · ∂J/∂w\n- b ← b − α · ∂J/∂b\n\nFor mean squared error the slopes are simple averages: ∂J/∂w = mean((f − y)·x) and ∂J/∂b = mean(f − y). The **learning rate** α sets the step size. Update w and b together, using the old values for both."
+    "p": "The **gradient** says which way is uphill and how steep it is. Step the other way:\n- w ← w − α · ∂J/∂w\n- b ← b − α · ∂J/∂b\n\nFor mean squared error the slopes are simple averages: ∂J/∂w = mean((f − y)·x) and ∂J/∂b = mean(f − y). The **learning rate** α sets the step size. Update w and b together, using the old values for both.",
+    "check": {
+     "q": "∂J/∂w is positive. Which way does w move?",
+     "a": [
+      "Down",
+      "It stays",
+      "Up"
+     ],
+     "ok": 0,
+     "why": "w ← w − α · (positive), so w goes down."
+    }
    },
    {
     "k": "example",
@@ -53,12 +83,39 @@
     }
    },
    {
+    "k": "try",
+    "h": "Write the update for b",
+    "src": 0,
+    "p": "The w update is done for you. Fill in the line that updates b, using the same pattern.",
+    "code": "err = (w * x + b) - y\nw_new = w - a * (err * x).mean()\nb_new = ____",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "b - a * (err * x).mean()",
+      "b - a * err.mean()",
+      "b + a * err.mean()"
+     ],
+     "ok": 1,
+     "why": "The slope for b is just the mean error, and you step against it."
+    }
+   },
+   {
     "k": "mistake",
     "h": "A learning rate that is too big",
     "src": 2,
     "p": "If α is too large, each step jumps clean over the bottom of the bowl and lands higher up the other side. The cost grows every step until the numbers overflow.\n\nWatch the cost for the first few steps. Falling means fine. Rising means divide α by 3 and try again. Falling very slowly means you can afford a bigger α.",
     "code": "for a in [0.1, 0.5]:\n    w, b, costs = 0, 0, []\n    for _ in range(4):\n        w, b = step(w, b, a)\n        costs.append(round(float(cost(w, b)), 1))\n    print(a, costs)",
-    "out": "0.1 [2.3, 0.5, 0.1, 0.0]\n0.5 [36.0, 113.2, 356.0, 1119.4]"
+    "out": "0.1 [2.3, 0.5, 0.1, 0.0]\n0.5 [36.0, 113.2, 356.0, 1119.4]",
+    "check": {
+     "q": "Cost for the first steps: 10, 14, 25, 61. What do you change?",
+     "a": [
+      "Make α smaller",
+      "Make α bigger",
+      "Add more data"
+     ],
+     "ok": 0,
+     "why": "Rising cost means the steps overshoot the bottom, so shrink α."
+    }
    },
    {
     "k": "real",
@@ -94,26 +151,35 @@
    {
     "q": "The cost goes up every step. The most likely fix is…",
     "a": [
+     "remove b",
      "a bigger learning rate",
      "a smaller learning rate",
-     "more data",
-     "remove b"
+     "more data"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Each step is overshooting the bottom."
    },
    {
     "q": "Stochastic gradient descent updates after…",
     "a": [
-     "the whole dataset",
-     "one example or a small batch",
-     "every 1,000 epochs",
-     "the test set"
+     "every 1,000 epochs or so",
+     "only the test set at the end",
+     "the full dataset each time",
+     "one example or a small batch"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Cheaper, noisier steps; that's how large models are trained."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what gradient descent is doing when it trains linear regression.",
+   "pts": [
+    "The cost measures how far the line's predictions are from the true answers.",
+    "The gradient says which way each knob (w and b) makes the cost go up.",
+    "Step each knob a little the other way, by the learning rate, and repeat until the cost stops falling."
+   ]
+  },
+  "read": 2
  },
  "w10-2": {
   "src": [
@@ -135,7 +201,17 @@
     "k": "idea",
     "h": "Last in, first out",
     "src": 0,
-    "p": "A **stack** adds and removes at the same end, the top. Three operations, all O(1):\n- **push**: put an item on top\n- **pop**: take the top item off\n- **peek**: look at the top without removing it\n\nPopping an empty stack is called **underflow**, and it's an error. In Python, `list.pop()` on an empty list raises `IndexError`, so check `if stack:` first."
+    "p": "Think of a stack of plates: you put one on top and take one off the top. A **stack** adds and removes at the same end, the top. Three operations, all O(1):\n- **push**: put an item on top\n- **pop**: take the top item off\n- **peek**: look at the top without removing it\n\nPopping an empty stack is called **underflow**, and it's an error. In Python, `list.pop()` on an empty list raises `IndexError`, so check `if stack:` first.",
+    "check": {
+     "q": "Push 1, push 2, push 3, then pop. What comes off?",
+     "a": [
+      "1",
+      "3",
+      "2"
+     ],
+     "ok": 1,
+     "why": "Last in, first out: 3 went on last, so it comes off first."
+    }
    },
    {
     "k": "idea",
@@ -143,7 +219,17 @@
     "src": 0,
     "p": "A Python list is an array, so the **end** is the cheap place to work. `append(x)` and `pop()` touch only the last slot: O(1).\n\nUsing the front instead, with `insert(0, x)` and `pop(0)`, shifts every other item along: O(n) each time. Same behaviour, but a stack of a million items becomes a million times slower per operation.",
     "code": "stack = []\nfor ch in \"abc\":\n    stack.append(ch)  # push\nprint(stack[-1])  # peek\nprint(stack.pop())\nprint(stack)",
-    "out": "c\nc\n['a', 'b']"
+    "out": "c\nc\n['a', 'b']",
+    "check": {
+     "q": "Which pair makes a fast stack with a Python list?",
+     "a": [
+      "append() and pop(0)",
+      "append() and pop()",
+      "insert(0) and pop(0)"
+     ],
+     "ok": 1,
+     "why": "Both work at the end of the list: O(1). The front is O(n)."
+    }
    },
    {
     "k": "example",
@@ -152,6 +238,16 @@
     "p": "Push every opening bracket. On a closing bracket, the top of the stack must be its partner; pop it. At the end the stack must be empty.\n\nTrace `([])`: push `(`, push `[`, then `]` matches `[` and pops it, `)` matches `(` and pops it. Empty, so it's valid. For `(]`, the top is `(` when `]` arrives: invalid.",
     "code": "def is_valid(s):\n    pair = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pair:\n            if not stack or stack.pop() != pair[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack\n\ntests = [\"([])\", \"(]\", \")(\", \"((\"]\nprint([is_valid(s) for s in tests])",
     "out": "[True, False, False, False]",
+    "check": {
+     "q": "Is `([)]` valid?",
+     "a": [
+      "Yes",
+      "No",
+      "Only half"
+     ],
+     "ok": 1,
+     "why": "When ) arrives, the top of the stack is [, not (, so it fails."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 162\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"32\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">(</text><rect x=\"10\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"32.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">(</text><line x1=\"6\" y1=\"140\" x2=\"58\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><text x=\"114\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">[</text><rect x=\"92\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"114.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">(</text><rect x=\"92\" y=\"72\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"114.0\" y=\"92.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">[</text><line x1=\"88\" y1=\"140\" x2=\"140\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><text x=\"196\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">]</text><rect x=\"174\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"196.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">(</text><line x1=\"170\" y1=\"140\" x2=\"222\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s3\"/><text x=\"278\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">)</text><line x1=\"252\" y1=\"140\" x2=\"304\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s4\"/><text x=\"278\" y=\"100\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s4\">empty</text><text x=\"278\" y=\"116\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s4\">valid</text></svg>",
      "alt": "Four snapshots of a stack while reading ( [ ] ). After ( it holds (; after [ it holds ( and [; after ] the [ is popped; after ) the stack is empty, so the string is valid.",
@@ -170,7 +266,17 @@
     "k": "mistake",
     "h": "Forgetting the two empty cases",
     "src": 1,
-    "p": "Bracket bugs almost always live in two places:\n- A closing bracket arrives when the stack is **empty**, as in `)(`. Without the `not stack` check, `pop()` crashes.\n- Openings are left over at the end, as in `((`. Returning `True` after the loop without checking the stack accepts it.\n\nThe trace above runs both on purpose. Add them to your own tests every time."
+    "p": "Bracket bugs almost always live in two places:\n- A closing bracket arrives when the stack is **empty**, as in `)(`. Without the `not stack` check, `pop()` crashes.\n- Openings are left over at the end, as in `((`. Returning `True` after the loop without checking the stack accepts it.\n\nThe trace above runs both on purpose. Add them to your own tests every time.",
+    "check": {
+     "q": "Which input crashes a solution that forgets the `not stack` check?",
+     "a": [
+      ")(",
+      "()",
+      "(()"
+     ],
+     "ok": 0,
+     "why": "The first character closes a bracket while the stack is empty, so pop() fails."
+    }
    },
    {
     "k": "real",
@@ -194,37 +300,46 @@
    {
     "q": "For \")(\", a bracket checker without the empty-stack check would…",
     "a": [
+     "loop forever",
      "return True",
      "crash on pop()",
-     "return False correctly",
-     "loop forever"
+     "return False correctly"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "The first character is a closer and the stack is empty."
    },
    {
     "q": "How does Min Stack return the minimum in O(1)?",
     "a": [
+     "It scans the whole stack",
+     "It keeps a heap inside",
      "It sorts on every push",
-     "It keeps a parallel stack of minimums",
-     "It scans the stack",
-     "It uses a heap"
+     "A parallel stack of minimums"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Each level stores the minimum so far; get_min is a peek."
    },
    {
     "q": "Deep recursion in Python fails with RecursionError because…",
     "a": [
-     "the heap is full",
-     "the call stack has too many frames",
-     "lists are too long",
-     "of a syntax error"
+     "there is a syntax error",
+     "the heap memory is full",
+     "the call stack is too deep",
+     "the lists are too long"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Every call pushes a frame; Python caps the depth at about 1,000."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how a stack checks that brackets are balanced.",
+   "pts": [
+    "Push every opening bracket.",
+    "On a closing bracket, the top of the stack must be its partner: pop it, or the string is invalid.",
+    "At the end the stack must be empty; anything left was never closed."
+   ]
+  },
+  "read": 0
  },
  "w11-1": {
   "src": [
@@ -250,9 +365,19 @@
     "k": "idea",
     "h": "Many inputs, one dot product",
     "src": 0,
-    "p": "With several features, the prediction multiplies each feature by its own weight and adds them up, plus b: f(x) = w · x + b.\n\nA neat trick removes b: add a **dummy feature** that is always 1. Its weight plays the role of b, so the whole model is one dot product. For all rows at once, `X @ w + b` gives every prediction in a single line.",
+    "p": "A house price depends on more than size: bedrooms, distance to the city, age. With several features, the prediction multiplies each feature by its own weight and adds them up, plus b: f(x) = w · x + b.\n\nA neat trick removes b: add a **dummy feature** that is always 1. Its weight plays the role of b, so the whole model is one dot product. For all rows at once, `X @ w + b` gives every prediction in a single line.",
     "code": "X = np.array([[2104, 5], [1416, 3], [852, 2]])   # size (sq ft), bedrooms\nw = np.array([0.1, 4.0])\nb = 80\nprint(X @ w + b)",
-    "out": "[310.4 233.6 173.2]"
+    "out": "[310.4 233.6 173.2]",
+    "check": {
+     "q": "w = [2, 3], x = [1, 4], b = 1. What's f(x)?",
+     "a": [
+      "15",
+      "14",
+      "9"
+     ],
+     "ok": 0,
+     "why": "2×1 + 3×4 + 1 = 15."
+    }
    },
    {
     "k": "idea",
@@ -260,13 +385,33 @@
     "src": 0,
     "p": "The loop version updates each weight separately. The vectorised version does them all:\n- errors: `err = X @ w + b - y`\n- slope for every weight: `X.T @ err / m`\n- slope for b: `err.mean()`\n\n`X.T @ err` multiplies each feature column by the errors and sums, which is exactly the per-weight formula from last week, run for all features at once.",
     "code": "y = np.array([460, 232, 178])\nerr = X @ w + b - y\nprint(X.T @ err / len(y))\nprint(err.mean())",
-    "out": "[-105527.46666667    -250.93333333]\n-50.933333333333344"
+    "out": "[-105527.46666667    -250.93333333]\n-50.933333333333344",
+    "check": {
+     "q": "X has 100 rows and 3 features. What shape is `X.T @ err / m`?",
+     "a": [
+      "(100,)",
+      "(3,)",
+      "(100, 3)"
+     ],
+     "ok": 1,
+     "why": "One slope per weight: 3 numbers."
+    }
    },
    {
     "k": "idea",
     "h": "Why unscaled features zig-zag",
     "src": 1,
     "p": "House size runs into the thousands; bedrooms run from 1 to 5. A small change in the size weight moves predictions a lot, while the bedroom weight barely matters. The cost bowl becomes a **long, thin valley**.\n\nGradient descent always steps straight downhill, which in a thin valley points mostly across it, not along it. It bounces side to side and crawls. Scaled features make the bowl round, so downhill points at the minimum.",
+    "check": {
+     "q": "Size ranges 50 to 500 m², bedrooms 1 to 5. Which weight's slope dominates?",
+     "a": [
+      "Size",
+      "Both equal",
+      "Bedrooms"
+     ],
+     "ok": 0,
+     "why": "The slope scales with the feature's values, so the big-number feature dominates."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"80\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s1\">raw features</text><ellipse cx=\"80\" cy=\"62\" rx=\"70\" ry=\"26\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><ellipse cx=\"80\" cy=\"62\" rx=\"52\" ry=\"19\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><ellipse cx=\"80\" cy=\"62\" rx=\"34\" ry=\"12\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><ellipse cx=\"80\" cy=\"62\" rx=\"16\" ry=\"5\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><path d=\"M18 40 L44 82 L64 46 L84 78 L102 50 L120 74 L136 56 L148 66\" style=\"fill:none;stroke:var(--no-ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><circle cx=\"80\" cy=\"62\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><text x=\"256\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">scaled</text><ellipse cx=\"256\" cy=\"74\" rx=\"54\" ry=\"54\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><ellipse cx=\"256\" cy=\"74\" rx=\"40\" ry=\"40\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><ellipse cx=\"256\" cy=\"74\" rx=\"26\" ry=\"26\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><ellipse cx=\"256\" cy=\"74\" rx=\"12\" ry=\"12\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><g class=\"s4\"><line x1=\"214\" y1=\"36\" x2=\"250\" y2=\"68\" style=\"stroke:var(--g);stroke-width:3px;stroke-linecap:round\"/><path d=\"M250.0 68.0L241.9 65.7L246.8 60.2z\" style=\"fill:var(--g)\"/></g><circle cx=\"256\" cy=\"74\" r=\"4\" style=\"fill:var(--ink)\" class=\"s3\"/><text x=\"80\" y=\"144\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--no-ink)\" class=\"s2\">bounces across</text><text x=\"256\" y=\"144\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink)\" class=\"s4\">straight to the bottom</text></svg>",
      "alt": "Left: long thin oval contours with a red zig-zag path bouncing across them. Right: round contours with a green arrow going straight to the centre.",
@@ -285,7 +430,17 @@
     "k": "mistake",
     "h": "Scaling with the test data mixed in",
     "src": 3,
-    "p": "Compute the mean and standard deviation on the **training set only**, then apply those same two numbers to validation and test data.\n\nIf you scale using all the data first, facts about the test set leak into training, and your test score looks better than it will be on truly new data. The same rule holds for every preprocessing step that learns something from the data."
+    "p": "Compute the mean and standard deviation on the **training set only**, then apply those same two numbers to validation and test data.\n\nIf you scale using all the data first, facts about the test set leak into training, and your test score looks better than it will be on truly new data. The same rule holds for every preprocessing step that learns something from the data.",
+    "check": {
+     "q": "Where do the mean and standard deviation for scaling come from?",
+     "a": [
+      "All the data",
+      "Test set only",
+      "Training set only"
+     ],
+     "ok": 2,
+     "why": "Fit the scaler on training data, then apply the same numbers to the rest."
+    }
    },
    {
     "k": "real",
@@ -299,23 +454,23 @@
    {
     "q": "Feature A ranges 0–2000, feature B 0–5. Without scaling, gradient descent tends to…",
     "a": [
-     "converge faster",
-     "zig-zag and take many more steps",
-     "ignore A",
-     "crash immediately"
+     "ignore feature A entirely",
+     "crash straight away",
+     "converge a lot faster",
+     "zig-zag and take more steps"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The cost surface is a long thin valley, so steepest descent bounces across it."
    },
    {
     "q": "In `X.T @ err / m`, each entry of the result is…",
     "a": [
+     "the total cost",
+     "one row of X",
      "one prediction",
-     "the slope for one weight",
-     "the cost",
-     "one row of X"
+     "one weight's slope"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "It sums each feature column times the errors: one slope per weight."
    },
    {
@@ -332,15 +487,24 @@
    {
     "q": "After standardising, each feature has…",
     "a": [
-     "values 0 to 1",
-     "mean 0 and standard deviation 1",
-     "no negatives",
-     "the same values"
+     "values from 0 to 1",
+     "mean 0 and spread 1",
+     "no negative values",
+     "exactly the same values"
     ],
     "ok": 1,
     "why": "Subtract the mean, divide by the standard deviation."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why you standardise features before gradient descent.",
+   "pts": [
+    "Features on very different scales make the cost a long, narrow valley.",
+    "Gradient descent zig-zags across it and needs a tiny learning rate.",
+    "Scaling every feature to mean 0, spread 1 makes the valley round, so it heads straight for the bottom."
+   ]
+  },
+  "read": 1
  },
  "w11-2": {
   "src": [
@@ -366,21 +530,51 @@
     "k": "idea",
     "h": "A language model predicts what comes next",
     "src": 3,
-    "p": "A **language model** assigns a probability to every possible next piece of text, given the text so far. The oldest version just counts: in a big corpus, how often does each word follow \"the\"?\n\nA counting model like this, called an **n-gram** model, only looks at the last one or two words. An LLM does the same job, predicting the next token, but with a neural network that reads the whole context.",
+    "p": "Your phone's keyboard suggesting the next word is a tiny language model. A **language model** assigns a probability to every possible next piece of text, given the text so far. The oldest version just counts: in a big corpus, how often does each word follow \"the\"?\n\nA counting model like this, called an **n-gram** model, only looks at the last one or two words. An LLM does the same job, predicting the next token, but with a neural network that reads the whole context.",
     "code": "from collections import Counter, defaultdict\ntext = \"the cat sat on the mat the cat ate the fish\".split()\nnext_counts = defaultdict(Counter)\nfor a, b in zip(text, text[1:]):\n    next_counts[a][b] += 1\nc = next_counts[\"the\"]\nprint({w: round(n / sum(c.values()), 2) for w, n in c.items()})",
-    "out": "{'cat': 0.5, 'mat': 0.25, 'fish': 0.25}"
+    "out": "{'cat': 0.5, 'mat': 0.25, 'fish': 0.25}",
+    "check": {
+     "q": "\"The cat sat on the …\". What does a language model output?",
+     "a": [
+      "One fixed word",
+      "Odds for every token",
+      "A search result"
+     ],
+     "ok": 1,
+     "why": "It gives a probability to every possible next token, then one is picked."
+    }
    },
    {
     "k": "idea",
     "h": "Text becomes tokens",
     "src": 1,
-    "p": "LLMs don't read letters or whole words. They read **tokens**: common words, word pieces and symbols, each mapped to a number. In English a token is about 4 characters, roughly three quarters of a word. Vietnamese and many other languages need more tokens for the same meaning.\n\nPrices, speed and limits are all counted in tokens. That matters for Project 1, which answers in English and Vietnamese."
+    "p": "LLMs don't read letters or whole words. They read **tokens**: common words, word pieces and symbols, each mapped to a number. In English a token is about 4 characters, roughly three quarters of a word. Vietnamese and many other languages need more tokens for the same meaning.\n\nPrices, speed and limits are all counted in tokens. That matters for Project 1, which answers in English and Vietnamese.",
+    "check": {
+     "q": "Roughly how many tokens is a 400-character English paragraph?",
+     "a": [
+      "About 100",
+      "About 400",
+      "About 10"
+     ],
+     "ok": 0,
+     "why": "About 4 characters per token in English: 400 / 4 = 100."
+    }
    },
    {
     "k": "idea",
     "h": "The context window is all it sees",
     "src": 0,
-    "p": "The model's only input is the **context window**: system prompt, your question, any documents you paste in, and the conversation so far. It has no other memory of you.\n\nThe counting model saw one previous word; an LLM can see hundreds of thousands of tokens. Still, anything outside the window doesn't exist for it. That's why Project 1 retrieves the right source passages and puts them **into** the context."
+    "p": "The model's only input is the **context window**: system prompt, your question, any documents you paste in, and the conversation so far. It has no other memory of you.\n\nThe counting model saw one previous word; an LLM can see hundreds of thousands of tokens. Still, anything outside the window doesn't exist for it. That's why Project 1 retrieves the right source passages and puts them **into** the context.",
+    "check": {
+     "q": "You told the model your name in yesterday's chat. Does today's new chat know it?",
+     "a": [
+      "Yes, it remembers",
+      "No, it isn't in the window",
+      "Only if it's short"
+     ],
+     "ok": 1,
+     "why": "The model only sees what's in its context window right now."
+    }
    },
    {
     "k": "example",
@@ -388,7 +582,17 @@
     "src": 0,
     "p": "The model outputs a score for each token, and **softmax** turns scores into probabilities. Temperature divides the scores first:\n- low temperature sharpens the gaps, so the top token nearly always wins\n- high temperature flattens them, so unlikely tokens get picked more\n\nTemperature 0 means always take the top token. Use it when you need the same answer every time, such as in tests.",
     "code": "def softmax(z, t):\n    e = np.exp(np.array(z) / t)\n    return (e / e.sum()).round(2)\nscores = [2.0, 1.0, 0.1]\nfor t in [0.5, 1.0, 2.0]:\n    print(t, softmax(scores, t))",
-    "out": "0.5 [0.86 0.12 0.02]\n1.0 [0.66 0.24 0.1 ]\n2.0 [0.5  0.3  0.19]"
+    "out": "0.5 [0.86 0.12 0.02]\n1.0 [0.66 0.24 0.1 ]\n2.0 [0.5  0.3  0.19]",
+    "check": {
+     "q": "You want the same answer every time for a test. Which temperature?",
+     "a": [
+      "1",
+      "2",
+      "0"
+     ],
+     "ok": 2,
+     "why": "Low temperature makes the top token win almost every time."
+    }
    },
    {
     "k": "mistake",
@@ -409,12 +613,12 @@
    {
     "q": "An LLM \"hallucinates\" mainly because…",
     "a": [
-     "it's broken",
-     "it predicts likely text, not checked facts",
-     "temperature is 0",
-     "the context window is empty"
+     "the temperature is 0",
+     "its window is empty",
+     "the model is broken",
+     "it predicts likely text"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Likely-sounding text is what training rewards."
    },
    {
@@ -431,12 +635,12 @@
    {
     "q": "Raising temperature makes the probabilities…",
     "a": [
-     "sharper",
-     "flatter",
      "all zero",
-     "unchanged"
+     "unchanged",
+     "sharper",
+     "flatter"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Dividing scores by a bigger number shrinks the gaps between them."
    },
    {
@@ -450,7 +654,16 @@
     "ok": 0,
     "why": "Lower perplexity means less surprise at the real next words."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why an LLM can sound confident and still be wrong.",
+   "pts": [
+    "It's trained to predict likely next tokens, not to check facts.",
+    "When it doesn't know, a confident-sounding answer is still the likeliest text.",
+    "So you ground it in real sources and check its claims."
+   ]
+  },
+  "read": 0
  },
  "w11-3": {
   "src": [
@@ -472,9 +685,19 @@
     "k": "idea",
     "h": "Reverse Polish Notation",
     "src": 1,
-    "p": "In **RPN** the operator comes after its two numbers, so no brackets are ever needed. \"2 1 + 3 *\" means (2 + 1) × 3.\n\nEvaluate it with a stack: a number is pushed; an operator pops two numbers, applies itself, and pushes the result. At the end exactly one number is left, and that's the answer.",
+    "p": "Old calculators made you type the numbers first and the operator after. In **RPN** the operator comes after its two numbers, so no brackets are ever needed. \"2 1 + 3 *\" means (2 + 1) × 3.\n\nEvaluate it with a stack: a number is pushed; an operator pops two numbers, applies itself, and pushes the result. At the end exactly one number is left, and that's the answer.",
     "code": "def eval_rpn(tokens):\n    st = []\n    for t in tokens:\n        if t in \"+-*/\":\n            b, a = st.pop(), st.pop()\n            st.append({\"+\": a + b, \"-\": a - b, \"*\": a * b, \"/\": int(a / b)}[t])\n        else:\n            st.append(int(t))\n    return st[0]\n\nprint(eval_rpn(\"2 1 + 3 *\".split()))\nprint(eval_rpn(\"4 13 5 / +\".split()))",
     "out": "9\n6",
+    "check": {
+     "q": "What is \"3 4 + 2 *\"?",
+     "a": [
+      "14",
+      "10",
+      "11"
+     ],
+     "ok": 0,
+     "why": "3 + 4 = 7, then 7 × 2 = 14."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 162\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"28\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"6\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"28.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><line x1=\"2\" y1=\"140\" x2=\"54\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><text x=\"92\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"70\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"92.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"70\" y=\"72\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"92.0\" y=\"92.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><line x1=\"66\" y1=\"140\" x2=\"118\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><text x=\"156\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">+</text><rect x=\"134\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"156.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">3</text><line x1=\"130\" y1=\"140\" x2=\"182\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><text x=\"220\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">3</text><rect x=\"198\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"220.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">3</text><rect x=\"198\" y=\"72\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"220.0\" y=\"92.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">3</text><line x1=\"194\" y1=\"140\" x2=\"246\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s3\"/><text x=\"284\" y=\"152\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">*</text><rect x=\"262\" y=\"108\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s4\"/><text x=\"284.0\" y=\"128.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">9</text><line x1=\"258\" y1=\"140\" x2=\"310\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s4\"/></svg>",
      "alt": "Stack snapshots for 2 1 + 3 *: [2], [2, 1], then + leaves [3], then [3, 3], then * leaves [9].",
@@ -485,7 +708,17 @@
     "k": "idea",
     "h": "The monotonic stack",
     "src": 0,
-    "p": "Daily Temperatures asks, for each day, how long until a warmer one. Keep a stack of **days still waiting** for their answer. Their temperatures always fall from bottom to top, which is why it's called **monotonic**.\n\nWhen a warmer day arrives, it answers every cooler day on top: pop each one and record the gap. Then push today, which now waits too."
+    "p": "Daily Temperatures asks, for each day, how long until a warmer one. Keep a stack of **days still waiting** for their answer. Their temperatures always fall from bottom to top, which is why it's called **monotonic**.\n\nWhen a warmer day arrives, it answers every cooler day on top: pop each one and record the gap. Then push today, which now waits too.",
+    "check": {
+     "q": "Temperatures [70, 75]. What's the answer for day 0?",
+     "a": [
+      "1",
+      "0",
+      "75"
+     ],
+     "ok": 0,
+     "why": "Day 1 is warmer, one day later."
+    }
    },
    {
     "k": "example",
@@ -496,12 +729,39 @@
     "out": "[1, 1, 4, 2, 1, 1, 0, 0]"
    },
    {
+    "k": "try",
+    "h": "Next greater element",
+    "src": 2,
+    "p": "Same monotonic stack, simpler job: for each number, find the next bigger number to its right (or −1). Fill in the loop condition.",
+    "code": "def next_greater(nums):\n    out, stack = [-1] * len(nums), []\n    for i, x in enumerate(nums):\n        while stack and ____:\n            out[stack.pop()] = x\n        stack.append(i)\n    return out",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "stack[-1] < i",
+      "nums[stack[-1]] < x",
+      "nums[stack[-1]] > x"
+     ],
+     "ok": 1,
+     "why": "Pop every waiting index whose number is smaller than x: x is their next greater."
+    }
+   },
+   {
     "k": "mistake",
     "h": "Operand order and division",
     "src": 1,
     "p": "For \"4 2 -\", the **first** pop gives 2 and the second gives 4, so the answer is 4 − 2, not 2 − 4. Pop into `b` first, then `a`.\n\nDivision has a second trap. The problem wants truncation toward zero, but Python's `//` rounds down. For −7 / 2, `//` gives −4 while the expected answer is −3. Use `int(a / b)`.",
     "code": "print(-7 // 2, int(-7 / 2))",
-    "out": "-4 -3"
+    "out": "-4 -3",
+    "check": {
+     "q": "For \"9 3 /\", which pop gives 3?",
+     "a": [
+      "The first pop",
+      "The second pop",
+      "Neither"
+     ],
+     "ok": 0,
+     "why": "3 was pushed last, so it pops first: it's b, and the answer is 9 / 3."
+    }
    },
    {
     "k": "real",
@@ -514,20 +774,20 @@
    {
     "q": "\"4 2 - 3 *\" in RPN equals…",
     "a": [
-     "6",
-     "-2",
      "10",
-     "2"
+     "2",
+     "6",
+     "-2"
     ],
-    "ok": 0,
+    "ok": 2,
     "why": "(4 − 2) × 3 = 6."
    },
    {
     "q": "Daily Temperatures with a monotonic stack is O(n) because…",
     "a": [
      "the while loop never runs",
-     "each index is pushed once and popped at most once",
-     "it sorts first",
+     "each index is pushed and popped once",
+     "it sorts the array first",
      "it uses a hash map"
     ],
     "ok": 1,
@@ -536,26 +796,35 @@
    {
     "q": "In Python, -7 // 2 is…",
     "a": [
-     "-3",
-     "-4",
      "-3.5",
-     "3"
+     "3",
+     "-3",
+     "-4"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "// rounds down (toward minus infinity)."
    },
    {
     "q": "When an operator pops two numbers, the first pop is…",
     "a": [
-     "the left operand",
-     "the right operand",
      "either",
-     "the result"
+     "the result",
+     "the left operand",
+     "the right operand"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The right operand was pushed last, so it comes off first."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why the monotonic stack solves Daily Temperatures in O(n).",
+   "pts": [
+    "The stack holds days still waiting for a warmer day.",
+    "Each new day pops every colder waiting day and answers it.",
+    "Every index is pushed once and popped at most once, so the total work is O(n)."
+   ]
+  },
+  "read": 0
  },
  "w12-1": {
   "src": [
@@ -581,9 +850,19 @@
     "k": "idea",
     "h": "Sigmoid turns a score into a probability",
     "src": 1,
-    "p": "Logistic regression computes a score z = w · x + b, then squashes it with the **sigmoid** σ(z) = 1 / (1 + e^−z) into a number between 0 and 1: the probability of \"yes\".\n\nA score of 0 gives exactly 0.5. Big positive scores approach 1; big negative ones approach 0. The line where z = 0 is the **decision boundary**: one side predicts yes, the other no.",
+    "p": "Is this email spam: yes or no? That's classification. Logistic regression computes a score z = w · x + b, then squashes it with the **sigmoid** σ(z) = 1 / (1 + e^−z) into a number between 0 and 1: the probability of \"yes\".\n\nA score of 0 gives exactly 0.5. Big positive scores approach 1; big negative ones approach 0. The line where z = 0 is the **decision boundary**: one side predicts yes, the other no.",
     "code": "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))\nprint(sigmoid(np.array([-4, -1, 0, 1, 4])).round(3))",
-    "out": "[0.018 0.269 0.5   0.731 0.982]"
+    "out": "[0.018 0.269 0.5   0.731 0.982]",
+    "check": {
+     "q": "What is σ(0)?",
+     "a": [
+      "0.5",
+      "1",
+      "0"
+     ],
+     "ok": 0,
+     "why": "1 / (1 + e⁰) = 1 / 2."
+    }
    },
    {
     "k": "idea",
@@ -591,13 +870,33 @@
     "src": 0,
     "p": "For classification the cost is **log loss**: −log(p) when the true answer is yes, −log(1 − p) when it's no.\n\nPredict 0.9 for a real yes and the loss is small. Predict 0.01 for a real yes and it's huge. Being confidently wrong costs far more than being unsure, which pushes the model to be honest about its uncertainty.",
     "code": "def log_loss(p, y):\n    return -np.log(p) if y == 1 else -np.log(1 - p)\nprint([round(float(log_loss(p, 1)), 2) for p in [0.9, 0.5, 0.1, 0.01]])",
-    "out": "[0.11, 0.69, 2.3, 4.61]"
+    "out": "[0.11, 0.69, 2.3, 4.61]",
+    "check": {
+     "q": "True answer is yes. Which prediction costs the most?",
+     "a": [
+      "0.5",
+      "0.01",
+      "0.9"
+     ],
+     "ok": 1,
+     "why": "−log(0.01) is huge: a confident wrong answer is punished hardest."
+    }
    },
    {
     "k": "idea",
     "h": "Overfitting: memorising, not learning",
     "src": 2,
     "p": "A model can be so flexible that it fits the noise in its training data as well as the pattern. Training error drops to nearly zero, but predictions on new data get worse. That's **overfitting**.\n\nYou can only see it on data the model didn't train on. Hold back a **validation set**, or with little data use **k-fold cross-validation**: split into k parts, train on k − 1, test on the last, and rotate so every part takes a turn.",
+    "check": {
+     "q": "Training error 1%, validation error 30%. What's happening?",
+     "a": [
+      "Overfitting",
+      "Underfitting",
+      "All good"
+     ],
+     "ok": 0,
+     "why": "It fits the training data but fails on new data."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"30\" y1=\"140\" x2=\"320\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"30\" y1=\"140\" x2=\"30\" y2=\"20\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><text x=\"175\" y=\"162\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\">model complexity</text><text x=\"22\" y=\"30\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\">error</text><path d=\"M30 40 C 90 90, 150 118, 310 128\" style=\"fill:none;stroke:var(--b);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><text x=\"316\" y=\"116\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s1\">training</text><path d=\"M30 46 C 90 96, 140 112, 170 108 S 260 70, 310 38\" style=\"fill:none;stroke:var(--no-ink);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><text x=\"316\" y=\"30\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s2\">validation</text><line x1=\"165\" y1=\"140\" x2=\"165\" y2=\"104\" style=\"stroke:var(--g);stroke-width:2px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s3\"/><text x=\"165\" y=\"96\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">best</text><text x=\"80\" y=\"112\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">underfit</text><text x=\"268\" y=\"112\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">overfit</text></svg>",
      "alt": "Training error falls steadily as complexity grows. Validation error falls, bottoms out in the middle, then rises again. The best model sits at the validation minimum.",
@@ -618,7 +917,17 @@
     "src": 0,
     "p": "Change the goal from \"fit the data\" to **fit the data plus a penalty for complexity**: cost = loss + λ · Σw². Wild curves need huge weights, so they now cost something.\n\nλ sets the trade-off. 0 means no penalty; too big and the model flattens into underfitting. A penalty on Σ|w| instead tends to push some weights to **exactly zero**, which quietly drops useless features.",
     "code": "def ridge(x, y, d, lam):\n    A = np.vander(x, d + 1)\n    return np.linalg.solve(A.T @ A + lam * np.eye(d + 1), A.T @ y)\nfor lam in [0, 1e-3]:\n    c = ridge(x, y, 9, lam)\n    te = np.mean((np.vander(xt, 10) @ c - yt) ** 2)\n    print(f\"lambda {lam}: test {te:.4f}\")",
-    "out": "lambda 0: test 0.0058\nlambda 0.001: test 0.0019"
+    "out": "lambda 0: test 0.0058\nlambda 0.001: test 0.0019",
+    "check": {
+     "q": "You raise λ a lot. What happens to the weights?",
+     "a": [
+      "No change",
+      "They grow",
+      "They shrink"
+     ],
+     "ok": 2,
+     "why": "Big weights now cost more, so training keeps them smaller."
+    }
    },
    {
     "k": "mistake",
@@ -632,48 +941,57 @@
    {
     "q": "sigmoid(0) equals…",
     "a": [
+     "Undefined",
      "0",
      "0.5",
-     "1",
-     "Undefined"
+     "1"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "1 / (1 + e⁰) = 1 / 2."
    },
    {
     "q": "Training error 0.1%, validation error 30%. This is…",
     "a": [
-     "underfitting",
      "overfitting",
      "a good fit",
-     "a data leak"
+     "a data leak",
+     "underfitting"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "It fits the training data far better than new data."
    },
    {
     "q": "Predicting p = 0.01 for an example whose true label is 1 gives log loss of about…",
     "a": [
-     "0.01",
-     "0.1",
      "4.6",
-     "0"
+     "0",
+     "0.01",
+     "0.1"
     ],
-    "ok": 2,
+    "ok": 0,
     "why": "−ln(0.01) ≈ 4.6, a heavy penalty for confident error."
    },
    {
     "q": "You picked λ by checking which value scored best on the test set. The problem is…",
     "a": [
-     "nothing",
-     "the test score is now optimistic",
-     "λ must be 0",
-     "the model can't train"
+     "λ now has to be 0",
+     "the model can't train now",
+     "nothing at all",
+     "the test score is optimistic"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Choosing with the test set makes it part of training; use a validation set."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain overfitting and one way to stop it.",
+   "pts": [
+    "The model fits the noise in its training data, not just the pattern.",
+    "Training error is tiny, but error on new data is high.",
+    "Regularisation adds a penalty for big weights, which keeps the curve simpler; choose λ on a validation set, not the test set."
+   ]
+  },
+  "read": 2
  },
  "w12-2": {
   "src": [
@@ -699,7 +1017,17 @@
     "k": "idea",
     "h": "A request's path through FastAPI",
     "src": 0,
-    "p": "The client sends an HTTP request: a method (GET, POST), a path, headers and maybe a JSON body. Then:\n- **uvicorn**, the server, receives it and hands it to FastAPI\n- **middleware** runs first, around everything else\n- **routing** matches the method and path to your function\n- **dependencies** run, Pydantic **validates** the input\n- your function returns, and FastAPI turns the result into a JSON response with a status code",
+    "p": "Every time an app loads data, it's sending a request and waiting for a response. The client sends an HTTP request: a method (GET, POST), a path, headers and maybe a JSON body. Then:\n- **uvicorn**, the server, receives it and hands it to FastAPI\n- **middleware** runs first, around everything else\n- **routing** matches the method and path to your function\n- **dependencies** run, Pydantic **validates** the input\n- your function returns, and FastAPI turns the result into a JSON response with a status code",
+    "check": {
+     "q": "Which program actually receives the HTTP request first?",
+     "a": [
+      "Pydantic",
+      "Your function",
+      "uvicorn"
+     ],
+     "ok": 2,
+     "why": "uvicorn is the server; it hands the request to FastAPI."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 232\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"70\" y=\"8\" width=\"200\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"28.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink)\" class=\"s1\">uvicorn</text><rect x=\"70\" y=\"52\" width=\"200\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"72.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink)\" class=\"s1\">middleware</text><rect x=\"70\" y=\"96\" width=\"200\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"116.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink)\" class=\"s2\">routing</text><rect x=\"70\" y=\"140\" width=\"200\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"160.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink)\" class=\"s2\">validation</text><rect x=\"70\" y=\"184\" width=\"200\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"170.0\" y=\"204.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink)\" class=\"s3\">your function</text><g class=\"s1\"><line x1=\"170\" y1=\"40\" x2=\"170\" y2=\"50\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M170.0 50.0L167.0 43.7L173.0 43.7z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s1\"><line x1=\"170\" y1=\"84\" x2=\"170\" y2=\"94\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M170.0 94.0L167.0 87.7L173.0 87.7z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s2\"><line x1=\"170\" y1=\"128\" x2=\"170\" y2=\"138\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M170.0 138.0L167.0 131.7L173.0 131.7z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s2\"><line x1=\"170\" y1=\"172\" x2=\"170\" y2=\"182\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M170.0 182.0L167.0 175.7L173.0 175.7z\" style=\"fill:var(--border-strong)\"/></g><text x=\"30\" y=\"28\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">request</text><text x=\"310\" y=\"202\" text-anchor=\"end\" style=\"font-size:11px;font-weight:600;fill:var(--g-ink)\" class=\"s3\">JSON</text><text x=\"310\" y=\"216\" text-anchor=\"end\" style=\"font-size:11px;font-weight:600;fill:var(--g-ink)\" class=\"s3\">response</text></svg>",
      "alt": "A vertical flow: uvicorn, then middleware, then routing, then validation, then your function, which returns the JSON response.",
@@ -711,7 +1039,17 @@
     "h": "A minimal app",
     "src": 0,
     "p": "Decorators map a method and path to a function. Type hints do double duty: they validate input and generate the documentation at /docs.\n\nHere `item_id: int` means `/items/abc` is rejected before your code runs, and the `Item` model means a POST body without a `name` is rejected too.",
-    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int):\n    return {\"id\": item_id}\n\n@app.post(\"/items\")\ndef create_item(item: Item):\n    return {\"saved\": item.name}\n\n# run:  uvicorn main:app --reload"
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.get(\"/items/{item_id}\")\ndef read_item(item_id: int):\n    return {\"id\": item_id}\n\n@app.post(\"/items\")\ndef create_item(item: Item):\n    return {\"saved\": item.name}\n\n# run:  uvicorn main:app --reload",
+    "check": {
+     "q": "`/items/abc` hits a route with `item_id: int`. What happens?",
+     "a": [
+      "It returns 422",
+      "Python crashes",
+      "It returns 200"
+     ],
+     "ok": 0,
+     "why": "\"abc\" isn't an int, so validation fails with a 422."
+    }
    },
    {
     "k": "idea",
@@ -724,7 +1062,17 @@
     "k": "idea",
     "h": "Status codes tell the client what happened",
     "src": 3,
-    "p": "- **200** OK, **201** created\n- **404** not found: no route or no such item\n- **422** your input failed validation. FastAPI sends this automatically, with the field that failed\n- **500** your code crashed\n- **502/503** something you depend on failed or is busy\n\nThe 4xx codes mean \"the client should change the request\". The 5xx codes mean \"the server has a problem; trying again later might work\"."
+    "p": "- **200** OK, **201** created\n- **404** not found: no route or no such item\n- **422** your input failed validation. FastAPI sends this automatically, with the field that failed\n- **500** your code crashed\n- **502/503** something you depend on failed or is busy\n\nThe 4xx codes mean \"the client should change the request\". The 5xx codes mean \"the server has a problem; trying again later might work\".",
+    "check": {
+     "q": "A user asks for an item that doesn't exist. Which status?",
+     "a": [
+      "422",
+      "201",
+      "404"
+     ],
+     "ok": 2,
+     "why": "404 means not found."
+    }
    },
    {
     "k": "mistake",
@@ -743,32 +1091,32 @@
    {
     "q": "Which part rejects a POST whose body is missing a required field?",
     "a": [
-     "uvicorn",
-     "Pydantic validation, with a 422",
-     "The browser",
-     "Middleware"
+     "the browser itself",
+     "the middleware layer",
+     "uvicorn, the server",
+     "Pydantic, with a 422"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The request model is checked before your function runs."
    },
    {
     "q": "Middleware runs…",
     "a": [
-     "only on errors",
-     "before routing and after your function returns",
-     "once at startup",
-     "only for GET"
+     "before and after each route",
+     "once when the app starts",
+     "only for GET requests",
+     "only when errors happen"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "It wraps every request, in and out."
    },
    {
     "q": "A request to save a message timed out. Why is a blind retry risky?",
     "a": [
-     "Retries are slow",
-     "The first request may have succeeded, so it could save twice",
-     "HTTP forbids retries",
-     "The server forgets everything"
+     "retries are always slow",
+     "it may save the message twice",
+     "HTTP forbids any retry",
+     "the server forgets it all"
     ],
     "ok": 1,
     "why": "A timeout doesn't tell you whether the work happened; make writes idempotent."
@@ -776,15 +1124,24 @@
    {
     "q": "Which change can break existing clients?",
     "a": [
-     "Adding an optional response field",
      "Adding a new endpoint",
      "Renaming a field in the response",
-     "Adding a log line"
+     "Adding a log line",
+     "Adding an optional response field"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "Old clients still look for the old name."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what happens between a client sending POST /ask and getting a response from FastAPI.",
+   "pts": [
+    "uvicorn receives the request and passes it to FastAPI; middleware runs on the way in.",
+    "FastAPI matches the route and Pydantic validates the body, sending a 422 if it's wrong.",
+    "Your function runs, its return value becomes JSON, and middleware runs again on the way out."
+   ]
+  },
+  "read": 0
  },
  "w12-3": {
   "src": [
@@ -806,9 +1163,19 @@
     "k": "idea",
     "h": "Halve the search space",
     "src": 0,
-    "p": "On sorted data, look at the middle. If the target is bigger, everything to the left is ruled out; if smaller, everything to the right. Each check throws away half of what's left.\n\nThat's **O(log n)**: a million items need about 20 checks, a billion about 30.",
+    "p": "Guessing a number from 1 to 100 with \"higher or lower\"? Start at 50. On sorted data, look at the middle. If the target is bigger, everything to the left is ruled out; if smaller, everything to the right. Each check throws away half of what's left.\n\nThat's **O(log n)**: a million items need about 20 checks, a billion about 30.",
     "code": "def search(nums, t):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == t:\n            return mid\n        if nums[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(search([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 23))",
-    "out": "5"
+    "out": "5",
+    "check": {
+     "q": "About how many checks to search a sorted list of 1,000,000?",
+     "a": [
+      "About 500,000",
+      "About 20",
+      "About 1,000"
+     ],
+     "ok": 1,
+     "why": "Halving a million about 20 times gets you to 1: log₂ of a million is about 20."
+    }
    },
    {
     "k": "idea",
@@ -835,14 +1202,34 @@
     "src": 2,
     "p": "If each row starts after the previous row ends, the matrix is a sorted list folded into rows. Position k in that list sits at row `k // cols`, column `k % cols`.\n\nRun normal binary search over 0 to rows × cols − 1 and convert each mid. O(log(m·n)), with no extra memory.",
     "code": "def search_matrix(m, t):\n    rows, cols = len(m), len(m[0])\n    lo, hi = 0, rows * cols - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        v = m[mid // cols][mid % cols]\n        if v == t: return True\n        if v < t: lo = mid + 1\n        else: hi = mid - 1\n    return False\n\nM = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]]\nprint(search_matrix(M, 3), search_matrix(M, 13))",
-    "out": "True False"
+    "out": "True False",
+    "check": {
+     "q": "A matrix has 4 columns. Where is position 9?",
+     "a": [
+      "Row 2, column 1",
+      "Row 1, column 2",
+      "Row 9, column 4"
+     ],
+     "ok": 0,
+     "why": "9 // 4 = 2 and 9 % 4 = 1."
+    }
    },
    {
     "k": "mistake",
     "h": "Where the infinite loops come from",
     "src": 1,
     "p": "With `while lo <= hi`, writing `hi = mid` instead of `hi = mid - 1` can loop forever: when lo == hi == mid, nothing changes.\n\nPick one style and keep all of it:\n- **hi inclusive**: `while lo <= hi`, move to `mid ± 1`\n- **hi exclusive**: start with `hi = len(nums)`, `while lo < hi`, set `hi = mid`\n\nMixing pieces of both is the classic bug.",
-    "tip": "Test with a 1-item list, a 2-item list and a target that's missing; most off-by-one bugs show up there."
+    "tip": "Test with a 1-item list, a 2-item list and a target that's missing; most off-by-one bugs show up there.",
+    "check": {
+     "q": "Using `while lo <= hi`, the target is smaller than nums[mid]. What do you set?",
+     "a": [
+      "hi = mid - 1",
+      "hi = mid",
+      "lo = mid"
+     ],
+     "ok": 0,
+     "why": "mid is already ruled out, so drop it: hi = mid − 1."
+    }
    },
    {
     "k": "real",
@@ -855,32 +1242,32 @@
    {
     "q": "Binary search over 1,000,000 sorted items needs at most about…",
     "a": [
-     "1,000 checks",
-     "100 checks",
      "20 checks",
-     "2 checks"
+     "2 checks",
+     "1,000 checks",
+     "100 checks"
     ],
-    "ok": 2,
+    "ok": 0,
     "why": "log₂(1,000,000) ≈ 20."
    },
    {
     "q": "With hi inclusive, the loop condition is…",
     "a": [
+     "hi > 0",
      "lo < hi",
      "lo <= hi",
-     "lo != hi",
-     "hi > 0"
+     "lo != hi"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "When lo == hi there is still one item to check."
    },
    {
     "q": "The invariant \"if the target exists, it's in nums[lo..hi]\" tells you that when lo > hi…",
     "a": [
      "the target is at lo",
-     "the target isn't in the list",
-     "you should restart",
-     "hi is the answer"
+     "the target isn't there",
+     "you should start again",
+     "hi holds the answer"
     ],
     "ok": 1,
     "why": "The range that must contain it is empty."
@@ -888,15 +1275,24 @@
    {
     "q": "In a 3×4 matrix treated as one list, index 7 is at…",
     "a": [
+     "row 0, column 7",
      "row 1, column 3",
      "row 2, column 1",
-     "row 1, column 2",
-     "row 0, column 7"
+     "row 1, column 2"
     ],
-    "ok": 0,
+    "ok": 1,
     "why": "7 // 4 = 1, 7 % 4 = 3."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how a loop invariant helps you write binary search without bugs.",
+   "pts": [
+    "The invariant: if the target exists, it's inside nums[lo..hi].",
+    "Every update must keep that true, which tells you whether to use mid, mid − 1 or mid + 1.",
+    "When lo passes hi the range is empty, so by the invariant the target isn't there."
+   ]
+  },
+  "read": 0
  },
  "w13-1": {
   "src": [
@@ -912,36 +1308,46 @@
   "cards": [
    {
     "h": "48 hours per fortnight in study periods",
-    "p": "Student visa holders can work up to 48 hours per fortnight while their course is in session, and unlimited hours during official breaks. Check the Home Affairs page for the current rule, since it has changed before.",
-    "src": 0
+    "src": 0,
+    "p": "Here's the rule that matters most this semester. Student visa holders can work up to **48 hours per fortnight** while their course is in session, and unlimited hours during official breaks. Check the Home Affairs page for the current wording, because rules can change.",
+    "check": {
+     "q": "Your course is in session. Which roster is over the limit?",
+     "a": [
+      "24 + 24 hours",
+      "30 + 20 hours",
+      "20 + 20 hours"
+     ],
+     "ok": 1,
+     "why": "Each fortnight is counted as a whole: 30 + 20 = 50, which is over 48."
+    }
    },
    {
     "h": "Check every fortnight, in writing",
-    "p": "Add up each fortnight of your roster from 3 March. If one is over, ask your manager to change it now and keep their reply. Your workplace rights are the same as any worker's.",
-    "src": 1
+    "src": 1,
+    "p": "Add up each fortnight of your roster from 3 March. If one is over, ask your manager to change it now, and keep their reply. Your workplace rights are the same as any other worker's."
    }
   ],
   "quiz": [
    {
     "q": "During semester, the student visa work limit is…",
     "a": [
+     "no limit at all",
+     "40 hours a week",
      "20 hours a week",
-     "48 hours per fortnight",
-     "unlimited",
-     "40 hours a week"
+     "48 per fortnight"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "As listed on Home Affairs at the time of writing; always re-check the official page."
    },
    {
     "q": "A roster has one 52-hour fortnight in April. Best action?",
     "a": [
-     "Work it and hope",
-     "Ask your manager now to change it, and keep the reply in writing",
      "Quit the job",
-     "Ignore until April"
+     "Wait until April",
+     "Work it and hope",
+     "Ask now, keep the reply"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Fixing it early protects your visa."
    }
   ]
@@ -956,20 +1362,20 @@
   "cards": [
    {
     "h": "Fixed times beat willpower",
-    "p": "A year-long plan survives semester when study happens at the same times every week. Three 2–3 hour evenings, blocked in your calendar and protected from shifts, add up to the 8 hours the plan needs.",
-    "src": 0
+    "src": 0,
+    "p": "Semester gets busy fast, and \"I'll study when I feel like it\" stops happening. What survives is study at the **same times every week**: three 2–3 hour evenings, blocked in your calendar and protected from shifts."
    }
   ],
   "quiz": [
    {
     "q": "What makes a study routine most likely to last through semester?",
     "a": [
-     "Studying when you feel like it",
-     "Fixed, repeating blocks in your calendar",
-     "One long weekend session",
-     "Studying only before exams"
+     "Only before exams",
+     "When you feel like it",
+     "Fixed weekly blocks",
+     "One long weekend"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Routine removes the daily decision."
    }
   ]
@@ -998,8 +1404,18 @@
     "k": "idea",
     "h": "One endpoint, two shapes",
     "src": 0,
-    "p": "POST /ask takes `{\"question\": \"...\"}` and returns `{\"answer\": \"...\"}`. Define both shapes as Pydantic models.\n\nFastAPI then rejects bad input with a 422 before your code runs, documents both shapes at /docs, and guarantees your response has the field the frontend expects. Limit the question length too: it stops someone sending a novel and running up your bill.",
-    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\nclass AskIn(BaseModel):\n    question: str = Field(min_length=1, max_length=1000)\n\nclass AskOut(BaseModel):\n    answer: str\n\napp = FastAPI()"
+    "p": "This is your first real AI endpoint: a question goes in, an answer comes out. POST /ask takes `{\"question\": \"...\"}` and returns `{\"answer\": \"...\"}`. Define both shapes as Pydantic models.\n\nFastAPI then rejects bad input with a 422 before your code runs, documents both shapes at /docs, and guarantees your response has the field the frontend expects. Limit the question length too: it stops someone sending a novel and running up your bill.",
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\nclass AskIn(BaseModel):\n    question: str = Field(min_length=1, max_length=1000)\n\nclass AskOut(BaseModel):\n    answer: str\n\napp = FastAPI()",
+    "check": {
+     "q": "A client sends `{\"q\": \"hi\"}` instead of `question`. What does FastAPI return?",
+     "a": [
+      "500",
+      "200",
+      "422"
+     ],
+     "ok": 2,
+     "why": "The body doesn't match the Pydantic model, so validation rejects it."
+    }
    },
    {
     "k": "example",
@@ -1013,14 +1429,34 @@
     "h": "Keep secrets out of git",
     "src": 2,
     "p": "Put the key in a `.env` file, load it with python-dotenv, and add `.env` to `.gitignore` **before your first commit**. Commit a `.env.example` with the variable name and no value, so others know what to set.\n\nA key pushed to GitHub, even for a minute, must be treated as stolen: bots scan public repos constantly. Revoke it in the console first, then clean up the repo.",
-    "code": "# .env           (never committed)\nANTHROPIC_API_KEY=sk-ant-...\n\n# .gitignore\n.env\n\n# main.py, at the top\nfrom dotenv import load_dotenv\nload_dotenv()"
+    "code": "# .env           (never committed)\nANTHROPIC_API_KEY=sk-ant-...\n\n# .gitignore\n.env\n\n# main.py, at the top\nfrom dotenv import load_dotenv\nload_dotenv()",
+    "check": {
+     "q": "When do you add `.env` to `.gitignore`?",
+     "a": [
+      "After pushing",
+      "Only if public",
+      "Before the first commit"
+     ],
+     "ok": 2,
+     "why": "Once a key is committed it lives in the history, so ignore the file first."
+    }
    },
    {
     "k": "mistake",
     "h": "Assuming the call always works",
     "src": 1,
     "p": "The LLM is a remote service, and remote calls fail: the network drops, you hit a rate limit, the service is busy. The SDK already retries some of these with backoff; set `timeout` and `max_retries` so a stuck call can't hang your endpoint.\n\nWhen it still fails, catch the SDK's error classes and return a clear **503** or **502**, not a crash and a stack trace.",
-    "code": "from fastapi import HTTPException\n\ntry:\n    msg = client.messages.create(...)\nexcept anthropic.RateLimitError:\n    raise HTTPException(503, \"Busy, try again shortly\")\nexcept anthropic.APIConnectionError:\n    raise HTTPException(502, \"Could not reach the model\")\nexcept anthropic.APIStatusError as e:\n    raise HTTPException(502, f\"Model error {e.status_code}\")"
+    "code": "from fastapi import HTTPException\n\ntry:\n    msg = client.messages.create(...)\nexcept anthropic.RateLimitError:\n    raise HTTPException(503, \"Busy, try again shortly\")\nexcept anthropic.APIConnectionError:\n    raise HTTPException(502, \"Could not reach the model\")\nexcept anthropic.APIStatusError as e:\n    raise HTTPException(502, f\"Model error {e.status_code}\")",
+    "check": {
+     "q": "The model call times out. What should your endpoint send back?",
+     "a": [
+      "200 with no answer",
+      "A 422",
+      "A 5xx error with a message"
+     ],
+     "ok": 2,
+     "why": "The problem is upstream, so a 502 or 503 with a clear message is honest."
+    }
    },
    {
     "k": "real",
@@ -1033,20 +1469,20 @@
    {
     "q": "Where should the API key live?",
     "a": [
-     "In main.py",
-     "In a .env file that git ignores",
-     "In the README",
-     "In the request body"
+     "In the README file",
+     "In the request body",
+     "Inside main.py",
+     "In an ignored .env"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Out of the code and out of git."
    },
    {
     "q": "You accidentally pushed a key to GitHub. First step?",
     "a": [
      "Delete the commit",
-     "Revoke the key in the provider's console",
-     "Make the repo private",
+     "Revoke the key",
+     "Make it private",
      "Wait and see"
     ],
     "ok": 1,
@@ -1055,9 +1491,9 @@
    {
     "q": "The model call raises a connection error. Your endpoint should return…",
     "a": [
-     "200 with an empty answer",
-     "a 5xx such as 502 with a clear message",
-     "422",
+     "200, empty answer",
+     "a clear 502 error",
+     "a 422 error",
      "the stack trace"
     ],
     "ok": 1,
@@ -1066,15 +1502,24 @@
    {
     "q": "Why create the SDK client once at startup?",
     "a": [
-     "It's required by FastAPI",
-     "It reuses connections and settings instead of rebuilding them every request",
-     "Clients expire after one use",
+     "FastAPI requires it",
+     "It reuses connections",
+     "Clients expire after use",
      "It hides the key"
     ],
     "ok": 1,
     "why": "One client per app is cheaper and keeps timeout and retry settings in one place."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you keep your API key safe in this project.",
+   "pts": [
+    "The key lives in a `.env` file, loaded with python-dotenv.",
+    "`.env` is in `.gitignore` before the first commit; a `.env.example` shows the variable name only.",
+    "If a key ever gets pushed, revoke it in the provider's console straight away."
+   ]
+  },
+  "read": 0
  },
  "w13-4": {
   "src": [
@@ -1096,7 +1541,17 @@
     "k": "idea",
     "h": "Search the answer, not the array",
     "src": 2,
-    "p": "Binary search works on anything with a **yes/no line**: a run of \"no\" followed by a run of \"yes\". You don't need a sorted list, just a question whose answer flips once.\n\nKoko Eating Bananas: \"can she finish in h hours at speed k?\" is no for small k and yes from some k onwards. Binary search k from 1 to the biggest pile and find the first yes.",
+    "p": "Sometimes the thing you binary search isn't a list at all, it's the answer itself. Binary search works on anything with a **yes/no line**: a run of \"no\" followed by a run of \"yes\". You don't need a sorted list, just a question whose answer flips once.\n\nKoko Eating Bananas: \"can she finish in h hours at speed k?\" is no for small k and yes from some k onwards. Binary search k from 1 to the biggest pile and find the first yes.",
+    "check": {
+     "q": "Which question has a yes/no line you can binary search?",
+     "a": [
+      "Can I finish at speed k?",
+      "Is k a prime number?",
+      "Is k even?"
+     ],
+     "ok": 0,
+     "why": "If speed k works, every faster speed works too: no below, yes above."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 118\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"28.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"50\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"68.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"90\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"108.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><rect x=\"130\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"148.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><rect x=\"170\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"188.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><rect x=\"210\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"228.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">6</text><rect x=\"250\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"268.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">7</text><rect x=\"290\" y=\"30\" width=\"36\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"308.0\" y=\"49.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">8</text><text x=\"28\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s2\">no</text><text x=\"68\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s2\">no</text><text x=\"108\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s2\">no</text><text x=\"148\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">yes</text><text x=\"188\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">yes</text><text x=\"228\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">yes</text><text x=\"268\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">yes</text><text x=\"308\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">yes</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\">speed k</text><g class=\"s3\"><line x1=\"148\" y1=\"112\" x2=\"148\" y2=\"92\" style=\"stroke:var(--g);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M148.0 92.0L151.0 98.3L145.0 98.3z\" style=\"fill:var(--g)\"/></g><text x=\"160\" y=\"110\" text-anchor=\"start\" style=\"font-size:13px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">first yes: k = 4</text></svg>",
      "alt": "Speeds 1 to 8. Speeds 1 to 3 are marked no, speeds 4 to 8 are marked yes. An arrow points at 4, the first yes.",
@@ -1109,13 +1564,33 @@
     "src": 0,
     "p": "Piles [3, 6, 7, 11], h = 8. At speed k, a pile p takes ⌈p / k⌉ hours. Check the middle speed: if it finishes in time, the answer is this speed or slower (`hi = mid`); if not, it must be faster (`lo = mid + 1`).\n\nEach check is O(n), and there are log(max pile) checks: **O(n log m)**. Trying every speed in turn would be O(n·m).",
     "code": "def min_speed(piles, h):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        hours = sum((p + mid - 1) // mid for p in piles)\n        if hours <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n\nprint(min_speed([3, 6, 7, 11], 8))\nprint(min_speed([30, 11, 23, 4, 20], 5))",
-    "out": "4\n30"
+    "out": "4\n30",
+    "check": {
+     "q": "A pile of 10 at speed 4 takes how many hours?",
+     "a": [
+      "2.5",
+      "2",
+      "3"
+     ],
+     "ok": 2,
+     "why": "Round up: ⌈10 / 4⌉ = 3."
+    }
    },
    {
     "k": "idea",
     "h": "A rotated array has one sorted half",
     "src": 1,
-    "p": "[4, 5, 6, 7, 0, 1, 2] is a sorted list turned around. Compare the middle with the **right end**:\n- nums[mid] > nums[hi]: the drop is somewhere to the right, so the minimum is right of mid (`lo = mid + 1`)\n- otherwise mid to hi is sorted, so the minimum is at mid or to its left (`hi = mid`)\n\nThe range keeps the minimum inside it the whole time, and it ends when lo == hi."
+    "p": "[4, 5, 6, 7, 0, 1, 2] is a sorted list turned around. Compare the middle with the **right end**:\n- nums[mid] > nums[hi]: the drop is somewhere to the right, so the minimum is right of mid (`lo = mid + 1`)\n- otherwise mid to hi is sorted, so the minimum is at mid or to its left (`hi = mid`)\n\nThe range keeps the minimum inside it the whole time, and it ends when lo == hi.",
+    "check": {
+     "q": "In [6, 7, 1, 2, 3], mid holds 1 and the right end is 3. Where's the minimum?",
+     "a": [
+      "At index 0",
+      "Right of mid",
+      "At mid or left"
+     ],
+     "ok": 2,
+     "why": "nums[mid] ≤ nums[hi], so the right half is sorted and the minimum is at mid or to its left."
+    }
    },
    {
     "k": "example",
@@ -1137,47 +1612,56 @@
    {
     "q": "Why can Koko Eating Bananas use binary search?",
     "a": [
+     "It actually can't",
      "The piles are sorted",
-     "If speed k works, every faster speed works too",
-     "h is small",
-     "It can't"
+     "Faster speeds also work",
+     "Because h is small"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "The yes/no answer flips once as k grows."
    },
    {
     "q": "In [4,5,6,7,0,1,2], nums[mid] = 7 > nums[hi] = 2. The minimum is…",
     "a": [
-     "to the left of mid",
      "at mid",
      "to the right of mid",
-     "at index 0"
+     "at index 0",
+     "to the left of mid"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "The drop must be in the right half."
    },
    {
     "q": "A boundary search sets hi = mid. The loop condition should be…",
     "a": [
-     "lo <= hi",
-     "lo < hi",
      "lo != 0",
-     "hi > mid"
+     "hi > mid",
+     "lo <= hi",
+     "lo < hi"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "With <= and hi = mid, lo == hi == mid repeats forever."
    },
    {
     "q": "Hours to eat a pile of 7 at speed 3 is…",
     "a": [
-     "2",
      "3",
      "2.33",
-     "1"
+     "1",
+     "2"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Ceiling of 7 / 3 is 3; she can't start another pile in the same hour."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you can binary search for Koko's speed when nothing is sorted.",
+   "pts": [
+    "Ask a yes/no question: can she finish all piles in h hours at speed k?",
+    "If speed k works, every faster speed works, so the answers flip once from no to yes.",
+    "Binary search the speeds for the first yes, using hi = mid and lo < hi."
+   ]
+  },
+  "read": 2
  }
 }
