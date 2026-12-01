@@ -1,68 +1,62 @@
 w32-1.c0.h: Tensor là array NumPy dùng được GPU
-w32-1.c0.p: Tensor là một array nhiều chiều có thể nằm trên GPU và nhớ nó được tính ra thế nào, nên PyTorch có thể tính gradient giúp bạn.
+w32-1.c0.p: Bạn đã tự viết gradient descent bằng tay. PyTorch tính phần độ dốc giùm bạn. Tensor là một array nhiều chiều có thể nằm trên GPU và nhớ nó được tính ra thế nào, nên PyTorch có thể tính gradient giúp bạn.
 w32-1.c1.h: Model là một nn.Module
 w32-1.c1.p: Định nghĩa các lớp trong __init__ và cách dữ liệu chảy qua trong forward().
 w32-1.c2.h: Vòng lặp huấn luyện
 w32-1.c2.p: Với mỗi batch: dự đoán, tính loss, xóa gradient cũ, lan truyền ngược, cho optimizer bước một bước. Năm dòng đó là trái tim của mọi deep learning.
 w32-1.q0.q: loss.backward() làm gì?
-w32-1.q0.a0: Cập nhật trọng số
-w32-1.q0.a1: Tính gradient của loss cho mọi tham số
-w32-1.q0.a2: Đặt lại model
-w32-1.q0.a3: Tải dữ liệu
 w32-1.q0.why: opt.step() sau đó dùng các gradient đó để cập nhật.
+w32-1.q0.a1: Đặt lại model
+w32-1.q0.a3: Cập nhật trọng số
 w32-1.q1.q: Vì sao gọi opt.zero_grad() mỗi batch?
-w32-1.q1.a0: Chỉ để tiết kiệm bộ nhớ
-w32-1.q1.a1: PyTorch mặc định cộng dồn gradient, nên phải xóa gradient cũ
-w32-1.q1.a2: Để đặt lại learning rate
-w32-1.q1.a3: Đó chỉ là thói quen tùy chọn
 w32-1.q1.why: Nếu không, gradient từ các batch trước sẽ cộng dồn.
+w32-1.q1.a1: Chỉ để tiết kiệm bộ nhớ
+w32-1.q1.a3: Để đặt lại learning rate
 w32-1.q2.q: Bạn định nghĩa cách dữ liệu chảy qua một nn.Module ở đâu?
-w32-1.q2.a0: __init__
-w32-1.q2.a1: forward()
-w32-1.q2.a2: train()
-w32-1.q2.a3: backward()
 w32-1.q2.why: __init__ tạo các lớp; forward dùng chúng.
+w32-1.q2.a0: forward()
+w32-1.q2.a1: train()
+w32-1.q2.a2: backward()
+w32-1.q2.a3: __init__
 w32-2.c0.h: Nút, cạnh và hai cách lưu chúng
-w32-2.c0.p: **Đồ thị** là một tập các nút nối với nhau bằng cạnh. Cạnh có thể một chiều (**có hướng**) hoặc hai chiều, và có thể mang trọng số.\n\nHai cách lưu một đồ thị:\n- **danh sách kề**: với mỗi nút, một list các hàng xóm. Bộ nhớ O(V + E). Lựa chọn thông thường\n- **ma trận kề**: một lưới V × V gồm các số 0 và 1. Kiểm tra một cạnh trong O(1), nhưng bộ nhớ O(V²)\n\nHầu hết đồ thị thật là thưa (ít cạnh cho mỗi nút), nên danh sách thắng.
+w32-2.c0.p: Bạn bè trên mạng xã hội, các ga trên bản đồ tàu, link giữa các trang web: đều là graph. **Đồ thị** là một tập các nút nối với nhau bằng cạnh. Cạnh có thể một chiều (**có hướng**) hoặc hai chiều, và có thể mang trọng số.\n\nHai cách lưu một đồ thị:\n- **danh sách kề**: với mỗi nút, một list các hàng xóm. Bộ nhớ O(V + E). Lựa chọn thông thường\n- **ma trận kề**: một lưới V × V gồm các số 0 và 1. Kiểm tra một cạnh trong O(1), nhưng bộ nhớ O(V²)\n\nHầu hết đồ thị thật là thưa (ít cạnh cho mỗi nút), nên danh sách thắng.
 w32-2.c1.h: BFS đi rộng, DFS đi sâu
-w32-2.c1.p: **Tìm kiếm theo chiều rộng** dùng queue và ghé các nút theo từng vòng: mọi thứ cách 1 cạnh, rồi 2, rồi 3. Vì vậy lần đầu BFS đến một nút là theo một **đường đi ngắn nhất** (ít cạnh nhất).\n\n**Tìm kiếm theo chiều sâu** dùng stack (hoặc đệ quy) và đi theo một đường xa nhất có thể trước khi lùi lại. Nó hợp tự nhiên với việc khám phá mọi thứ đến được, tìm chu trình và sắp thứ tự công việc.\n\nCả hai đều đánh dấu nút đã ghé và chạm mỗi nút và cạnh một lần: O(V + E).
 w32-2.c1.cap: BFS tô màu đồ thị theo từng vòng: mỗi vòng cách điểm bắt đầu thêm một cạnh.
+w32-2.c1.p: **Tìm kiếm theo chiều rộng** dùng queue và ghé các nút theo từng vòng: mọi thứ cách 1 cạnh, rồi 2, rồi 3. Vì vậy lần đầu BFS đến một nút là theo một **đường đi ngắn nhất** (ít cạnh nhất).\n\n**Tìm kiếm theo chiều sâu** dùng stack (hoặc đệ quy) và đi theo một đường xa nhất có thể trước khi lùi lại. Nó hợp tự nhiên với việc khám phá mọi thứ đến được, tìm chu trình và sắp thứ tự công việc.\n\nCả hai đều đánh dấu nút đã ghé và chạm mỗi nút và cạnh một lần: O(V + E).
 w32-2.c2.h: Number of Islands: lưới là một đồ thị
 w32-2.c2.p: Mỗi ô đất là một nút, nối với các ô đất phía trên, dưới, trái và phải. Một hòn đảo là một **thành phần liên thông**.\n\nQuét mọi ô. Khi gặp ô đất chưa ghé, đếm một hòn đảo và loang ra từ nó, đánh dấu mọi ô đất liền kề là đã ghé để không bị đếm lại. Mỗi ô được ghé một số lần cố định: O(rows × cols).
 w32-2.c3.h: Rotting Oranges cần BFS
 w32-2.c3.p: Mỗi quả cam thối lây sang hàng xóm mỗi phút, tất cả cùng lúc. Đó là BFS bắt đầu từ **mọi** quả cam thối cùng nhau (BFS nhiều nguồn). Mỗi vòng của queue là một phút.\n\nDFS sẽ đi sâu theo một chuỗi cam và tính sai thời gian, vì phút một quả cam bị thối chính là khoảng cách ngắn nhất từ nó đến quả thối gần nhất.
 w32-2.c4.h: Đánh dấu đã ghé quá muộn
-w32-2.c4.p: Đánh dấu một nút đã ghé khi bạn **thêm** nó vào queue, không phải khi lấy nó ra. Nếu không, cùng một nút có thể bị nhiều hàng xóm khác nhau đưa vào queue nhiều lần: đáp án vẫn đúng nhưng khối lượng việc có thể phình to.\n\nVới lưới, kiểm tra cả giới hạn trước khi đọc một ô, và quyết định đường chéo có tính không. Hầu hết kết quả "wrong answer" trong bài lưới là một trong hai lỗi này.
 w32-2.c4.tip: Đường đi ngắn nhất trong đồ thị hay lưới không trọng số? BFS. Khám phá mọi thứ hay phát hiện chu trình? DFS.
+w32-2.c4.p: Đánh dấu một nút đã ghé khi bạn **thêm** nó vào queue, không phải khi lấy nó ra. Nếu không, cùng một nút có thể bị nhiều hàng xóm khác nhau đưa vào queue nhiều lần: đáp án vẫn đúng nhưng khối lượng việc có thể phình to.\n\nVới lưới, kiểm tra cả giới hạn trước khi đọc một ô, và quyết định đường chéo có tính không. Hầu hết kết quả "wrong answer" trong bài lưới là một trong hai lỗi này.
 w32-2.q0.q: Cái nào tìm đường ít cạnh nhất trong đồ thị không trọng số?
-w32-2.q0.a0: DFS
-w32-2.q0.a1: BFS
-w32-2.q0.a2: Tìm kiếm nhị phân
-w32-2.q0.a3: Sắp xếp
 w32-2.q0.why: BFS đến các nút theo thứ tự khoảng cách.
+w32-2.q0.a0: Sắp xếp
+w32-2.q0.a1: DFS
+w32-2.q0.a2: BFS
+w32-2.q0.a3: Tìm kiếm nhị phân
 w32-2.q1.q: BFS và DFS trên đồ thị V nút và E cạnh tốn…
+w32-2.q1.why: Mỗi nút và cạnh được xử lý một lần.
 w32-2.q1.a0: luôn là O(V²)
 w32-2.q1.a1: O(V + E)
 w32-2.q1.a2: O(E log V)
 w32-2.q1.a3: O(V · E)
-w32-2.q1.why: Mỗi nút và cạnh được xử lý một lần.
 w32-2.q2.q: Vì sao Rotting Oranges cần BFS?
-w32-2.q2.a0: Nó viết ngắn hơn
-w32-2.q2.a1: Sự thối lan một vòng mỗi phút từ mọi nguồn cùng lúc
-w32-2.q2.a2: DFS không dùng được lưới
-w32-2.q2.a3: Nó cần một heap
 w32-2.q2.why: Phút mỗi quả cam bị thối là khoảng cách ngắn nhất của nó.
+w32-2.q2.a0: Nó viết ngắn hơn
+w32-2.q2.a3: Nó cần một heap
 w32-2.q3.q: Với đồ thị thưa, cách biểu diễn tốt hơn là…
-w32-2.q3.a0: ma trận kề
-w32-2.q3.a1: danh sách kề
-w32-2.q3.a2: một array đã sắp xếp
-w32-2.q3.a3: một heap
 w32-2.q3.why: Bộ nhớ O(V + E) thay vì O(V²).
+w32-2.q3.a0: danh sách kề
+w32-2.q3.a1: một array đã sắp xếp
+w32-2.q3.a2: một heap
+w32-2.q3.a3: ma trận kề
 w33-1.c0.h: Model không tự chạy công cụ của bạn
-w33-1.c0.p: Với **tool use**, bạn mô tả các hàm cho model: một cái tên, nó làm gì, và một JSON schema cho đầu vào. Model sau đó có thể trả lời bằng một yêu cầu gọi một hàm, kèm đối số.\n\nNó không bao giờ tự chạy gì cả. **Code của bạn** chạy hàm và gửi kết quả về. Điều đó giữ quyền kiểm soát trong tay bạn: bạn quyết định cái gì được phép, kiểm tra gì, và chuyện gì xảy ra khi có lỗi.
+w33-1.c0.p: Hỏi một app AI về thời tiết và nó như tự đi tra. Đây là chuyện thật sự xảy ra. Với **tool use**, bạn mô tả các hàm cho model: một cái tên, nó làm gì, và một JSON schema cho đầu vào. Model sau đó có thể trả lời bằng một yêu cầu gọi một hàm, kèm đối số.\n\nNó không bao giờ tự chạy gì cả. **Code của bạn** chạy hàm và gửi kết quả về. Điều đó giữ quyền kiểm soát trong tay bạn: bạn quyết định cái gì được phép, kiểm tra gì, và chuyện gì xảy ra khi có lỗi.
 w33-1.c1.h: Chu trình trong bốn bước
-w33-1.c1.p: - **1. Gửi** tin nhắn của người dùng kèm định nghĩa các công cụ\n- **2. Model trả lời** với `stop_reason: "tool_use"` và một khối `tool_use`: tên công cụ, một id, và đầu vào\n- **3. Code của bạn chạy nó** và tạo một khối `tool_result` có cùng id\n- **4. Gửi** cả cuộc hội thoại về, gồm yêu cầu công cụ của model và kết quả của bạn\n\nModel khi đó hoặc trả lời bằng văn bản (`stop_reason: "end_turn"`) hoặc yêu cầu một công cụ khác.
 w33-1.c1.cap: Model chỉ yêu cầu; code của bạn chạy công cụ và báo lại.
+w33-1.c1.p: - **1. Gửi** tin nhắn của người dùng kèm định nghĩa các công cụ\n- **2. Model trả lời** với `stop_reason: "tool_use"` và một khối `tool_use`: tên công cụ, một id, và đầu vào\n- **3. Code của bạn chạy nó** và tạo một khối `tool_result` có cùng id\n- **4. Gửi** cả cuộc hội thoại về, gồm yêu cầu công cụ của model và kết quả của bạn\n\nModel khi đó hoặc trả lời bằng văn bản (`stop_reason: "end_turn"`) hoặc yêu cầu một công cụ khác.
 w33-1.c2.h: Một định nghĩa công cụ và vòng đi về của nó
 w33-1.c2.p: Phần mô tả quan trọng ngang với code: đó là cách model quyết định khi nào gọi công cụ và truyền gì. Nói rõ công cụ làm gì, khi nào dùng nó, và mỗi trường nghĩa là gì.\n\nJSON schema là một hợp đồng. Khi bật `strict`, đối số được đảm bảo khớp với nó, nên code của bạn có thể tin vào hình dạng của chúng.
 w33-1.c3.h: Agent cảm nhận, quyết định và hành động
@@ -70,26 +64,26 @@ w33-1.c3.p: Định nghĩa kinh điển của một **agent**: thứ gì đó c�
 w33-1.c4.h: Bỏ mất yêu cầu công cụ khỏi lịch sử
 w33-1.c4.p: Request tiếp theo của bạn phải gồm chính tin nhắn của model chứa khối `tool_use`, rồi đến `tool_result` của bạn. Chỉ gửi kết quả thì API sẽ từ chối, vì một kết quả không có yêu cầu tương ứng thì vô nghĩa.\n\nThêm cả tin nhắn của assistant đúng như bạn nhận được, không chỉ phần văn bản của nó.
 w33-1.q0.q: Ai thực thi một công cụ model yêu cầu?
+w33-1.q0.why: Model chỉ yêu cầu; bạn chạy nó và gửi kết quả về.
 w33-1.q0.a0: Model
 w33-1.q0.a1: Code của bạn
 w33-1.q0.a2: Nhà cung cấp API
 w33-1.q0.a3: Trình duyệt
-w33-1.q0.why: Model chỉ yêu cầu; bạn chạy nó và gửi kết quả về.
 w33-1.q1.q: Khi model muốn dùng công cụ, stop_reason là…
-w33-1.q1.a0: end_turn
-w33-1.q1.a1: tool_use
-w33-1.q1.a2: max_tokens
-w33-1.q1.a3: refusal
 w33-1.q1.why: Đó là tín hiệu để chạy công cụ.
+w33-1.q1.a0: max_tokens
+w33-1.q1.a1: refusal
+w33-1.q1.a2: end_turn
+w33-1.q1.a3: tool_use
 w33-1.q2.q: Kết quả của bạn được ghép với yêu cầu bằng cách nào?
-w33-1.q2.a0: Bằng tên công cụ
-w33-1.q2.a1: Bằng id của tool_use
-w33-1.q2.a2: Chỉ theo thứ tự
-w33-1.q2.a3: Không được ghép
 w33-1.q2.why: tool_result.tool_use_id phải bằng id của yêu cầu.
+w33-1.q2.a0: Chỉ theo thứ tự
+w33-1.q2.a1: Không được ghép
+w33-1.q2.a2: Bằng tên công cụ
+w33-1.q2.a3: Bằng id của tool_use
 w33-2.c0.h: Agent là một vòng lặp
-w33-2.c0.p: Bỏ hết các framework đi thì một agent chỉ là vài dòng:\n- gửi các tin nhắn và công cụ\n- nếu câu trả lời yêu cầu công cụ, chạy từng cái, thêm câu trả lời và các kết quả, rồi đi tiếp một vòng\n- nếu đó là câu trả lời cuối, dừng\n\nThêm một **giới hạn số bước**. Không có nó, một model bối rối có thể gọi công cụ mãi, và mỗi vòng đều tốn token.
 w33-2.c0.cap: Vòng này đến vòng khác cho đến khi model trả lời, hoặc giới hạn số bước dừng nó lại.
+w33-2.c0.p: Các framework làm agent nghe có vẻ phức tạp. Bên dưới, nó chỉ là một vòng while. Bỏ hết các framework đi thì một agent chỉ là vài dòng:\n- gửi các tin nhắn và công cụ\n- nếu câu trả lời yêu cầu công cụ, chạy từng cái, thêm câu trả lời và các kết quả, rồi đi tiếp một vòng\n- nếu đó là câu trả lời cuối, dừng\n\nThêm một **giới hạn số bước**. Không có nó, một model bối rối có thể gọi công cụ mãi, và mỗi vòng đều tốn token.
 w33-2.c1.h: Vòng lặp, không dùng framework
 w33-2.c1.p: `TOOLS` ánh xạ tên sang các hàm Python thật. `run_tool` là chỗ duy nhất code của bạn chạy bất cứ thứ gì, nên đó là nơi bạn kiểm tra quyền và bắt lỗi.\n\nVòng lặp thêm cả tin nhắn của model, rồi một tin nhắn user chứa **mọi** kết quả công cụ, trước khi gọi lại.
 w33-2.c2.h: Lỗi cũng là kết quả
@@ -97,145 +91,126 @@ w33-2.c2.p: Khi một công cụ lỗi, đừng làm vòng lặp crash và đừ
 w33-2.c3.h: Phản xạ đơn giản, mục tiêu, hay độ hữu ích
 w33-2.c3.p: Agent có nhiều mức độ tinh vi tăng dần:\n- **phản xạ**: nếu thế này thì thế kia. Một quy tắc cố định cho mỗi đầu vào\n- **dựa trên mô hình**: theo dõi những gì nó hiện không thấy được\n- **dựa trên mục tiêu**: xem xét hành động của nó sẽ dẫn đến đâu\n- **dựa trên độ hữu ích**: cân nhắc kết quả nào **tốt hơn**, không chỉ là có đạt mục tiêu không\n\nHầu hết app LLM hữu ích nên là loại đơn giản nhất chạy được. Một pipeline cố định bạn kiểm soát tốt hơn một agent tự do đi lại khi các bước đã biết trước.
 w33-2.c4.h: Trao cho agent quá nhiều quyền
-w33-2.c4.p: Mỗi công cụ là một việc model có thể tự làm, có thể chỉ vì một đoạn văn bản nó đọc được trong một trang đã tải về. Giới hạn công cụ ở mức nhiệm vụ cần, bắt các công cụ nguy hiểm (gửi, xóa, thanh toán) phải có người xác nhận, và coi đầu ra của công cụ là **đầu vào không đáng tin**.\n\nGhi log mọi bước: công cụ, đối số và kết quả. Khi một agent làm điều gì kỳ lạ, log là cách duy nhất để biết vì sao.
 w33-2.c4.tip: Bắt đầu bằng một quy trình các bước cố định; chỉ thêm vòng lặp ở chỗ model thật sự phải chọn bước tiếp theo.
+w33-2.c4.p: Mỗi công cụ là một việc model có thể tự làm, có thể chỉ vì một đoạn văn bản nó đọc được trong một trang đã tải về. Giới hạn công cụ ở mức nhiệm vụ cần, bắt các công cụ nguy hiểm (gửi, xóa, thanh toán) phải có người xác nhận, và coi đầu ra của công cụ là **đầu vào không đáng tin**.\n\nGhi log mọi bước: công cụ, đối số và kết quả. Khi một agent làm điều gì kỳ lạ, log là cách duy nhất để biết vì sao.
 w33-2.q0.q: Vì sao vòng lặp agent cần max_steps?
-w33-2.q0.a0: Python bắt buộc
-w33-2.q0.a1: Để ngăn một model bối rối gọi công cụ mãi
-w33-2.q0.a2: Để tiết kiệm bộ nhớ
-w33-2.q0.a3: Để streaming
 w33-2.q0.why: Mỗi vòng tốn token và thời gian.
+w33-2.q0.a1: Để tiết kiệm bộ nhớ
+w33-2.q0.a2: Để streaming
+w33-2.q0.a3: Python bắt buộc
 w33-2.q1.q: Một công cụ ném exception. Vòng lặp nên…
-w33-2.q1.a0: crash
-w33-2.q1.a1: gửi lỗi về làm tool_result với is_error
-w33-2.q1.a2: lặng lẽ bỏ qua
-w33-2.q1.a3: thử lại mãi
 w33-2.q1.why: Model có thể thích nghi hoặc báo cáo thất bại.
+w33-2.q1.a1: lặng lẽ bỏ qua
 w33-2.q2.q: Mọi kết quả công cụ từ một câu trả lời nên được gửi…
-w33-2.q2.a0: trong các tin nhắn riêng
-w33-2.q2.a1: cùng nhau trong một tin nhắn user
-w33-2.q2.a2: chỉ cái đầu tiên
-w33-2.q2.a3: trong system prompt
 w33-2.q2.why: Một tin nhắn user trả lời mọi khối tool_use.
+w33-2.q2.a0: trong system prompt
+w33-2.q2.a1: trong các tin nhắn riêng
 w33-2.q3.q: Các bước của một nhiệm vụ cố định và biết trước. Thiết kế tốt hơn là…
-w33-2.q3.a0: một vòng lặp agent tự do
-w33-2.q3.a1: một quy trình cố định bạn kiểm soát
-w33-2.q3.a2: thêm công cụ
-w33-2.q3.a3: một model lớn hơn
 w33-2.q3.why: Đơn giản hơn, rẻ hơn và dễ đoán hơn.
+w33-2.q3.a1: thêm công cụ
+w33-2.q3.a2: một model lớn hơn
+w33-2.q3.a3: một vòng lặp agent tự do
 w33-3.c0.h: Điều kiện tiên quyết là một đồ thị có hướng
-w33-3.c0.p: Course Schedule: môn b phải học trước môn a. Vẽ một cạnh b → a. Bạn học xong được mọi môn chỉ khi có một thứ tự mà mọi cạnh đều chỉ về phía trước, điều đó tồn tại đúng khi đồ thị **không có chu trình**.\n\nMột đồ thị như vậy là **DAG** (đồ thị có hướng không chu trình), và một thứ tự như thế là **sắp xếp topo (topological sort)**. Hệ thống build, việc tính lại bảng tính và bộ lập lịch công việc đều tính ra một thứ tự như vậy.
+w33-3.c0.p: Môn tiên quyết ở uni là một graph: có môn mở khóa môn khác. Course Schedule: môn b phải học trước môn a. Vẽ một cạnh b → a. Bạn học xong được mọi môn chỉ khi có một thứ tự mà mọi cạnh đều chỉ về phía trước, điều đó tồn tại đúng khi đồ thị **không có chu trình**.\n\nMột đồ thị như vậy là **DAG** (đồ thị có hướng không chu trình), và một thứ tự như thế là **sắp xếp topo (topological sort)**. Hệ thống build, việc tính lại bảng tính và bộ lập lịch công việc đều tính ra một thứ tự như vậy.
 w33-3.c1.h: Thuật toán Kahn: bắt đầu từ thứ đã rảnh
-w33-3.c1.p: Đếm số cạnh đi vào mỗi nút (**bậc vào** của nó). Mọi nút có bậc vào 0 có thể làm ngay, nên đưa chúng vào queue. Lấy một nút, ghi lại nó, và bỏ các cạnh đi ra của nó: nút nào có bậc vào giảm về 0 thì vào queue.\n\nNếu bạn xử lý hết mọi nút, list đã ghi là một thứ tự hợp lệ. Nếu có nút không bao giờ được giải phóng, chúng bị kẹt trong một chu trình.
 w33-3.c1.cap: Bắt đầu với bậc vào 0; mỗi nút được bỏ ra giải phóng những nút đang chờ nó.
+w33-3.c1.p: Đếm số cạnh đi vào mỗi nút (**bậc vào** của nó). Mọi nút có bậc vào 0 có thể làm ngay, nên đưa chúng vào queue. Lấy một nút, ghi lại nó, và bỏ các cạnh đi ra của nó: nút nào có bậc vào giảm về 0 thì vào queue.\n\nNếu bạn xử lý hết mọi nút, list đã ghi là một thứ tự hợp lệ. Nếu có nút không bao giờ được giải phóng, chúng bị kẹt trong một chu trình.
 w33-3.c2.h: DFS tìm chu trình bằng ba màu
 w33-3.c2.p: DFS cũng phát hiện được chu trình. Cho mỗi nút một trạng thái:\n- **trắng**: chưa ghé\n- **xám**: nằm trên đường đi hiện tại, còn đang khám phá\n- **đen**: đã xong\n\nĐến một nút **xám** nghĩa là bạn đã vòng lại vào chính đường đi của mình: một chu trình. Đến một nút đen thì ổn. Thêm một lợi ích: liệt kê các nút lúc chúng chuyển sang đen, rồi đảo ngược list, sẽ cho một thứ tự topo.
 w33-3.c3.h: Dùng một set đã ghé đơn giản cho chu trình có hướng
-w33-3.c3.p: Với một set đã ghé duy nhất, DFS không phân biệt được "trên đường đi hiện tại của mình" với "đã xong trước đó bởi một nhánh khác". Trong A → B, A → C, C → B, đến B lần thứ hai trông như một chu trình, nhưng không phải.\n\nĐó là lý do đồ thị có hướng cần trạng thái xám. Trong đồ thị vô hướng, cách kiểm tra lại khác nữa: một hàng xóm đã ghé mà không phải nút bạn vừa đi từ đó tới nghĩa là có chu trình.
 w33-3.c3.tip: Vẽ đồ thị cho ví dụ bị sai; chu trình giả rất dễ thấy trên giấy.
+w33-3.c3.p: Với một set đã ghé duy nhất, DFS không phân biệt được "trên đường đi hiện tại của mình" với "đã xong trước đó bởi một nhánh khác". Trong A → B, A → C, C → B, đến B lần thứ hai trông như một chu trình, nhưng không phải.\n\nĐó là lý do đồ thị có hướng cần trạng thái xám. Trong đồ thị vô hướng, cách kiểm tra lại khác nữa: một hàng xóm đã ghé mà không phải nút bạn vừa đi từ đó tới nghĩa là có chu trình.
 w33-3.q0.q: Mọi môn đều học xong được đúng khi đồ thị điều kiện tiên quyết…
-w33-3.q0.a0: liên thông
-w33-3.q0.a1: không có chu trình
-w33-3.q0.a2: không có cạnh nào
-w33-3.q0.a3: là một cây
 w33-3.q0.why: Một chu trình nghĩa là môn nào cũng chờ một môn khác.
+w33-3.q0.a0: không có cạnh nào
+w33-3.q0.a1: là một cây
+w33-3.q0.a2: liên thông
+w33-3.q0.a3: không có chu trình
 w33-3.q1.q: Trong thuật toán Kahn, nút nào vào queue trước?
+w33-3.q1.why: Chúng không còn điều kiện tiên quyết nào chưa đáp ứng.
 w33-3.q1.a0: Những nút có nhiều cạnh nhất
 w33-3.q1.a1: Những nút có bậc vào 0
 w33-3.q1.a2: Nút ngẫu nhiên
 w33-3.q1.a3: Các lá
-w33-3.q1.why: Chúng không còn điều kiện tiên quyết nào chưa đáp ứng.
 w33-3.q2.q: Trong DFS bạn đến một nút xám. Điều đó nghĩa là…
+w33-3.q2.why: Nút xám nằm trên đường đi hiện tại.
 w33-3.q2.a0: nó đã xong
 w33-3.q2.a1: bạn đã tìm thấy một chu trình
 w33-3.q2.a2: nó chưa được ghé
 w33-3.q2.a3: đồ thị là một cây
-w33-3.q2.why: Nút xám nằm trên đường đi hiện tại.
 w34-1.c0.h: Đọc điều khoản trước khi lấy dữ liệu
-w34-1.c0.p: Kiểm tra điều khoản sử dụng và tài liệu API của Federal Register trước: bạn được tải gì, bao lâu một lần, và ghi nguồn thế nào.
+w34-1.c0.p: Project 2 bắt đầu từ luật: trước khi tải một đạo luật nào, kiểm tra xem bạn có được phép không. Kiểm tra điều khoản sử dụng và tài liệu API của Federal Register trước: bạn được tải gì, bao lâu một lần, và ghi nguồn thế nào.
 w34-1.c1.h: Request đầu tiên
 w34-1.c1.p: Bắt đầu nhỏ: lấy metadata của một Act, in status code và các khóa JSON, và lưu response thô ra file để bạn nghiên cứu khi không có mạng.
 w34-1.q0.q: Trước khi lưu văn bản từ một trang của chính phủ, bạn nên…
-w34-1.q0.a0: cứ tải hết mọi thứ
-w34-1.q0.a1: đọc điều khoản sử dụng của nó
-w34-1.q0.a2: email cho bộ trưởng
-w34-1.q0.a3: dịch nó
 w34-1.q0.why: Biết bạn được phép làm gì với nó.
+w34-1.q0.a0: đọc điều khoản sử dụng của nó
+w34-1.q0.a1: email cho bộ trưởng
+w34-1.q0.a2: dịch nó
+w34-1.q0.a3: cứ tải hết mọi thứ
 w34-2.c0.h: Điều khoản là đơn vị ý nghĩa
-w34-2.c0.p: Lưu mỗi điều (section) kèm số hiệu, tiêu đề, nội dung và ngày hợp nhất (compilation date). Khi đó một câu trả lời có thể trích dẫn chính xác 's 65 Fair Work Act 2009 (compilation of ...)'.
+w34-2.c0.p: Một câu trả lời pháp lý cần nói rõ nó lấy từ đâu. Lưu mỗi điều (section) kèm số hiệu, tiêu đề, nội dung và ngày hợp nhất (compilation date). Khi đó một câu trả lời có thể trích dẫn chính xác 's 65 Fair Work Act 2009 (compilation of ...)'.
 w34-2.c1.h: Kiểm tra bộ phân tích của bạn
 w34-2.c1.p: So số điều bạn tách được với trang mục lục của Act. Lệch nhau nghĩa là pattern tách của bạn đã bỏ sót hoặc gộp nhầm các điều.
 w34-2.q0.q: Vì sao giữ ngày hợp nhất cùng với mỗi điều?
-w34-2.q0.a0: Chỉ để sắp xếp
-w34-2.q0.a1: Luật thay đổi; ngày cho biết câu trả lời đã dùng phiên bản nào
-w34-2.q0.a2: API bắt buộc
-w34-2.q0.a3: Không có lý do
 w34-2.q0.why: Câu trả lời về pháp luật phải nói rõ nó dựa vào phiên bản nào.
+w34-2.q0.a0: Chỉ để sắp xếp
+w34-2.q0.a2: API bắt buộc
 w34-3.c0.h: Heap luôn biết phần tử nhỏ nhất
-w34-3.c0.p: **Min-heap** là một cây nhị phân mà mọi cha đều ≤ các con của nó, nên giá trị nhỏ nhất luôn ở gốc. Nó được lưu trong một list thường: các con của chỉ số i nằm ở 2i + 1 và 2i + 2.\n\n- xem phần tử nhỏ nhất: O(1)\n- push hoặc pop: O(log n), vì một giá trị chỉ di chuyển dọc một đường từ trên xuống dưới\n\nNó không được sắp xếp, chỉ đủ trật tự để biết phần tử nhỏ nhất. Đó là một **hàng đợi ưu tiên (priority queue)**.
 w34-3.c0.cap: Mọi cha đều ≤ các con của nó; list lưu cây theo từng tầng.
+w34-3.c0.p: Hàng phân loại cấp cứu ở bệnh viện: ai khẩn cấp nhất được vào trước, không phải ai đến trước. **Min-heap** là một cây nhị phân mà mọi cha đều ≤ các con của nó, nên giá trị nhỏ nhất luôn ở gốc. Nó được lưu trong một list thường: các con của chỉ số i nằm ở 2i + 1 và 2i + 2.\n\n- xem phần tử nhỏ nhất: O(1)\n- push hoặc pop: O(log n), vì một giá trị chỉ di chuyển dọc một đường từ trên xuống dưới\n\nNó không được sắp xếp, chỉ đủ trật tự để biết phần tử nhỏ nhất. Đó là một **hàng đợi ưu tiên (priority queue)**.
 w34-3.c1.h: Dựng một heap là O(n)
 w34-3.c1.p: Push lần lượt n phần tử tốn O(n log n). `heapq.heapify` làm tốt hơn: nó sửa cây từ dưới lên, và hầu hết các nút nằm gần đáy, nơi ít chỗ để di chuyển.\n\nCộng tất cả những lần di chuyển ngắn đó lại cho ra **O(n)** tổng cộng. Dùng `heapify` khi bạn đã có sẵn mọi phần tử.
 w34-3.c2.h: Top k với một heap cỡ k
 w34-3.c2.p: K Closest Points to Origin: giữ một heap nhiều nhất k điểm. Python chỉ có min-heap, nên để giữ k điểm **gần nhất** bạn push khoảng cách âm: gốc khi đó là điểm xa nhất trong k điểm hiện tại, sẵn sàng bị loại.\n\nMỗi điểm trong n điểm tốn O(log k): tổng **O(n log k)**, tốt hơn sắp xếp hết khi k nhỏ.
 w34-3.c3.h: Tưởng list của heap đã được sắp xếp
-w34-3.c3.p: In một heap ra thấy thứ gì đó như `[1, 2, 8, 5, 3]`, không hề được sắp xếp. Chỉ `h[0]` được đảm bảo là nhỏ nhất. Để lấy phần tử theo thứ tự, pop từng cái một.\n\nVà với max-heap, đổi dấu các giá trị (hoặc độ ưu tiên trong tuple) khi đưa vào và lấy ra.
 w34-3.c3.tip: Push tuple (độ ưu tiên, giá trị phân xử, phần tử) để các độ ưu tiên bằng nhau không bao giờ phải so sánh chính các phần tử.
+w34-3.c3.p: In một heap ra thấy thứ gì đó như `[1, 2, 8, 5, 3]`, không hề được sắp xếp. Chỉ `h[0]` được đảm bảo là nhỏ nhất. Để lấy phần tử theo thứ tự, pop từng cái một.\n\nVà với max-heap, đổi dấu các giá trị (hoặc độ ưu tiên trong tuple) khi đưa vào và lấy ra.
 w34-3.q0.q: Trong min-heap lưu dạng list, phần tử nào được đảm bảo nhỏ nhất?
-w34-3.q0.a0: Phần tử cuối
-w34-3.q0.a1: h[0]
-w34-3.q0.a2: Phần tử giữa
-w34-3.q0.a3: Không có
 w34-3.q0.why: Gốc là chỉ số 0.
+w34-3.q0.a0: Phần tử giữa
+w34-3.q0.a1: Không có
+w34-3.q0.a2: Phần tử cuối
+w34-3.q0.a3: h[0]
 w34-3.q1.q: heapq.heapify trên n phần tử tốn…
-w34-3.q1.a0: O(n log n)
-w34-3.q1.a1: O(n)
-w34-3.q1.a2: O(log n)
-w34-3.q1.a3: O(n²)
 w34-3.q1.why: Sửa từ dưới lên, nơi hầu hết các nút hầu như không phải di chuyển.
+w34-3.q1.a0: O(n)
+w34-3.q1.a1: O(log n)
+w34-3.q1.a2: O(n²)
+w34-3.q1.a3: O(n log n)
 w34-3.q2.q: Để giữ k điểm gần nhất với min-heap của Python, push…
-w34-3.q2.a0: khoảng cách
+w34-3.q2.why: Khi đó gốc là điểm xa nhất đang giữ, sẵn sàng bị loại.
 w34-3.q2.a1: khoảng cách âm
 w34-3.q2.a2: các list đã sắp xếp
-w34-3.q2.a3: chỉ x
-w34-3.q2.why: Khi đó gốc là điểm xa nhất đang giữ, sẵn sàng bị loại.
 w35-1.c0.h: Độ chính xác top-5
-w35-1.c0.p: Với tìm kiếm, câu hỏi là điều đúng có hiện lên gần đầu không. **Độ chính xác top-5**: tỷ lệ câu hỏi test có điều đúng nằm trong 5 kết quả đầu tiên.\n\nViết 50 câu hỏi theo cách một chủ doanh nghiệp nhỏ sẽ hỏi ("tôi có phải trả lương ngày lễ cho nhân viên thời vụ không?"), kèm số điều bạn đã tự tìm ra khi đọc Act. Đừng bao giờ để hệ thống đang được test tự viết đáp án cho chính nó.
+w35-1.c0.p: Tìm kiếm luật của bạn trả về các điều khoản. Làm sao biết chúng đúng? Với tìm kiếm, câu hỏi là điều đúng có hiện lên gần đầu không. **Độ chính xác top-5**: tỷ lệ câu hỏi test có điều đúng nằm trong 5 kết quả đầu tiên.\n\nViết 50 câu hỏi theo cách một chủ doanh nghiệp nhỏ sẽ hỏi ("tôi có phải trả lương ngày lễ cho nhân viên thời vụ không?"), kèm số điều bạn đã tự tìm ra khi đọc Act. Đừng bao giờ để hệ thống đang được test tự viết đáp án cho chính nó.
 w35-1.c1.h: Chấm điểm retrieval trong vài dòng
 w35-1.c1.p: Với mỗi câu hỏi, chạy tìm kiếm, lấy số hiệu của 5 điều đứng đầu, và kiểm tra điều mong đợi có ở đó không. Thứ hạng nơi nó xuất hiện cũng hữu ích: **mean reciprocal rank** cho 1 khi đứng đầu, ½ khi đứng thứ hai, ⅓ khi đứng thứ ba, và 0 nếu không có.
 w35-1.c2.h: Ghi log mọi truy vấn
 w35-1.c2.p: Dùng `logging` của Python, không dùng `print`. Mỗi dòng log nên có thời gian, request id, tổ chức của người dùng, truy vấn, các điều được trả về và thời gian xử lý. Ghi mỗi dòng là một object JSON, để bạn tìm và đếm được về sau.\n\nKhi một người dùng nói "hôm qua nó đưa tôi sai điều luật", log biến một lời phàn nàn mơ hồ thành một bug tái hiện được.
 w35-1.c3.h: Sửa bug mà không có test trước
-w35-1.c3.p: Khi một câu hỏi test sai, trước hết thêm nó, hoặc một biến thể, vào bộ test để nó sai một cách hiển nhiên. Rồi sửa code và chạy lại **mọi thứ**.\n\nThứ tự đó chứng minh cách sửa có tác dụng và bắt được trường hợp thường gặp khi sửa một câu lại lặng lẽ làm hỏng hai câu khác. Theo thời gian, bộ test trở thành hồ sơ của mọi bug bạn từng sửa.
 w35-1.c3.tip: Đừng bao giờ ghi log bí mật hay mật khẩu, và nghĩ kỹ trước khi ghi log thông tin cá nhân trong câu hỏi.
+w35-1.c3.p: Khi một câu hỏi test sai, trước hết thêm nó, hoặc một biến thể, vào bộ test để nó sai một cách hiển nhiên. Rồi sửa code và chạy lại **mọi thứ**.\n\nThứ tự đó chứng minh cách sửa có tác dụng và bắt được trường hợp thường gặp khi sửa một câu lại lặng lẽ làm hỏng hai câu khác. Theo thời gian, bộ test trở thành hồ sơ của mọi bug bạn từng sửa.
 w35-1.q0.q: Độ chính xác top-5 đo…
-w35-1.q0.a0: tìm kiếm nhanh thế nào
-w35-1.q0.a1: bao nhiêu lần điều đúng nằm trong 5 kết quả đầu
-w35-1.q0.a2: có bao nhiêu kết quả
-w35-1.q0.a3: kích thước model
 w35-1.q0.why: Đó là hit rate tại k = 5.
+w35-1.q0.a0: có bao nhiêu kết quả
+w35-1.q0.a1: kích thước model
 w35-1.q1.q: Trong ví dụ, độ chính xác top-5 là…
-w35-1.q1.a0: 4/4
-w35-1.q1.a1: 3/4
-w35-1.q1.a2: 2/4
-w35-1.q1.a3: 1/4
 w35-1.q1.why: Điều 114 mong đợi của q3 không nằm trong top 5 của nó.
+w35-1.q1.a0: 1/4
+w35-1.q1.a1: 4/4
+w35-1.q1.a2: 3/4
+w35-1.q1.a3: 2/4
 w35-1.q2.q: Một người dùng báo một câu trả lời sai. Bước đầu tiên là…
-w35-1.q2.a0: sửa prompt
-w35-1.q2.a1: thêm trường hợp đó vào bộ test để nó sai một cách hiển nhiên
-w35-1.q2.a2: huấn luyện lại
-w35-1.q2.a3: xóa log
 w35-1.q2.why: Rồi mới sửa, và chạy lại mọi thứ.
+w35-1.q2.a3: sửa prompt
 w35-2.c0.h: Trở lại chế độ học kỳ
-w35-2.c0.p: Dồn khoảng 8 giờ học vào ba buổi tối cố định của bạn, và kiểm tra lịch làm giữ giờ làm có lương ở mức 48 giờ mỗi hai tuần trở xuống khi học kỳ 2 bắt đầu.
+w35-2.c0.p: Kỳ nghỉ sắp hết. Dồn khoảng 8 giờ học vào ba buổi tối cố định của bạn, và kiểm tra lịch làm giữ giờ làm có lương ở mức 48 giờ mỗi hai tuần trở xuống khi học kỳ 2 bắt đầu.
 w35-2.q0.q: Khi học kỳ 2 bắt đầu, điều gì thay đổi?
-w35-2.q0.a0: Không gì cả
-w35-2.q0.a1: Giờ học giảm còn khoảng 8 giờ một tuần và giới hạn làm 48 giờ mỗi hai tuần áp dụng trở lại
-w35-2.q0.a2: Giờ làm trở thành không giới hạn
-w35-2.q0.a3: Kế hoạch dừng lại
 w35-2.q0.why: Thói quen kỳ nghỉ và học kỳ khác nhau.
+w35-2.q0.a2: Kế hoạch dừng lại
 w35-3.c0.h: Task Scheduler: việc nhiều nhất trước
-w35-3.c0.p: Các việc cùng loại cần n ô nghỉ giữa chúng. Việc xuất hiện nhiều nhất quyết định hình dạng: nếu nó xuất hiện f lần, có f − 1 khoảng trống cỡ n sau các bản của nó, cộng với hàng cuối.\n\nSố ô = (f − 1) × (n + 1) + (số việc cũng xuất hiện f lần). Nếu các việc khác tràn ra khỏi khung đó, không cần thời gian nghỉ nào, nên đáp án là giá trị lớn hơn giữa công thức đó và tổng số việc.
+w35-3.c0.p: Hai bài heap kinh điển, và một mẹo nhanh hơn cho một trong số đó. Các việc cùng loại cần n ô nghỉ giữa chúng. Việc xuất hiện nhiều nhất quyết định hình dạng: nếu nó xuất hiện f lần, có f − 1 khoảng trống cỡ n sau các bản của nó, cộng với hàng cuối.\n\nSố ô = (f − 1) × (n + 1) + (số việc cũng xuất hiện f lần). Nếu các việc khác tràn ra khỏi khung đó, không cần thời gian nghỉ nào, nên đáp án là giá trị lớn hơn giữa công thức đó và tổng số việc.
 w35-3.c1.h: Kth Largest với một heap cỡ k
 w35-3.c1.p: Giữ một min-heap chứa k giá trị lớn nhất đã thấy. Mỗi giá trị mới được push; nếu heap vượt quá k, pop phần tử nhỏ nhất. Đến cuối, gốc là phần tử lớn thứ k. Thời gian O(n log k), bộ nhớ O(k).
 w35-3.c2.h: Quickselect: O(n) trung bình
@@ -243,20 +218,203 @@ w35-3.c2.p: Có cách nhanh hơn khi bạn chỉ cần một thứ hạng. Chọ
 w35-3.c3.h: Sắp xếp khi chỉ cần một giá trị
 w35-3.c3.p: Sắp xếp cho bạn mọi thứ hạng, với giá O(n log n). Nếu câu hỏi chỉ cần một thứ hạng, đó là phần việc bạn vứt đi. Hãy nói to các lựa chọn trong phỏng vấn: sắp xếp là O(n log n), heap là O(n log k), quickselect là O(n) trung bình. Rồi chọn một và giải thích vì sao.\n\nSự so sánh đó thường đáng giá với người phỏng vấn hơn cả chính đoạn code.
 w35-3.q0.q: Các việc AAABBB với n = 2 cần bao nhiêu ô?
-w35-3.q0.a0: 6
-w35-3.q0.a1: 7
-w35-3.q0.a2: 8
-w35-3.q0.a3: 9
 w35-3.q0.why: (3 − 1) × 3 + 2 = 8: A B _ A B _ A B.
+w35-3.q0.a0: 7
+w35-3.q0.a1: 8
+w35-3.q0.a2: 9
+w35-3.q0.a3: 6
 w35-3.q1.q: Phần tử lớn thứ k với min-heap cỡ k: đáp án là…
-w35-3.q1.a0: phần tử cuối của heap
-w35-3.q1.a1: gốc của heap
-w35-3.q1.a2: tổng
-w35-3.q1.a3: giá trị lớn nhất
 w35-3.q1.why: Phần tử nhỏ nhất trong k phần tử lớn nhất chính là phần tử lớn thứ k.
+w35-3.q1.a0: gốc của heap
+w35-3.q1.a1: tổng
+w35-3.q1.a2: giá trị lớn nhất
+w35-3.q1.a3: phần tử cuối của heap
 w35-3.q2.q: Thời gian kỳ vọng của Quickselect là…
-w35-3.q2.a0: O(n log n)
-w35-3.q2.a1: O(n)
-w35-3.q2.a2: O(log n)
-w35-3.q2.a3: O(n²)
 w35-3.q2.why: n + n/2 + n/4 + ... ≈ 2n.
+w35-3.q2.a0: O(log n)
+w35-3.q2.a1: O(n²)
+w35-3.q2.a2: O(n log n)
+w35-3.q2.a3: O(n)
+w32-1.c0.cq: Tensor làm được gì mà array NumPy không làm được?
+w32-1.c0.ca0: Chứa số
+w32-1.c0.ca1: Theo dõi gradient
+w32-1.c0.ca2: Có shape
+w32-1.c0.cwhy: Tensor nhớ nó được tính ra thế nào, nên PyTorch tính được gradient.
+w32-1.c1.cq: Bạn khai báo dữ liệu đi qua các layer thế nào ở đâu?
+w32-1.c1.ca0: Trong forward()
+w32-1.c1.ca1: Trong optimiser
+w32-1.c1.ca2: Trong __init__
+w32-1.c1.cwhy: __init__ tạo các layer; forward() nói đầu vào đi qua chúng thế nào.
+w32-1.c2.cq: Bạn quên `opt.zero_grad()`. Chuyện gì xảy ra?
+w32-1.c2.ca0: Train dừng ngay
+w32-1.c2.ca1: Không có gì thay đổi
+w32-1.c2.ca2: Gradient dồn lên qua mỗi batch
+w32-1.c2.cwhy: PyTorch cộng gradient mới vào gradient cũ, nên các bước đi sai và quá lớn.
+w32-1.ex.q: Giải thích năm dòng của một bước train trong PyTorch.
+w32-1.ex.p0: Dự đoán bằng model, rồi tính loss so với đáp án thật.
+w32-1.ex.p1: Xóa gradient cũ bằng zero_grad(), rồi loss.backward() tính gradient mới cho mọi tham số.
+w32-1.ex.p2: opt.step() dời mỗi trọng số một chút ngược hướng gradient của nó.
+w32-1.q0.a0: Tính các gradient
+w32-1.q0.a2: Nạp dữ liệu
+w32-1.q1.a0: Chỉ là phong cách tùy chọn
+w32-1.q1.a2: Gradient mặc định cộng dồn
+w32-2.c0.cq: Một graph có 1,000 node nhưng chỉ 2,000 cạnh. Cách lưu nào hợp?
+w32-2.c0.ca2: Cách nào cũng được
+w32-2.c0.cwhy: Ma trận sẽ có một triệu ô, gần như trống hết. List chỉ lưu những cạnh có thật.
+w32-2.c1.cq: Bạn cần số bước ít nhất từ A đến B trong một graph không trọng số. Tìm kiểu nào?
+w32-2.c1.ca1: Cái nào cũng được
+w32-2.c1.cwhy: BFS đi theo từng vòng, nên lần đầu nó gặp B là theo một đường ngắn nhất.
+w32-2.c4.cq: Khi nào nên đánh dấu một node là đã thăm trong BFS?
+w32-2.c4.ca0: Khi lấy nó ra
+w32-2.c4.ca1: Sau cả lượt tìm
+w32-2.c4.ca2: Khi thêm nó vào queue
+w32-2.c4.cwhy: Đánh dấu lúc thêm vào ngăn các hàng xóm khác đưa nó vào queue lần nữa.
+w32-2.ex.q: Giải thích cách Number of Islands biến một lưới thành bài toán graph.
+w32-2.ex.p0: Mỗi ô đất là một node, nối với các ô đất ở trên, dưới, trái và phải.
+w32-2.ex.p1: Một hòn đảo là một thành phần liên thông.
+w32-2.ex.p2: Quét mọi ô; mỗi lần gặp ô đất chưa thăm, đếm một đảo và loang ra (BFS hoặc DFS) để không đếm lại.
+w32-2.q2.a1: Thối lan theo từng vòng
+w32-2.q2.a2: DFS không chạy trên lưới
+w33-1.c0.cq: Ai thật sự chạy hàm thời tiết?
+w33-1.c0.ca0: Người dùng
+w33-1.c0.ca1: Model
+w33-1.c0.ca2: Code của bạn
+w33-1.c0.cwhy: Model chỉ xin gọi; code của bạn chạy nó và gửi kết quả lại.
+w33-1.c1.cq: Response có `stop_reason: "tool_use"`. Bạn làm gì tiếp?
+w33-1.c1.ca0: Chạy tool, gửi kết quả
+w33-1.c1.ca1: Mở cuộc chat mới
+w33-1.c1.ca2: Hiện nó cho người dùng
+w33-1.c1.cwhy: Chạy tool được yêu cầu và gửi tool_result lại để model làm tiếp.
+w33-1.c4.cq: Request tiếp theo của bạn phải chứa…
+w33-1.c4.ca0: Reply có tool_use, rồi đến kết quả
+w33-1.c4.ca1: Chỉ câu hỏi đầu tiên
+w33-1.c4.ca2: Chỉ kết quả của tool
+w33-1.c4.cwhy: Kết quả phải trả lời một khối tool_use có trong lịch sử.
+w33-1.ex.q: Giải thích chu trình dùng tool giữa code của bạn và model.
+w33-1.ex.p0: Bạn gửi tin nhắn kèm định nghĩa tool: tên, mô tả và schema đầu vào.
+w33-1.ex.p1: Model trả lời bằng một yêu cầu tool_use; code của bạn chạy hàm thật.
+w33-1.ex.p2: Bạn gửi lại reply đó và một tool_result cùng id, rồi model dùng nó để trả lời.
+w33-2.c0.cq: Vòng lặp agent dừng khi nào?
+w33-2.c0.ca0: Sau một lần gọi tool
+w33-2.c0.ca1: Khi không còn yêu cầu tool
+w33-2.c0.ca2: Không bao giờ tự dừng
+w33-2.c0.cwhy: Không có yêu cầu tool nghĩa là model đã có câu trả lời cuối, hoặc đã chạm max_steps.
+w33-2.c2.cq: Một tool báo exception. Cái gì được gửi lại cho model?
+w33-2.c2.ca0: Một tool_result có is_error
+w33-2.c2.ca1: Một system prompt mới
+w33-2.c2.ca2: Không gì cả
+w33-2.c2.cwhy: Model đọc lỗi và có thể thử lại theo cách khác.
+w33-2.c4.cq: Tool nào cần con người xác nhận nhất?
+w33-2.c4.ca0: Đọc một file
+w33-2.c4.ca1: Tìm trong tài liệu
+w33-2.c4.ca2: Gửi một email
+w33-2.c4.cwhy: Gửi đi thì không hoàn tác được và tác động ra thế giới thật, nên phải xác nhận trước.
+w33-2.ex.q: Giải thích cách bạn giữ an toàn cho một agent tự viết.
+w33-2.ex.p0: Chỉ cho nó những tool việc đó cần, và cho mọi tool chạy qua một hàm nơi bạn kiểm tra quyền.
+w33-2.ex.p1: Gửi lỗi lại dưới dạng kết quả thay vì để sập, và chặn vòng lặp bằng max_steps.
+w33-2.ex.p2: Bắt các hành động nguy hiểm, như gửi hay xóa, phải hỏi người trước.
+w33-2.q0.a0: Để chặn gọi tool vô tận
+w33-2.q1.a0: trả nó về với is_error
+w33-2.q1.a2: thử lại mãi mãi
+w33-2.q1.a3: làm sập chương trình
+w33-2.q2.a2: chung trong một tin nhắn
+w33-2.q2.a3: chỉ cái đầu tiên
+w33-2.q3.a0: một quy trình cố định
+w33-3.c0.cq: A cần B, B cần C, C cần A. Bạn học hết được không?
+w33-3.c0.ca0: Không
+w33-3.c0.ca1: Chỉ A và B
+w33-3.c0.ca2: Có
+w33-3.c0.cwhy: Đó là một vòng: không môn nào đi trước được.
+w33-3.c1.cq: Những môn nào bắt đầu được ngay?
+w33-3.c1.ca0: In-degree bằng 0
+w33-3.c1.ca1: Nhiều cạnh đi ra nhất
+w33-3.c1.ca2: Cuối danh sách
+w33-3.c1.cwhy: In-degree 0 nghĩa là không còn môn tiên quyết nào.
+w33-3.c2.cq: DFS gặp một node xám. Điều đó nghĩa là gì?
+w33-3.c2.ca0: Một ngõ cụt
+w33-3.c2.ca1: Một vòng
+w33-3.c2.ca2: Một node đã xong
+w33-3.c2.cwhy: Xám nghĩa là nó nằm trên đường đi hiện tại, nên bạn đã quay vòng lại.
+w33-3.ex.q: Giải thích cách thuật toán Kahn quyết định xem mọi môn có học hết được không.
+w33-3.ex.p0: Đếm số cạnh đi vào của mỗi môn (số môn tiên quyết còn lại).
+w33-3.ex.p1: Đưa các môn không còn tiên quyết vào queue; lấy một môn ra, giảm số đếm của mọi môn nó mở khóa, môn nào về 0 thì đưa vào queue.
+w33-3.ex.p2: Nếu mọi môn đều được lấy ra thì có một thứ tự; nếu có môn không bao giờ về 0 thì có vòng.
+w34-1.c0.cq: Bạn kiểm tra gì trước khi tải văn bản luật?
+w34-1.c0.ca0: Font chữ
+w34-1.c0.ca1: Không gì cả
+w34-1.c0.ca2: Điều khoản sử dụng
+w34-1.c0.cwhy: Điều khoản nói bạn được tải gì, bao lâu một lần, và ghi nguồn thế nào.
+w34-1.c1.cq: Vì sao lưu response thô ra file?
+w34-1.c1.ca0: Để giấu nó
+w34-1.c1.ca1: Để nghiên cứu offline
+w34-1.c1.ca2: API cần vậy
+w34-1.c1.cwhy: Bạn khám phá nó bao nhiêu lần tùy thích mà không phải gọi API lại.
+w34-2.c1.cq: Parser của bạn tìm được 780 điều; trang mục lục ghi 800. Điều đó cho biết gì?
+w34-2.c1.ca0: Gần đủ rồi
+w34-2.c1.ca1: Cách tách bỏ sót một số
+w34-2.c1.ca2: Đạo luật bị sai
+w34-2.c1.cwhy: Lệch số nghĩa là pattern của bạn bỏ sót hoặc gộp nhầm các điều.
+w34-2.q0.a1: Nó cho biết phiên bản luật
+w34-2.q0.a3: Chẳng có lý do gì
+w34-3.c0.cq: Trong list của heap, các con của chỉ số 2 ở đâu?
+w34-3.c0.ca0: 5 và 6
+w34-3.c0.ca1: 4 và 5
+w34-3.c0.ca2: 3 và 4
+w34-3.c0.cwhy: 2·2 + 1 = 5 và 2·2 + 2 = 6.
+w34-3.c2.cq: Giữ 10 số lớn nhất trong một triệu số bằng heap cỡ 10 tốn khoảng…
+w34-3.c2.cwhy: Mỗi lần push hay pop làm việc trên heap cỡ 10, lặp n lần.
+w34-3.c3.cq: Sau heapify, điều gì được đảm bảo về `h`?
+w34-3.c3.ca0: h[0] là nhỏ nhất
+w34-3.c3.ca1: h[-1] là lớn nhất
+w34-3.c3.ca2: Nó đã sắp xếp hết
+w34-3.c3.cwhy: Chỉ gốc được đảm bảo; muốn có thứ tự thì pop từng cái.
+w34-3.ex.q: Giải thích cách một heap cỡ k tìm k giá trị lớn nhất trong một lượt.
+w34-3.ex.p0: Giữ một min-heap tối đa k giá trị: gốc là giá trị nhỏ nhất trong số đang giữ.
+w34-3.ex.p1: Push mỗi giá trị mới; nếu heap vượt quá k, pop gốc ra.
+w34-3.ex.p2: Cuối cùng heap giữ k giá trị lớn nhất, trong thời gian O(n log k).
+w34-3.q2.a0: các khoảng cách
+w34-3.q2.a3: chỉ giá trị x
+w35-1.c0.cq: 10 câu hỏi test; điều đúng nằm trong top 5 ở 7 câu. Độ chính xác top-5 là bao nhiêu?
+w35-1.c0.cwhy: 7 trên 10 = 70%.
+w35-1.c2.cq: Mỗi dòng log nên có gì?
+w35-1.c2.ca0: Truy vấn và thời gian
+w35-1.c2.ca1: Mật khẩu người dùng
+w35-1.c2.ca2: Không gì, dùng print
+w35-1.c2.cwhy: Thời gian, request id, truy vấn, kết quả và thời lượng, không bao giờ có bí mật.
+w35-1.c3.cq: Người dùng báo một câu trả lời sai. Bước đầu tiên là gì?
+w35-1.c3.ca0: Thêm nó vào tập test
+w35-1.c3.ca1: Sửa prompt
+w35-1.c3.ca2: Xóa log
+w35-1.c3.cwhy: Một test thất bại trước chứng minh bug có thật, rồi chứng minh bạn đã sửa được.
+w35-1.ex.q: Giải thích vì sao bạn thêm một test thất bại trước khi sửa một bug được báo.
+w35-1.ex.p0: Test cho thấy bug thật sự xảy ra, theo cách chạy lại được.
+w35-1.ex.p1: Sau khi sửa, cùng test đó pass chứng minh bản sửa có tác dụng.
+w35-1.ex.p2: Chạy lại cả bộ test cho thấy bạn không làm hỏng chỗ nào khác.
+w35-1.q0.a2: tìm kiếm chạy nhanh cỡ nào
+w35-1.q0.a3: điều đúng nằm trong top 5
+w35-1.q2.a0: thêm nó vào tập test
+w35-1.q2.a1: train lại model
+w35-1.q2.a2: xóa log
+w35-2.c0.cq: Học kỳ 2 bắt đầu. Giới hạn giờ làm là bao nhiêu?
+w35-2.c0.ca0: 48 giờ mỗi hai tuần
+w35-2.c0.ca1: Không giới hạn
+w35-2.c0.ca2: 20 giờ mỗi tuần
+w35-2.c0.cwhy: Trong kỳ học, giới hạn của visa du học là 48 giờ mỗi hai tuần.
+w35-2.q0.a0: Học ít hơn, giới hạn 48 giờ trở lại
+w35-2.q0.a1: Làm không giới hạn giờ
+w35-2.q0.a3: Không gì cả
+w35-3.c0.cq: Tác vụ A, A, A, B với n = 2. Lịch ngắn nhất dài bao nhiêu?
+w35-3.c0.cwhy: A _ _ A _ _ A, với B trong một chỗ trống: (3 − 1) × 3 + 1 = 7.
+w35-3.c2.cq: Quickselect trung bình rất nhanh. Điều gì làm nó chậm trong trường hợp xấu nhất?
+w35-3.c2.ca0: Quá nhiều bộ nhớ
+w35-3.c2.ca1: Kết quả đã sắp xếp
+w35-3.c2.ca2: Lần nào cũng chọn pivot tệ
+w35-3.c2.cwhy: Nếu mọi pivot đều nhỏ nhất hoặc lớn nhất, mỗi lần chia chỉ bớt được một phần tử.
+w35-3.c3.cq: Bạn chỉ cần trung vị của một triệu số. Cái gì là phí công?
+w35-3.c3.ca0: Sắp xếp tất cả
+w35-3.c3.ca2: Một heap nửa số
+w35-3.c3.cwhy: Sắp xếp tìm ra mọi thứ hạng trong khi bạn chỉ cần một.
+w35-3.ex.q: Giải thích ba cách tìm giá trị lớn thứ k, và chi phí của chúng.
+w35-3.ex.p0: Sắp xếp tất cả rồi lấy theo chỉ số: O(n log n).
+w35-3.ex.p1: Giữ một min-heap cỡ k trong lúc quét: O(n log k).
+w35-3.ex.p2: Quickselect với pivot ngẫu nhiên: trung bình O(n), xấu nhất O(n²).

@@ -132,3 +132,83 @@ Q['w35-3'] = [
  dict(q="Kth largest with a min-heap of size k: the answer is…", a=["the heap's last item", "the heap's root", "the sum", "the max"], ok=1, why="The smallest of the k largest is the kth largest."),
  dict(q="Quickselect's expected time is…", a=["O(n log n)", "O(n)", "O(log n)", "O(n²)"], ok=1, why="n + n/2 + n/4 + ... ≈ 2n."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+adopt('w32-1', 'w34-1', 'w34-2', 'w35-2')
+lead('w32-1', 'Tensors are NumPy arrays that can use a GPU', "You've written gradient descent by hand. PyTorch does the slope maths for you.")
+check('w32-1', 'Tensors are NumPy arrays that can use a GPU', "What can a tensor do that a NumPy array can't?", ["Hold numbers", "Track gradients", "Have a shape"], 1, "A tensor remembers how it was computed, so PyTorch can work out gradients.")
+check('w32-1', 'A model is an nn.Module', "Where do you say how data flows through the layers?", ["In __init__", "In forward()", "In the optimiser"], 1, "__init__ creates the layers; forward() says how input passes through them.")
+check('w32-1', 'The training loop', "You forget `opt.zero_grad()`. What happens?", ["Gradients pile up each batch", "Training stops at once", "Nothing changes"], 0, "PyTorch adds new gradients to old ones, so steps get wrong and too big.")
+qfix('w32-1', 0, ['Updates the weights', 'Computes the gradients', 'Resets the model', 'Loads the data'])
+qfix('w32-1', 1, ['To save memory only', 'Gradients add up by default', 'To reset the learning rate', "It's just optional style"])
+E['w32-1'] = dict(read=0, q="Explain the five lines of a PyTorch training step.",
+ pts=["Predict with the model, then compute the loss against the true answers.", "Clear old gradients with zero_grad(), then loss.backward() computes new ones for every parameter.", "opt.step() moves each weight a little against its gradient."])
+
+lead('w32-2', 'Nodes, edges and two ways to store them', "Friends on a social network, stops on a train map, links between web pages: all graphs.")
+check('w32-2', 'Nodes, edges and two ways to store them', "A graph has 1,000 nodes but only 2,000 edges. Which storage fits?", ["Adjacency list", "Adjacency matrix", "Either one"], 0, "A matrix would hold a million cells, almost all empty. A list stores only real edges.")
+check('w32-2', 'BFS goes wide, DFS goes deep', "You need the fewest moves from A to B in an unweighted graph. Which search?", ["DFS", "BFS", "Either works"], 1, "BFS reaches nodes in rings, so the first time it finds B is along a shortest path.")
+check('w32-2', 'Marking visited too late', "When should a node be marked visited in BFS?", ["When it's added to the queue", "When it's taken out", "After the whole search"], 0, "Marking on add stops other neighbours queuing it again.")
+qfix('w32-2', 2, ["It's shorter to write", 'Rot spreads in rings', "DFS can't do grids", 'It needs a heap'])
+E['w32-2'] = dict(read=1, q="Explain how Number of Islands turns a grid into a graph problem.",
+ pts=["Each land cell is a node, joined to the land cells above, below, left and right.", "An island is a connected component.", "Scan every cell; each time you find unvisited land, count one island and flood-fill it (BFS or DFS) so it isn't counted again."])
+
+lead('w33-1', "The model doesn't run your tools", "Ask an AI app for the weather and it seems to look it up. Here's what actually happens.")
+check('w33-1', "The model doesn't run your tools", "Who actually runs the weather function?", ["The model", "Your code", "The user"], 1, "The model only asks for the call; your code runs it and sends back the result.")
+check('w33-1', 'The cycle in four steps', "The reply has `stop_reason: \"tool_use\"`. What do you do next?", ["Show it to the user", "Run the tool, send the result", "Start a new chat"], 1, "Run the requested tool and send a tool_result back so the model can carry on.")
+check('w33-1', 'Dropping the tool request from the history', "Your follow-up must contain…", ["Only the tool result", "The tool_use reply, then the result", "Only the first question"], 1, "The result has to answer a tool_use block that's in the history.")
+E['w33-1'] = dict(read=0, q="Explain the tool-use cycle between your code and the model.",
+ pts=["You send the message plus tool definitions: name, description and an input schema.", "The model replies with a tool_use request; your code runs the real function.", "You send back its reply and a tool_result with the same id, and the model uses it to answer."])
+
+lead('w33-2', 'An agent is a loop', "Frameworks make agents sound complicated. Underneath, it's a while loop.")
+check('w33-2', 'An agent is a loop', "When does the agent loop stop?", ["After one tool call", "When no tools are requested", "Never on its own"], 1, "No tool request means the model has its final answer, or max_steps is reached.")
+check('w33-2', 'Errors are results too', "A tool raises an exception. What goes back to the model?", ["Nothing", "A tool_result with is_error", "A new system prompt"], 1, "The model reads the error and can try again differently.")
+check('w33-2', 'Giving the agent too much power', "Which tool most needs a human to confirm it?", ["Search the docs", "Send an email", "Read a file"], 1, "Sending can't be undone and acts in the world, so confirm it first.")
+qfix('w33-2', 0, ['Python requires it', 'To stop endless tool calls', 'To save memory', 'For streaming'])
+qfix('w33-2', 1, ['crash the program', 'return it with is_error', 'skip it silently', 'retry it forever'])
+qfix('w33-2', 2, ['in separate messages', 'together, in one message', 'only the first one', 'in the system prompt'])
+qfix('w33-2', 3, ['a free agent loop', 'a fixed workflow', 'more tools', 'a bigger model'])
+E['w33-2'] = dict(read=0, q="Explain how you'd keep a hand-built agent safe.",
+ pts=["Give it only the tools the task needs, and run every tool through one function where you check permissions.", "Send errors back as results instead of crashing, and cap the loop with max_steps.", "Make dangerous actions, like sending or deleting, ask a human first."])
+
+lead('w33-3', 'Prerequisites are a directed graph', "Uni prerequisites are a graph: some units unlock others.")
+check('w33-3', 'Prerequisites are a directed graph', "A needs B, B needs C, C needs A. Can you finish?", ["Yes", "No", "Only A and B"], 1, "That's a cycle: no unit can go first.")
+check('w33-3', "Kahn's algorithm: start from what's free", "Which units can you start right away?", ["In-degree 0", "Most edges out", "Last in the list"], 0, "In-degree 0 means no prerequisites are left.")
+check('w33-3', 'DFS finds cycles with three colours', "DFS reaches a grey node. What does that mean?", ["A cycle", "A finished node", "A dead end"], 0, "Grey means it's on the current path, so you've looped back.")
+E['w33-3'] = dict(read=0, q="Explain how Kahn's algorithm decides whether every course can be finished.",
+ pts=["Count each course's incoming edges (its prerequisites left).", "Queue the courses with none; take one, and lower the count of everything it unlocks, queuing any that reach 0.", "If every course gets taken, an order exists; if some never reach 0, there's a cycle."])
+
+lead('w34-1', 'Read the terms before the data', "Project 2 starts with law: before you download a single Act, check you're allowed to.")
+check('w34-1', 'Read the terms before the data', "What do you check before downloading legislation?", ["The terms of use", "The font", "Nothing"], 0, "Terms say what you may download, how often, and how to attribute it.")
+check('w34-1', 'A first request', "Why save the raw response to a file?", ["To study it offline", "The API needs it", "To hide it"], 0, "You can explore it as often as you like without hitting the API again.")
+lead('w34-2', 'Sections are the unit of meaning', "A legal answer needs to say exactly where it came from.")
+check('w34-2', 'Check your parser', "Your parser finds 780 sections; the contents page lists 800. What does that tell you?", ["The split missed some", "The Act is wrong", "It's close enough"], 0, "A mismatch means your pattern missed or merged sections.")
+qfix('w34-2', 0, ['For sorting only', 'It shows the law version', 'The API requires it', 'There is no reason'])
+
+lead('w34-3', 'A heap always knows its smallest', "A hospital triage queue: whoever's most urgent goes next, not whoever came first.")
+check('w34-3', 'A heap always knows its smallest', "In a heap list, where are the children of index 2?", ["3 and 4", "5 and 6", "4 and 5"], 1, "2·2 + 1 = 5 and 2·2 + 2 = 6.")
+check('w34-3', 'Top k with a size-k heap', "Keeping the 10 largest of a million numbers in a size-10 heap costs about…", ["O(n log 10)", "O(n²)", "O(n log n)"], 0, "Each push or pop works on a heap of size 10, n times.")
+check('w34-3', 'Expecting the heap list to be sorted', "What's guaranteed about `h` after heapify?", ["It's fully sorted", "h[0] is the smallest", "h[-1] is the largest"], 1, "Only the root is guaranteed; pop to get items in order.")
+qfix('w34-3', 2, ['the distances', 'negative distances', 'sorted lists', 'only the x values'])
+E['w34-3'] = dict(read=0, q="Explain how a size-k heap finds the k largest values in one pass.",
+ pts=["Keep a min-heap of at most k values: the root is the smallest of the ones you're keeping.", "Push each new value; if the heap grows past k, pop the root.", "At the end the heap holds the k largest, in O(n log k) time."])
+
+lead('w35-1', 'Top-5 accuracy', "Your legal search returns sections. How do you know they're the right ones?")
+check('w35-1', 'Top-5 accuracy', "10 test questions; the right section is in the top 5 for 7 of them. Top-5 accuracy?", ["70%", "50%", "7"], 0, "7 out of 10 = 70%.")
+check('w35-1', 'Log every query', "Which belongs in each log line?", ["The query and timing", "The user's password", "Nothing, use print"], 0, "Time, request id, query, results and duration, never secrets.")
+check('w35-1', 'Fixing a bug without a test first', "A user reports a wrong answer. What's the first step?", ["Add it to the test set", "Change the prompt", "Delete the logs"], 0, "A failing test first proves the bug, then proves your fix.")
+qfix('w35-1', 0, ['how fast search runs', 'right section in top 5', 'how many results there are', "the model's size"])
+qfix('w35-1', 2, ['edit the prompt', 'add it to the test set', 'retrain the model', 'delete the logs'])
+E['w35-1'] = dict(read=1, q="Explain why you add a failing test before fixing a reported bug.",
+ pts=["The test shows the bug really happens, in a way you can rerun.", "After the fix, the same test passing proves the fix works.", "Rerunning the whole set shows you didn't break anything else."])
+
+lead('w35-2', 'Back to semester mode', "The break is ending.")
+check('w35-2', 'Back to semester mode', "Semester 2 starts. What's the work limit again?", ["48 hours per fortnight", "Unlimited", "20 hours a week"], 0, "During study periods the student visa limit is 48 hours per fortnight.")
+qfix('w35-2', 0, ['Nothing at all', 'Less study, 48-hour limit back', 'Unlimited work hours', 'The plan stops'])
+
+lead('w35-3', 'Task Scheduler: most frequent first', "Two classic heap problems, and a faster trick for one of them.")
+check('w35-3', 'Task Scheduler: most frequent first', "Tasks A, A, A, B with n = 2. What's the shortest schedule?", ["4", "7", "6"], 1, "A _ _ A _ _ A, with B in a gap: (3 − 1) × 3 + 1 = 7.")
+check('w35-3', 'Quickselect: O(n) on average', "Quickselect is fast on average. What makes it slow in the worst case?", ["Bad pivots every time", "Too much memory", "Sorted output"], 0, "If every pivot is the smallest or largest, each split removes only one item.")
+check('w35-3', 'Sorting when you need one value', "You need only the median of a million numbers. What's wasteful?", ["Sorting all of them", "Quickselect", "A heap of half"], 0, "Sorting finds every rank when you need just one.")
+E['w35-3'] = dict(read=1, q="Explain three ways to find the kth largest value, and their costs.",
+ pts=["Sort everything and index it: O(n log n).", "Keep a min-heap of size k as you scan: O(n log k).", "Quickselect with a random pivot: O(n) on average, O(n²) in the worst case."])
