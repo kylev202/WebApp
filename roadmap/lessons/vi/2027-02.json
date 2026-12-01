@@ -1,0 +1,757 @@
+{
+ "w10-1": {
+  "cards": {
+   "0": {
+    "h": "Model là một hàm có các núm vặn",
+    "p": "Hồi quy tuyến tính dự đoán y từ x bằng f(x) = w·x + b. Các **tham số** w và b là núm vặn; tập huấn luyện là một list các cặp (x, y) đã biết đáp án.\n\nMỗi cặp giá trị (w, b) là một model khả dĩ, nên bạn có thể hình dung tất cả chúng là các điểm trên một tấm bản đồ phẳng gọi là **không gian trọng số**. Huấn luyện là tìm trên tấm bản đồ đó điểm có đường thẳng khớp dữ liệu nhất."
+   },
+   "1": {
+    "h": "Hàm chi phí chấm điểm độ khớp",
+    "p": "**Chi phí** J(w, b) là sai số bình phương trung bình: với mỗi ví dụ, lấy khoảng cách giữa dự đoán và giá trị thật, bình phương lên, rồi lấy trung bình (khóa học còn chia đôi nó cho gọn phần toán).\n\nBình phương giúp khoảng cách dương và âm không triệt tiêu nhau và phạt nặng nhất những lần trật lớn. Với hồi quy tuyến tính, chi phí này là một **cái bát** trơn có đúng một điểm thấp nhất, nên không có đáy giả nào để mắc kẹt."
+   },
+   "2": {
+    "h": "Gradient descent đi xuống dốc",
+    "p": "**Gradient** cho biết hướng nào là lên dốc và dốc đến mức nào. Bước theo hướng ngược lại:\n- w ← w − α · ∂J/∂w\n- b ← b − α · ∂J/∂b\n\nVới sai số bình phương trung bình, độ dốc là các trung bình đơn giản: ∂J/∂w = mean((f − y)·x) và ∂J/∂b = mean(f − y). **Learning rate** α quyết định độ dài bước. Cập nhật w và b cùng lúc, dùng giá trị cũ cho cả hai."
+   },
+   "3": {
+    "h": "Một bước bằng tay, rồi một nghìn bước",
+    "p": "Bắt đầu với w = 0, b = 0 và α = 0.1. Mọi dự đoán đều bằng 0, nên các sai số là −2.5, −4.5 và −6.5. Độ dốc cho w là trung bình của sai số × x: (−2.5 − 9 − 19.5) / 3 ≈ −10.33, nên w tăng khoảng 1.03. Độ dốc cho b là sai số trung bình, −4.5, nên b tăng 0.45.\n\nLặp lại một nghìn lần và đường thẳng dừng ở w = 2, b = 0.5, khớp chính xác cả ba điểm.",
+    "cap": "Mỗi bước nghiêng và nâng đường thẳng một chút; sau đủ bước nó đi qua mọi điểm."
+   },
+   "4": {
+    "h": "Learning rate quá lớn",
+    "p": "Nếu α quá lớn, mỗi bước nhảy vọt qua đáy bát và rơi xuống chỗ cao hơn ở phía bên kia. Chi phí tăng sau mỗi bước cho đến khi các con số bị tràn.\n\nTheo dõi chi phí trong vài bước đầu. Giảm là ổn. Tăng thì chia α cho 3 rồi thử lại. Giảm rất chậm nghĩa là bạn có thể dùng α lớn hơn."
+   },
+   "5": {
+    "h": "Sao không giải trực tiếp luôn",
+    "p": "Với đường thẳng, có công thức chính xác cho w và b tốt nhất, vậy sao phải đi từng bước? Vì hầu hết mọi model khác **không có công thức**. Chi phí của mạng neural không có lời giải dạng đóng, nên gradient descent là con đường duy nhất.\n\nModel lớn thậm chí không dùng cả tập dữ liệu cho mỗi bước. Gradient descent **ngẫu nhiên** (stochastic) cập nhật sau một ví dụ hoặc một batch nhỏ: mỗi bước nhanh hơn nhiều, nhưng nhiễu, nên nó dao động quanh điểm cực tiểu. Mọi LLM đều được huấn luyện bằng một phiên bản cải tiến của cách này.",
+    "tip": "Khi huấn luyện chững lại, vẽ chi phí theo số bước trước khi đổi bất cứ thứ gì khác."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong f(x) = w·x + b, huấn luyện thay đổi cái gì?",
+    "a": {
+     "0": "x",
+     "1": "y",
+     "2": "w và b",
+     "3": "Công thức chi phí"
+    },
+    "why": "Dữ liệu cố định; huấn luyện đi tìm các tham số."
+   },
+   "1": {
+    "q": "Vì sao gradient descent không thể kẹt ở đáy giả với hồi quy tuyến tính dùng sai số bình phương?",
+    "a": {
+     "0": "Learning rate ngăn điều đó",
+     "1": "Chi phí là một cái bát chỉ có một cực tiểu",
+     "2": "Nó luôn bắt đầu từ 0",
+     "3": "Nó dùng toàn bộ dữ liệu"
+    },
+    "why": "Sai số bình phương trên model tuyến tính là hàm lồi: một cực tiểu toàn cục, không có cực tiểu địa phương."
+   },
+   "2": {
+    "q": "Chi phí tăng sau mỗi bước. Cách sửa khả dĩ nhất là…",
+    "a": {
+     "0": "learning rate lớn hơn",
+     "1": "learning rate nhỏ hơn",
+     "2": "thêm dữ liệu",
+     "3": "bỏ b"
+    },
+    "why": "Mỗi bước đang vượt quá đáy."
+   },
+   "3": {
+    "q": "Gradient descent ngẫu nhiên cập nhật sau…",
+    "a": {
+     "0": "toàn bộ tập dữ liệu",
+     "1": "một ví dụ hoặc một batch nhỏ",
+     "2": "mỗi 1,000 epoch",
+     "3": "tập test"
+    },
+    "why": "Bước rẻ hơn, nhiễu hơn; đó là cách huấn luyện các model lớn."
+   }
+  }
+ },
+ "w10-2": {
+  "cards": {
+   "0": {
+    "h": "Vào sau, ra trước",
+    "p": "**Stack** thêm và bỏ ở cùng một đầu, gọi là đỉnh. Ba thao tác, đều O(1):\n- **push**: đặt một phần tử lên đỉnh\n- **pop**: lấy phần tử trên đỉnh ra\n- **peek**: nhìn phần tử trên đỉnh mà không lấy ra\n\nPop một stack rỗng gọi là **underflow**, và đó là lỗi. Trong Python, `list.pop()` trên list rỗng ném `IndexError`, nên kiểm tra `if stack:` trước."
+   },
+   "1": {
+    "h": "Dùng cuối list",
+    "p": "List Python là một array, nên **cuối** list là chỗ thao tác rẻ. `append(x)` và `pop()` chỉ đụng đến ô cuối: O(1).\n\nDùng đầu list thay vào đó, với `insert(0, x)` và `pop(0)`, phải dời mọi phần tử khác: O(n) mỗi lần. Cùng hành vi, nhưng một stack một triệu phần tử sẽ chậm hơn một triệu lần cho mỗi thao tác."
+   },
+   "2": {
+    "h": "Valid Parentheses, lần từng bước",
+    "p": "Push mọi dấu ngoặc mở. Gặp dấu ngoặc đóng, đỉnh stack phải là ngoặc mở tương ứng; pop nó ra. Đến cuối, stack phải rỗng.\n\nLần theo `([])`: push `(`, push `[`, rồi `]` khớp `[` và pop nó, `)` khớp `(` và pop nó. Rỗng, nên hợp lệ. Với `(]`, đỉnh là `(` khi `]` đến: không hợp lệ.",
+    "cap": "Ngoặc mở vào stack; mỗi ngoặc đóng phải khớp và pop phần tử trên đỉnh."
+   },
+   "3": {
+    "h": "Min Stack trong O(1)",
+    "p": "Quét tìm giá trị nhỏ nhất sẽ là O(n). Thay vào đó, giữ một **stack thứ hai** mà mỗi tầng lưu giá trị nhỏ nhất của mọi thứ ở tầng đó trở xuống. Push và pop cả hai stack cùng lúc.\n\nKhi pop, giá trị nhỏ nhất cũ đang chờ sẵn bên dưới, nên `get_min` luôn chỉ là một lần peek. Bạn tốn thêm O(n) bộ nhớ để mọi thao tác đều O(1)."
+   },
+   "4": {
+    "h": "Quên hai trường hợp rỗng",
+    "p": "Lỗi ngoặc gần như luôn nằm ở hai chỗ:\n- Một ngoặc đóng đến khi stack **rỗng**, như `)(`. Thiếu kiểm tra `not stack`, `pop()` sẽ crash.\n- Ngoặc mở còn sót lại ở cuối, như `((`. Trả về `True` sau vòng lặp mà không kiểm tra stack sẽ chấp nhận nó.\n\nVí dụ lần theo ở trên cố ý chạy cả hai. Lần nào cũng thêm chúng vào test của bạn."
+   },
+   "5": {
+    "h": "Những stack bạn đang dùng",
+    "p": "- **Gọi hàm**: Python giữ một call stack. Mỗi lần gọi push một frame; mỗi lần return pop một frame. Đệ quy không dừng sẽ làm tràn nó, và Python dừng ở khoảng 1,000 tầng với `RecursionError`.\n- **Hoàn tác (undo)**: mỗi lần sửa được push; undo pop lần sửa mới nhất.\n- **Phân tích cú pháp**: kiểm tra JSON do LLM trả về có đúng cấu trúc không chính là khớp ngoặc.\n- **Tìm kiếm theo chiều sâu**: bạn sẽ dùng một stack tường minh cho đồ thị vào tháng 7."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Phương thức nào của list Python cho hành vi stack trong O(1)?",
+    "a": {
+     "0": "insert(0) và pop(0)",
+     "1": "append() và pop()",
+     "2": "sort() và pop()",
+     "3": "add() và remove()"
+    },
+    "why": "Cả hai làm việc ở cuối array, nên không có gì phải dời."
+   },
+   "1": {
+    "q": "Với \")(\", một bộ kiểm tra ngoặc thiếu kiểm tra stack rỗng sẽ…",
+    "a": {
+     "0": "trả về True",
+     "1": "crash ở pop()",
+     "2": "trả về False đúng",
+     "3": "lặp mãi"
+    },
+    "why": "Ký tự đầu là ngoặc đóng và stack đang rỗng."
+   },
+   "2": {
+    "q": "Min Stack trả về giá trị nhỏ nhất trong O(1) bằng cách nào?",
+    "a": {
+     "0": "Nó sắp xếp mỗi lần push",
+     "1": "Nó giữ một stack song song chứa các giá trị nhỏ nhất",
+     "2": "Nó quét stack",
+     "3": "Nó dùng heap"
+    },
+    "why": "Mỗi tầng lưu giá trị nhỏ nhất đến giờ; get_min là một lần peek."
+   },
+   "3": {
+    "q": "Đệ quy sâu trong Python lỗi RecursionError vì…",
+    "a": {
+     "0": "heap đầy",
+     "1": "call stack có quá nhiều frame",
+     "2": "list quá dài",
+     "3": "lỗi cú pháp"
+    },
+    "why": "Mỗi lần gọi push một frame; Python giới hạn độ sâu ở khoảng 1,000."
+   }
+  }
+ },
+ "w11-1": {
+  "cards": {
+   "0": {
+    "h": "Nhiều đầu vào, một tích vô hướng",
+    "p": "Với nhiều đặc trưng, dự đoán nhân mỗi đặc trưng với trọng số riêng của nó rồi cộng lại, cộng thêm b: f(x) = w · x + b.\n\nMột mẹo gọn để bỏ b: thêm một **đặc trưng giả** luôn bằng 1. Trọng số của nó đóng vai b, nên cả model chỉ là một tích vô hướng. Cho mọi hàng cùng lúc, `X @ w + b` cho mọi dự đoán trong một dòng."
+   },
+   "1": {
+    "h": "Cả gradient trong một dòng",
+    "p": "Bản vòng lặp cập nhật từng trọng số riêng. Bản vector hóa làm tất cả cùng lúc:\n- sai số: `err = X @ w + b - y`\n- độ dốc cho mọi trọng số: `X.T @ err / m`\n- độ dốc cho b: `err.mean()`\n\n`X.T @ err` nhân mỗi cột đặc trưng với các sai số rồi cộng lại, chính là công thức cho từng trọng số của tuần trước, chạy cho mọi đặc trưng cùng lúc."
+   },
+   "2": {
+    "h": "Vì sao đặc trưng chưa scale lại đi zig-zag",
+    "p": "Diện tích nhà lên đến hàng nghìn; số phòng ngủ từ 1 đến 5. Một thay đổi nhỏ ở trọng số diện tích làm dự đoán thay đổi nhiều, còn trọng số phòng ngủ hầu như không ảnh hưởng. Cái bát chi phí thành một **thung lũng dài và hẹp**.\n\nGradient descent luôn bước thẳng xuống dốc, mà trong thung lũng hẹp thì hướng đó chủ yếu chỉ ngang qua thung lũng, không dọc theo nó. Nó nảy qua nảy lại và bò rất chậm. Đặc trưng đã scale làm cái bát tròn lại, nên hướng xuống dốc chỉ thẳng vào điểm cực tiểu.",
+    "cap": "Đặc trưng chưa scale tạo thung lũng hẹp, nên hướng xuống dốc chỉ ngang qua nó; đặc trưng đã scale tạo một cái bát tròn."
+   },
+   "3": {
+    "h": "Đếm số bước",
+    "p": "Cùng dữ liệu, cùng vạch đích (chi phí trong vòng 1% so với mức tốt nhất có thể), hai lần chạy:\n- đặc trưng thô cần learning rate rất nhỏ, nếu không trọng số diện tích sẽ phình to\n- đặc trưng **chuẩn hóa** (mỗi cột trừ trung bình, chia cho độ lệch chuẩn) dùng được learning rate bình thường\n\nLần chạy thô vẫn còn bò sau nửa triệu bước. Số bước dưới đây là trọng tâm của bài. Chạy phiên bản của bạn và ghi lại hai con số."
+   },
+   "4": {
+    "h": "Scale khi lẫn cả dữ liệu test",
+    "p": "Tính trung bình và độ lệch chuẩn **chỉ trên tập huấn luyện**, rồi dùng đúng hai con số đó cho dữ liệu validation và test.\n\nNếu bạn scale bằng toàn bộ dữ liệu trước, thông tin về tập test rò vào việc huấn luyện, và điểm test của bạn trông tốt hơn thực tế trên dữ liệu thật sự mới. Quy tắc này đúng với mọi bước tiền xử lý có học điều gì đó từ dữ liệu."
+   },
+   "5": {
+    "h": "Hình phạt cần đặc trưng cùng thang đo",
+    "p": "Với nhiều đặc trưng, vài đặc trưng không liên quan sẽ trông hữu ích chỉ do may rủi, và model bị **overfit**. Cách sửa thông thường (tuần sau) là **regularisation**: thêm hình phạt cho trọng số lớn.\n\nHình phạt đó đối xử với mọi trọng số như nhau. Nếu một đặc trưng tính bằng mét và một cái tính bằng milimét, trọng số của chúng nằm trên các thang khác nhau và hình phạt đánh chúng không công bằng. Scale trước mới làm hình phạt có ý nghĩa.",
+    "tip": "Trong scikit-learn, đặt scaler và model vào chung một Pipeline để scaler luôn chỉ được fit trên dữ liệu huấn luyện."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Đặc trưng A từ 0–2000, đặc trưng B từ 0–5. Không scale, gradient descent thường…",
+    "a": {
+     "0": "hội tụ nhanh hơn",
+     "1": "đi zig-zag và tốn nhiều bước hơn nhiều",
+     "2": "bỏ qua A",
+     "3": "crash ngay lập tức"
+    },
+    "why": "Mặt chi phí là một thung lũng dài hẹp, nên hướng dốc nhất nảy ngang qua nó."
+   },
+   "1": {
+    "q": "Trong `X.T @ err / m`, mỗi phần tử của kết quả là…",
+    "a": {
+     "0": "một dự đoán",
+     "1": "độ dốc cho một trọng số",
+     "2": "chi phí",
+     "3": "một hàng của X"
+    },
+    "why": "Nó cộng mỗi cột đặc trưng nhân với các sai số: một độ dốc cho mỗi trọng số."
+   },
+   "2": {
+    "q": "Fit scaler trên…",
+    "a": {
+     "0": "toàn bộ dữ liệu kể cả test",
+     "1": "chỉ dữ liệu huấn luyện",
+     "2": "chỉ dữ liệu test",
+     "3": "từng hàng riêng"
+    },
+    "why": "Nếu không, thông tin test sẽ rò vào việc huấn luyện."
+   },
+   "3": {
+    "q": "Sau khi chuẩn hóa, mỗi đặc trưng có…",
+    "a": {
+     "0": "giá trị từ 0 đến 1",
+     "1": "trung bình 0 và độ lệch chuẩn 1",
+     "2": "không có số âm",
+     "3": "cùng giá trị"
+    },
+    "why": "Trừ trung bình, chia cho độ lệch chuẩn."
+   }
+  }
+ },
+ "w11-2": {
+  "cards": {
+   "0": {
+    "h": "Mô hình ngôn ngữ dự đoán phần tiếp theo",
+    "p": "**Mô hình ngôn ngữ** gán một xác suất cho mọi đoạn văn bản có thể đến tiếp theo, dựa trên văn bản trước đó. Phiên bản lâu đời nhất chỉ đếm: trong một kho văn bản lớn, mỗi từ đi sau \"the\" bao nhiêu lần?\n\nMột model đếm như vậy, gọi là model **n-gram**, chỉ nhìn một hai từ cuối. Một LLM làm cùng việc đó, dự đoán token tiếp theo, nhưng bằng một mạng neural đọc toàn bộ ngữ cảnh."
+   },
+   "1": {
+    "h": "Văn bản thành token",
+    "p": "LLM không đọc chữ cái hay nguyên từ. Chúng đọc **token**: từ thông dụng, mảnh của từ và ký hiệu, mỗi cái ứng với một con số. Trong tiếng Anh, một token khoảng 4 ký tự, chừng ba phần tư một từ. Tiếng Việt và nhiều ngôn ngữ khác cần nhiều token hơn cho cùng một nghĩa.\n\nGiá, tốc độ và giới hạn đều tính bằng token. Điều đó quan trọng với Project 1, vốn trả lời bằng tiếng Anh và tiếng Việt."
+   },
+   "2": {
+    "h": "Context window là tất cả những gì nó thấy",
+    "p": "Đầu vào duy nhất của model là **context window**: system prompt, câu hỏi của bạn, tài liệu bạn dán vào, và cuộc trò chuyện đến giờ. Nó không có ký ức nào khác về bạn.\n\nModel đếm chỉ thấy một từ trước đó; LLM có thể thấy hàng trăm nghìn token. Dù vậy, thứ gì nằm ngoài window thì không tồn tại với nó. Đó là lý do Project 1 tìm đúng các đoạn nguồn và đặt chúng **vào** ngữ cảnh."
+   },
+   "3": {
+    "h": "Temperature thay đổi xác suất",
+    "p": "Model cho ra một điểm số cho mỗi token, và **softmax** biến điểm thành xác suất. Temperature chia các điểm trước:\n- temperature thấp làm khoảng cách rõ hơn, nên token đứng đầu gần như luôn thắng\n- temperature cao làm chúng phẳng đi, nên token ít khả năng được chọn nhiều hơn\n\nTemperature 0 nghĩa là luôn lấy token đứng đầu. Dùng nó khi bạn cần cùng một câu trả lời mỗi lần, như trong test."
+   },
+   "4": {
+    "h": "Trôi chảy không có nghĩa là đúng",
+    "p": "Huấn luyện thưởng cho văn bản **có khả năng xảy ra**, không phải văn bản đã được kiểm chứng. Khi model không biết, phần tiếp có khả năng nhất vẫn là một câu trả lời nghe rất tự tin, và bạn nhận được ảo giác (hallucination).\n\nCách sửa nằm ở đầu vào và quy tắc, không ở temperature: đưa cho model văn bản nguồn, bảo nó chỉ trả lời từ văn bản đó, yêu cầu trích dẫn, và cho phép nó nói \"Tôi không biết\". Đó là động cơ đằng sau cả hai dự án của bạn."
+   },
+   "5": {
+    "h": "Perplexity: model bất ngờ đến mức nào",
+    "p": "So sánh hai mô hình ngôn ngữ thế nào? Đưa mỗi model một câu nó chưa thấy và đo nó đã gán bao nhiêu xác suất cho những từ thật sự đến tiếp theo. **Perplexity** biến điều đó thành một con số: đại khái, ở mỗi bước model đang phân vân giữa bao nhiêu lựa chọn.\n\nCàng thấp càng tốt. Một model có perplexity 2 trên một câu, trung bình, đang chọn giữa 2 từ có khả năng như nhau."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "LLM \"ảo giác\" chủ yếu vì…",
+    "a": {
+     "0": "nó bị hỏng",
+     "1": "nó dự đoán văn bản có khả năng xảy ra, không phải sự thật đã kiểm chứng",
+     "2": "temperature bằng 0",
+     "3": "context window trống"
+    },
+    "why": "Văn bản nghe có vẻ hợp lý là thứ huấn luyện thưởng cho."
+   },
+   "1": {
+    "q": "Bạn muốn cùng một câu trả lời mỗi lần để test. Đặt temperature bằng…",
+    "a": {
+     "0": "0",
+     "1": "1",
+     "2": "2",
+     "3": "Không quan trọng"
+    },
+    "why": "Temperature 0 luôn chọn token đứng đầu."
+   },
+   "2": {
+    "q": "Tăng temperature làm các xác suất…",
+    "a": {
+     "0": "rõ hơn",
+     "1": "phẳng hơn",
+     "2": "đều bằng 0",
+     "3": "không đổi"
+    },
+    "why": "Chia điểm cho số lớn hơn làm khoảng cách giữa chúng nhỏ lại."
+   },
+   "3": {
+    "q": "Model A có perplexity 12 trên một văn bản test, model B là 30. Model nào dự đoán văn bản đó tốt hơn?",
+    "a": {
+     "0": "A",
+     "1": "B",
+     "2": "Không model nào",
+     "3": "Không biết được"
+    },
+    "why": "Perplexity thấp hơn nghĩa là ít bất ngờ hơn trước những từ thật tiếp theo."
+   }
+  }
+ },
+ "w11-3": {
+  "cards": {
+   "0": {
+    "h": "Ký pháp Ba Lan ngược",
+    "p": "Trong **RPN**, toán tử đứng sau hai số của nó, nên không bao giờ cần dấu ngoặc. \"2 1 + 3 *\" nghĩa là (2 + 1) × 3.\n\nTính nó bằng một stack: gặp số thì push; gặp toán tử thì pop hai số, thực hiện phép tính, và push kết quả. Đến cuối còn đúng một số, đó là đáp án.",
+    "cap": "Số được push; mỗi toán tử pop hai số và push kết quả."
+   },
+   "1": {
+    "h": "Stack đơn điệu",
+    "p": "Daily Temperatures hỏi, với mỗi ngày, bao lâu nữa đến một ngày ấm hơn. Giữ một stack các **ngày còn đang chờ** đáp án. Nhiệt độ của chúng luôn giảm dần từ đáy lên đỉnh, nên nó được gọi là **đơn điệu (monotonic)**.\n\nKhi một ngày ấm hơn đến, nó trả lời cho mọi ngày lạnh hơn trên đỉnh: pop từng ngày và ghi lại khoảng cách. Rồi push hôm nay, ngày giờ cũng phải chờ."
+   },
+   "2": {
+    "h": "Daily Temperatures, lần từng bước",
+    "p": "Với [73, 74, 75, 71, 69, 72, 76, 73]: 74 trả lời ngay cho 73 (1 ngày). 71 và 69 chờ bên dưới 75. Rồi 72 trả lời cho 69 (1 ngày) và 71 (2 ngày). 76 trả lời cho 72 và 75. Không gì ấm hơn 76 hay 73 cuối cùng, nên chúng giữ là 0.\n\nTrông như vòng lặp lồng trong vòng lặp, nhưng mỗi ngày chỉ được push một lần và pop nhiều nhất một lần: tổng cộng nhiều nhất 2n thao tác, nên là **O(n)**."
+   },
+   "3": {
+    "h": "Thứ tự toán hạng và phép chia",
+    "p": "Với \"4 2 -\", lần pop **đầu tiên** cho 2 và lần thứ hai cho 4, nên đáp án là 4 − 2, không phải 2 − 4. Pop vào `b` trước, rồi `a`.\n\nPhép chia có cái bẫy thứ hai. Đề bài muốn cắt phần thập phân về phía 0, nhưng `//` của Python làm tròn xuống. Với −7 / 2, `//` cho −4 trong khi đáp án mong đợi là −3. Dùng `int(a / b)`."
+   },
+   "4": {
+    "h": "Những pattern này quay lại ở đâu",
+    "p": "- Máy tính bỏ túi và trình biên dịch đổi phép toán bình thường như 3 × (2 + 1) thành RPN trước, rồi tính bằng stack, đúng như trên.\n- Các bài \"phần tử lớn hơn tiếp theo\" (giá cổ phiếu, hình chữ nhật trong histogram, ngắm hoàng hôn) đều là stack đơn điệu.\n- Lập luận **push một lần, pop một lần** gọi là phân tích gộp (aggregate analysis). Đó là cách chứng minh một vòng lặp trông như lồng nhau thật ra là O(n), và người phỏng vấn mong bạn nói ra điều đó."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "\"4 2 - 3 *\" trong RPN bằng…",
+    "a": {
+     "0": "6",
+     "1": "-2",
+     "2": "10",
+     "3": "2"
+    },
+    "why": "(4 − 2) × 3 = 6."
+   },
+   "1": {
+    "q": "Daily Temperatures dùng stack đơn điệu là O(n) vì…",
+    "a": {
+     "0": "vòng while không bao giờ chạy",
+     "1": "mỗi chỉ số được push một lần và pop nhiều nhất một lần",
+     "2": "nó sắp xếp trước",
+     "3": "nó dùng hash map"
+    },
+    "why": "Nhiều nhất 2n thao tác stack trong cả lần chạy."
+   },
+   "2": {
+    "q": "Trong Python, -7 // 2 bằng…",
+    "a": {
+     "0": "-3",
+     "1": "-4",
+     "2": "-3.5",
+     "3": "3"
+    },
+    "why": "// làm tròn xuống (về phía âm vô cùng)."
+   },
+   "3": {
+    "q": "Khi một toán tử pop hai số, lần pop đầu tiên là…",
+    "a": {
+     "0": "toán hạng bên trái",
+     "1": "toán hạng bên phải",
+     "2": "cái nào cũng được",
+     "3": "kết quả"
+    },
+    "why": "Toán hạng bên phải được push sau cùng, nên nó ra trước."
+   }
+  }
+ },
+ "w12-1": {
+  "cards": {
+   "0": {
+    "h": "Sigmoid biến điểm số thành xác suất",
+    "p": "Hồi quy logistic tính điểm z = w · x + b, rồi nén nó bằng **sigmoid** σ(z) = 1 / (1 + e^−z) thành một số từ 0 đến 1: xác suất của \"có\".\n\nĐiểm 0 cho đúng 0.5. Điểm dương lớn tiến về 1; điểm âm lớn tiến về 0. Đường nơi z = 0 là **ranh giới quyết định**: một bên dự đoán có, bên kia không."
+   },
+   "1": {
+    "h": "Log loss phạt những lần sai mà tự tin",
+    "p": "Với bài phân loại, chi phí là **log loss**: −log(p) khi đáp án thật là có, −log(1 − p) khi là không.\n\nDự đoán 0.9 cho một ca có thật thì loss nhỏ. Dự đoán 0.01 cho một ca có thật thì loss rất lớn. Sai mà tự tin tốn kém hơn nhiều so với không chắc chắn, điều đó đẩy model phải thành thật về mức độ không chắc của nó."
+   },
+   "2": {
+    "h": "Overfitting: học thuộc, không phải học hiểu",
+    "p": "Một model có thể linh hoạt đến mức nó khớp cả nhiễu trong dữ liệu huấn luyện lẫn pattern thật. Sai số huấn luyện xuống gần 0, nhưng dự đoán trên dữ liệu mới tệ đi. Đó là **overfitting**.\n\nBạn chỉ thấy nó trên dữ liệu model không được huấn luyện. Giữ lại một **tập validation**, hoặc khi ít dữ liệu thì dùng **k-fold cross-validation**: chia thành k phần, huấn luyện trên k − 1, test trên phần còn lại, rồi xoay vòng để phần nào cũng đến lượt.",
+    "cap": "Sai số huấn luyện luôn giảm khi độ phức tạp tăng; sai số validation quay đầu tăng lại khi model bắt đầu học thuộc."
+   },
+   "3": {
+    "h": "Mười điểm, ba model",
+    "p": "Mười điểm có nhiễu từ một đường cong thoai thoải. Fit đa thức bậc 1, 3 và 9, rồi chấm điểm mỗi cái trên các điểm mới từ cùng đường cong.\n\nBậc 1 quá cứng và trật đường cong ở mọi chỗ: **underfitting**. Bậc 9 đi qua cả mười điểm huấn luyện, nên sai số huấn luyện gần như bằng 0, vậy mà trên điểm mới nó tệ hơn bậc 3 đến hơn 3 lần. Sai số huấn luyện thấp hơn không có nghĩa là model tốt hơn."
+   },
+   "4": {
+    "h": "Regularisation: trả giá cho trọng số lớn",
+    "p": "Đổi mục tiêu từ \"khớp dữ liệu\" thành **khớp dữ liệu cộng một hình phạt cho độ phức tạp**: chi phí = loss + λ · Σw². Các đường cong ngoằn ngoèo cần trọng số rất lớn, nên giờ chúng phải trả giá.\n\nλ quyết định sự đánh đổi. 0 nghĩa là không phạt; quá lớn thì model bị ép phẳng thành underfitting. Một hình phạt trên Σ|w| thay vào đó có xu hướng đẩy vài trọng số về **đúng bằng 0**, lặng lẽ loại bỏ các đặc trưng vô dụng."
+   },
+   "5": {
+    "h": "Tinh chỉnh trên tập test",
+    "p": "Nếu bạn thử mười giá trị λ và giữ cái nào cho điểm tốt nhất trên tập test, tập test đã trở thành một phần của việc huấn luyện. Điểm của nó giờ lạc quan quá mức.\n\nDùng ba phần: **train** để fit, **validation** để chọn λ, bậc và đặc trưng, và **test** đúng một lần, ở cuối, để báo con số bạn sẽ ghi trong README.",
+    "tip": "Ghi lại điểm test ngay lần đầu bạn tính nó, và đừng sửa model sau khi đã thấy nó."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "sigmoid(0) bằng…",
+    "a": {
+     "0": "0",
+     "1": "0.5",
+     "2": "1",
+     "3": "Không xác định"
+    },
+    "why": "1 / (1 + e⁰) = 1 / 2."
+   },
+   "1": {
+    "q": "Sai số huấn luyện 0.1%, sai số validation 30%. Đây là…",
+    "a": {
+     "0": "underfitting",
+     "1": "overfitting",
+     "2": "khớp tốt",
+     "3": "rò rỉ dữ liệu"
+    },
+    "why": "Nó khớp dữ liệu huấn luyện tốt hơn dữ liệu mới rất nhiều."
+   },
+   "2": {
+    "q": "Dự đoán p = 0.01 cho một ví dụ có nhãn thật là 1 cho log loss khoảng…",
+    "a": {
+     "0": "0.01",
+     "1": "0.1",
+     "2": "4.6",
+     "3": "0"
+    },
+    "why": "−ln(0.01) ≈ 4.6, một hình phạt nặng cho lỗi sai tự tin."
+   },
+   "3": {
+    "q": "Bạn chọn λ bằng cách xem giá trị nào cho điểm tốt nhất trên tập test. Vấn đề là…",
+    "a": {
+     "0": "không có vấn đề gì",
+     "1": "điểm test giờ lạc quan quá mức",
+     "2": "λ phải bằng 0",
+     "3": "model không huấn luyện được"
+    },
+    "why": "Chọn bằng tập test biến nó thành một phần của huấn luyện; hãy dùng tập validation."
+   }
+  }
+ },
+ "w12-2": {
+  "cards": {
+   "0": {
+    "h": "Đường đi của một request qua FastAPI",
+    "p": "Client gửi một HTTP request: một method (GET, POST), một path, các header và có thể một body JSON. Sau đó:\n- **uvicorn**, máy chủ, nhận nó và chuyển cho FastAPI\n- **middleware** chạy trước, bao quanh mọi thứ khác\n- **routing** khớp method và path với hàm của bạn\n- **dependency** chạy, Pydantic **kiểm tra** đầu vào\n- hàm của bạn trả về, và FastAPI biến kết quả thành response JSON kèm status code",
+    "cap": "Đầu vào sai dừng ở bước kiểm tra với lỗi 422, trước khi hàm của bạn kịp chạy."
+   },
+   "1": {
+    "h": "Một app tối giản",
+    "p": "Decorator ánh xạ một method và path sang một hàm. Type hint làm hai việc: kiểm tra đầu vào và tạo tài liệu ở /docs.\n\nỞ đây `item_id: int` nghĩa là `/items/abc` bị từ chối trước khi code của bạn chạy, và model `Item` nghĩa là một body POST thiếu `name` cũng bị từ chối."
+   },
+   "2": {
+    "h": "Middleware và dependency",
+    "p": "**Middleware** bao quanh mọi request: code trước `call_next` chạy lúc đi vào, code sau nó chạy lúc đi ra. Dùng nó để ghi log và đo thời gian.\n\n**Dependency** là một hàm FastAPI gọi giúp bạn trước một endpoint, khai báo bằng `Depends`. Dùng nó cho những thứ endpoint cụ thể cần: người dùng hiện tại, một phiên database, một object cấu hình. Endpoint gọn gàng, và test có thể thay dependency bằng bản giả."
+   },
+   "3": {
+    "h": "Status code cho client biết chuyện gì đã xảy ra",
+    "p": "- **200** OK, **201** đã tạo\n- **404** không tìm thấy: không có route hoặc không có mục đó\n- **422** đầu vào của bạn không qua được kiểm tra. FastAPI tự gửi mã này, kèm trường bị lỗi\n- **500** code của bạn bị crash\n- **502/503** một thứ bạn phụ thuộc bị lỗi hoặc đang bận\n\nCác mã 4xx nghĩa là \"client nên sửa request\". Các mã 5xx nghĩa là \"máy chủ có vấn đề; thử lại sau có thể được\"."
+   },
+   "4": {
+    "h": "Gọi qua mạng không giống gọi hàm",
+    "p": "Một hàm cục bộ hoặc trả về, hoặc ném lỗi. Một request qua mạng còn có thể **hết thời gian chờ (time out)**, và khi đó bạn không biết máy chủ đã làm xong việc hay chưa.\n\nThử lại một request bị time out là cách sửa bình thường, nhưng nếu đó là \"trừ tiền thẻ\" hay \"lưu tin nhắn này\", thử lại có thể làm hai lần. Hãy thiết kế các thao tác ghi sao cho lặp lại vẫn an toàn (**idempotent**), ví dụ bằng một request ID mà máy chủ kiểm tra. GET không bao giờ được thay đổi gì."
+   },
+   "5": {
+    "h": "API của bạn là một lời hứa với client",
+    "p": "Khi một frontend hay dịch vụ khác gọi endpoint của bạn, hình dạng request và response của nó là một **hợp đồng**. Máy chủ và client được nâng cấp vào những thời điểm khác nhau, nên client cũ sẽ tiếp tục gửi request cũ đến máy chủ mới của bạn.\n\nThay đổi an toàn: thêm trường tùy chọn mới, thêm endpoint mới. Thay đổi phá vỡ: đổi tên hoặc bỏ một trường, hoặc biến trường tùy chọn thành bắt buộc. Trang /docs được tạo tự động chính là hợp đồng đó, viết sẵn cho bạn."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Phần nào từ chối một POST có body thiếu trường bắt buộc?",
+    "a": {
+     "0": "uvicorn",
+     "1": "Kiểm tra của Pydantic, với mã 422",
+     "2": "Trình duyệt",
+     "3": "Middleware"
+    },
+    "why": "Model của request được kiểm tra trước khi hàm của bạn chạy."
+   },
+   "1": {
+    "q": "Middleware chạy…",
+    "a": {
+     "0": "chỉ khi có lỗi",
+     "1": "trước routing và sau khi hàm của bạn trả về",
+     "2": "một lần lúc khởi động",
+     "3": "chỉ với GET"
+    },
+    "why": "Nó bao quanh mọi request, lúc vào và lúc ra."
+   },
+   "2": {
+    "q": "Một request lưu tin nhắn bị time out. Vì sao thử lại mù quáng là rủi ro?",
+    "a": {
+     "0": "Thử lại thì chậm",
+     "1": "Request đầu có thể đã thành công, nên có thể lưu hai lần",
+     "2": "HTTP cấm thử lại",
+     "3": "Máy chủ quên hết mọi thứ"
+    },
+    "why": "Time out không cho bạn biết việc đã xảy ra hay chưa; hãy làm cho thao tác ghi idempotent."
+   },
+   "3": {
+    "q": "Thay đổi nào có thể làm hỏng các client hiện có?",
+    "a": {
+     "0": "Thêm một trường response tùy chọn",
+     "1": "Thêm một endpoint mới",
+     "2": "Đổi tên một trường trong response",
+     "3": "Thêm một dòng log"
+    },
+    "why": "Client cũ vẫn tìm tên cũ."
+   }
+  }
+ },
+ "w12-3": {
+  "cards": {
+   "0": {
+    "h": "Chia đôi vùng tìm kiếm",
+    "p": "Trên dữ liệu đã sắp xếp, nhìn vào giữa. Nếu target lớn hơn, mọi thứ bên trái bị loại; nếu nhỏ hơn, mọi thứ bên phải. Mỗi lần kiểm tra bỏ đi một nửa phần còn lại.\n\nĐó là **O(log n)**: một triệu phần tử cần khoảng 20 lần kiểm tra, một tỷ cần khoảng 30."
+   },
+   "1": {
+    "h": "Chứng minh bằng một câu",
+    "p": "Tìm kiếm nhị phân nổi tiếng là dễ có bug, nên hãy phát biểu một **bất biến vòng lặp**: nếu target có trong list, nó nằm đâu đó trong nums[lo..hi].\n- **Lúc đầu**: lo và hi phủ cả list, nên nó đúng\n- **Mỗi bước**: bạn chỉ bỏ đi một nửa không thể chứa target, nên nó vẫn đúng\n- **Lúc cuối**: nếu lo vượt qua hi, khoảng trống rỗng, nên target không có ở đó\n\nMỗi `+ 1` và `- 1` trong code tồn tại để giữ câu đó luôn đúng."
+   },
+   "2": {
+    "h": "Tìm 23, từng bước",
+    "p": "Trong [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]:\n- lo 0, hi 9, mid 4 chứa 16. Quá nhỏ, nên lo = 5\n- lo 5, hi 9, mid 7 chứa 56. Quá lớn, nên hi = 6\n- lo 5, hi 6, mid 5 chứa **23**. Tìm thấy\n\nBa lần kiểm tra cho mười phần tử.",
+    "cap": "Mỗi lần kiểm tra bỏ đi một nửa khoảng màu xanh; 23 được tìm thấy ở lần kiểm tra thứ ba."
+   },
+   "3": {
+    "h": "Ma trận 2D đã sắp xếp là một list dài",
+    "p": "Nếu mỗi hàng bắt đầu sau khi hàng trước kết thúc, ma trận là một list đã sắp xếp được gấp thành nhiều hàng. Vị trí k trong list đó nằm ở hàng `k // cols`, cột `k % cols`.\n\nChạy tìm kiếm nhị phân bình thường trên 0 đến rows × cols − 1 và quy đổi mỗi mid. O(log(m·n)), không tốn thêm bộ nhớ."
+   },
+   "4": {
+    "h": "Vòng lặp vô hạn đến từ đâu",
+    "p": "Với `while lo <= hi`, viết `hi = mid` thay vì `hi = mid - 1` có thể lặp mãi: khi lo == hi == mid, không có gì thay đổi.\n\nChọn một kiểu và giữ trọn kiểu đó:\n- **hi bao gồm**: `while lo <= hi`, dời đến `mid ± 1`\n- **hi không bao gồm**: bắt đầu với `hi = len(nums)`, `while lo < hi`, đặt `hi = mid`\n\nTrộn các mảnh của hai kiểu là bug kinh điển.",
+    "tip": "Test với list 1 phần tử, list 2 phần tử và một target không có; hầu hết lỗi lệch một đơn vị lộ ra ở đó."
+   },
+   "5": {
+    "h": "Chia đôi là cách database tìm hàng",
+    "p": "Module `bisect` của Python cho bạn tìm kiếm nhị phân trên list đã sắp xếp miễn phí.\n\nIndex của database dùng cùng ý tưởng ở quy mô lớn hơn. Một index **B-tree** giữ các khóa đã sắp xếp trong các trang cỡ đĩa, và mỗi tầng thu hẹp việc tìm kiếm xuống một trang con. Ba bốn tầng có thể đánh index hàng triệu hàng, nên tìm một hàng chỉ tốn vài lần đọc trang thay vì quét cả bảng."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Tìm kiếm nhị phân trên 1,000,000 phần tử đã sắp xếp cần nhiều nhất khoảng…",
+    "a": {
+     "0": "1,000 lần kiểm tra",
+     "1": "100 lần kiểm tra",
+     "2": "20 lần kiểm tra",
+     "3": "2 lần kiểm tra"
+    },
+    "why": "log₂(1,000,000) ≈ 20."
+   },
+   "1": {
+    "q": "Với hi bao gồm, điều kiện vòng lặp là…",
+    "a": {
+     "0": "lo < hi",
+     "1": "lo <= hi",
+     "2": "lo != hi",
+     "3": "hi > 0"
+    },
+    "why": "Khi lo == hi vẫn còn một phần tử để kiểm tra."
+   },
+   "2": {
+    "q": "Bất biến \"nếu target tồn tại, nó nằm trong nums[lo..hi]\" cho bạn biết khi lo > hi thì…",
+    "a": {
+     "0": "target ở vị trí lo",
+     "1": "target không có trong list",
+     "2": "bạn nên bắt đầu lại",
+     "3": "hi là đáp án"
+    },
+    "why": "Khoảng bắt buộc phải chứa nó đã rỗng."
+   },
+   "3": {
+    "q": "Trong ma trận 3×4 coi như một list, chỉ số 7 nằm ở…",
+    "a": {
+     "0": "hàng 1, cột 3",
+     "1": "hàng 2, cột 1",
+     "2": "hàng 1, cột 2",
+     "3": "hàng 0, cột 7"
+    },
+    "why": "7 // 4 = 1, 7 % 4 = 3."
+   }
+  }
+ },
+ "w13-1": {
+  "cards": {
+   "0": {
+    "h": "48 giờ mỗi hai tuần trong kỳ học",
+    "p": "Người có visa du học được làm tối đa 48 giờ mỗi hai tuần khi khóa học đang diễn ra, và không giới hạn giờ trong các kỳ nghỉ chính thức. Kiểm tra trang Home Affairs để biết quy định hiện hành, vì nó đã từng thay đổi."
+   },
+   "1": {
+    "h": "Kiểm tra mỗi hai tuần, bằng văn bản",
+    "p": "Cộng giờ từng hai tuần trong lịch làm của bạn từ ngày 3 tháng 3. Nếu có hai tuần nào vượt, nhờ quản lý sửa ngay và giữ lại câu trả lời của họ. Quyền lợi nơi làm việc của bạn giống như mọi người lao động khác."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong học kỳ, giới hạn giờ làm của visa du học là…",
+    "a": {
+     "0": "20 giờ một tuần",
+     "1": "48 giờ mỗi hai tuần",
+     "2": "không giới hạn",
+     "3": "40 giờ một tuần"
+    },
+    "why": "Theo trang Home Affairs lúc viết bài; luôn kiểm tra lại trang chính thức."
+   },
+   "1": {
+    "q": "Lịch làm có một đợt hai tuần 52 giờ vào tháng 4. Nên làm gì?",
+    "a": {
+     "0": "Cứ làm và hy vọng",
+     "1": "Nhờ quản lý sửa ngay bây giờ, và giữ câu trả lời bằng văn bản",
+     "2": "Nghỉ việc",
+     "3": "Kệ đến tháng 4"
+    },
+    "why": "Sửa sớm bảo vệ visa của bạn."
+   }
+  }
+ },
+ "w13-2": {
+  "cards": {
+   "0": {
+    "h": "Giờ cố định hiệu quả hơn ý chí",
+    "p": "Một kế hoạch cả năm trụ được qua học kỳ khi việc học diễn ra vào cùng giờ mỗi tuần. Ba buổi tối 2–3 giờ, khóa sẵn trong lịch và không bị ca làm chen vào, cộng lại đủ 8 giờ kế hoạch cần."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Điều gì giúp thói quen học dễ trụ qua học kỳ nhất?",
+    "a": {
+     "0": "Học khi nào thấy thích",
+     "1": "Các khung giờ cố định, lặp lại trong lịch",
+     "2": "Một buổi dài cuối tuần",
+     "3": "Chỉ học trước kỳ thi"
+    },
+    "why": "Thói quen loại bỏ việc phải quyết định mỗi ngày."
+   }
+  }
+ },
+ "w13-3": {
+  "cards": {
+   "0": {
+    "h": "Một endpoint, hai hình dạng",
+    "p": "POST /ask nhận `{\"question\": \"...\"}` và trả về `{\"answer\": \"...\"}`. Định nghĩa cả hai hình dạng bằng model Pydantic.\n\nFastAPI khi đó từ chối đầu vào sai với mã 422 trước khi code của bạn chạy, ghi tài liệu cả hai hình dạng ở /docs, và đảm bảo response có đúng trường frontend cần. Giới hạn độ dài câu hỏi nữa: nó ngăn ai đó gửi cả cuốn tiểu thuyết làm đội hóa đơn của bạn."
+   },
+   "1": {
+    "h": "Gọi model bằng SDK chính thức",
+    "p": "Tạo **một client** khi app khởi động, không phải mỗi request một cái. Nó đọc `ANTHROPIC_API_KEY` từ biến môi trường.\n\nResponse chứa một list các khối nội dung; giữ các khối văn bản. Kiểm tra cả `stop_reason`: `\"refusal\"` nghĩa là model đã từ chối, và `\"max_tokens\"` nghĩa là câu trả lời bị cắt. Cả hai đều là thứ API của bạn nên báo trung thực, không giấu đi."
+   },
+   "2": {
+    "h": "Giữ bí mật ngoài git",
+    "p": "Đặt key vào file `.env`, đọc nó bằng python-dotenv, và thêm `.env` vào `.gitignore` **trước lần commit đầu tiên**. Commit một file `.env.example` có tên biến mà không có giá trị, để người khác biết cần đặt gì.\n\nMột key đã push lên GitHub, dù chỉ một phút, phải coi như đã bị đánh cắp: bot quét các repo công khai liên tục. Thu hồi nó trong console trước, rồi mới dọn repo."
+   },
+   "3": {
+    "h": "Cho rằng lời gọi luôn thành công",
+    "p": "LLM là một dịch vụ từ xa, và các lời gọi từ xa có lúc thất bại: mạng rớt, bạn chạm giới hạn tốc độ, dịch vụ đang bận. SDK đã tự thử lại một số trường hợp với thời gian chờ tăng dần; đặt `timeout` và `max_retries` để một lời gọi bị treo không làm treo endpoint của bạn.\n\nKhi vẫn thất bại, bắt các lớp lỗi của SDK và trả về **503** hoặc **502** rõ ràng, không phải crash kèm stack trace."
+   },
+   "4": {
+    "h": "Bọc model sau một hàm",
+    "p": "Đặt lời gọi SDK vào một hàm, như `generate(question) -> str`, và cho endpoint gọi hàm đó. Hai lợi ích:\n- **Test** có thể thay `generate` bằng bản giả trả về một chuỗi cố định, nên chạy tức thì, không tốn tiền và không bao giờ chập chờn\n- Đổi model, prompt hay nhà cung cấp về sau chỉ đụng đến một hàm, không phải mọi endpoint\n\nTháng 4 bạn sẽ test Project 1 đàng hoàng, và chỗ nối này là thứ làm điều đó khả thi."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "API key nên nằm ở đâu?",
+    "a": {
+     "0": "Trong main.py",
+     "1": "Trong file .env mà git bỏ qua",
+     "2": "Trong README",
+     "3": "Trong body của request"
+    },
+    "why": "Nằm ngoài code và ngoài git."
+   },
+   "1": {
+    "q": "Bạn lỡ push một key lên GitHub. Bước đầu tiên?",
+    "a": {
+     "0": "Xóa commit",
+     "1": "Thu hồi key trong console của nhà cung cấp",
+     "2": "Chuyển repo sang riêng tư",
+     "3": "Chờ xem sao"
+    },
+    "why": "Coi như nó đã bị sao chép; thu hồi là cách sửa thật sự duy nhất."
+   },
+   "2": {
+    "q": "Lời gọi model ném lỗi kết nối. Endpoint của bạn nên trả về…",
+    "a": {
+     "0": "200 với câu trả lời rỗng",
+     "1": "một mã 5xx như 502 kèm thông báo rõ ràng",
+     "2": "422",
+     "3": "stack trace"
+    },
+    "why": "Đó là lỗi của một phụ thuộc phía máy chủ, không phải lỗi của client."
+   },
+   "3": {
+    "q": "Vì sao tạo client SDK một lần lúc khởi động?",
+    "a": {
+     "0": "FastAPI bắt buộc",
+     "1": "Nó dùng lại kết nối và cấu hình thay vì tạo lại mỗi request",
+     "2": "Client hết hạn sau một lần dùng",
+     "3": "Nó giấu key"
+    },
+    "why": "Một client cho mỗi app rẻ hơn và giữ cấu hình timeout và thử lại ở một chỗ."
+   }
+  }
+ },
+ "w13-4": {
+  "cards": {
+   "0": {
+    "h": "Tìm kiếm trên đáp án, không phải trên array",
+    "p": "Tìm kiếm nhị phân chạy được trên bất cứ thứ gì có **ranh giới có/không**: một dãy \"không\" rồi đến một dãy \"có\". Bạn không cần list đã sắp xếp, chỉ cần một câu hỏi mà đáp án đổi chiều đúng một lần.\n\nKoko Eating Bananas: \"cô ấy có ăn xong trong h giờ với tốc độ k không?\" là không với k nhỏ và có từ một k nào đó trở lên. Tìm kiếm nhị phân k từ 1 đến đống lớn nhất và tìm chữ có đầu tiên.",
+    "cap": "Với các đống [3, 6, 7, 11] và 8 giờ, mọi tốc độ từ 4 trở lên đều được; tìm kiếm nhị phân tìm ra ranh giới."
+   },
+   "1": {
+    "h": "Koko Eating Bananas",
+    "p": "Các đống [3, 6, 7, 11], h = 8. Với tốc độ k, một đống p tốn ⌈p / k⌉ giờ. Kiểm tra tốc độ ở giữa: nếu ăn xong kịp, đáp án là tốc độ này hoặc chậm hơn (`hi = mid`); nếu không, nó phải nhanh hơn (`lo = mid + 1`).\n\nMỗi lần kiểm tra là O(n), và có log(đống lớn nhất) lần kiểm tra: **O(n log m)**. Thử lần lượt mọi tốc độ sẽ là O(n·m)."
+   },
+   "2": {
+    "h": "Array bị xoay có một nửa đã sắp xếp",
+    "p": "[4, 5, 6, 7, 0, 1, 2] là một list đã sắp xếp bị xoay vòng. So sánh phần tử giữa với **đầu bên phải**:\n- nums[mid] > nums[hi]: chỗ tụt nằm đâu đó bên phải, nên giá trị nhỏ nhất ở bên phải mid (`lo = mid + 1`)\n- ngược lại, từ mid đến hi đã sắp xếp, nên giá trị nhỏ nhất ở mid hoặc bên trái nó (`hi = mid`)\n\nKhoảng tìm luôn giữ giá trị nhỏ nhất bên trong, và kết thúc khi lo == hi."
+   },
+   "3": {
+    "h": "Find Minimum in Rotated Sorted Array",
+    "p": "Lần theo [4, 5, 6, 7, 0, 1, 2]: mid 3 chứa 7, lớn hơn 2, nên lo = 4. Rồi mid 5 chứa 1, không lớn hơn 2, nên hi = 5. Rồi mid 4 chứa 0, không lớn hơn 1, nên hi = 4. Giờ lo == hi == 4, chứa **0**."
+   },
+   "4": {
+    "h": "Tìm ranh giới dùng lo < hi",
+    "p": "Cả hai bài đều tìm một **ranh giới**, không phải một giá trị chính xác, nên đáp án có thể chính là mid. Vì vậy chúng dùng `hi = mid` (giữ mid) và `while lo < hi` (dừng khi còn một ứng viên). Với `lo <= hi` và `hi = mid`, vòng lặp không bao giờ kết thúc.\n\nThêm một cái bẫy: số giờ phải làm tròn **lên**. `(p + k - 1) // k` là phép chia làm tròn lên với số nguyên; `p // k` thường làm mọi tốc độ trông nhanh hơn thực tế.",
+    "tip": "Trước khi code, viết câu hỏi có/không trong một dòng, và nói rõ bạn trả về phía nào của ranh giới."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Vì sao Koko Eating Bananas dùng được tìm kiếm nhị phân?",
+    "a": {
+     "0": "Các đống đã sắp xếp",
+     "1": "Nếu tốc độ k được, mọi tốc độ nhanh hơn cũng được",
+     "2": "h nhỏ",
+     "3": "Nó không dùng được"
+    },
+    "why": "Đáp án có/không đổi chiều đúng một lần khi k tăng."
+   },
+   "1": {
+    "q": "Trong [4,5,6,7,0,1,2], nums[mid] = 7 > nums[hi] = 2. Giá trị nhỏ nhất…",
+    "a": {
+     "0": "ở bên trái mid",
+     "1": "ở mid",
+     "2": "ở bên phải mid",
+     "3": "ở chỉ số 0"
+    },
+    "why": "Chỗ tụt phải nằm ở nửa bên phải."
+   },
+   "2": {
+    "q": "Một bài tìm ranh giới đặt hi = mid. Điều kiện vòng lặp nên là…",
+    "a": {
+     "0": "lo <= hi",
+     "1": "lo < hi",
+     "2": "lo != 0",
+     "3": "hi > mid"
+    },
+    "why": "Với <= và hi = mid, lo == hi == mid lặp lại mãi."
+   },
+   "3": {
+    "q": "Số giờ để ăn một đống 7 quả với tốc độ 3 là…",
+    "a": {
+     "0": "2",
+     "1": "3",
+     "2": "2.33",
+     "3": "1"
+    },
+    "why": "7 / 3 làm tròn lên là 3; cô ấy không thể bắt đầu đống khác trong cùng giờ đó."
+   }
+  }
+ }
+}
