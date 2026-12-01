@@ -426,7 +426,16 @@
     "ok": 1,
     "why": "Struggling a little is what makes the skill stick."
    }
-  ]
+  ],
+  "lab": {
+   "files": {
+    "word_counter.py": "# Word counter\n# Read words.txt and print the 10 most common words, with how many times each one appears.\n#\n# Plan it first: open the file, make everything lowercase, split it into words,\n# count them with a dict, sort by count, print the top 10.\n\n",
+    "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n",
+    "todo.py": "# To-do list\n# Add tasks, list them and mark them done.\n# Save them in todo.json, so they're still there the next time you run it.\n# Tip: if todo.json doesn't exist yet, start with an empty list.\n\n",
+    "guess.py": "# Guessing game\n# Pick a random number from 1 to 100. After each guess say \"too high\" or \"too low\",\n# until they get it. Then say how many guesses it took.\n# Don't crash if someone types a word instead of a number.\n\n"
+   },
+   "open": "word_counter.py"
+  }
  },
  "w02-1": {
   "src": [
@@ -917,7 +926,21 @@
     "ok": 1,
     "why": "It protects real files while you test."
    }
-  ]
+  ],
+  "lab": {
+   "files": {
+    "organise.py": "# Folder organiser: sort the files in a folder into subfolders by type (pdf/, images/, music/ ...).\n#\n# - argparse for the options: the folder, and --dry-run to only print what would move\n# - a generator that yields the files in the folder\n# - a decorator that logs each move\n# - type hints on every function\n#\n# The Arguments box above is what you'd type after `python organise.py`.\n# This practice folder is a copy, so it's safe to move things. \"Start again\" puts it back.\n\n",
+    "downloads/cv.pdf": "",
+    "downloads/lecture-notes.pdf": "",
+    "downloads/beach.jpg": "",
+    "downloads/screenshot.png": "",
+    "downloads/song.mp3": "",
+    "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
+    "downloads/notes.txt": "Buy a notebook for semester 1.\n"
+   },
+   "open": "organise.py",
+   "args": "downloads --dry-run"
+  }
  },
  "w03-3": {
   "src": [
@@ -1259,7 +1282,16 @@
     "ok": 1,
     "why": "It measures your progress honestly."
    }
-  ]
+  ],
+  "lab": {
+   "files": {
+    "word_counter.py": "# Word counter, from memory. Don't open your Week 1 version.\n\n",
+    "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n",
+    "todo.py": "# To-do list with todo.json, from memory.\n\n",
+    "guess.py": "# Guessing game, from memory.\n\n"
+   },
+   "open": "word_counter.py"
+  }
  },
  "w05-1": {
   "src": [
@@ -1317,7 +1349,13 @@
     "ok": 2,
     "why": "Functions and variables use lowercase with underscores."
    }
-  ]
+  ],
+  "lab": {
+   "files": {
+    "budget.py": "# Your 150-line program, for example a budget tracker:\n# add expenses with a category, save them to expenses.json, print a monthly summary.\n#\n# Plan the functions on paper first. Only the Python docs, no AI.\n\n"
+   },
+   "open": "budget.py"
+  }
  },
  "w05-2": {
   "src": [
