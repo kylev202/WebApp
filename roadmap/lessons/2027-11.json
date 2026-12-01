@@ -1,36 +1,120 @@
 {
-"m2027-11-1": {
- "src": [
-  {"label": "Learning Scientists: downloadable study strategies", "url": "https://www.learningscientists.org/downloadable-materials"}
- ],
- "cards": [
-  {"h": "Exams come first", "p": "Pause everything except interviews and offer emails until exams finish. Results still count, and an offer doesn't change that.", "src": 0}
- ],
- "quiz": [
-  {"q": "During exams, which plan items continue?", "a": ["Everything", "Only interviews and offer emails", "Only DSA", "Nothing at all"], "ok": 1, "why": "Those can't wait; the rest can."}
- ]
-},
-"m2027-11-2": {
- "src": [
-  {"label": "Swinburne: work-integrated learning placements", "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"}
- ],
- "cards": [
-  {"h": "Accept in writing, on time", "p": "Reply to accept before the offer's deadline. Then email the placements team for the transfer form to Computer Science (Professional), its deadline and any conditions. Keep every reply.", "src": 0}
- ],
- "quiz": [
-  {"q": "After accepting the offer, the next step is…", "a": ["wait for the start date", "ask the placements team about the transfer form and deadline", "decline other offers rudely", "nothing"], "ok": 1, "why": "The transfer makes the placement part of your degree."}
- ]
-},
-"m2027-11-3": {
- "src": [
-  {"label": "Home Affairs: student visa (subclass 500)", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"},
-  {"label": "Swinburne: international student support", "url": "https://www.swinburne.edu.au/life-at-swinburne/student-support-services/support-for-international-students/"}
- ],
- "cards": [
-  {"h": "Ask the experts, get it in writing", "p": "An extra year can affect your CoE, your visa end date and your fees. Book Swinburne's international student advisers, bring your CoE, visa details and the offer, and get the answers in writing.", "src": 1}
- ],
- "quiz": [
-  {"q": "Who should you ask about extending your CoE and visa?", "a": ["A friend", "Swinburne's international student advisers (and the official Home Affairs pages)", "A forum", "Your employer"], "ok": 1, "why": "Official, written advice protects your visa."}
- ]
-}
+ "m2027-11-1": {
+  "src": [
+   {
+    "label": "Learning Scientists: downloadable study strategies",
+    "url": "https://www.learningscientists.org/downloadable-materials"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Exams come first",
+    "p": "Even with an offer in hand, this month starts with exams. Pause everything except interviews and offer emails until exams finish. Results still count, and an offer doesn't change that.",
+    "src": 0,
+    "check": {
+     "q": "An interview invitation arrives during exams. What do you do?",
+     "a": [
+      "Reply and schedule it",
+      "Ignore it until December",
+      "Drop an exam for it"
+     ],
+     "ok": 0,
+     "why": "Interviews and offer emails can't wait; everything else can."
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "During exams, which plan items continue?",
+    "a": [
+     "Interviews and offers",
+     "Only DSA",
+     "Nothing at all",
+     "Everything"
+    ],
+    "ok": 0,
+    "why": "Those can't wait; the rest can."
+   }
+  ]
+ },
+ "m2027-11-2": {
+  "src": [
+   {
+    "label": "Swinburne: work-integrated learning placements",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/work-integrated-learning/placements/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Accept in writing, on time",
+    "p": "An offer only counts once it's accepted properly. Reply to accept before the offer's deadline. Then email the placements team for the transfer form to Computer Science (Professional), its deadline and any conditions. Keep every reply.",
+    "src": 0,
+    "check": {
+     "q": "What comes right after accepting?",
+     "a": [
+      "Nothing else",
+      "Ask about the transfer form",
+      "Wait for day one"
+     ],
+     "ok": 1,
+     "why": "The transfer to the professional degree has its own form and deadline."
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "After accepting the offer, the next step is…",
+    "a": [
+     "ask about the transfer form",
+     "decline others rudely",
+     "nothing at all",
+     "wait for the start date"
+    ],
+    "ok": 0,
+    "why": "The transfer makes the placement part of your degree."
+   }
+  ]
+ },
+ "m2027-11-3": {
+  "src": [
+   {
+    "label": "Home Affairs: student visa (subclass 500)",
+    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500"
+   },
+   {
+    "label": "Swinburne: international student support",
+    "url": "https://www.swinburne.edu.au/life-at-swinburne/student-support-services/support-for-international-students/"
+   }
+  ],
+  "cards": [
+   {
+    "h": "Ask the experts, get it in writing",
+    "p": "An extra year changes more than your timetable. An extra year can affect your CoE, your visa end date and your fees. Book Swinburne's international student advisers, bring your CoE, visa details and the offer, and get the answers in writing.",
+    "src": 1,
+    "check": {
+     "q": "What can an extra year affect?",
+     "a": [
+      "Only your timetable",
+      "Nothing official",
+      "Your CoE, visa and fees"
+     ],
+     "ok": 2,
+     "why": "Each of those may need updating, so check with the advisers."
+    }
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Who should you ask about extending your CoE and visa?",
+    "a": [
+     "An online forum",
+     "Your employer",
+     "A friend",
+     "Swinburne advisers, Home Affairs"
+    ],
+    "ok": 3,
+    "why": "Official, written advice protects your visa."
+   }
+  ]
+ }
 }

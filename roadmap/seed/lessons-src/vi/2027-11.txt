@@ -1,24 +1,39 @@
 m2027-11-1.c0.h: Thi cử là trước hết
-m2027-11-1.c0.p: Tạm dừng mọi thứ trừ phỏng vấn và email về offer cho đến khi thi xong. Kết quả học tập vẫn được tính, và có offer không thay đổi điều đó.
+m2027-11-1.c0.p: Dù đã có offer trong tay, tháng này vẫn bắt đầu bằng kỳ thi. Tạm dừng mọi thứ trừ phỏng vấn và email về offer cho đến khi thi xong. Kết quả học tập vẫn được tính, và có offer không thay đổi điều đó.
 m2027-11-1.q0.q: Trong kỳ thi, những mục nào trong kế hoạch vẫn tiếp tục?
-m2027-11-1.q0.a0: Mọi thứ
-m2027-11-1.q0.a1: Chỉ phỏng vấn và email về offer
-m2027-11-1.q0.a2: Chỉ DSA
-m2027-11-1.q0.a3: Hoàn toàn không gì cả
 m2027-11-1.q0.why: Những việc đó không chờ được; phần còn lại thì được.
+m2027-11-1.q0.a1: Chỉ DSA
+m2027-11-1.q0.a2: Hoàn toàn không gì cả
+m2027-11-1.q0.a3: Mọi thứ
 m2027-11-2.c0.h: Chấp nhận bằng văn bản, đúng hạn
-m2027-11-2.c0.p: Trả lời chấp nhận trước hạn chót của offer. Rồi email nhóm placement để xin mẫu đơn chuyển sang Computer Science (Professional), hạn chót của nó và mọi điều kiện kèm theo. Giữ mọi email trả lời.
+m2027-11-2.c0.p: Một offer chỉ tính khi được chấp nhận đúng cách. Trả lời chấp nhận trước hạn chót của offer. Rồi email nhóm placement để xin mẫu đơn chuyển sang Computer Science (Professional), hạn chót của nó và mọi điều kiện kèm theo. Giữ mọi email trả lời.
 m2027-11-2.q0.q: Sau khi chấp nhận offer, bước tiếp theo là…
-m2027-11-2.q0.a0: chờ đến ngày bắt đầu
-m2027-11-2.q0.a1: hỏi nhóm placement về mẫu đơn chuyển ngành và hạn chót
-m2027-11-2.q0.a2: từ chối các offer khác một cách thô lỗ
-m2027-11-2.q0.a3: không gì cả
 m2027-11-2.q0.why: Việc chuyển ngành biến placement thành một phần của bằng cấp.
+m2027-11-2.q0.a3: chờ đến ngày bắt đầu
 m2027-11-3.c0.h: Hỏi chuyên gia, lấy câu trả lời bằng văn bản
-m2027-11-3.c0.p: Thêm một năm có thể ảnh hưởng đến CoE, ngày hết hạn visa và học phí của bạn. Đặt lịch với các cố vấn sinh viên quốc tế của Swinburne, mang theo CoE, thông tin visa và offer, và lấy câu trả lời bằng văn bản.
+m2027-11-3.c0.p: Thêm một năm thay đổi nhiều hơn là thời khóa biểu. Thêm một năm có thể ảnh hưởng đến CoE, ngày hết hạn visa và học phí của bạn. Đặt lịch với các cố vấn sinh viên quốc tế của Swinburne, mang theo CoE, thông tin visa và offer, và lấy câu trả lời bằng văn bản.
 m2027-11-3.q0.q: Bạn nên hỏi ai về việc gia hạn CoE và visa?
-m2027-11-3.q0.a0: Một người bạn
-m2027-11-3.q0.a1: Các cố vấn sinh viên quốc tế của Swinburne (và các trang chính thức của Home Affairs)
-m2027-11-3.q0.a2: Một diễn đàn
-m2027-11-3.q0.a3: Chủ lao động của bạn
 m2027-11-3.q0.why: Lời khuyên chính thức, bằng văn bản bảo vệ visa của bạn.
+m2027-11-3.q0.a1: Chủ lao động của bạn
+m2027-11-3.q0.a2: Một người bạn
+m2027-11-1.c0.cq: Một lời mời phỏng vấn đến giữa kỳ thi. Bạn làm gì?
+m2027-11-1.c0.ca0: Trả lời và xếp lịch
+m2027-11-1.c0.ca1: Lờ đi đến tháng 12
+m2027-11-1.c0.ca2: Bỏ một môn thi vì nó
+m2027-11-1.c0.cwhy: Phỏng vấn và email về offer không chờ được; còn lại thì chờ được.
+m2027-11-1.q0.a0: Phỏng vấn và offer
+m2027-11-2.c0.cq: Ngay sau khi chấp nhận thì làm gì?
+m2027-11-2.c0.ca0: Không gì cả
+m2027-11-2.c0.ca1: Hỏi về đơn chuyển ngành
+m2027-11-2.c0.ca2: Chờ đến ngày đầu
+m2027-11-2.c0.cwhy: Việc chuyển sang bằng professional có đơn và hạn chót riêng.
+m2027-11-2.q0.a0: hỏi về đơn chuyển ngành
+m2027-11-2.q0.a1: từ chối offer khác cộc lốc
+m2027-11-2.q0.a2: không gì cả
+m2027-11-3.c0.cq: Thêm một năm có thể ảnh hưởng gì?
+m2027-11-3.c0.ca0: Chỉ thời khóa biểu
+m2027-11-3.c0.ca1: Không gì chính thức
+m2027-11-3.c0.ca2: CoE, visa và học phí
+m2027-11-3.c0.cwhy: Mỗi thứ đó có thể cần cập nhật, nên hãy hỏi các cố vấn.
+m2027-11-3.q0.a0: Một diễn đàn trên mạng
+m2027-11-3.q0.a3: Cố vấn Swinburne, Home Affairs

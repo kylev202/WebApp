@@ -11,19 +11,49 @@
     "k": "idea",
     "h": "Ready at short notice",
     "src": 0,
-    "p": "Interviews can arrive with a few days' notice. Keep two fixed 40-minute slots a week: one for problems, one for explaining a project out loud. Small, steady practice keeps the skills warm without taking over semester."
+    "p": "Applications are in. Now stay ready, because invitations come fast. Interviews can arrive with a few days' notice. Keep two fixed 40-minute slots a week: one for problems, one for explaining a project out loud. Small, steady practice keeps the skills warm without taking over semester.",
+    "check": {
+     "q": "How much weekly practice keeps you interview-ready?",
+     "a": [
+      "Two fixed 40-minute slots",
+      "A full day once a month",
+      "Nothing until invited"
+     ],
+     "ok": 0,
+     "why": "Small, regular practice keeps skills fresh without burning you out."
+    }
    },
    {
     "k": "idea",
     "h": "Redo, don’t just do",
     "src": 0,
-    "p": "Spend at least one problem a week on a **redo**: a problem you needed help with 2 to 7 days ago, solved from a blank editor. Use the others for new problems in your weakest topics.\n\nKeep the one-line notes per problem (pattern, key idea, mistake). Before an interview, reading 20 of those lines refreshes more than solving 2 new problems."
+    "p": "Spend at least one problem a week on a **redo**: a problem you needed help with 2 to 7 days ago, solved from a blank editor. Use the others for new problems in your weakest topics.\n\nKeep the one-line notes per problem (pattern, key idea, mistake). Before an interview, reading 20 of those lines refreshes more than solving 2 new problems.",
+    "check": {
+     "q": "Which problem makes the best redo?",
+     "a": [
+      "One you solved fast",
+      "A brand-new hard one",
+      "One you needed help with last week"
+     ],
+     "ok": 2,
+     "why": "Solving it alone after a short gap is what proves it stuck."
+    }
    },
    {
     "k": "example",
     "h": "A project explanation, recorded",
     "src": 0,
-    "p": "Alternate the projects each week. Record a 2-minute explanation on your phone, then watch it once and note one thing to change:\n- did you state the problem in one sentence?\n- did you give a number?\n- did you say what **you** decided, and why?\n\nFive minutes of this a week keeps the pitch sharp long after the projects are finished."
+    "p": "Alternate the projects each week. Record a 2-minute explanation on your phone, then watch it once and note one thing to change:\n- did you state the problem in one sentence?\n- did you give a number?\n- did you say what **you** decided, and why?\n\nFive minutes of this a week keeps the pitch sharp long after the projects are finished.",
+    "check": {
+     "q": "Why record your explanation?",
+     "a": [
+      "To catch what to fix",
+      "Recruiters ask for it",
+      "To post it online"
+     ],
+     "ok": 0,
+     "why": "Watching it once shows the one thing to change next time."
+    }
    },
    {
     "k": "mistake",
@@ -38,7 +68,7 @@
     "q": "Why redo old problems instead of only new ones?",
     "a": [
      "They're easier",
-     "Solving from a blank editor after a gap builds recall",
+     "Solving after a gap sticks",
      "New ones are banned",
      "To finish faster"
     ],
@@ -48,15 +78,24 @@
    {
     "q": "What should a recorded project explanation always include?",
     "a": [
+     "Your marks",
      "Every library",
-     "The problem, a number, and your decisions",
-     "Jokes",
-     "Your marks"
+     "Problem, number, decisions",
+     "Some jokes"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Those are what interviewers listen for."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why redoing problems after a gap matters while you wait for interviews.",
+   "pts": [
+    "Skills fade within weeks if you stop.",
+    "Solving a problem again from a blank editor, days later, shows whether the pattern really stuck.",
+    "Two small fixed slots a week keep you ready for an invitation at short notice."
+   ]
+  },
+  "read": 0
  },
  "m2027-10-2": {
   "src": [
@@ -70,13 +109,33 @@
     "k": "idea",
     "h": "Research the company",
     "src": 0,
-    "p": "Read their website, products, recent news and the role ad. Then answer three questions in writing:\n- what does the company sell, and to whom?\n- where would AI fit, or where does it already?\n- which of your projects is closest to their work, and why?\n\nThat third answer lets you connect every story you tell to what they need."
+    "p": "An invitation arrived. Here's how to walk in prepared. Read their website, products, recent news and the role ad. Then answer three questions in writing:\n- what does the company sell, and to whom?\n- where would AI fit, or where does it already?\n- which of your projects is closest to their work, and why?\n\nThat third answer lets you connect every story you tell to what they need.",
+    "check": {
+     "q": "Which is the most useful thing to find out before the interview?",
+     "a": [
+      "Their office address",
+      "Where AI fits in their work",
+      "The CEO's birthday"
+     ],
+     "ok": 1,
+     "why": "It lets you connect your projects to what they actually do."
+    }
    },
    {
     "k": "idea",
     "h": "Prepare questions that show thought",
     "src": 0,
-    "p": "Bring three questions you actually want answered:\n- what would a placement student work on in the first month?\n- how is model quality measured on your team?\n- what does a great placement student do differently?\n\nAvoid questions the website answers. Good questions show judgement and help you decide whether you want the job."
+    "p": "Bring three questions you actually want answered:\n- what would a placement student work on in the first month?\n- how is model quality measured on your team?\n- what does a great placement student do differently?\n\nAvoid questions the website answers. Good questions show judgement and help you decide whether you want the job.",
+    "check": {
+     "q": "Which question shows the most thought?",
+     "a": [
+      "Did I pass?",
+      "What does your company do?",
+      "How is model quality measured here?"
+     ],
+     "ok": 2,
+     "why": "It shows you understand the work and care how it's done."
+    }
    },
    {
     "k": "example",
@@ -89,33 +148,52 @@
     "h": "Treating every interview the same",
     "src": 0,
     "p": "A research lab will probe ML depth; a consultancy will probe communication and client work; a startup will ask what you can build quickly. Re-weight your practice to fit: more maths for the lab, more pitch and STAR for the consultancy, more project walkthrough for the startup.",
-    "tip": "If the ad lists a tool you haven't used, prepare an honest line on how you'd learn it."
+    "tip": "If the ad lists a tool you haven't used, prepare an honest line on how you'd learn it.",
+    "check": {
+     "q": "A research lab invites you. What do you practise most?",
+     "a": [
+      "Client small talk",
+      "Speed-building apps",
+      "ML depth"
+     ],
+     "ok": 2,
+     "why": "A lab will probe how well you understand the models."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Which is the best question to ask an interviewer?",
     "a": [
+     "Did I pass the interview?",
      "What does your company do?",
-     "What would a placement student work on in the first month?",
-     "How much leave do I get?",
-     "Did I pass?"
+     "What would I work on first?",
+     "How much leave do I get?"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "It shows interest and helps you judge the role."
    },
    {
     "q": "The night before an interview you should…",
     "a": [
+     "rewrite your resume",
      "learn a new topic",
-     "rehearse what you already know and sleep",
-     "do 10 hard problems",
-     "rewrite your resume"
+     "rehearse, then sleep",
+     "do 10 hard problems"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Recall and rest beat cramming."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you'd prepare for a specific company's interview.",
+   "pts": [
+    "Research what they sell, to whom, and where AI fits or could fit.",
+    "Prepare three questions you really want answered.",
+    "Re-weight your practice to the kind of company: ML depth, communication, or building fast."
+   ]
+  },
+  "read": 0
  },
  "m2027-10-3": {
   "src": [
@@ -129,7 +207,17 @@
     "k": "idea",
     "h": "Thank, then reflect",
     "src": 0,
-    "p": "Within 24 hours, send a two or three line thank-you: one specific thing you enjoyed discussing, and that you're keen on the role. It's courteous and keeps you in mind.\n\nThe same day, write down every question you were asked and how you answered, while you still remember."
+    "p": "The interview's over. What you do next still counts. Within 24 hours, send a two or three line thank-you: one specific thing you enjoyed discussing, and that you're keen on the role. It's courteous and keeps you in mind.\n\nThe same day, write down every question you were asked and how you answered, while you still remember.",
+    "check": {
+     "q": "When should the thank-you go out?",
+     "a": [
+      "Within 24 hours",
+      "After a week",
+      "Only with an offer"
+     ],
+     "ok": 0,
+     "why": "Quick and specific keeps you in mind."
+    }
    },
    {
     "k": "idea",
@@ -141,50 +229,79 @@
     "k": "idea",
     "h": "Rejections and offers",
     "src": 0,
-    "p": "A rejection is normal and often says more about fit or timing than ability. If they offer feedback, take it, thank them, and add it to your fix list.\n\nWhen an offer comes, weigh more than the pay: the work you'd actually do, who you'd learn from, and how it fits your 2028 transfer plan. It's normal to ask for a few days to decide, and to ask questions before you accept."
+    "p": "A rejection is normal and often says more about fit or timing than ability. If they offer feedback, take it, thank them, and add it to your fix list.\n\nWhen an offer comes, weigh more than the pay: the work you'd actually do, who you'd learn from, and how it fits your 2028 transfer plan. It's normal to ask for a few days to decide, and to ask questions before you accept.",
+    "check": {
+     "q": "You're rejected and offered feedback. What do you do?",
+     "a": [
+      "Argue the decision",
+      "Decline it",
+      "Take it, thank them"
+     ],
+     "ok": 2,
+     "why": "Feedback goes straight onto your fix list."
+    }
    },
    {
     "k": "mistake",
     "h": "Notes that are too vague",
     "src": 0,
     "p": "\"The interview went okay\" can't be practised. Write the exact question, what you said, and what a better answer would include. Specific notes turn into specific practice.\n\nKeep all of them in one document; by the end of the season it's your personal list of likely questions.",
-    "tip": "Note the interviewer's name for the thank-you email before you leave the call."
+    "tip": "Note the interviewer's name for the thank-you email before you leave the call.",
+    "check": {
+     "q": "Which note can you actually practise?",
+     "a": [
+      "\"Be more confident\"",
+      "\"It went okay\"",
+      "The exact question and a better answer"
+     ],
+     "ok": 2,
+     "why": "Specific notes turn into specific practice."
+    }
    }
   ],
   "quiz": [
    {
     "q": "When should you send a thank-you note?",
     "a": [
-     "Within 24 hours",
-     "After a week",
      "Only if you get an offer",
-     "Never"
+     "Never",
+     "Within 24 hours",
+     "After a week"
     ],
-    "ok": 0,
+    "ok": 2,
     "why": "Soon, short and specific."
    },
    {
     "q": "After a rejection, the most useful step is…",
     "a": [
+     "change careers",
      "stop applying",
-     "ask for feedback and add it to your fix list",
-     "argue the decision",
-     "change careers"
+     "ask for feedback, fix it",
+     "argue the decision"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Each interview improves the next."
    },
    {
     "q": "Weighing an offer, which matters besides pay?",
     "a": [
-     "Nothing",
-     "The work, who you'd learn from, and fit with your plans",
+     "The work and the people",
      "Office décor",
-     "Company logo"
+     "Company logo",
+     "Nothing else"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "A placement is about learning and direction."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what you do in the 24 hours after an interview.",
+   "pts": [
+    "Send a short thank-you mentioning one specific thing you discussed.",
+    "Write down the exact questions, your answers and what a better answer would include.",
+    "Pick your weakest answer and practise it before the next interview."
+   ]
+  },
+  "read": 0
  }
 }

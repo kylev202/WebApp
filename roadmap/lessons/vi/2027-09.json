@@ -3,23 +3,41 @@
   "cards": {
    "0": {
     "h": "Phản chiếu tin tuyển dụng, một cách trung thực",
-    "p": "Lưu 3 tin tuyển placement AI và liệt kê các kỹ năng chúng lặp lại. Ở chỗ những từ đó đúng với bạn, hãy dùng chúng trong CV: cả hệ thống sàng lọc lẫn nhà tuyển dụng bận rộn đều tìm chúng."
+    "p": "Mùa ứng tuyển mở. Một resume cho mọi tin tuyển dụng là không đủ. Lưu 3 tin tuyển placement AI và liệt kê các kỹ năng chúng lặp lại. Ở chỗ những từ đó đúng với bạn, hãy dùng chúng trong CV: cả hệ thống sàng lọc lẫn nhà tuyển dụng bận rộn đều tìm chúng.",
+    "check": {
+     "q": "Ba tin tuyển dụng đều ghi \"vector databases\". Bạn đã dùng Chroma. Bạn viết gì?",
+     "a": {
+      "0": "\"Chuyên gia mọi vector DB\"",
+      "1": "\"Chroma (vector database)\"",
+      "2": "Không nhắc gì"
+     },
+     "why": "Dùng từ của họ ở chỗ nó đúng với bạn, và không hơn."
+    }
    },
    "1": {
     "h": "Một bản gốc, nhiều bản chỉnh riêng",
-    "p": "Giữ một CV gốc chứa mọi thứ. Với mỗi vị trí, sao chép nó và cắt bớt hoặc sắp xếp lại để dự án và kỹ năng liên quan nhất lên trước."
+    "p": "Giữ một CV gốc chứa mọi thứ. Với mỗi vị trí, sao chép nó và cắt bớt hoặc sắp xếp lại để dự án và kỹ năng liên quan nhất lên trước.",
+    "check": {
+     "q": "Chỉnh sửa cho một công việc cụ thể nằm ở đâu?",
+     "a": {
+      "0": "Ngay bản gốc",
+      "1": "Không đâu, gửi nguyên",
+      "2": "Một bản sao của bản gốc"
+     },
+     "why": "Bản gốc giữ mọi thứ; mỗi bản sao được cắt gọn và sắp lại cho một vị trí."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Một tin tuyển dụng yêu cầu 'retrieval-augmented generation'. Bạn đã làm một app RAG. Bạn nên…",
+    "why": "Khớp ngôn ngữ của tin tuyển dụng giúp qua vòng sàng lọc, miễn là nó đúng sự thật.",
     "a": {
-     "0": "chỉ viết 'chatbot'",
-     "1": "dùng đúng thuật ngữ của tin tuyển dụng trong gạch đầu dòng dự án",
-     "2": "bỏ nó ra",
-     "3": "liệt kê nó trong mục sở thích"
-    },
-    "why": "Khớp ngôn ngữ của tin tuyển dụng giúp qua vòng sàng lọc, miễn là nó đúng sự thật."
+     "0": "bỏ nó ra",
+     "2": "chỉ viết 'chatbot'",
+     "1": "ghi vào mục sở thích",
+     "3": "dùng đúng thuật ngữ của tin"
+    }
    }
   }
  },
@@ -27,11 +45,29 @@
   "cards": {
    "0": {
     "h": "Suy nghĩ thành tiếng, theo thứ tự",
-    "p": "Trong phỏng vấn code, quá trình được chấm điểm, không chỉ code cuối cùng. Im lặng thì người phỏng vấn chẳng có gì để chấm. Kể lại quy trình:\n- nói lại đề bài và hỏi về kích thước đầu vào, phần tử trùng, đầu vào rỗng\n- làm một ví dụ nhỏ bằng tay\n- nói lời giải vét cạn và Big O của nó\n- gọi tên nút thắt và ý tưởng loại bỏ nó\n- được đồng ý, rồi code\n- lần ví dụ của bạn qua code và nêu độ phức tạp cuối cùng"
+    "p": "Phỏng vấn chấm điểm cách bạn suy nghĩ, nên suy nghĩ của bạn phải được nghe thấy. Trong phỏng vấn code, quá trình được chấm điểm, không chỉ code cuối cùng. Im lặng thì người phỏng vấn chẳng có gì để chấm. Kể lại quy trình:\n- nói lại đề bài và hỏi về kích thước đầu vào, phần tử trùng, đầu vào rỗng\n- làm một ví dụ nhỏ bằng tay\n- nói lời giải vét cạn và Big O của nó\n- gọi tên nút thắt và ý tưởng loại bỏ nó\n- được đồng ý, rồi code\n- lần ví dụ của bạn qua code và nêu độ phức tạp cuối cùng",
+    "check": {
+     "q": "Điều đầu tiên nên nói khi nhận đề là gì?",
+     "a": {
+      "0": "Nhắc lại đề, đặt câu hỏi",
+      "1": "Không nói, nghĩ thầm",
+      "2": "Code cuối cùng"
+     },
+     "why": "Nhắc lại đề và hỏi về đầu vào cho thấy sự cẩn thận và bắt được hiểu lầm sớm."
+    }
    },
    "1": {
     "h": "Biết thời gian chạy tốt nhất có thể",
-    "p": "Ngay từ đầu, nói ra **thời gian chạy tốt nhất có thể tưởng tượng**: giới hạn không lời giải nào vượt qua được. Nếu bạn phải đọc mọi phần tử, nó là O(n). Nếu chính đầu ra có n² cặp, nó là O(n²).\n\nNó cho bạn biết khi nào dừng tối ưu và khoảng cách nằm ở đâu. Vét cạn O(n²), tốt nhất có thể O(n): việc cần làm là bỏ vòng lặp bên trong, thường bằng hash map, sắp xếp, hoặc two pointers."
+    "p": "Ngay từ đầu, nói ra **thời gian chạy tốt nhất có thể tưởng tượng**: giới hạn không lời giải nào vượt qua được. Nếu bạn phải đọc mọi phần tử, nó là O(n). Nếu chính đầu ra có n² cặp, nó là O(n²).\n\nNó cho bạn biết khi nào dừng tối ưu và khoảng cách nằm ở đâu. Vét cạn O(n²), tốt nhất có thể O(n): việc cần làm là bỏ vòng lặp bên trong, thường bằng hash map, sắp xếp, hoặc two pointers.",
+    "check": {
+     "q": "Bạn phải xem mọi cặp trong n phần tử. Thời gian chạy tốt nhất có thể là bao nhiêu?",
+     "why": "Có khoảng n² cặp phải xuất ra, nên không gì nhanh hơn O(n²).",
+     "a": {
+      "0": "O(log n)",
+      "1": "O(n)",
+      "2": "O(n²)"
+     }
+    }
    },
    "2": {
     "h": "Một lời giải được kể thành tiếng",
@@ -39,40 +75,57 @@
    },
    "3": {
     "h": "Code trước khi thống nhất kế hoạch",
+    "tip": "Luyện với đồng hồ bấm giờ và máy ghi âm; nghe lại sẽ thấy bạn im lặng ở đâu.",
     "p": "Nhảy vào code với một ý tưởng nửa vời là cách phổ biến nhất để hết giờ. Nếu ý tưởng sai, bạn phát hiện ra sau 15 phút, mà chẳng có gì để trình bày.\n\nDành 5 đến 10 phút đầu cho ví dụ và kế hoạch. Rồi nói \"Giờ tôi sẽ code; hãy dừng tôi lại nếu bạn thấy vấn đề.\" Một kế hoạch rõ ràng với một bug nhỏ được điểm cao hơn một khởi đầu nhanh mà chẳng đi đến đâu.",
-    "tip": "Luyện với đồng hồ bấm giờ và máy ghi âm; nghe lại sẽ thấy bạn im lặng ở đâu."
+    "check": {
+     "q": "Khi nào nên bắt đầu viết code?",
+     "a": {
+      "0": "Ngay lập tức",
+      "1": "Sau khi thống nhất kế hoạch",
+      "2": "Chỉ ở cuối"
+     },
+     "why": "Vài phút cho kế hoạch tiết kiệm 15 phút mất vì một ý tưởng sai."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Bạn nên nói gì trước khi viết bất kỳ dòng code nào?",
+    "why": "Người phỏng vấn chấm điểm cách bạn lập luận.",
     "a": {
-     "0": "Không gì cả",
-     "1": "Lời giải vét cạn, chi phí của nó, và kế hoạch cải tiến",
-     "2": "Điểm GPA của bạn",
-     "3": "Code cuối cùng"
-    },
-    "why": "Người phỏng vấn chấm điểm cách bạn lập luận."
+     "0": "Điểm GPA của bạn",
+     "1": "Code cuối cùng",
+     "2": "Không nói gì",
+     "3": "Brute force, chi phí, kế hoạch tốt hơn"
+    }
    },
    "1": {
     "q": "Thời gian chạy tốt nhất có thể cho một bài mà mọi giá trị đầu vào đều phải được đọc ít nhất là…",
+    "why": "Đọc n giá trị tốn n bước.",
     "a": {
      "0": "O(1)",
      "1": "O(log n)",
      "2": "O(n)",
      "3": "O(n²)"
-    },
-    "why": "Đọc n giá trị tốn n bước."
+    }
    },
    "2": {
     "q": "product_except_self([1, 2, 3, 4]) là…",
+    "why": "Mỗi phần tử là tích của tất cả các phần tử còn lại.",
     "a": {
      "0": "[24, 12, 8, 6]",
      "1": "[1, 2, 6, 24]",
      "2": "[24, 24, 24, 24]",
      "3": "[10, 9, 8, 7]"
-    },
-    "why": "Mỗi phần tử là tích của tất cả các phần tử còn lại."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích những gì bạn nói to trong phỏng vấn code trước khi viết dòng code nào.",
+   "pts": {
+    "0": "Nhắc lại đề và hỏi về đầu vào, kích thước và các trường hợp biên.",
+    "1": "Nêu cách brute force và chi phí của nó, rồi thời gian chạy tốt nhất có thể.",
+    "2": "Mô tả kế hoạch tốt hơn, thống nhất với người phỏng vấn, rồi mới code."
    }
   }
  },
@@ -80,23 +133,41 @@
   "cards": {
    "0": {
     "h": "Ba đoạn văn ngắn",
-    "p": "1. Vì sao là công ty và vị trí này, một cách cụ thể. 2. Bạn đã xây gì và kết quả ra sao, gắn với thứ họ cần. 3. Thời gian bạn sẵn sàng năm 2028 và lời kết lịch sự. Dưới một trang."
+    "p": "Cover letter là ba đoạn ngắn, không phải bài luận. 1. Vì sao là công ty và vị trí này, một cách cụ thể. 2. Bạn đã xây gì và kết quả ra sao, gắn với thứ họ cần. 3. Thời gian bạn sẵn sàng năm 2028 và lời kết lịch sự. Dưới một trang.",
+    "check": {
+     "q": "Đoạn đầu tiên viết gì?",
+     "a": {
+      "0": "Vì sao công ty và vị trí này",
+      "1": "Điểm số của bạn",
+      "2": "Chuyện đời bạn"
+     },
+     "why": "Cho thấy bạn chọn họ có chủ đích: vì sao công ty và vị trí này, cụ thể."
+    }
    },
    "1": {
     "h": "Theo dõi mọi đơn ứng tuyển",
-    "p": "Một bảng gồm công ty, vị trí, hạn chót, ngày nộp và trạng thái giúp không lỡ hạn và không nộp trùng."
+    "p": "Một bảng gồm công ty, vị trí, hạn chót, ngày nộp và trạng thái giúp không lỡ hạn và không nộp trùng.",
+    "check": {
+     "q": "Vì sao theo dõi các đơn ứng tuyển trong một bảng?",
+     "a": {
+      "0": "Trông bận rộn",
+      "1": "Không lỡ hạn nào",
+      "2": "Nhà tuyển dụng yêu cầu"
+     },
+     "why": "Hạn chót, ngày nộp và trạng thái ở một chỗ giúp không lỡ hạn và không nộp trùng."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Đoạn đầu của thư xin việc nên cho thấy…",
+    "why": "Thư chung chung rất dễ bị nhận ra.",
     "a": {
-     "0": "câu chuyện đời bạn",
-     "1": "vì sao là công ty và vị trí cụ thể này",
-     "2": "điểm số của bạn",
-     "3": "sở thích của bạn"
-    },
-    "why": "Thư chung chung rất dễ bị nhận ra."
+     "1": "điểm số của bạn",
+     "2": "sở thích của bạn",
+     "3": "câu chuyện đời bạn",
+     "0": "vì sao công ty và vị trí này"
+    }
    }
   }
  },
@@ -104,19 +175,19 @@
   "cards": {
    "0": {
     "h": "Một bài trung bình mới, nói thành tiếng",
-    "p": "Chọn một bài mức trung bình bạn chưa làm. 25 phút, giải thích từng bước như thể có người phỏng vấn đang nghe."
+    "p": "Luyện như thi thật. Chọn một bài mức trung bình bạn chưa làm. 25 phút, giải thích từng bước như thể có người phỏng vấn đang nghe."
    }
   },
   "quiz": {
    "0": {
     "q": "Mục đích của việc giải thích thành tiếng khi luyện tập là…",
+    "why": "Vừa nói vừa code là một kỹ năng riêng.",
     "a": {
-     "0": "để đi chậm hơn",
-     "1": "để xây thói quen mà phỏng vấn trực tiếp cần",
-     "2": "LeetCode ghi lại nó",
-     "3": "không có"
-    },
-    "why": "Vừa nói vừa code là một kỹ năng riêng."
+     "1": "để đi chậm hơn",
+     "3": "LeetCode ghi lại nó",
+     "0": "chẳng vì lý do gì",
+     "2": "để tạo thói quen cho phỏng vấn thật"
+    }
    }
   }
  },
@@ -124,11 +195,29 @@
   "cards": {
    "0": {
     "h": "Giới thiệu dự án trong 2 phút",
-    "p": "Dựng nó như một câu chuyện mà người phỏng vấn có thể kể lại cho quản lý của họ:\n- **vấn đề**: ai gặp khó khăn, và vì sao nó quan trọng\n- **bạn đã xây gì**: một câu về kiến trúc\n- **nó chạy tốt đến đâu**: các con số bạn đã đo\n- **phần của bạn**: các quyết định bạn đã đưa ra và vì sao\n- **tiếp theo là gì**: giới hạn bạn sẽ sửa đầu tiên\n\nHai phút là khoảng 250 từ khi nói. Viết ra, bấm giờ, rồi nói theo các gạch đầu dòng để nghe không giống đọc thuộc."
+    "p": "Buổi phỏng vấn thử đầu tiên. Bắt đầu bằng câu chuyện về dự án của bạn. Dựng nó như một câu chuyện mà người phỏng vấn có thể kể lại cho quản lý của họ:\n- **vấn đề**: ai gặp khó khăn, và vì sao nó quan trọng\n- **bạn đã xây gì**: một câu về kiến trúc\n- **nó chạy tốt đến đâu**: các con số bạn đã đo\n- **phần của bạn**: các quyết định bạn đã đưa ra và vì sao\n- **tiếp theo là gì**: giới hạn bạn sẽ sửa đầu tiên\n\nHai phút là khoảng 250 từ khi nói. Viết ra, bấm giờ, rồi nói theo các gạch đầu dòng để nghe không giống đọc thuộc.",
+    "check": {
+     "q": "Cái gì nên có trong phần giới thiệu dự án?",
+     "a": {
+      "0": "Mọi thư viện đã dùng",
+      "1": "Một kết quả đo được",
+      "2": "Chuyện đời bạn"
+     },
+     "why": "Con số làm phần giới thiệu đáng tin: độ chính xác, số người test, thời gian phản hồi."
+    }
    },
    "1": {
     "h": "Chuẩn bị cho phần đào sâu",
-    "p": "Sau phần giới thiệu là \"kể thêm đi\". Chuẩn bị các quyết định kỹ thuật và sự đánh đổi của chúng:\n- vì sao chia chunk theo tiêu đề, và bạn đã thử gì trước\n- vì sao chọn embedding model và vector store này\n- bạn đo độ chính xác và tỷ lệ từ chối thế nào, và điểm yếu của cách đo\n- cái gì hỏng khi các trang chính thức thay đổi, và bạn sẽ phát hiện thế nào\n- mỗi câu hỏi tốn bao nhiêu tiền\n\nTrả lời \"Tôi không biết, nhưng đây là cách tôi sẽ tìm ra\" thay vì đoán. Nói thật về giới hạn nghe rất chuyên nghiệp."
+    "p": "Sau phần giới thiệu là \"kể thêm đi\". Chuẩn bị các quyết định kỹ thuật và sự đánh đổi của chúng:\n- vì sao chia chunk theo tiêu đề, và bạn đã thử gì trước\n- vì sao chọn embedding model và vector store này\n- bạn đo độ chính xác và tỷ lệ từ chối thế nào, và điểm yếu của cách đo\n- cái gì hỏng khi các trang chính thức thay đổi, và bạn sẽ phát hiện thế nào\n- mỗi câu hỏi tốn bao nhiêu tiền\n\nTrả lời \"Tôi không biết, nhưng đây là cách tôi sẽ tìm ra\" thay vì đoán. Nói thật về giới hạn nghe rất chuyên nghiệp.",
+    "check": {
+     "q": "\"Vì sao chia chunk theo heading?\" Câu trả lời mạnh là gì?",
+     "a": {
+      "0": "\"Tutorial bảo vậy\"",
+      "1": "\"Ai cũng làm vậy\"",
+      "2": "Bạn đã thử gì trước và vì sao"
+     },
+     "why": "Đánh đổi và những gì bạn đã thử cho thấy quyết định thật."
+    }
    },
    "2": {
     "h": "Hai câu hỏi lớn",
@@ -136,44 +225,61 @@
    },
    "3": {
     "h": "Câu hỏi thiết kế: yêu cầu trước",
-    "p": "Nếu được hỏi \"bạn sẽ mở rộng nó cho 100,000 người dùng thế nào?\", đừng nhảy ngay vào công cụ. Hỏi về yêu cầu trước: bao nhiêu câu hỏi mỗi giây, câu trả lời cần mới đến mức nào, mức thất bại nào chấp nhận được. Rồi phác thảo API, dữ liệu và các thành phần, tìm nút thắt, và nói về sự đánh đổi.\n\nVới Project 1, các nút thắt khả dĩ là các lời gọi model (chi phí và giới hạn tốc độ) và việc đánh index lại khi nguồn thay đổi. Cache các câu hỏi phổ biến là một câu trả lời trung thực."
+    "p": "Nếu được hỏi \"bạn sẽ mở rộng nó cho 100,000 người dùng thế nào?\", đừng nhảy ngay vào công cụ. Hỏi về yêu cầu trước: bao nhiêu câu hỏi mỗi giây, câu trả lời cần mới đến mức nào, mức thất bại nào chấp nhận được. Rồi phác thảo API, dữ liệu và các thành phần, tìm nút thắt, và nói về sự đánh đổi.\n\nVới Project 1, các nút thắt khả dĩ là các lời gọi model (chi phí và giới hạn tốc độ) và việc đánh index lại khi nguồn thay đổi. Cache các câu hỏi phổ biến là một câu trả lời trung thực.",
+    "check": {
+     "q": "\"Mở rộng nó cho 100,000 người dùng.\" Bước đầu tiên của bạn là gì?",
+     "a": {
+      "0": "Nêu tên một database",
+      "1": "Hỏi về tải",
+      "2": "Vẽ microservices"
+     },
+     "why": "Yêu cầu trước: số câu hỏi mỗi giây, độ mới của dữ liệu, ngân sách."
+    }
    },
    "4": {
     "h": "Không xem lại bản ghi hình",
-    "p": "Một buổi phỏng vấn thử chỉ có ích nếu bạn nghiên cứu nó sau đó. Xem bản ghi trong vòng một ngày và viết đúng ba điều cần sửa, mỗi điều đủ cụ thể để luyện: \"Tôi nói 'ờ' trước mọi câu trả lời\" hay \"Tôi không đưa số liệu độ chính xác trong phần giới thiệu\", không phải \"tự tin hơn\".\n\nBa điều đó thành danh sách luyện tập của tuần sau.",
-    "tip": "Hỏi người phỏng vấn thử một câu ở cuối: điều gì sẽ làm bạn do dự khi tuyển tôi?"
+    "tip": "Hỏi người phỏng vấn thử một câu ở cuối: điều gì sẽ làm bạn do dự khi tuyển tôi?",
+    "p": "Một buổi phỏng vấn thử chỉ có ích nếu bạn nghiên cứu nó sau đó. Xem bản ghi trong vòng một ngày và viết đúng ba điều cần sửa, mỗi điều đủ cụ thể để luyện: \"Tôi nói 'ờ' trước mọi câu trả lời\" hay \"Tôi không đưa số liệu độ chính xác trong phần giới thiệu\", không phải \"tự tin hơn\".\n\nBa điều đó thành danh sách luyện tập của tuần sau."
    }
   },
   "quiz": {
    "0": {
     "q": "Thứ gì nên có trong phần giới thiệu dự án 2 phút?",
+    "why": "Một câu chuyện người phỏng vấn có thể kể lại.",
     "a": {
-     "0": "Mọi thư viện đã dùng",
-     "1": "Vấn đề, bạn đã xây gì, kết quả đo được và phần của bạn",
-     "2": "Câu chuyện đời bạn",
-     "3": "Toàn bộ code"
-    },
-    "why": "Một câu chuyện người phỏng vấn có thể kể lại."
+     "1": "Câu chuyện đời bạn",
+     "2": "Toàn bộ code",
+     "3": "Mọi thư viện đã dùng",
+     "0": "Vấn đề, sản phẩm, kết quả, phần của bạn"
+    }
    },
    "1": {
     "q": "Bị hỏi một điều bạn không biết về chính hệ thống của mình, câu trả lời tốt nhất là…",
+    "why": "Trung thực cộng một phương pháp thì đáng tin.",
     "a": {
-     "0": "một phỏng đoán tự tin",
-     "1": "\"Tôi không biết, nhưng đây là cách tôi sẽ tìm ra\"",
-     "2": "đổi chủ đề",
-     "3": "im lặng"
-    },
-    "why": "Trung thực cộng một phương pháp thì đáng tin."
+     "1": "một phỏng đoán tự tin",
+     "3": "đổi chủ đề",
+     "0": "im lặng",
+     "2": "\"Tôi không biết; đây là cách tôi tìm\""
+    }
    },
    "2": {
     "q": "Được yêu cầu mở rộng một hệ thống, bước đầu tiên của bạn là…",
+    "why": "Thiết kế phụ thuộc vào thứ nó phải xử lý.",
     "a": {
-     "0": "nêu tên một database",
-     "1": "hỏi về yêu cầu và tải",
-     "2": "vẽ microservices",
-     "3": "thêm cache"
-    },
-    "why": "Thiết kế phụ thuộc vào thứ nó phải xử lý."
+     "1": "nêu tên một database",
+     "3": "vẽ microservices",
+     "0": "thêm cache",
+     "2": "hỏi về tải"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích bốn phần của một màn giới thiệu dự án 2 phút.",
+   "pts": {
+    "0": "Vấn đề: ai đang gặp khó, và vì sao nó quan trọng.",
+    "1": "Bạn đã xây gì: một câu về kiến trúc.",
+    "2": "Kết quả đo được, và chính xác phần nào bạn tự làm."
    }
   }
  },
@@ -181,19 +287,19 @@
   "cards": {
    "0": {
     "h": "Một bài trung bình mới, nói thành tiếng",
-    "p": "Giữ kỹ năng code sắc bén giữa các buổi phỏng vấn thử: một bài trung bình mới, 25 phút, kể lại cách tiếp cận của bạn."
+    "p": "Giữa các buổi thử, giữ tay code luôn nhạy. Giữ kỹ năng code sắc bén giữa các buổi phỏng vấn thử: một bài trung bình mới, 25 phút, kể lại cách tiếp cận của bạn."
    }
   },
   "quiz": {
    "0": {
     "q": "Trước khi code, hãy nói…",
+    "why": "Nó cho thấy tư duy có cấu trúc.",
     "a": {
-     "0": "không gì cả",
-     "1": "pattern bạn nghĩ là hợp và Big O của nó",
-     "2": "đáp án",
-     "3": "tên của bạn"
-    },
-    "why": "Nó cho thấy tư duy có cấu trúc."
+     "2": "tên của bạn",
+     "0": "pattern và Big O của nó",
+     "1": "đáp án cuối",
+     "3": "không nói gì"
+    }
    }
   }
  },
@@ -201,52 +307,87 @@
   "cards": {
    "0": {
     "h": "Sửa ba điểm yếu nhất",
-    "p": "Lấy ba điều cần sửa từ buổi phỏng vấn thử đầu và luyện riêng từng điều, ba lần, trước buổi thứ hai. Phần giới thiệu yếu thì viết lại và bấm giờ; một quãng im lặng khi code thì luyện kể thành tiếng; một câu chuyện lan man thì cắt lại theo STAR.\n\nLặp lại có mục tiêu hiệu quả hơn làm ngay một buổi thử đầy đủ khác, cũng như luyện một dạng bài yếu hiệu quả hơn luyện ngẫu nhiên."
+    "p": "Buổi thử thứ hai là để sửa những gì buổi đầu cho thấy. Lấy ba điều cần sửa từ buổi phỏng vấn thử đầu và luyện riêng từng điều, ba lần, trước buổi thứ hai. Phần giới thiệu yếu thì viết lại và bấm giờ; một quãng im lặng khi code thì luyện kể thành tiếng; một câu chuyện lan man thì cắt lại theo STAR.\n\nLặp lại có mục tiêu hiệu quả hơn làm ngay một buổi thử đầy đủ khác, cũng như luyện một dạng bài yếu hiệu quả hơn luyện ngẫu nhiên.",
+    "check": {
+     "q": "Ở buổi thử đầu, phần giới thiệu của bạn dài 4 phút. Bạn luyện gì?",
+     "a": {
+      "0": "Viết lại và bấm giờ",
+      "1": "Thêm một buổi thử đầy đủ",
+      "2": "Không gì, ổn rồi"
+     },
+     "why": "Luyện có trọng tâm vào một điểm yếu sửa nó nhanh nhất."
+    }
    },
    "1": {
     "h": "Tiếp nhận gợi ý cho tốt",
-    "p": "Người phỏng vấn cố ý đưa gợi ý; dùng một gợi ý cho tốt là kỹ năng họ chấm điểm. Khi có gợi ý:\n- dừng lại và xem xét nghiêm túc, kể cả khi đang giữa một ý\n- nói nó thay đổi gì: \"vậy nếu nó đã sắp xếp, tôi có thể dùng two pointers ở đây\"\n- điều chỉnh kế hoạch thành tiếng\n\nLờ đi một gợi ý, hoặc cãi lại nó, là tín hiệu tệ hơn việc cần gợi ý."
+    "p": "Người phỏng vấn cố ý đưa gợi ý; dùng một gợi ý cho tốt là kỹ năng họ chấm điểm. Khi có gợi ý:\n- dừng lại và xem xét nghiêm túc, kể cả khi đang giữa một ý\n- nói nó thay đổi gì: \"vậy nếu nó đã sắp xếp, tôi có thể dùng two pointers ở đây\"\n- điều chỉnh kế hoạch thành tiếng\n\nLờ đi một gợi ý, hoặc cãi lại nó, là tín hiệu tệ hơn việc cần gợi ý.",
+    "check": {
+     "q": "Người phỏng vấn nói \"nếu đầu vào đã sắp xếp thì sao?\". Bạn làm gì?",
+     "a": {
+      "0": "Nói nó thay đổi điều gì",
+      "1": "Tranh luận lại",
+      "2": "Lờ đi"
+     },
+     "why": "Cho thấy bạn đã nghe, nói nó thay đổi gì, và điều chỉnh thành lời."
+    }
    },
    "2": {
     "h": "Bình tĩnh với câu hỏi hóc búa",
-    "p": "Có những câu hỏi được thiết kế để khó. Khi bị kẹt:\n- quay lại một ví dụ nhỏ và giải bằng tay\n- giải một phiên bản đơn giản hơn trước (đầu vào đã sắp xếp, không trùng), rồi tổng quát hóa\n- liệt kê các cấu trúc dữ liệu và hỏi mỗi cái làm thứ gì trở nên rẻ\n- nói ra bạn đang thử gì, để người phỏng vấn có thể định hướng\n\nMột cuộc vật lộn có tổ chức, nhìn thấy được thường được điểm cao hơn một câu trả lời nhanh nhờ may mắn."
+    "p": "Có những câu hỏi được thiết kế để khó. Khi bị kẹt:\n- quay lại một ví dụ nhỏ và giải bằng tay\n- giải một phiên bản đơn giản hơn trước (đầu vào đã sắp xếp, không trùng), rồi tổng quát hóa\n- liệt kê các cấu trúc dữ liệu và hỏi mỗi cái làm thứ gì trở nên rẻ\n- nói ra bạn đang thử gì, để người phỏng vấn có thể định hướng\n\nMột cuộc vật lộn có tổ chức, nhìn thấy được thường được điểm cao hơn một câu trả lời nhanh nhờ may mắn.",
+    "check": {
+     "q": "Bạn bí. Bước tiếp theo tốt là gì?",
+     "a": {
+      "0": "Tự giải một ví dụ nhỏ bằng tay",
+      "1": "Im lặng và chờ",
+      "2": "Bỏ câu hỏi"
+     },
+     "why": "Một ví dụ nhỏ, hoặc một phiên bản đơn giản hơn, thường mở ra hướng đi."
+    }
    },
    "3": {
     "h": "Chỉ đổi người phỏng vấn thử",
-    "p": "Một người phỏng vấn khác có ích, nhưng hãy so sánh hai bản ghi cạnh nhau: cùng ba điều cần sửa, có tốt hơn không? Nếu một điều chưa bám lại, luyện lại nó trước khi các buổi phỏng vấn thật bắt đầu.\n\nViết sự so sánh ra trong hai dòng. Đó là bằng chứng tiến bộ bạn có thể dùng trong câu trả lời cho \"bạn tiếp nhận góp ý thế nào?\".",
-    "tip": "Giữ các bản ghi; xem lại bản đầu tiên trước buổi phỏng vấn thật đầu tiên."
+    "tip": "Giữ các bản ghi; xem lại bản đầu tiên trước buổi phỏng vấn thật đầu tiên.",
+    "p": "Một người phỏng vấn khác có ích, nhưng hãy so sánh hai bản ghi cạnh nhau: cùng ba điều cần sửa, có tốt hơn không? Nếu một điều chưa bám lại, luyện lại nó trước khi các buổi phỏng vấn thật bắt đầu.\n\nViết sự so sánh ra trong hai dòng. Đó là bằng chứng tiến bộ bạn có thể dùng trong câu trả lời cho \"bạn tiếp nhận góp ý thế nào?\"."
    }
   },
   "quiz": {
    "0": {
     "q": "Người phỏng vấn gợi ý rằng đầu vào đã được sắp xếp. Bạn nên…",
+    "why": "Dùng gợi ý cho tốt là một phần của điểm số.",
     "a": {
-     "0": "lờ nó đi",
-     "1": "nói nó thay đổi gì và điều chỉnh kế hoạch thành tiếng",
-     "2": "cãi lại",
-     "3": "lặng lẽ làm lại từ đầu"
-    },
-    "why": "Dùng gợi ý cho tốt là một phần của điểm số."
+     "2": "lờ nó đi",
+     "0": "tranh luận với họ",
+     "1": "làm lại từ đầu trong im lặng",
+     "3": "điều chỉnh kế hoạch thành lời"
+    }
    },
    "1": {
     "q": "Kẹt ở một bài khó, nước đi đầu tiên tốt là…",
+    "why": "Ví dụ làm lộ ra pattern.",
     "a": {
-     "0": "im lặng chờ cảm hứng",
-     "1": "làm một ví dụ nhỏ bằng tay",
-     "2": "hỏi đáp án",
-     "3": "cứ viết code"
-    },
-    "why": "Ví dụ làm lộ ra pattern."
+     "0": "hỏi đáp án",
+     "1": "cứ viết code",
+     "2": "im lặng chờ cảm hứng",
+     "3": "làm một ví dụ nhỏ bằng tay"
+    }
    },
    "2": {
     "q": "Vì sao luyện riêng từng điều cần sửa trước buổi thử thứ hai?",
+    "why": "Luyện điểm yếu, rồi kiểm tra nó trong một buổi thử đầy đủ.",
     "a": {
      "0": "Nó nhanh hơn",
-     "1": "Lặp lại có mục tiêu sửa điểm yếu nhanh hơn các buổi thử đầy đủ",
      "2": "Buổi thử thì tốn kém",
-     "3": "Nó không có ích"
-    },
-    "why": "Luyện điểm yếu, rồi kiểm tra nó trong một buổi thử đầy đủ."
+     "3": "Nó không có ích",
+     "1": "Lặp lại có trọng tâm hiệu quả"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách bạn tận dụng tốt một gợi ý của người phỏng vấn.",
+   "pts": {
+    "0": "Dừng lại và nghiêm túc với nó, kể cả khi đang giữa chừng một ý.",
+    "1": "Nói thành lời nó thay đổi kế hoạch của bạn thế nào.",
+    "2": "Điều chỉnh lời giải, và cảm ơn họ; dùng gợi ý tốt cũng được chấm điểm."
    }
   }
  },
@@ -254,19 +395,19 @@
   "cards": {
    "0": {
     "h": "Giữ phong độ",
-    "p": "Thêm một bài trung bình mới, giải thích thành tiếng. Luyện tập nhỏ và đều giữ bạn luôn sẵn sàng khi phỏng vấn đến."
+    "p": "Tuần cuối của kế hoạch theo tuần. Thêm một bài trung bình mới, giải thích thành tiếng. Luyện tập nhỏ và đều giữ bạn luôn sẵn sàng khi phỏng vấn đến."
    }
   },
   "quiz": {
    "0": {
     "q": "Chuẩn bị phỏng vấn hiệu quả nhất khi là…",
+    "why": "Luyện tập đều đặn giữ các pattern luôn mới.",
     "a": {
-     "0": "một lần học dồn lớn",
-     "1": "các buổi nhỏ và đều đặn",
-     "2": "chỉ đọc lời giải",
-     "3": "không làm gì đến khi được mời"
-    },
-    "why": "Luyện tập đều đặn giữ các pattern luôn mới."
+     "0": "chỉ đọc lời giải",
+     "1": "không làm gì đến khi được mời",
+     "2": "một lần học dồn lớn",
+     "3": "các buổi nhỏ và đều đặn"
+    }
    }
   }
  }

@@ -51,3 +51,48 @@ Q['w44-1'] = [
  dict(q="Stuck on a hard problem, a good first move is…", a=["stay quiet until inspired", "work a small example by hand", "ask for the answer", "write code anyway"], ok=1, why="Examples reveal the pattern."),
  dict(q="Why practise each fix separately before the second mock?", a=["It's quicker", "Targeted repetition fixes weaknesses faster than full mocks", "Mocks are expensive", "It isn't useful"], ok=1, why="Drill the weak spot, then test it in a full mock."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+adopt('w41-1', 'w42-1', 'w42-2', 'w43-2', 'w44-2')
+lead('w41-1', 'Mirror the ad, honestly', "Applications open. One resume for every ad won't cut it.")
+check('w41-1', 'Mirror the ad, honestly', "Three ads all say \"vector databases\". You used Chroma. What do you write?", ["\"Chroma (vector database)\"", "Nothing about it", "\"Expert in all vector DBs\""], 0, "Use their words where they're true for you, and no further.")
+check('w41-1', 'One master, many tailored copies', "Where do edits for a specific job go?", ["A copy of the master", "The master itself", "Nowhere, send it as is"], 0, "The master keeps everything; each copy is trimmed and reordered for one role.")
+qfix('w41-1', 0, ["write 'chatbot' only", "use the ad's exact term", 'leave it out', 'put it under hobbies'])
+
+lead('w41-2', 'Think out loud, in order', "Interviews score how you think, so your thinking has to be heard.")
+check('w41-2', 'Think out loud, in order', "What's the first thing to say when you get a problem?", ["The final code", "Restate it, ask questions", "Nothing, think quietly"], 1, "Restating and asking about inputs shows care and catches misunderstandings early.")
+check('w41-2', 'Know the best conceivable runtime', "You must look at every pair of n items. What's the best conceivable runtime?", ["O(n)", "O(n²)", "O(log n)"], 1, "There are about n² pairs to output, so nothing can beat O(n²).")
+check('w41-2', 'Coding before agreeing on the plan', "When should you start writing code?", ["Straight away", "After agreeing the plan", "Only at the end"], 1, "A few minutes on the plan saves the 15 minutes lost to a wrong idea.")
+qfix('w41-2', 0, ['Nothing at all', 'Brute force, cost, better plan', 'Your GPA', 'The final code'])
+E['w41-2'] = dict(read=1, q="Explain what you say out loud in a coding interview before writing any code.",
+ pts=["Restate the problem and ask about inputs, sizes and edge cases.", "Give the brute force and its cost, then the best conceivable runtime.", "Describe the better plan, agree on it with the interviewer, then code."])
+
+lead('w42-1', 'Three short paragraphs', "A cover letter is three short paragraphs, not an essay.")
+check('w42-1', 'Three short paragraphs', "What goes in the first paragraph?", ["Your life story", "Why this company and role", "Your marks"], 1, "Show you chose them on purpose: why this company and role, specifically.")
+check('w42-1', 'Track every application', "Why track applications in a sheet?", ["No missed deadlines", "Recruiters ask for it", "It looks busy"], 0, "Deadlines, dates and status in one place stop missed deadlines and repeats.")
+qfix('w42-1', 0, ['your life story', 'why this company and role', 'your marks', 'your hobbies'])
+lead('w42-2', 'One new medium, out loud', "Practice like it's the real thing.")
+qfix('w42-2', 0, ['to go slower', 'to build the live habit', 'LeetCode records it', 'no reason at all'])
+
+lead('w43-1', 'The 2-minute project pitch', "Your first mock interview. Start with the story of your project.")
+check('w43-1', 'The 2-minute project pitch', "Which belongs in your pitch?", ["Every library used", "A measured result", "Your life story"], 1, "Numbers make the pitch believable: accuracy, testers, response time.")
+check('w43-1', 'Expect the deep dive', "\"Why chunk by heading?\" What makes a strong answer?", ["\"It's standard\"", "What you tried first and why", "\"The tutorial said so\""], 1, "Trade-offs and what you tested show real decisions.")
+check('w43-1', 'Design questions: requirements first', "\"Scale it to 100,000 users.\" What's your first move?", ["Name a database", "Ask about the load", "Draw microservices"], 1, "Requirements first: questions per second, freshness, budget.")
+qfix('w43-1', 0, ['Every library used', 'Problem, build, results, you', 'Your life story', 'The full code'])
+qfix('w43-1', 1, ['a confident guess', "\"I don't know; here's how\"", 'changing the subject', 'staying silent'])
+qfix('w43-1', 2, ['name a database', 'ask about the load', 'draw microservices', 'add a cache'])
+E['w43-1'] = dict(read=1, q="Explain the four parts of a 2-minute project pitch.",
+ pts=["The problem: who struggles, and why it matters.", "What you built: one sentence on the architecture.", "Measured results, and exactly which parts you did yourself."])
+lead('w43-2', 'One new medium, out loud', "Between mocks, keep your coding sharp.")
+qfix('w43-2', 0, ['nothing at all', 'the pattern and its Big O', 'the final answer', 'your name'])
+
+lead('w44-1', 'Fix the three weakest things', "Mock two is about fixing what mock one showed you.")
+check('w44-1', 'Fix the three weakest things', "Your pitch ran 4 minutes in mock one. What do you practise?", ["Rewrite it and time it", "Another full mock", "Nothing, it's fine"], 0, "Targeted practice on one weakness fixes it fastest.")
+check('w44-1', 'Taking hints well', "The interviewer says \"what if the input were sorted?\" What do you do?", ["Ignore it", "Say what it changes", "Argue the point"], 1, "Show you heard it, say what it changes, and adapt out loud.")
+check('w44-1', 'Handle the curveball calmly', "You're stuck. What's a good next step?", ["Solve a small example by hand", "Go quiet and wait", "Give up the question"], 0, "A small example, or a simpler version, usually shows the way forward.")
+qfix('w44-1', 0, ['ignore it', 'adapt your plan out loud', 'argue with them', 'start again silently'])
+qfix('w44-1', 2, ["It's quicker", 'Targeted repeats work', 'Mocks are expensive', "It isn't useful"])
+E['w44-1'] = dict(read=0, q="Explain how you'd use an interviewer's hint well.",
+ pts=["Stop and take it seriously, even mid-idea.", "Say out loud what it changes about your plan.", "Adapt the solution, and thank them; using hints well is part of what's scored."])
+lead('w44-2', 'Stay sharp', "Last week of the numbered plan.")

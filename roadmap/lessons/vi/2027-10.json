@@ -3,42 +3,77 @@
   "cards": {
    "0": {
     "h": "Sẵn sàng khi được báo gấp",
-    "p": "Lịch phỏng vấn có thể đến chỉ trước vài ngày. Giữ hai khung cố định 40 phút mỗi tuần: một cho làm bài, một cho giải thích dự án thành tiếng. Luyện tập nhỏ và đều giữ kỹ năng luôn ấm mà không lấn át học kỳ."
+    "p": "Đơn đã nộp xong. Giờ giữ phong độ, vì lời mời có thể đến rất nhanh. Lịch phỏng vấn có thể đến chỉ trước vài ngày. Giữ hai khung cố định 40 phút mỗi tuần: một cho làm bài, một cho giải thích dự án thành tiếng. Luyện tập nhỏ và đều giữ kỹ năng luôn ấm mà không lấn át học kỳ.",
+    "check": {
+     "q": "Luyện bao nhiêu mỗi tuần thì giữ được phong độ phỏng vấn?",
+     "a": {
+      "0": "Hai khung 40 phút cố định",
+      "1": "Cả một ngày mỗi tháng",
+      "2": "Không luyện đến khi được mời"
+     },
+     "why": "Luyện ít mà đều giữ kỹ năng tươi mới mà không làm bạn kiệt sức."
+    }
    },
    "1": {
     "h": "Làm lại, đừng chỉ làm",
-    "p": "Mỗi tuần dành ít nhất một bài để **làm lại**: một bài bạn cần trợ giúp cách đây 2 đến 7 ngày, giải từ editor trống. Dùng các buổi còn lại cho bài mới ở chủ đề yếu nhất.\n\nGiữ ghi chú một dòng cho mỗi bài (pattern, ý chính, lỗi đã mắc). Trước buổi phỏng vấn, đọc 20 dòng đó làm mới trí nhớ nhiều hơn giải 2 bài mới."
+    "p": "Mỗi tuần dành ít nhất một bài để **làm lại**: một bài bạn cần trợ giúp cách đây 2 đến 7 ngày, giải từ editor trống. Dùng các buổi còn lại cho bài mới ở chủ đề yếu nhất.\n\nGiữ ghi chú một dòng cho mỗi bài (pattern, ý chính, lỗi đã mắc). Trước buổi phỏng vấn, đọc 20 dòng đó làm mới trí nhớ nhiều hơn giải 2 bài mới.",
+    "check": {
+     "q": "Bài nào hợp nhất để làm lại?",
+     "a": {
+      "0": "Một bài bạn giải nhanh",
+      "1": "Một bài khó hoàn toàn mới",
+      "2": "Một bài tuần trước bạn cần trợ giúp"
+     },
+     "why": "Tự giải được sau một khoảng ngắn mới chứng tỏ nó đã ở lại."
+    }
    },
    "2": {
     "h": "Một lần giải thích dự án, có ghi âm",
-    "p": "Luân phiên các dự án mỗi tuần. Ghi âm một lần giải thích 2 phút trên điện thoại, rồi xem lại một lần và ghi một điều cần đổi:\n- bạn có nêu vấn đề trong một câu không?\n- bạn có đưa ra một con số không?\n- bạn có nói **bạn** đã quyết định gì, và vì sao không?\n\nNăm phút mỗi tuần như vậy giữ phần giới thiệu sắc bén rất lâu sau khi các dự án đã xong."
+    "p": "Luân phiên các dự án mỗi tuần. Ghi âm một lần giải thích 2 phút trên điện thoại, rồi xem lại một lần và ghi một điều cần đổi:\n- bạn có nêu vấn đề trong một câu không?\n- bạn có đưa ra một con số không?\n- bạn có nói **bạn** đã quyết định gì, và vì sao không?\n\nNăm phút mỗi tuần như vậy giữ phần giới thiệu sắc bén rất lâu sau khi các dự án đã xong.",
+    "check": {
+     "q": "Vì sao ghi hình phần giải thích của bạn?",
+     "a": {
+      "0": "Để bắt được chỗ cần sửa",
+      "1": "Nhà tuyển dụng yêu cầu",
+      "2": "Để đăng lên mạng"
+     },
+     "why": "Xem lại một lần cho thấy một điều cần đổi cho lần sau."
+    }
    },
    "3": {
     "h": "Dừng lại khi đã nộp đơn",
-    "p": "Rất dễ muốn ngừng luyện trong lúc chờ phản hồi. Kỹ năng phai đi trong vài tuần, và lời mời phỏng vấn đầu tiên thường đến rất gấp.\n\nHai khung giờ là mức tối thiểu. Nếu đã có lịch phỏng vấn, thêm khung thứ ba trong tuần đó cho các dạng câu hỏi khả dĩ của công ty.",
-    "tip": "Giữ một danh sách 10 bài bạn hiểu rõ nhất để ôn lại vào đêm trước mọi buổi phỏng vấn."
+    "tip": "Giữ một danh sách 10 bài bạn hiểu rõ nhất để ôn lại vào đêm trước mọi buổi phỏng vấn.",
+    "p": "Rất dễ muốn ngừng luyện trong lúc chờ phản hồi. Kỹ năng phai đi trong vài tuần, và lời mời phỏng vấn đầu tiên thường đến rất gấp.\n\nHai khung giờ là mức tối thiểu. Nếu đã có lịch phỏng vấn, thêm khung thứ ba trong tuần đó cho các dạng câu hỏi khả dĩ của công ty."
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao làm lại bài cũ thay vì chỉ làm bài mới?",
+    "why": "Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra.",
     "a": {
      "0": "Chúng dễ hơn",
-     "1": "Giải từ editor trống sau một khoảng nghỉ xây dựng khả năng nhớ lại",
      "2": "Bài mới bị cấm",
-     "3": "Để xong nhanh hơn"
-    },
-    "why": "Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra."
+     "3": "Để xong nhanh hơn",
+     "1": "Giải lại sau một khoảng thì nhớ lâu"
+    }
    },
    "1": {
     "q": "Một lần giải thích dự án có ghi âm luôn phải có gì?",
+    "why": "Đó là những gì người phỏng vấn lắng nghe.",
     "a": {
-     "0": "Mọi thư viện",
-     "1": "Vấn đề, một con số, và các quyết định của bạn",
-     "2": "Chuyện cười",
-     "3": "Điểm số của bạn"
-    },
-    "why": "Đó là những gì người phỏng vấn lắng nghe."
+     "0": "Điểm số của bạn",
+     "1": "Mọi thư viện",
+     "2": "Vấn đề, một con số, các quyết định",
+     "3": "Vài câu đùa"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao làm lại bài sau một khoảng thời gian quan trọng trong lúc chờ phỏng vấn.",
+   "pts": {
+    "0": "Kỹ năng mai một trong vài tuần nếu bạn ngừng.",
+    "1": "Giải lại một bài từ editor trống, vài ngày sau, cho thấy pattern có thật sự ở lại không.",
+    "2": "Hai khung nhỏ cố định mỗi tuần giữ bạn sẵn sàng cho một lời mời gấp."
    }
   }
  },
@@ -46,11 +81,29 @@
   "cards": {
    "0": {
     "h": "Tìm hiểu công ty",
-    "p": "Đọc website, sản phẩm, tin tức gần đây và tin tuyển dụng của họ. Rồi trả lời ba câu hỏi bằng văn bản:\n- công ty bán gì, và bán cho ai?\n- AI sẽ hợp với chỗ nào, hoặc đã có ở đâu?\n- dự án nào của bạn gần nhất với công việc của họ, và vì sao?\n\nCâu trả lời thứ ba giúp bạn nối mọi câu chuyện bạn kể với thứ họ cần."
+    "p": "Có lời mời phỏng vấn rồi. Đây là cách bước vào với sự chuẩn bị. Đọc website, sản phẩm, tin tức gần đây và tin tuyển dụng của họ. Rồi trả lời ba câu hỏi bằng văn bản:\n- công ty bán gì, và bán cho ai?\n- AI sẽ hợp với chỗ nào, hoặc đã có ở đâu?\n- dự án nào của bạn gần nhất với công việc của họ, và vì sao?\n\nCâu trả lời thứ ba giúp bạn nối mọi câu chuyện bạn kể với thứ họ cần.",
+    "check": {
+     "q": "Điều gì hữu ích nhất cần tìm hiểu trước buổi phỏng vấn?",
+     "a": {
+      "0": "Địa chỉ văn phòng",
+      "1": "AI nằm ở đâu trong công việc của họ",
+      "2": "Sinh nhật CEO"
+     },
+     "why": "Nó giúp bạn nối dự án của mình với việc họ thật sự làm."
+    }
    },
    "1": {
     "h": "Chuẩn bị câu hỏi cho thấy sự suy nghĩ",
-    "p": "Mang theo ba câu hỏi bạn thật sự muốn biết câu trả lời:\n- sinh viên placement sẽ làm gì trong tháng đầu?\n- nhóm đo chất lượng model thế nào?\n- một sinh viên placement xuất sắc làm gì khác biệt?\n\nTránh những câu website đã trả lời. Câu hỏi hay cho thấy óc phán đoán và giúp bạn quyết định mình có muốn công việc đó không."
+    "p": "Mang theo ba câu hỏi bạn thật sự muốn biết câu trả lời:\n- sinh viên placement sẽ làm gì trong tháng đầu?\n- nhóm đo chất lượng model thế nào?\n- một sinh viên placement xuất sắc làm gì khác biệt?\n\nTránh những câu website đã trả lời. Câu hỏi hay cho thấy óc phán đoán và giúp bạn quyết định mình có muốn công việc đó không.",
+    "check": {
+     "q": "Câu hỏi nào cho thấy nhiều suy nghĩ nhất?",
+     "a": {
+      "0": "Tôi có đậu không?",
+      "1": "Công ty anh chị làm gì?",
+      "2": "Ở đây đo chất lượng model thế nào?"
+     },
+     "why": "Nó cho thấy bạn hiểu công việc và quan tâm nó được làm ra sao."
+    }
    },
    "2": {
     "h": "Đêm hôm trước",
@@ -58,30 +111,47 @@
    },
    "3": {
     "h": "Đối xử với mọi buổi phỏng vấn như nhau",
+    "tip": "Nếu tin tuyển dụng có công cụ bạn chưa dùng, chuẩn bị một câu trung thực về cách bạn sẽ học nó.",
     "p": "Một phòng nghiên cứu sẽ đào sâu kiến thức ML; một công ty tư vấn sẽ đào sâu giao tiếp và làm việc với khách hàng; một startup sẽ hỏi bạn xây được gì thật nhanh. Điều chỉnh tỷ trọng luyện tập cho hợp: nhiều toán hơn cho phòng nghiên cứu, nhiều phần giới thiệu và STAR hơn cho công ty tư vấn, nhiều phần trình bày dự án hơn cho startup.",
-    "tip": "Nếu tin tuyển dụng có công cụ bạn chưa dùng, chuẩn bị một câu trung thực về cách bạn sẽ học nó."
+    "check": {
+     "q": "Một phòng lab nghiên cứu mời bạn. Bạn luyện gì nhiều nhất?",
+     "a": {
+      "0": "Nói chuyện xã giao với khách hàng",
+      "1": "Dựng app thật nhanh",
+      "2": "Kiến thức ML sâu"
+     },
+     "why": "Một lab sẽ đào sâu xem bạn hiểu các model đến đâu."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Câu nào là câu hỏi tốt nhất để hỏi người phỏng vấn?",
+    "why": "Nó cho thấy sự quan tâm và giúp bạn đánh giá vị trí.",
     "a": {
-     "0": "Công ty anh/chị làm gì?",
-     "1": "Sinh viên placement sẽ làm gì trong tháng đầu?",
-     "2": "Tôi được nghỉ phép bao nhiêu ngày?",
-     "3": "Tôi có đậu không?"
-    },
-    "why": "Nó cho thấy sự quan tâm và giúp bạn đánh giá vị trí."
+     "1": "Công ty anh/chị làm gì?",
+     "3": "Tôi được nghỉ phép bao nhiêu ngày?",
+     "0": "Tôi có đậu phỏng vấn không?",
+     "2": "Tôi sẽ làm gì đầu tiên?"
+    }
    },
    "1": {
     "q": "Đêm trước buổi phỏng vấn bạn nên…",
+    "why": "Nhớ lại và nghỉ ngơi hiệu quả hơn học dồn.",
     "a": {
-     "0": "học một chủ đề mới",
-     "1": "ôn những gì đã biết và đi ngủ",
-     "2": "làm 10 bài khó",
-     "3": "viết lại CV"
-    },
-    "why": "Nhớ lại và nghỉ ngơi hiệu quả hơn học dồn."
+     "0": "viết lại CV",
+     "1": "học một chủ đề mới",
+     "3": "làm 10 bài khó",
+     "2": "ôn lại, rồi đi ngủ"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách bạn chuẩn bị cho buổi phỏng vấn của một công ty cụ thể.",
+   "pts": {
+    "0": "Tìm hiểu họ bán gì, cho ai, và AI nằm ở đâu hoặc có thể nằm ở đâu.",
+    "1": "Chuẩn bị ba câu hỏi bạn thật sự muốn biết câu trả lời.",
+    "2": "Điều chỉnh việc luyện theo loại công ty: ML sâu, giao tiếp, hay xây dựng nhanh."
    }
   }
  },
@@ -89,7 +159,16 @@
   "cards": {
    "0": {
     "h": "Cảm ơn, rồi nhìn lại",
-    "p": "Trong vòng 24 giờ, gửi lời cảm ơn hai ba dòng: một điều cụ thể bạn thích khi trao đổi, và rằng bạn rất hứng thú với vị trí. Nó lịch sự và giúp họ nhớ đến bạn.\n\nNgay trong ngày, ghi lại mọi câu hỏi bạn được hỏi và bạn đã trả lời thế nào, khi bạn còn nhớ."
+    "p": "Phỏng vấn xong rồi. Những gì bạn làm tiếp theo vẫn được tính. Trong vòng 24 giờ, gửi lời cảm ơn hai ba dòng: một điều cụ thể bạn thích khi trao đổi, và rằng bạn rất hứng thú với vị trí. Nó lịch sự và giúp họ nhớ đến bạn.\n\nNgay trong ngày, ghi lại mọi câu hỏi bạn được hỏi và bạn đã trả lời thế nào, khi bạn còn nhớ.",
+    "check": {
+     "q": "Lời cảm ơn nên được gửi khi nào?",
+     "a": {
+      "0": "Trong vòng 24 giờ",
+      "1": "Sau một tuần",
+      "2": "Chỉ khi có offer"
+     },
+     "why": "Nhanh và cụ thể giúp họ nhớ đến bạn."
+    }
    },
    "1": {
     "h": "Sửa câu trả lời yếu nhất trước",
@@ -97,44 +176,70 @@
    },
    "2": {
     "h": "Bị từ chối và nhận offer",
-    "p": "Bị từ chối là chuyện bình thường và thường nói lên sự phù hợp hay thời điểm nhiều hơn năng lực. Nếu họ cho góp ý, hãy nhận, cảm ơn họ, và thêm vào danh sách cần sửa.\n\nKhi có offer, cân nhắc nhiều hơn mức lương: công việc bạn sẽ thật sự làm, bạn sẽ học từ ai, và nó hợp với kế hoạch chuyển ngành năm 2028 thế nào. Xin vài ngày để quyết định là bình thường, và đặt câu hỏi trước khi chấp nhận cũng vậy."
+    "p": "Bị từ chối là chuyện bình thường và thường nói lên sự phù hợp hay thời điểm nhiều hơn năng lực. Nếu họ cho góp ý, hãy nhận, cảm ơn họ, và thêm vào danh sách cần sửa.\n\nKhi có offer, cân nhắc nhiều hơn mức lương: công việc bạn sẽ thật sự làm, bạn sẽ học từ ai, và nó hợp với kế hoạch chuyển ngành năm 2028 thế nào. Xin vài ngày để quyết định là bình thường, và đặt câu hỏi trước khi chấp nhận cũng vậy.",
+    "check": {
+     "q": "Bạn bị từ chối và được mời nhận góp ý. Bạn làm gì?",
+     "a": {
+      "0": "Tranh luận về quyết định",
+      "1": "Từ chối nhận",
+      "2": "Nhận, và cảm ơn họ"
+     },
+     "why": "Góp ý đi thẳng vào danh sách cần sửa của bạn."
+    }
    },
    "3": {
     "h": "Ghi chú quá mơ hồ",
+    "tip": "Ghi lại tên người phỏng vấn để gửi email cảm ơn trước khi rời cuộc gọi.",
     "p": "\"Buổi phỏng vấn cũng ổn\" thì không luyện được. Viết nguyên câu hỏi, bạn đã nói gì, và một câu trả lời tốt hơn sẽ gồm những gì. Ghi chú cụ thể biến thành luyện tập cụ thể.\n\nGiữ tất cả trong một tài liệu; đến cuối mùa tuyển dụng nó là danh sách câu hỏi khả dĩ của riêng bạn.",
-    "tip": "Ghi lại tên người phỏng vấn để gửi email cảm ơn trước khi rời cuộc gọi."
+    "check": {
+     "q": "Ghi chú nào bạn thật sự luyện được?",
+     "a": {
+      "0": "\"Tự tin hơn\"",
+      "1": "\"Cũng ổn\"",
+      "2": "Câu hỏi chính xác và một câu trả lời tốt hơn"
+     },
+     "why": "Ghi chú cụ thể biến thành việc luyện cụ thể."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Khi nào nên gửi lời cảm ơn?",
+    "why": "Sớm, ngắn và cụ thể.",
     "a": {
-     "0": "Trong vòng 24 giờ",
-     "1": "Sau một tuần",
-     "2": "Chỉ khi nhận được offer",
-     "3": "Không bao giờ"
-    },
-    "why": "Sớm, ngắn và cụ thể."
+     "0": "Chỉ khi nhận được offer",
+     "1": "Không bao giờ",
+     "2": "Trong vòng 24 giờ",
+     "3": "Sau một tuần"
+    }
    },
    "1": {
     "q": "Sau khi bị từ chối, bước hữu ích nhất là…",
+    "why": "Mỗi buổi phỏng vấn làm buổi sau tốt hơn.",
     "a": {
-     "0": "ngừng nộp đơn",
-     "1": "xin góp ý và thêm vào danh sách cần sửa",
-     "2": "tranh cãi quyết định",
-     "3": "đổi nghề"
-    },
-    "why": "Mỗi buổi phỏng vấn làm buổi sau tốt hơn."
+     "0": "đổi nghề",
+     "1": "ngừng nộp đơn",
+     "3": "tranh cãi quyết định",
+     "2": "xin góp ý, rồi sửa"
+    }
    },
    "2": {
     "q": "Khi cân nhắc một offer, điều gì quan trọng ngoài lương?",
+    "why": "Placement là về việc học và định hướng.",
     "a": {
-     "0": "Không gì cả",
-     "1": "Công việc, bạn sẽ học từ ai, và sự phù hợp với kế hoạch của bạn",
-     "2": "Cách trang trí văn phòng",
-     "3": "Logo công ty"
-    },
-    "why": "Placement là về việc học và định hướng."
+     "1": "Cách trang trí văn phòng",
+     "2": "Logo công ty",
+     "0": "Công việc và con người",
+     "3": "Không gì khác"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích những gì bạn làm trong 24 giờ sau một buổi phỏng vấn.",
+   "pts": {
+    "0": "Gửi một lời cảm ơn ngắn nhắc đến một điều cụ thể đã trao đổi.",
+    "1": "Ghi lại chính xác các câu hỏi, câu trả lời của bạn và một câu trả lời tốt hơn sẽ gồm những gì.",
+    "2": "Chọn câu trả lời yếu nhất và luyện nó trước buổi phỏng vấn tiếp theo."
    }
   }
  }

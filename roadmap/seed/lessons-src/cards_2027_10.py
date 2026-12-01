@@ -46,3 +46,32 @@ Q['m2027-10-3'] = [
  dict(q="After a rejection, the most useful step is…", a=["stop applying", "ask for feedback and add it to your fix list", "argue the decision", "change careers"], ok=1, why="Each interview improves the next."),
  dict(q="Weighing an offer, which matters besides pay?", a=["Nothing", "The work, who you'd learn from, and fit with your plans", "Office décor", "Company logo"], ok=1, why="A placement is about learning and direction."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+lead('m2027-10-1', 'Ready at short notice', "Applications are in. Now stay ready, because invitations come fast.")
+check('m2027-10-1', 'Ready at short notice', "How much weekly practice keeps you interview-ready?", ["Two fixed 40-minute slots", "A full day once a month", "Nothing until invited"], 0, "Small, regular practice keeps skills fresh without burning you out.")
+check('m2027-10-1', 'Redo, don’t just do', "Which problem makes the best redo?", ["One you needed help with last week", "One you solved fast", "A brand-new hard one"], 0, "Solving it alone after a short gap is what proves it stuck.")
+check('m2027-10-1', 'A project explanation, recorded', "Why record your explanation?", ["To post it online", "To catch what to fix", "Recruiters ask for it"], 1, "Watching it once shows the one thing to change next time.")
+qfix('m2027-10-1', 0, ["They're easier", 'Solving after a gap sticks', 'New ones are banned', 'To finish faster'])
+qfix('m2027-10-1', 1, ['Every library', 'Problem, number, decisions', 'Some jokes', 'Your marks'])
+E['m2027-10-1'] = dict(read=0, q="Explain why redoing problems after a gap matters while you wait for interviews.",
+ pts=["Skills fade within weeks if you stop.", "Solving a problem again from a blank editor, days later, shows whether the pattern really stuck.", "Two small fixed slots a week keep you ready for an invitation at short notice."])
+
+lead('m2027-10-2', 'Research the company', "An invitation arrived. Here's how to walk in prepared.")
+check('m2027-10-2', 'Research the company', "Which is the most useful thing to find out before the interview?", ["Where AI fits in their work", "The CEO's birthday", "Their office address"], 0, "It lets you connect your projects to what they actually do.")
+check('m2027-10-2', 'Prepare questions that show thought', "Which question shows the most thought?", ["What does your company do?", "How is model quality measured here?", "Did I pass?"], 1, "It shows you understand the work and care how it's done.")
+check('m2027-10-2', 'Treating every interview the same', "A research lab invites you. What do you practise most?", ["ML depth", "Client small talk", "Speed-building apps"], 0, "A lab will probe how well you understand the models.")
+qfix('m2027-10-2', 0, ['What does your company do?', 'What would I work on first?', 'How much leave do I get?', 'Did I pass the interview?'])
+qfix('m2027-10-2', 1, ['learn a new topic', 'rehearse, then sleep', 'do 10 hard problems', 'rewrite your resume'])
+E['m2027-10-2'] = dict(read=0, q="Explain how you'd prepare for a specific company's interview.",
+ pts=["Research what they sell, to whom, and where AI fits or could fit.", "Prepare three questions you really want answered.", "Re-weight your practice to the kind of company: ML depth, communication, or building fast."])
+
+lead('m2027-10-3', 'Thank, then reflect', "The interview's over. What you do next still counts.")
+check('m2027-10-3', 'Thank, then reflect', "When should the thank-you go out?", ["Within 24 hours", "After a week", "Only with an offer"], 0, "Quick and specific keeps you in mind.")
+check('m2027-10-3', 'Rejections and offers', "You're rejected and offered feedback. What do you do?", ["Decline it", "Take it, thank them", "Argue the decision"], 1, "Feedback goes straight onto your fix list.")
+check('m2027-10-3', 'Notes that are too vague', "Which note can you actually practise?", ["\"It went okay\"", "The exact question and a better answer", "\"Be more confident\""], 1, "Specific notes turn into specific practice.")
+qfix('m2027-10-3', 1, ['stop applying', 'ask for feedback, fix it', 'argue the decision', 'change careers'])
+qfix('m2027-10-3', 2, ['Nothing else', 'The work and the people', 'Office décor', 'Company logo'])
+E['m2027-10-3'] = dict(read=0, q="Explain what you do in the 24 hours after an interview.",
+ pts=["Send a short thank-you mentioning one specific thing you discussed.", "Write down the exact questions, your answers and what a better answer would include.", "Pick your weakest answer and practise it before the next interview."])
