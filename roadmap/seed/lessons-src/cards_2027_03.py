@@ -195,3 +195,113 @@ Q['w17-3'] = [
  dict(q="In Find the Duplicate Number, the duplicate is…", a=["the meeting point of slow and fast", "where the cycle starts", "the last index", "the largest value"], ok=1, why="Two arrows into one index make the cycle's entrance."),
  dict(q="Keying the old-to-new dict on node.val breaks when…", a=["the list is empty", "two nodes share a value", "the list is long", "random is None"], ok=1, why="Equal values overwrite each other's entry."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+C['w14-1'] = [
+ dict(h='One calendar for everything', src=0,
+  p="Semester deadlines sneak up when they live in six different unit outlines. So put them all in **one calendar**: every assessment, its weight and due date, with a reminder a week before. Mark the heavy ones (30% or more): they decide your average.",
+  check=ck("Which assessment deserves the earliest start?", ["A 5% weekly quiz", "A 40% assignment", "A 10% reflection"], 1, "The heavy ones decide your average, so they get time first.")),
+ dict(h='Start big tasks early', src=1,
+  p="Splitting an assignment over several sessions beats one late-night push, for the same reason spaced practice beats cramming: you come back to it fresh and catch what you missed."),
+]
+lead('w14-2', 'Nodes that point onward', "Think of a treasure hunt: each clue tells you where the next one is.")
+check('w14-2', 'Nodes that point onward', "A list is 4 → 9 → 2 → None. How many nodes?", ["3", "4", "5"], 0, "Three values, three nodes. None just marks the end.")
+check('w14-2', 'Array or linked list', "You add to the front a million times. Which is faster?", ["Python list", "Linked list", "Same speed"], 1, "Inserting at the front of an array shifts everything: O(n) each time. A linked list just points a new node at the old head: O(1).")
+check('w14-2', 'Reverse with three pointers', "Reversing 1 → 2 → 3. After the first step, what does node 1 point to?", ["Node 2", "None", "Node 3"], 1, "1 becomes the new tail, so its next turns to prev, which starts as None.")
+check('w14-2', 'Losing the rest of the list', "You write `cur.next = prev` before saving `cur.next`. What happens?", ["Python raises an error", "The rest is lost silently", "Nothing changes"], 1, "The only pointer to the rest of the list is overwritten, with no error.")
+qfix('w14-2', 0, ['O(1), straight there', 'O(log n), by halving', 'O(n), 1,000 pointers', "It's impossible to do"])
+qfix('w14-2', 1, ['It makes it faster', 'The next line overwrites it', 'Python requires it', 'To count the nodes'])
+qfix('w14-2', 2, ['Faster comparisons', 'No first-node case', 'Less memory used', 'It sorts the list'])
+E['w14-2'] = dict(read=1, q="Explain how you reverse a linked list in one pass without losing nodes.",
+ pts=["Keep three names: prev (reversed part), cur (node being flipped), nxt (the rest).", "Save nxt = cur.next first, then point cur.next at prev.", "Move prev and cur one step on; when cur is None, prev is the new head."])
+
+lead('w15-1', 'A neuron is logistic regression', "Good news: you already know the building block of a neural network.")
+check('w15-1', 'A neuron is logistic regression', "w = [1, 2], x = [3, 1], b = −5, sigmoid activation. What's z before the activation?", ["0", "5", "−5"], 0, "1×3 + 2×1 − 5 = 0, so the neuron outputs σ(0) = 0.5.")
+check('w15-1', 'Forward propagation in NumPy', "A hidden layer has 8 neurons and the input has 5 features. What shape is W1?", ["(5, 8)", "(8, 5)", "(8, 8)"], 1, "One row per neuron, one weight per input: (8, 5).")
+check('w15-1', 'Leaving out the activation', "Ten layers with no activation are as powerful as…", ["ten layers", "one linear layer", "a decision tree"], 1, "The matrices multiply into one matrix, so the whole stack is a single linear model.")
+E['w15-1'] = dict(read=2, q="Explain why a neural network needs a non-linear activation between layers.",
+ pts=["Each layer without an activation is just a matrix multiply.", "Several matrix multiplies in a row collapse into one matrix, so depth adds nothing.", "A non-linear activation like ReLU or sigmoid stops that collapse, so layers can learn curved patterns."])
+
+lead('w15-2', 'Embeddings put meaning on a map', "Search for \"rent increase\" and you want the page that says \"raising the rent\", even with no matching words.")
+check('w15-2', 'Embeddings put meaning on a map', "Which two texts should land closest together?", ["\"bond refund\" and \"getting my deposit back\"", "\"bond refund\" and \"James Bond\"", "\"refund\" and \"refuel\""], 0, "Embeddings place texts by meaning, not by shared letters.")
+check('w15-2', 'Cosine similarity measures direction', "What's the cosine similarity of [1, 0] and [0, 1]?", ["1", "0", "−1"], 1, "They're at 90°, so they point in unrelated directions.")
+check('w15-2', 'Mixing embedding models', "You switch embedding models. What must you redo?", ["Only new pages", "Embed every page again", "Nothing at all"], 1, "Vectors from different models aren't comparable, so the whole index has to be rebuilt.")
+qfix('w15-2', 0, ['are not related', 'point the same way', 'are exact opposites', 'both have length 1'])
+qfix('w15-2', 1, ['a plain sum', 'a dot product', 'a sorted list', 'impossible to get'])
+E['w15-2'] = dict(read=0, q="Explain how embedding search finds the right page for a question.",
+ pts=["An embedding model turns the question and every page into vectors, with similar meanings close together.", "Cosine similarity scores how closely the question's vector points the same way as each page's.", "The pages with the highest scores are the best matches; check them with a small test set of questions."])
+
+lead('w15-3', 'Name the pattern before coding', "This week is review: a mix of patterns you've already met.")
+check('w15-3', 'Name the pattern before coding', "\"For each day, how many days until a warmer one?\" Which pattern?", ["Binary search", "Monotonic stack", "Two pointers"], 1, "Days waiting for a bigger value later: that's the monotonic stack.")
+check('w15-3', 'Search in Rotated Sorted Array', "nums = [5, 6, 7, 1, 2], lo = 0, mid = 2. Which half is sorted?", ["Left half", "Right half", "Neither"], 0, "nums[lo] = 5 ≤ nums[mid] = 7, so the left half is in order.")
+check('w15-3', 'Reviewing by rereading', "Which review session builds real recall?", ["Reread three solutions", "Solve one cold, then check", "Watch a video walkthrough"], 1, "Producing the answer from memory is the test, and the practice.")
+E['w15-3'] = dict(read=2, q="Explain why reviewing by rereading old solutions doesn't work well.",
+ pts=["Rereading builds recognition: the solution looks familiar.", "Interviews need recall: producing the solution from a blank page.", "So review by solving cold, then checking, and redo the ones you miss later."])
+
+lead('w16-1', 'Pick the output activation by the task', "Last week you built the network; this week you make it learn.")
+check('w16-1', 'Pick the output activation by the task', "A model sorts photos into cat, dog or bird. Which output activation?", ["Sigmoid", "Softmax", "None"], 1, "One of many classes: softmax gives probabilities that add up to 1.")
+check('w16-1', 'ReLU for the hidden layers', "What's ReLU(−3)?", ["−3", "0", "3"], 1, "ReLU is max(0, z), so negatives become 0.")
+check('w16-1', 'Softmax turns scores into probabilities', "Softmax of two equal scores, [2, 2], is…", ["[0.5, 0.5]", "[1, 1]", "[2, 2]"], 0, "Equal scores get equal shares, and they must add to 1.")
+check('w16-1', 'Softmax on top of softmax', "Your loss function applies softmax itself. What should the model's last layer output?", ["Probabilities", "Raw logits", "One-hot labels"], 1, "Give it raw scores, or softmax runs twice and squashes everything.")
+qfix('w16-1', 1, ["It's more accurate", 'Slope 1 stops vanishing', 'It outputs probabilities', 'It needs no weights'])
+qfix('w16-1', 3, ['keeping a steady direction', 'adding more layers to it', 'removing the bias terms', 'normalising all inputs'])
+E['w16-1'] = dict(read=1, q="Explain what backpropagation does, in your own words.",
+ pts=["Training needs the slope of the cost for every weight.", "Backprop starts at the output error and passes it backwards, layer by layer, using the chain rule.", "One backward sweep gives every weight its share of the blame, and gradient descent uses those slopes."])
+
+lead('w16-2', 'Chunk by meaning', "Now your search needs somewhere to live: a vector database.")
+check('w16-2', 'Chunk by meaning', "A page covers renting rules and bond refunds. How should it be stored?", ["One vector for the page", "One chunk per topic", "One chunk per word"], 1, "One vector would blur both topics; a chunk per idea keeps each match sharp.")
+check('w16-2', 'Store and query in Chroma', "You re-run the indexer. Why use ids built from URL and position?", ["Re-runs update, not duplicate", "Chroma needs numbers", "They sort the chunks"], 0, "The same chunk gets the same id, so it's replaced instead of added twice.")
+check('w16-2', 'The index is derived data', "Your vector store gets corrupted. What do you do?", ["Fix vectors by hand", "Rebuild it from the pages", "Give up on the project"], 1, "It's derived data: you can always regenerate it from the saved sources.")
+qfix('w16-2', 0, ['It makes it faster', 'The answer can cite it', 'Chroma requires it', 'It sorts the chunks'])
+qfix('w16-2', 1, ['They look nicer', 'Re-runs update, not copy', 'Chroma needs numbers', "They're much shorter"])
+qfix('w16-2', 2, ['edit the vectors by hand', 'rebuild from saved pages', 'keep the old vectors', 'lose the source pages'])
+E['w16-2'] = dict(read=0, q="Explain why the vector store counts as derived data, and why that matters.",
+ pts=["The official pages are the source of truth; the vector store is a reshaped copy for fast search.", "Anything wrong with it, or a new embedding model, means you rebuild it from the saved sources.", "So keep the sources, and make the indexer safe to re-run with stable ids."])
+
+lead('w16-3', 'Fast and slow pointers', "Two runners on a track: if it loops, the fast one laps the slow one.")
+check('w16-3', 'Fast and slow pointers', "A list has no cycle. What happens to the fast pointer?", ["It meets slow", "It reaches None", "It loops forever"], 1, "With no loop, fast simply runs off the end.")
+check('w16-3', 'Remove Nth Node From End', "Remove the 2nd from the end of 1 → 2 → 3 → 4 → 5. What's left?", ["1 → 2 → 3 → 5", "1 → 2 → 4 → 5", "2 → 3 → 4 → 5"], 0, "The 2nd from the end is 4, so 3 points straight to 5.")
+check('w16-3', 'Checking fast but not fast.next', "Which list crashes `while fast:` with `fast = fast.next.next`?", ["An empty list", "A 1-node list", "A 2-node cycle"], 1, "With one node, fast.next is None, so fast.next.next fails.")
+E['w16-3'] = dict(read=2, q="Explain why fast and slow pointers must meet if there's a cycle.",
+ pts=["Once both pointers are inside the cycle, fast gains one step on slow every round.", "The gap shrinks by one each round, so it must hit zero.", "If there's no cycle, fast reaches None first instead."])
+
+lead('w17-1', 'Three splits, three jobs', "A model can look great on paper and fail on real data. These tools tell you why.")
+check('w17-1', 'Three splits, three jobs', "You compare five values of λ. Which set picks the winner?", ["Training", "Validation", "Test"], 1, "The validation set is for choices; the test set gives one honest score at the end.")
+check('w17-1', 'Bias or variance', "Human error 1%, training 8%, validation 9%. What's the problem?", ["High bias", "High variance", "No problem"], 0, "Training error is already far above human level: the model is too simple.")
+check('w17-1', 'Learning curves tell you if data will help', "Both curves flatten early, close together and high. Will more data help?", ["Yes, a lot", "No, not much", "Only test data"], 1, "That's high bias: the model can't use more data. Make it more powerful instead.")
+qfix('w17-1', 0, ['high bias', 'high variance', 'both of them', 'neither one'])
+qfix('w17-1', 1, ['more training data', 'a bigger model', 'more regularisation', 'a smaller test set'])
+qfix('w17-1', 3, ["It's too small", 'Picking by it leaks', "It's too slow", 'The rules say so'])
+E['w17-1'] = dict(read=1, q="Explain how you tell high bias from high variance using the error numbers.",
+ pts=["Compare training error with a baseline, like human-level error: far above it means high bias.", "Compare validation error with training error: a big gap means high variance.", "High bias wants a bigger model or more features; high variance wants more data or regularisation."])
+
+lead('w17-2', 'RAG in four steps', "This is where your project starts answering questions with sources.")
+check('w17-2', 'RAG in four steps', "In RAG, what goes into the prompt besides the question?", ["The whole website", "The top retrieved chunks", "The model's weights"], 1, "Only the best few chunks, each with its URL, so the model can answer and cite.")
+check('w17-2', 'The prompt is the contract', "The sources don't cover the question. What should the prompt tell the model to do?", ["Guess politely", "Say it doesn't know", "Search the web"], 1, "An honest \"I don't know\" with links beats a confident made-up answer.")
+check('w17-2', 'Trusting retrieval blindly', "An answer is wrong. What's the first thing to look at?", ["The temperature", "The retrieved chunks", "The model name"], 1, "If retrieval brought the wrong chunks, no prompt can fix the answer.")
+qfix('w17-2', 0, ['remembering the facts', 'answering from the sources', 'searching the open web', 'training on the pages'])
+qfix('w17-2', 1, ['The temperature', 'The retrieved chunks', 'The font size', "The model's size"])
+qfix('w17-2', 2, ['a best guess', '"I don\'t know" plus links', 'an error page', 'the nearest chunk, word for word'])
+E['w17-2'] = dict(read=0, q="Explain how RAG keeps a model's answers tied to real sources.",
+ pts=["Embed the question and retrieve the top chunks from the vector store.", "Put those chunks in the prompt, numbered with their URLs, with rules to use only them and cite every claim.", "If they don't cover the question, the model says so and points to the official pages."])
+
+lead('w17-3', 'Copy List with Random Pointer', "Two of the trickiest linked-list problems, both solved by ideas you already have.")
+check('w17-3', 'Copy List with Random Pointer', "In pass one, what goes into the dict?", ["Old node → its copy", "Value → index", "Copy → random"], 0, "Pass one makes every copy and maps each old node to it; pass two wires next and random.")
+check('w17-3', 'An array can be a linked list', "nums = [1, 3, 4, 2, 2]. From index 0, where do you go next?", ["Index 1", "Index 3", "Index 2"], 0, "Read the value as a pointer: nums[0] = 1, so go to index 1.")
+check('w17-3', 'Finding where the cycle starts', "In phase 2, how fast do the two pointers move?", ["One step each", "Two steps each", "One and two steps"], 0, "Both move one step at a time, and they meet at the cycle's entrance.")
+qfix('w17-3', 0, ['It makes it faster', 'A copy may not exist yet', 'It sorts the list', 'It counts the nodes'])
+qfix('w17-3', 2, ['the list is empty', 'two nodes share a value', 'the list is very long', 'random is set to None'])
+E['w17-3'] = dict(read=2, q="Explain how Find the Duplicate Number turns into a linked-list cycle.",
+ pts=["Treat each value as a pointer: from index i, go to index nums[i].", "Two indexes hold the same value, so two arrows point at one index: that makes a cycle.", "Fast and slow pointers find the cycle, and phase 2 finds its entrance, which is the duplicate."])
+
+C['w18-1'] = [
+ dict(h='Uni first this week', src=0,
+  p="This week is about uni, not the roadmap. Your marks feed your 70% target and placement selection, so list what's due in the next two weeks and spend your study evenings on it. Finish early? Then do the DSA lesson."),
+]
+C['w18-2'] = [
+ dict(h='Your hardest two, again', src=1,
+  p="Pick the two problems that cost you the most so far. Solve them from a blank editor with no notes. Coming back after weeks is what makes a pattern stick: that's **spaced practice** doing its job.",
+  check=ck("Which problems belong in this redo?", ["The two you found hardest", "Two brand-new ones", "Your two fastest solves"], 0, "Weak spots, revisited after a gap, are what spaced practice is for.")),
+]
+qfix('w18-2', 0, ['New ones are too hard', 'Spaced repeats stick', 'LeetCode requires it', "It's much quicker"])

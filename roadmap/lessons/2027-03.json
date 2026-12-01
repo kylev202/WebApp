@@ -13,13 +13,23 @@
   "cards": [
    {
     "h": "One calendar for everything",
-    "p": "Every unit outline lists assessments, weights and due dates. Put them all in one calendar with a reminder a week before. Mark the heavy ones (30%+): they decide your average.",
-    "src": 0
+    "src": 0,
+    "p": "Semester deadlines sneak up when they live in six different unit outlines. So put them all in **one calendar**: every assessment, its weight and due date, with a reminder a week before. Mark the heavy ones (30% or more): they decide your average.",
+    "check": {
+     "q": "Which assessment deserves the earliest start?",
+     "a": [
+      "A 10% reflection",
+      "A 5% weekly quiz",
+      "A 40% assignment"
+     ],
+     "ok": 2,
+     "why": "The heavy ones decide your average, so they get time first."
+    }
    },
    {
     "h": "Start big tasks early",
-    "p": "Splitting an assignment over several sessions beats one late-night push, for the same reason spaced practice beats cramming.",
-    "src": 1
+    "src": 1,
+    "p": "Splitting an assignment over several sessions beats one late-night push, for the same reason spaced practice beats cramming: you come back to it fresh and catch what you missed."
    }
   ],
   "quiz": [
@@ -56,15 +66,35 @@
     "k": "idea",
     "h": "Nodes that point onward",
     "src": 0,
-    "p": "A **linked list** is a chain of nodes. Each node holds a value and a pointer to the next node; the last one points to `None`. The list itself is just a pointer to the first node, the **head**.\n\nThere's no index. To reach item k you follow k pointers, so access and search are O(n). In exchange, adding or removing at a node you already hold is O(1): change one or two pointers and nothing shifts.",
+    "p": "Think of a treasure hunt: each clue tells you where the next one is. A **linked list** is a chain of nodes. Each node holds a value and a pointer to the next node; the last one points to `None`. The list itself is just a pointer to the first node, the **head**.\n\nThere's no index. To reach item k you follow k pointers, so access and search are O(n). In exchange, adding or removing at a node you already hold is O(1): change one or two pointers and nothing shifts.",
     "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\ndef build(vals):\n    head = None\n    for v in reversed(vals):\n        head = Node(v, head)\n    return head\ndef show(head):\n    out = []\n    while head:\n        out.append(head.val)\n        head = head.next\n    return out\n\nhead = build([1, 2, 3])\nprint(show(head))\nhead = Node(0, head)   # insert at the front: O(1)\nprint(show(head))",
-    "out": "[1, 2, 3]\n[0, 1, 2, 3]"
+    "out": "[1, 2, 3]\n[0, 1, 2, 3]",
+    "check": {
+     "q": "A list is 4 → 9 → 2 → None. How many nodes?",
+     "a": [
+      "5",
+      "3",
+      "4"
+     ],
+     "ok": 1,
+     "why": "Three values, three nodes. None just marks the end."
+    }
    },
    {
     "k": "idea",
     "h": "Array or linked list",
     "src": 0,
-    "p": "- **Read item k**: array O(1), linked list O(k)\n- **Insert at the front**: array O(n) (everything shifts), linked list O(1)\n- **Insert after a node you hold**: array O(n), linked list O(1)\n- **Memory**: an array is one block, which the CPU cache loves; a list scatters nodes and adds a pointer to each\n\nIn Python you'll rarely build one for real work. You learn them because pointer thinking is the base of trees and graphs, and interviewers test it."
+    "p": "- **Read item k**: array O(1), linked list O(k)\n- **Insert at the front**: array O(n) (everything shifts), linked list O(1)\n- **Insert after a node you hold**: array O(n), linked list O(1)\n- **Memory**: an array is one block, which the CPU cache loves; a list scatters nodes and adds a pointer to each\n\nIn Python you'll rarely build one for real work. You learn them because pointer thinking is the base of trees and graphs, and interviewers test it.",
+    "check": {
+     "q": "You add to the front a million times. Which is faster?",
+     "a": [
+      "Same speed",
+      "Python list",
+      "Linked list"
+     ],
+     "ok": 2,
+     "why": "Inserting at the front of an array shifts everything: O(n) each time. A linked list just points a new node at the old head: O(1)."
+    }
    },
    {
     "k": "example",
@@ -73,6 +103,16 @@
     "p": "Walk the list once, turning each `next` pointer around. Keep three names:\n- `prev`: the reversed part so far (starts as `None`)\n- `cur`: the node you're flipping\n- `nxt`: saved **before** you overwrite `cur.next`, or the rest of the list is lost\n\nAt the end, `prev` is the new head. O(n) time, O(1) space.",
     "code": "def reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev\n\nprint(show(reverse(build([1, 2, 3, 4]))))",
     "out": "[4, 3, 2, 1]",
+    "check": {
+     "q": "Reversing 1 → 2 → 3. After the first step, what does node 1 point to?",
+     "a": [
+      "Node 2",
+      "None",
+      "Node 3"
+     ],
+     "ok": 1,
+     "why": "1 becomes the new tail, so its next turns to prev, which starts as None."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"10\" y=\"14\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s1\">before</text><rect x=\"10\" y=\"22\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"30.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><g class=\"s1\"><line x1=\"54\" y1=\"37\" x2=\"76\" y2=\"37\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M76.0 37.0L69.7 40.0L69.7 34.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"82\" y=\"22\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"102.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><g class=\"s1\"><line x1=\"126\" y1=\"37\" x2=\"148\" y2=\"37\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M148.0 37.0L141.7 40.0L141.7 34.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"154\" y=\"22\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"174.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><g class=\"s1\"><line x1=\"198\" y1=\"37\" x2=\"220\" y2=\"37\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M220.0 37.0L213.7 40.0L213.7 34.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"226\" y=\"22\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"246.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><text x=\"306\" y=\"42\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">None</text><text x=\"10\" y=\"92\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">after</text><rect x=\"10\" y=\"100\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"30.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><g class=\"s2\"><line x1=\"74\" y1=\"115\" x2=\"54\" y2=\"115\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M54.0 115.0L60.3 112.0L60.3 118.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"82\" y=\"100\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"102.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">2</text><g class=\"s2\"><line x1=\"146\" y1=\"115\" x2=\"126\" y2=\"115\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M126.0 115.0L132.3 112.0L132.3 118.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"154\" y=\"100\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"174.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">3</text><g class=\"s2\"><line x1=\"218\" y1=\"115\" x2=\"198\" y2=\"115\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M198.0 115.0L204.3 112.0L204.3 118.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"226\" y=\"100\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"246.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">4</text><text x=\"232\" y=\"140\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s2\">new head</text></svg>",
      "alt": "Top: 1 points to 2, 2 to 3, 3 to 4, 4 to None. Bottom: the arrows point the other way and 4 is the new head.",
@@ -92,28 +132,38 @@
     "h": "Losing the rest of the list",
     "src": 1,
     "p": "The most common linked-list bug is overwriting a pointer before saving where it led. Write `cur.next = prev` first and the rest of the list is gone, with no error message.\n\nBefore each pointer change, ask: \"what am I about to lose?\" Save it in a variable first. And always test the empty list (`None`) and the one-node list.",
-    "tip": "Draw three boxes and arrows on paper and update the drawing line by line as you trace the code."
+    "tip": "Draw three boxes and arrows on paper and update the drawing line by line as you trace the code.",
+    "check": {
+     "q": "You write `cur.next = prev` before saving `cur.next`. What happens?",
+     "a": [
+      "Nothing changes",
+      "Python raises an error",
+      "The rest is lost silently"
+     ],
+     "ok": 2,
+     "why": "The only pointer to the rest of the list is overwritten, with no error."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Reaching the 1,000th item of a linked list takes…",
     "a": [
-     "O(1)",
-     "O(log n)",
-     "O(n): follow 1,000 pointers",
-     "It's impossible"
+     "O(n), 1,000 pointers",
+     "It's impossible to do",
+     "O(1), straight there",
+     "O(log n), by halving"
     ],
-    "ok": 2,
+    "ok": 0,
     "why": "There's no index; you walk from the head."
    },
    {
     "q": "In reverse(), why save `nxt = cur.next` first?",
     "a": [
-     "For speed",
-     "Because the next line overwrites cur.next, losing the rest of the list",
+     "It makes it faster",
+     "The next line overwrites it",
      "Python requires it",
-     "To count nodes"
+     "To count the nodes"
     ],
     "ok": 1,
     "why": "Once cur.next points backwards, nothing else points to the remaining nodes."
@@ -122,14 +172,23 @@
     "q": "What does a dummy head node buy you in merge?",
     "a": [
      "Faster comparisons",
-     "No special case for the first node",
-     "Less memory",
-     "Sorting"
+     "No first-node case",
+     "Less memory used",
+     "It sorts the list"
     ],
     "ok": 1,
     "why": "The tail always has a node to attach to; return dummy.next."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you reverse a linked list in one pass without losing nodes.",
+   "pts": [
+    "Keep three names: prev (reversed part), cur (node being flipped), nxt (the rest).",
+    "Save nxt = cur.next first, then point cur.next at prev.",
+    "Move prev and cur one step on; when cur is None, prev is the new head."
+   ]
+  },
+  "read": 1
  },
  "w15-1": {
   "src": [
@@ -155,7 +214,17 @@
     "k": "idea",
     "h": "A neuron is logistic regression",
     "src": 0,
-    "p": "One **neuron** takes inputs x, computes z = w · x + b, then applies an **activation** g. With the sigmoid as g, a single neuron is exactly last month's logistic regression.\n\nA **layer** is many neurons reading the same inputs, each with its own weights. Stack each neuron's weights as a row of a matrix W, and the whole layer becomes one line: **a = g(W @ x + b)**."
+    "p": "Good news: you already know the building block of a neural network. One **neuron** takes inputs x, computes z = w · x + b, then applies an **activation** g. With the sigmoid as g, a single neuron is exactly last month's logistic regression.\n\nA **layer** is many neurons reading the same inputs, each with its own weights. Stack each neuron's weights as a row of a matrix W, and the whole layer becomes one line: **a = g(W @ x + b)**.",
+    "check": {
+     "q": "w = [1, 2], x = [3, 1], b = −5, sigmoid activation. What's z before the activation?",
+     "a": [
+      "−5",
+      "0",
+      "5"
+     ],
+     "ok": 1,
+     "why": "1×3 + 2×1 − 5 = 0, so the neuron outputs σ(0) = 0.5."
+    }
    },
    {
     "k": "idea",
@@ -170,6 +239,16 @@
     "p": "A 2-layer network: 2 inputs, a hidden layer of 3 neurons, 1 output.\n- `W1` has shape (3, 2): 3 neurons, 2 weights each\n- `W2` has shape (1, 3): 1 neuron reading the 3 hidden values\n\nFeed the input through each layer in turn; the last output is the prediction. This is all a trained network does when you use it.",
     "code": "def sigmoid(z):\n    return 1 / (1 + np.exp(-z))\nW1 = np.array([[1.0, -1.0], [0.5, 0.5], [-1.0, 2.0]]); b1 = np.array([0.0, -0.5, 0.1])\nW2 = np.array([[1.5, -2.0, 1.0]]); b2 = np.array([0.2])\nx = np.array([1.0, 2.0])\na1 = sigmoid(W1 @ x + b1)\na2 = sigmoid(W2 @ a1 + b2)\nprint(a1.round(3), a2.round(3))",
     "out": "[0.269 0.731 0.957] [0.525]",
+    "check": {
+     "q": "A hidden layer has 8 neurons and the input has 5 features. What shape is W1?",
+     "a": [
+      "(5, 8)",
+      "(8, 5)",
+      "(8, 8)"
+     ],
+     "ok": 1,
+     "why": "One row per neuron, one weight per input: (8, 5)."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"56\" y1=\"50\" x2=\"154\" y2=\"30\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"56\" y1=\"50\" x2=\"154\" y2=\"80\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"56\" y1=\"50\" x2=\"154\" y2=\"130\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"56\" y1=\"110\" x2=\"154\" y2=\"30\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"56\" y1=\"110\" x2=\"154\" y2=\"80\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"56\" y1=\"110\" x2=\"154\" y2=\"130\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s2\"/><line x1=\"186\" y1=\"30\" x2=\"284\" y2=\"80\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s3\"/><line x1=\"186\" y1=\"80\" x2=\"284\" y2=\"80\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s3\"/><line x1=\"186\" y1=\"130\" x2=\"284\" y2=\"80\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round\" class=\"s3\"/><circle cx=\"40\" cy=\"50\" r=\"16\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"40\" y=\"54.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><circle cx=\"40\" cy=\"110\" r=\"16\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"40\" y=\"114.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><circle cx=\"170\" cy=\"30\" r=\"16\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170\" y=\"34.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">.27</text><circle cx=\"170\" cy=\"80\" r=\"16\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170\" y=\"84.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">.73</text><circle cx=\"170\" cy=\"130\" r=\"16\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170\" y=\"134.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">.96</text><circle cx=\"300\" cy=\"80\" r=\"16\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"300\" y=\"84.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">.53</text><text x=\"40\" y=\"162\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">x</text><text x=\"170\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--b-ink)\">a1 = g(W1 x + b1)</text><text x=\"300\" y=\"162\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\">a2</text></svg>",
      "alt": "Two inputs, 1 and 2, connect to three hidden neurons with values 0.27, 0.73 and 0.96, which connect to one output of 0.53.",
@@ -182,7 +261,17 @@
     "src": 1,
     "p": "Without a non-linear activation, two layers are W2 @ (W1 @ x) = (W2 @ W1) @ x: one matrix. A hundred layers would still collapse into a single linear model, so depth would add nothing.\n\nThe code below checks it: two linear layers give exactly the same output as one combined matrix. The activation between layers is what lets networks bend.",
     "code": "lin2 = W2 @ (W1 @ x)\none = (W2 @ W1) @ x\nprint(lin2, one, np.allclose(lin2, one))",
-    "out": "[-1.5] [-1.5] True"
+    "out": "[-1.5] [-1.5] True",
+    "check": {
+     "q": "Ten layers with no activation are as powerful as…",
+     "a": [
+      "a decision tree",
+      "ten layers",
+      "one linear layer"
+     ],
+     "ok": 2,
+     "why": "The matrices multiply into one matrix, so the whole stack is a single linear model."
+    }
    },
    {
     "k": "real",
@@ -207,12 +296,12 @@
    {
     "q": "W1 has shape (3, 2). What does that layer take in and put out?",
     "a": [
+     "2 inputs, 2 outputs",
      "3 inputs, 2 outputs",
      "2 inputs, 3 outputs",
-     "6 inputs, 1 output",
-     "2 inputs, 2 outputs"
+     "6 inputs, 1 output"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "3 neurons (rows), each with 2 weights (one per input)."
    },
    {
@@ -226,7 +315,16 @@
     "ok": 1,
     "why": "W2 @ W1 is just another matrix."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why a neural network needs a non-linear activation between layers.",
+   "pts": [
+    "Each layer without an activation is just a matrix multiply.",
+    "Several matrix multiplies in a row collapse into one matrix, so depth adds nothing.",
+    "A non-linear activation like ReLU or sigmoid stops that collapse, so layers can learn curved patterns."
+   ]
+  },
+  "read": 2
  },
  "w15-2": {
   "src": [
@@ -248,7 +346,17 @@
     "k": "idea",
     "h": "Embeddings put meaning on a map",
     "src": 0,
-    "p": "An **embedding model** turns a piece of text into a vector, often 384 to 1,536 numbers. It's trained so that texts with similar meaning land close together, even when they share no words. \"How many hours can I work?\" lands near a page titled \"Work conditions for student visas\".\n\nKeyword search would miss that match. Embeddings find it because they compare meaning, not spelling."
+    "p": "Search for \"rent increase\" and you want the page that says \"raising the rent\", even with no matching words. An **embedding model** turns a piece of text into a vector, often 384 to 1,536 numbers. It's trained so that texts with similar meaning land close together, even when they share no words. \"How many hours can I work?\" lands near a page titled \"Work conditions for student visas\".\n\nKeyword search would miss that match. Embeddings find it because they compare meaning, not spelling.",
+    "check": {
+     "q": "Which two texts should land closest together?",
+     "a": [
+      "\"bond refund\" and \"getting my deposit back\"",
+      "\"bond refund\" and \"James Bond\"",
+      "\"refund\" and \"refuel\""
+     ],
+     "ok": 0,
+     "why": "Embeddings place texts by meaning, not by shared letters."
+    }
    },
    {
     "k": "idea",
@@ -257,6 +365,16 @@
     "p": "**Cosine similarity** is the cosine of the angle between two vectors: 1 means the same direction, 0 means unrelated. The formula is the dot product divided by both lengths.\n\nA useful shortcut: **normalise** every vector to length 1 once, when you store it. After that, cosine similarity is just a dot product, and scoring a question against every page is one matrix multiplication.",
     "code": "def normalise(M):\n    return M / np.linalg.norm(M, axis=-1, keepdims=True)\na = np.array([3.0, 4.0]); b = np.array([6.0, 8.0]); c = np.array([-4.0, 3.0])\nprint(round(float(normalise(a) @ normalise(b)), 3), round(float(normalise(a) @ normalise(c)), 3))",
     "out": "1.0 0.0",
+    "check": {
+     "q": "What's the cosine similarity of [1, 0] and [0, 1]?",
+     "a": [
+      "1",
+      "0",
+      "−1"
+     ],
+     "ok": 1,
+     "why": "They're at 90°, so they point in unrelated directions."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"140\" x2=\"320\" y2=\"140\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"10\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><g class=\"s1\"><line x1=\"150\" y1=\"140\" x2=\"234\" y2=\"28\" style=\"stroke:var(--b);stroke-width:3px;stroke-linecap:round\"/><path d=\"M234.0 28.0L232.4 36.2L226.5 31.9z\" style=\"fill:var(--b)\"/></g><text x=\"240\" y=\"32\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">b (6, 8)</text><g class=\"s1\"><line x1=\"150\" y1=\"140\" x2=\"192\" y2=\"84\" style=\"stroke:var(--g);stroke-width:4px;stroke-linecap:round\"/><path d=\"M192.0 84.0L189.8 95.0L182.1 89.1z\" style=\"fill:var(--g)\"/></g><text x=\"200\" y=\"98\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">a (3, 4)</text><g class=\"s2\"><line x1=\"150\" y1=\"140\" x2=\"94\" y2=\"98\" style=\"stroke:var(--no-ink);stroke-width:3px;stroke-linecap:round\"/><path d=\"M94.0 98.0L102.2 99.6L97.9 105.5z\" style=\"fill:var(--no-ink)\"/></g><text x=\"90\" y=\"92\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">c (-4, 3)</text><text x=\"20\" y=\"24\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">a, b: cos 1</text><text x=\"20\" y=\"42\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s3\">a, c: cos 0</text></svg>",
      "alt": "Three arrows from the origin. a (3, 4) and b (6, 8) point the same way, cosine 1. c (-4, 3) is at a right angle to a, cosine 0.",
@@ -275,7 +393,17 @@
     "k": "mistake",
     "h": "Mixing embedding models",
     "src": 1,
-    "p": "Vectors from different models live on different maps. A question embedded with one model can't be compared with pages embedded by another, even if both have 384 numbers. The scores will look like numbers and mean nothing.\n\nStore the model name next to your vectors. If you switch models, re-embed **everything**."
+    "p": "Vectors from different models live on different maps. A question embedded with one model can't be compared with pages embedded by another, even if both have 384 numbers. The scores will look like numbers and mean nothing.\n\nStore the model name next to your vectors. If you switch models, re-embed **everything**.",
+    "check": {
+     "q": "You switch embedding models. What must you redo?",
+     "a": [
+      "Embed every page again",
+      "Nothing at all",
+      "Only new pages"
+     ],
+     "ok": 0,
+     "why": "Vectors from different models aren't comparable, so the whole index has to be rebuilt."
+    }
    },
    {
     "k": "real",
@@ -289,23 +417,23 @@
    {
     "q": "Cosine similarity of 1 means the two vectors…",
     "a": [
-     "are unrelated",
-     "point in the same direction",
-     "are opposite",
-     "have length 1"
+     "both have length 1",
+     "are not related",
+     "point the same way",
+     "are exact opposites"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "cos(0°) = 1."
    },
    {
     "q": "After normalising every vector to length 1, cosine similarity becomes…",
     "a": [
-     "a sum",
-     "a dot product",
-     "a sort",
-     "impossible"
+     "a sorted list",
+     "impossible to get",
+     "a plain sum",
+     "a dot product"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The lengths in the denominator are both 1."
    },
    {
@@ -322,15 +450,24 @@
    {
     "q": "5 test questions; the right page is in the top 3 for 4 of them. Hit rate at 3 is…",
     "a": [
-     "0.6",
-     "0.8",
      "3",
-     "1.0"
+     "1.0",
+     "0.6",
+     "0.8"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "4 out of 5."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how embedding search finds the right page for a question.",
+   "pts": [
+    "An embedding model turns the question and every page into vectors, with similar meanings close together.",
+    "Cosine similarity scores how closely the question's vector points the same way as each page's.",
+    "The pages with the highest scores are the best matches; check them with a small test set of questions."
+   ]
+  },
+  "read": 0
  },
  "w15-3": {
   "src": [
@@ -352,7 +489,17 @@
     "k": "idea",
     "h": "Name the pattern before coding",
     "src": 2,
-    "p": "Most interview problems are a known pattern in disguise. Say which one out loud before writing code:\n- sorted, or partly sorted, and \"find\": **binary search**\n- a contiguous range with a rule: **sliding window**\n- pairs that add up, in sorted data: **two pointers**\n- \"have I seen this?\": **hash map**\n\nIf nothing fits, start from brute force and look for the bottleneck."
+    "p": "This week is review: a mix of patterns you've already met. Most interview problems are a known pattern in disguise. Say which one out loud before writing code:\n- sorted, or partly sorted, and \"find\": **binary search**\n- a contiguous range with a rule: **sliding window**\n- pairs that add up, in sorted data: **two pointers**\n- \"have I seen this?\": **hash map**\n\nIf nothing fits, start from brute force and look for the bottleneck.",
+    "check": {
+     "q": "\"For each day, how many days until a warmer one?\" Which pattern?",
+     "a": [
+      "Two pointers",
+      "Binary search",
+      "Monotonic stack"
+     ],
+     "ok": 2,
+     "why": "Days waiting for a bigger value later: that's the monotonic stack."
+    }
    },
    {
     "k": "example",
@@ -360,7 +507,17 @@
     "src": 0,
     "p": "At any mid, at least one half is in order. If `nums[lo] <= nums[mid]`, the left half is sorted; otherwise the right half is.\n\nCheck whether the target falls inside the sorted half's range. If it does, search there; if not, it must be in the other half. Still O(log n).",
     "code": "def search(nums, t):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == t: return mid\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= t < nums[mid]: hi = mid - 1\n            else: lo = mid + 1\n        else:\n            if nums[mid] < t <= nums[hi]: lo = mid + 1\n            else: hi = mid - 1\n    return -1\n\nprint(search([4, 5, 6, 7, 0, 1, 2], 0), search([4, 5, 6, 7, 0, 1, 2], 3))",
-    "out": "4 -1"
+    "out": "4 -1",
+    "check": {
+     "q": "nums = [5, 6, 7, 1, 2], lo = 0, mid = 2. Which half is sorted?",
+     "a": [
+      "Right half",
+      "Neither",
+      "Left half"
+     ],
+     "ok": 2,
+     "why": "nums[lo] = 5 ≤ nums[mid] = 7, so the left half is in order."
+    }
    },
    {
     "k": "example",
@@ -374,44 +531,63 @@
     "k": "mistake",
     "h": "Reviewing by rereading",
     "src": 2,
-    "p": "Reading an old solution feels like progress, but it only builds recognition, not recall. The test is whether you can **produce** it cold.\n\nA review session should be: close the notes, solve it again, time it. If you needed help, schedule it again in 2 to 7 days. Measure progress by problems you can redo alone after a gap, not by problems you've seen."
+    "p": "Reading an old solution feels like progress, but it only builds recognition, not recall. The test is whether you can **produce** it cold.\n\nA review session should be: close the notes, solve it again, time it. If you needed help, schedule it again in 2 to 7 days. Measure progress by problems you can redo alone after a gap, not by problems you've seen.",
+    "check": {
+     "q": "Which review session builds real recall?",
+     "a": [
+      "Solve one cold, then check",
+      "Watch a video walkthrough",
+      "Reread three solutions"
+     ],
+     "ok": 0,
+     "why": "Producing the answer from memory is the test, and the practice."
+    }
    }
   ],
   "quiz": [
    {
     "q": "\"Longest substring with at most k distinct letters\" is most likely…",
     "a": [
+     "a heap",
      "binary search",
      "sliding window",
-     "a stack",
-     "a heap"
+     "a stack"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "A contiguous range with a rule."
    },
    {
     "q": "In a rotated array, nums[lo] <= nums[mid] tells you…",
     "a": [
-     "the right half is sorted",
      "the left half is sorted",
      "the target is at mid",
-     "the array isn't rotated"
+     "the array isn't rotated",
+     "the right half is sorted"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "No drop between lo and mid."
    },
    {
     "q": "bisect_right([1, 4], 3) returns 1. TimeMap.get(\"foo\", 3) returns…",
     "a": [
-     "\"bar\"",
-     "\"bar2\"",
      "\"\"",
-     "an error"
+     "an error",
+     "\"bar\"",
+     "\"bar2\""
     ],
-    "ok": 0,
+    "ok": 2,
     "why": "Index 1 − 1 = 0, the value set at time 1."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why reviewing by rereading old solutions doesn't work well.",
+   "pts": [
+    "Rereading builds recognition: the solution looks familiar.",
+    "Interviews need recall: producing the solution from a blank page.",
+    "So review by solving cold, then checking, and redo the ones you miss later."
+   ]
+  },
+  "read": 2
  },
  "w16-1": {
   "src": [
@@ -433,7 +609,17 @@
     "k": "idea",
     "h": "Pick the output activation by the task",
     "src": 0,
-    "p": "The last layer's activation decides what the network can output:\n- **yes/no**: sigmoid, one probability\n- **one of many classes**: softmax, probabilities that add to 1\n- **any real number** (a price, a temperature): no activation, called linear\n- **zero or more** (a count): ReLU\n\nThe loss follows the same choice: log loss for sigmoid, cross-entropy for softmax, squared error for linear."
+    "p": "Last week you built the network; this week you make it learn. The last layer's activation decides what the network can output:\n- **yes/no**: sigmoid, one probability\n- **one of many classes**: softmax, probabilities that add to 1\n- **any real number** (a price, a temperature): no activation, called linear\n- **zero or more** (a count): ReLU\n\nThe loss follows the same choice: log loss for sigmoid, cross-entropy for softmax, squared error for linear.",
+    "check": {
+     "q": "A model sorts photos into cat, dog or bird. Which output activation?",
+     "a": [
+      "Sigmoid",
+      "Softmax",
+      "None"
+     ],
+     "ok": 1,
+     "why": "One of many classes: softmax gives probabilities that add up to 1."
+    }
    },
    {
     "k": "idea",
@@ -441,7 +627,17 @@
     "src": 1,
     "p": "**ReLU** is max(0, z). It's cheap, and for positive inputs its slope is always 1.\n\nThat slope is the point. Training passes gradients backwards through every layer, multiplying slopes as it goes. The sigmoid's slope is at most 0.25, so ten sigmoid layers can shrink a gradient to almost nothing: the **vanishing gradient** problem. ReLU passes gradients through intact, which is why it's the default for hidden layers.",
     "code": "z = np.array([-2.0, 0.0, 3.0])\nprint(np.maximum(0, z))\nsig = 1 / (1 + np.exp(-z))\nprint((sig * (1 - sig)).round(3))  # sigmoid slopes, never above 0.25\nprint(0.25 ** 10)",
-    "out": "[0. 0. 3.]\n[0.105 0.25  0.045]\n9.5367431640625e-07"
+    "out": "[0. 0. 3.]\n[0.105 0.25  0.045]\n9.5367431640625e-07",
+    "check": {
+     "q": "What's ReLU(−3)?",
+     "a": [
+      "0",
+      "3",
+      "−3"
+     ],
+     "ok": 0,
+     "why": "ReLU is max(0, z), so negatives become 0."
+    }
    },
    {
     "k": "idea",
@@ -455,7 +651,17 @@
     "src": 1,
     "p": "Softmax exponentiates each score and divides by the total, so outputs are positive and add to 1.\n\nSubtract the largest score first. It doesn't change the answer, but without it `exp(1000)` overflows to infinity and the result becomes `nan`. Libraries do this for you; when you write it by hand, you must.",
     "code": "def softmax(z):\n    e = np.exp(z - z.max())\n    return e / e.sum()\nprint(softmax(np.array([2.0, 1.0, 0.1])).round(3))\nprint(softmax(np.array([1000.0, 999.0])).round(3))",
-    "out": "[0.659 0.242 0.099]\n[0.731 0.269]"
+    "out": "[0.659 0.242 0.099]\n[0.731 0.269]",
+    "check": {
+     "q": "Softmax of two equal scores, [2, 2], is…",
+     "a": [
+      "[2, 2]",
+      "[0.5, 0.5]",
+      "[1, 1]"
+     ],
+     "ok": 1,
+     "why": "Equal scores get equal shares, and they must add to 1."
+    }
    },
    {
     "k": "idea",
@@ -468,7 +674,17 @@
     "h": "Softmax on top of softmax",
     "src": 1,
     "p": "Many libraries' loss functions expect raw scores (**logits**) and apply softmax themselves, for numerical stability. If your model also ends in softmax, it's applied twice. Training still runs, but slowly and badly, with no error message.\n\nRead the loss function's docs: \"expects logits\" means leave the final activation off and set `from_logits=True` or use the matching loss.",
-    "tip": "Use softmax only when you need probabilities to display or threshold, after training."
+    "tip": "Use softmax only when you need probabilities to display or threshold, after training.",
+    "check": {
+     "q": "Your loss function applies softmax itself. What should the model's last layer output?",
+     "a": [
+      "Probabilities",
+      "Raw logits",
+      "One-hot labels"
+     ],
+     "ok": 1,
+     "why": "Give it raw scores, or softmax runs twice and squashes everything."
+    }
    }
   ],
   "quiz": [
@@ -486,37 +702,46 @@
    {
     "q": "Why do deep networks prefer ReLU over sigmoid in hidden layers?",
     "a": [
-     "It's more accurate",
-     "Its slope of 1 stops gradients vanishing through many layers",
+     "Slope 1 stops vanishing",
      "It outputs probabilities",
-     "It needs no weights"
+     "It needs no weights",
+     "It's more accurate"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Sigmoid slopes ≤ 0.25 multiply towards zero."
    },
    {
     "q": "Why subtract the max score inside softmax?",
     "a": [
-     "To change the answer",
      "To avoid overflow in exp",
      "To make it faster",
-     "To sort the scores"
+     "To sort the scores",
+     "To change the answer"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The result is identical, but exp never sees huge numbers."
    },
    {
     "q": "Adam's momentum term mainly helps by…",
     "a": [
-     "keeping steps heading in a consistent direction",
-     "adding more layers",
-     "removing the bias",
-     "normalising inputs"
+     "removing the bias terms",
+     "normalising all inputs",
+     "keeping a steady direction",
+     "adding more layers to it"
     ],
-    "ok": 0,
+    "ok": 2,
     "why": "Averaging gradients smooths out zig-zags."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what backpropagation does, in your own words.",
+   "pts": [
+    "Training needs the slope of the cost for every weight.",
+    "Backprop starts at the output error and passes it backwards, layer by layer, using the chain rule.",
+    "One backward sweep gives every weight its share of the blame, and gradient descent uses those slopes."
+   ]
+  },
+  "read": 1
  },
  "w16-2": {
   "src": [
@@ -538,7 +763,17 @@
     "k": "idea",
     "h": "Chunk by meaning",
     "src": 2,
-    "p": "Whole pages are too long to embed well and usually mix several topics, so one vector blurs them all. Split each page into **chunks** that each cover one idea. Headings are natural cut points.\n\nKeep **metadata** with every chunk: the page URL, the heading, and the date you fetched it. The URL is what lets an answer cite its source; the heading gives a chunk context it loses when cut out of its page."
+    "p": "Now your search needs somewhere to live: a vector database. Whole pages are too long to embed well and usually mix several topics, so one vector blurs them all. Split each page into **chunks** that each cover one idea. Headings are natural cut points.\n\nKeep **metadata** with every chunk: the page URL, the heading, and the date you fetched it. The URL is what lets an answer cite its source; the heading gives a chunk context it loses when cut out of its page.",
+    "check": {
+     "q": "A page covers renting rules and bond refunds. How should it be stored?",
+     "a": [
+      "One chunk per topic",
+      "One chunk per word",
+      "One vector for the page"
+     ],
+     "ok": 0,
+     "why": "One vector would blur both topics; a chunk per idea keeps each match sharp."
+    }
    },
    {
     "k": "example",
@@ -552,13 +787,33 @@
     "h": "Store and query in Chroma",
     "src": 0,
     "p": "A **persistent** client saves to disk, so you don't re-embed every run. Each chunk needs a stable, unique id; building it from the URL and position means re-running the script updates chunks instead of duplicating them.\n\n`query` embeds the question and returns the nearest chunks with their metadata and distances.",
-    "code": "import chromadb\nclient = chromadb.PersistentClient(path=\"./db\")\ncol = client.get_or_create_collection(\"pages\")\n\ncol.upsert(\n    ids=[f\"{c['url']}#{i}\" for i, c in enumerate(chunks)],\n    documents=[c[\"text\"] for c in chunks],\n    metadatas=[{\"url\": c[\"url\"], \"heading\": c[\"heading\"]} for c in chunks],\n)\nres = col.query(query_texts=[\"How many hours can I work?\"], n_results=4)\nres[\"metadatas\"][0], res[\"distances\"][0]"
+    "code": "import chromadb\nclient = chromadb.PersistentClient(path=\"./db\")\ncol = client.get_or_create_collection(\"pages\")\n\ncol.upsert(\n    ids=[f\"{c['url']}#{i}\" for i, c in enumerate(chunks)],\n    documents=[c[\"text\"] for c in chunks],\n    metadatas=[{\"url\": c[\"url\"], \"heading\": c[\"heading\"]} for c in chunks],\n)\nres = col.query(query_texts=[\"How many hours can I work?\"], n_results=4)\nres[\"metadatas\"][0], res[\"distances\"][0]",
+    "check": {
+     "q": "You re-run the indexer. Why use ids built from URL and position?",
+     "a": [
+      "Re-runs update, not duplicate",
+      "Chroma needs numbers",
+      "They sort the chunks"
+     ],
+     "ok": 0,
+     "why": "The same chunk gets the same id, so it's replaced instead of added twice."
+    }
    },
    {
     "k": "idea",
     "h": "The index is derived data",
     "src": 0,
-    "p": "The official pages are the **source of truth**. Your vector store is **derived data**: a copy reshaped for fast search, which you can always rebuild from the sources.\n\nThink of it that way and some decisions get easy. Keep the raw pages you fetched, and make the build script repeatable. Then when you change the chunking or the embedding model, you delete the index and rebuild it, without fear."
+    "p": "The official pages are the **source of truth**. Your vector store is **derived data**: a copy reshaped for fast search, which you can always rebuild from the sources.\n\nThink of it that way and some decisions get easy. Keep the raw pages you fetched, and make the build script repeatable. Then when you change the chunking or the embedding model, you delete the index and rebuild it, without fear.",
+    "check": {
+     "q": "Your vector store gets corrupted. What do you do?",
+     "a": [
+      "Fix vectors by hand",
+      "Rebuild it from the pages",
+      "Give up on the project"
+     ],
+     "ok": 1,
+     "why": "It's derived data: you can always regenerate it from the saved sources."
+    }
    },
    {
     "k": "mistake",
@@ -571,37 +826,46 @@
    {
     "q": "Why keep the URL as metadata on every chunk?",
     "a": [
-     "For speed",
-     "So the answer can cite its exact source",
+     "The answer can cite it",
      "Chroma requires it",
-     "To sort chunks"
+     "It sorts the chunks",
+     "It makes it faster"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Citations are the point of Project 1."
    },
    {
     "q": "Why build chunk ids from URL and position?",
     "a": [
-     "They look nicer",
-     "Re-running updates chunks instead of duplicating them",
+     "Re-runs update, not copy",
      "Chroma needs numbers",
-     "They're shorter"
+     "They're much shorter",
+     "They look nicer"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Stable ids make upsert replace the old version."
    },
    {
     "q": "You switch embedding models. Because the vector store is derived data, you…",
     "a": [
      "edit the vectors by hand",
-     "delete it and rebuild from the saved source pages",
+     "rebuild from saved pages",
      "keep the old vectors",
-     "lose the sources"
+     "lose the source pages"
     ],
     "ok": 1,
     "why": "The sources are the truth; the index can always be rebuilt."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why the vector store counts as derived data, and why that matters.",
+   "pts": [
+    "The official pages are the source of truth; the vector store is a reshaped copy for fast search.",
+    "Anything wrong with it, or a new embedding model, means you rebuild it from the saved sources.",
+    "So keep the sources, and make the indexer safe to re-run with stable ids."
+   ]
+  },
+  "read": 0
  },
  "w16-3": {
   "src": [
@@ -623,9 +887,19 @@
     "k": "idea",
     "h": "Fast and slow pointers",
     "src": 0,
-    "p": "Start two pointers at the head. Each round, **slow** moves one step and **fast** moves two.\n- No cycle: fast falls off the end (`None`) first.\n- A cycle: once both are inside it, fast gains one step per round, so it must land on slow.\n\nIt uses O(1) extra space, where a set of visited nodes would use O(n). It's called the **runner technique**, and it also finds the middle of a list: when fast reaches the end, slow is halfway.",
+    "p": "Two runners on a track: if it loops, the fast one laps the slow one. Start two pointers at the head. Each round, **slow** moves one step and **fast** moves two.\n- No cycle: fast falls off the end (`None`) first.\n- A cycle: once both are inside it, fast gains one step per round, so it must land on slow.\n\nIt uses O(1) extra space, where a set of visited nodes would use O(n). It's called the **runner technique**, and it also finds the middle of a list: when fast reaches the end, slow is halfway.",
     "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val, self.next = val, next\ndef build(vals):\n    head = None\n    for v in reversed(vals):\n        head = Node(v, head)\n    return head\ndef show(head):\n    out = []\n    while head:\n        out.append(head.val)\n        head = head.next\n    return out\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow, fast = slow.next, fast.next.next\n        if slow is fast:\n            return True\n    return False\n\nh = build([3, 2, 0, -4])\nprint(has_cycle(h))\nh.next.next.next.next = h.next   # tail points back to node 2\nprint(has_cycle(h))",
     "out": "False\nTrue",
+    "check": {
+     "q": "A list has no cycle. What happens to the fast pointer?",
+     "a": [
+      "It meets slow",
+      "It reaches None",
+      "It loops forever"
+     ],
+     "ok": 1,
+     "why": "With no loop, fast simply runs off the end."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 158\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"30.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><g class=\"s1\"><line x1=\"54\" y1=\"75\" x2=\"82\" y2=\"75\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M82.0 75.0L75.7 78.0L75.7 72.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"86\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s1\"/><text x=\"106.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><g class=\"s1\"><line x1=\"130\" y1=\"75\" x2=\"158\" y2=\"75\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M158.0 75.0L151.7 78.0L151.7 72.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"162\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"182.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">0</text><g class=\"s1\"><line x1=\"206\" y1=\"75\" x2=\"234\" y2=\"75\" style=\"stroke:var(--ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M234.0 75.0L227.7 78.0L227.7 72.0z\" style=\"fill:var(--ink)\"/></g><rect x=\"238\" y=\"60\" width=\"40\" height=\"30\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"258.0\" y=\"79.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">-4</text><path d=\"M258 94 C 258 136, 106 136, 106 96\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M100 102 L106 94 L112 102\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><text x=\"182\" y=\"150\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">tail links back to 2</text><text x=\"30\" y=\"40\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">slow +1</text><text x=\"110\" y=\"40\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s3\">fast +2</text><text x=\"258\" y=\"40\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">they meet</text></svg>",
      "alt": "Nodes 3, 2, 0, -4 in a row; the last node links back to node 2, forming a cycle. Slow moves one step and fast two; they meet inside the loop.",
@@ -638,13 +912,33 @@
     "src": 1,
     "p": "You can't count from the end of a singly linked list, but you can use a **gap**. Move a lead pointer n steps ahead, then move lead and trail together until lead hits the last node. Trail now sits just **before** the node to delete; skip over it.\n\nStart both at a dummy node so removing the head itself isn't a special case. One pass, O(1) space.",
     "code": "def remove_nth(head, n):\n    dummy = lead = trail = Node(0, head)\n    for _ in range(n):\n        lead = lead.next\n    while lead.next:\n        lead, trail = lead.next, trail.next\n    trail.next = trail.next.next\n    return dummy.next\n\nprint(show(remove_nth(build([1, 2, 3, 4, 5]), 2)))\nprint(show(remove_nth(build([1]), 1)))",
-    "out": "[1, 2, 3, 5]\n[]"
+    "out": "[1, 2, 3, 5]\n[]",
+    "check": {
+     "q": "Remove the 2nd from the end of 1 → 2 → 3 → 4 → 5. What's left?",
+     "a": [
+      "1 → 2 → 4 → 5",
+      "2 → 3 → 4 → 5",
+      "1 → 2 → 3 → 5"
+     ],
+     "ok": 2,
+     "why": "The 2nd from the end is 4, so 3 points straight to 5."
+    }
    },
    {
     "k": "mistake",
     "h": "Checking fast but not fast.next",
     "src": 0,
-    "p": "`fast.next.next` crashes if `fast.next` is `None`. The loop condition must check both: `while fast and fast.next`.\n\nTest the cases that break it: an empty list, one node, two nodes, and a cycle that loops back to the head. Most wrong answers on these problems are crashes on short lists, not wrong logic."
+    "p": "`fast.next.next` crashes if `fast.next` is `None`. The loop condition must check both: `while fast and fast.next`.\n\nTest the cases that break it: an empty list, one node, two nodes, and a cycle that loops back to the head. Most wrong answers on these problems are crashes on short lists, not wrong logic.",
+    "check": {
+     "q": "Which list crashes `while fast:` with `fast = fast.next.next`?",
+     "a": [
+      "A 2-node cycle",
+      "An empty list",
+      "A 1-node list"
+     ],
+     "ok": 2,
+     "why": "With one node, fast.next is None, so fast.next.next fails."
+    }
    },
    {
     "k": "real",
@@ -679,15 +973,24 @@
    {
     "q": "To remove the 2nd node from the end of [1,2,3,4,5], trail must stop at…",
     "a": [
-     "3",
      "4",
      "5",
-     "2"
+     "2",
+     "3"
     ],
-    "ok": 0,
+    "ok": 3,
     "why": "Trail sits just before 4, the node to remove."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why fast and slow pointers must meet if there's a cycle.",
+   "pts": [
+    "Once both pointers are inside the cycle, fast gains one step on slow every round.",
+    "The gap shrinks by one each round, so it must hit zero.",
+    "If there's no cycle, fast reaches None first instead."
+   ]
+  },
+  "read": 2
  },
  "w17-1": {
   "src": [
@@ -713,14 +1016,34 @@
     "k": "idea",
     "h": "Three splits, three jobs",
     "src": 2,
-    "p": "- **Training set** (about 60%): fit the weights\n- **Validation set** (about 20%): compare choices like features, degree and λ\n- **Test set** (about 20%): one honest score, at the very end\n\nEvery time you choose something by looking at a set's score, that set stops being an unbiased judge. That's why the test set is used once. With little data, use k-fold cross-validation instead of a single validation set.",
-    "code": "from sklearn.model_selection import train_test_split\nX_tr, X_tmp, y_tr, y_tmp = train_test_split(X, y, test_size=0.4, random_state=0)\nX_val, X_te, y_val, y_te = train_test_split(X_tmp, y_tmp, test_size=0.5, random_state=0)"
+    "p": "A model can look great on paper and fail on real data. These tools tell you why. - **Training set** (about 60%): fit the weights\n- **Validation set** (about 20%): compare choices like features, degree and λ\n- **Test set** (about 20%): one honest score, at the very end\n\nEvery time you choose something by looking at a set's score, that set stops being an unbiased judge. That's why the test set is used once. With little data, use k-fold cross-validation instead of a single validation set.",
+    "code": "from sklearn.model_selection import train_test_split\nX_tr, X_tmp, y_tr, y_tmp = train_test_split(X, y, test_size=0.4, random_state=0)\nX_val, X_te, y_val, y_te = train_test_split(X_tmp, y_tmp, test_size=0.5, random_state=0)",
+    "check": {
+     "q": "You compare five values of λ. Which set picks the winner?",
+     "a": [
+      "Training",
+      "Validation",
+      "Test"
+     ],
+     "ok": 1,
+     "why": "The validation set is for choices; the test set gives one honest score at the end."
+    }
    },
    {
     "k": "idea",
     "h": "Bias or variance",
     "src": 1,
-    "p": "Compare training error with validation error, and both with a baseline such as human-level performance:\n- **High bias**: training error is already far above the baseline. The model is too simple to fit even what it's seen. Try more features, a bigger model, or less regularisation.\n- **High variance**: training error is low, but validation error is much higher. The model memorised. Try more data, fewer features, or more regularisation.\n\nBoth can happen at once."
+    "p": "Compare training error with validation error, and both with a baseline such as human-level performance:\n- **High bias**: training error is already far above the baseline. The model is too simple to fit even what it's seen. Try more features, a bigger model, or less regularisation.\n- **High variance**: training error is low, but validation error is much higher. The model memorised. Try more data, fewer features, or more regularisation.\n\nBoth can happen at once.",
+    "check": {
+     "q": "Human error 1%, training 8%, validation 9%. What's the problem?",
+     "a": [
+      "High bias",
+      "High variance",
+      "No problem"
+     ],
+     "ok": 0,
+     "why": "Training error is already far above human level: the model is too simple."
+    }
    },
    {
     "k": "example",
@@ -735,6 +1058,16 @@
     "h": "Learning curves tell you if data will help",
     "src": 0,
     "p": "Train on 10%, 20%, ..., 100% of the training set and plot both errors against size.\n- High bias: both curves flatten out early, close together and high. **More data won't help**; change the model.\n- High variance: a wide gap that keeps closing as data grows. **More data will help.**\n\nCollecting data is expensive, so a learning curve can save you weeks of gathering examples that won't move the score.",
+    "check": {
+     "q": "Both curves flatten early, close together and high. Will more data help?",
+     "a": [
+      "No, not much",
+      "Only test data",
+      "Yes, a lot"
+     ],
+     "ok": 0,
+     "why": "That's high bias: the model can't use more data. Make it more powerful instead."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 160\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"85\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\">high bias</text><line x1=\"14\" y1=\"130\" x2=\"160\" y2=\"130\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"14\" y1=\"130\" x2=\"14\" y2=\"24\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M18 110 C 50 70, 80 64, 156 62\" style=\"fill:none;stroke:var(--b);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><path d=\"M18 34 C 50 54, 80 58, 156 58\" style=\"fill:none;stroke:var(--no-ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><line x1=\"14\" y1=\"92\" x2=\"160\" y2=\"92\" style=\"stroke:var(--g);stroke-width:1.5px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s1\"/><text x=\"156\" y=\"106\" text-anchor=\"end\" style=\"font-size:10px;font-weight:600;fill:var(--g-ink)\" class=\"s1\">target</text><text x=\"255\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s2\">high variance</text><line x1=\"184\" y1=\"130\" x2=\"330\" y2=\"130\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"184\" y1=\"130\" x2=\"184\" y2=\"24\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><path d=\"M188 118 C 220 112, 260 106, 326 100\" style=\"fill:none;stroke:var(--b);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M188 30 C 220 52, 260 66, 326 78\" style=\"fill:none;stroke:var(--no-ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><line x1=\"184\" y1=\"108\" x2=\"330\" y2=\"108\" style=\"stroke:var(--g);stroke-width:1.5px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s2\"/><text x=\"85\" y=\"150\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">flat: more data won’t help</text><text x=\"255\" y=\"150\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">gap closing: more data helps</text></svg>",
      "alt": "Two learning-curve charts. High bias: training (blue) and validation (red) errors meet early, flat and above the target line. High variance: a wide gap between them that keeps narrowing as data grows.",
@@ -753,48 +1086,57 @@
    {
     "q": "Training error 1%, validation error 12%. This model has…",
     "a": [
+     "neither one",
      "high bias",
      "high variance",
-     "both",
-     "neither"
+     "both of them"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "It fits seen data far better than unseen data."
    },
    {
     "q": "Human error 2%, training 9%, validation 10%. The first thing to try is…",
     "a": [
-     "more data",
-     "a bigger model or more features",
      "more regularisation",
-     "a smaller test set"
+     "a smaller test set",
+     "more training data",
+     "a bigger model"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "High bias: it can't even fit the training data well."
    },
    {
     "q": "On a learning curve, both errors are high and flat with a small gap. More data will…",
     "a": [
-     "help a lot",
-     "barely help",
      "make it worse",
-     "remove bias"
+     "remove bias",
+     "help a lot",
+     "barely help"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "That's high bias; the model can't use more data."
    },
    {
     "q": "Why use the test set only once?",
     "a": [
-     "It's small",
-     "Choosing by its score makes it part of training",
-     "It's slow",
-     "Rules"
+     "It's too small",
+     "Picking by it leaks",
+     "It's too slow",
+     "The rules say so"
     ],
     "ok": 1,
     "why": "Repeated looks make the test score optimistic."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you tell high bias from high variance using the error numbers.",
+   "pts": [
+    "Compare training error with a baseline, like human-level error: far above it means high bias.",
+    "Compare validation error with training error: a big gap means high variance.",
+    "High bias wants a bigger model or more features; high variance wants more data or regularisation."
+   ]
+  },
+  "read": 1
  },
  "w17-2": {
   "src": [
@@ -816,20 +1158,50 @@
     "k": "idea",
     "h": "RAG in four steps",
     "src": 1,
-    "p": "**Retrieval-augmented generation**:\n- embed the question\n- retrieve the top chunks from the vector store\n- put those chunks in the prompt, each labelled with its URL\n- the model answers from them and cites them\n\nThe model's job changes from \"remember the answer\" to \"read these sources and summarise\". Models are far more reliable at the second, and you can check them, because every claim points at a source."
+    "p": "This is where your project starts answering questions with sources. **Retrieval-augmented generation**:\n- embed the question\n- retrieve the top chunks from the vector store\n- put those chunks in the prompt, each labelled with its URL\n- the model answers from them and cites them\n\nThe model's job changes from \"remember the answer\" to \"read these sources and summarise\". Models are far more reliable at the second, and you can check them, because every claim points at a source.",
+    "check": {
+     "q": "In RAG, what goes into the prompt besides the question?",
+     "a": [
+      "The top retrieved chunks",
+      "The model's weights",
+      "The whole website"
+     ],
+     "ok": 0,
+     "why": "Only the best few chunks, each with its URL, so the model can answer and cite."
+    }
    },
    {
     "k": "example",
     "h": "The prompt is the contract",
     "src": 0,
     "p": "Number each source and include its URL. Then state the rules plainly: use only these sources, cite the number for every claim, and if they don't cover the question, say so. Put the sources first and the question last.",
-    "code": "def build_prompt(question, chunks):\n    sources = \"\\n\\n\".join(\n        f\"[{i + 1}] {c['url']}\\n{c['text']}\" for i, c in enumerate(chunks))\n    return (\n        \"Answer using ONLY the sources below. Cite sources like [1] after each claim. \"\n        \"If the sources do not answer the question, reply exactly: I don't know based on the official sources.\\n\\n\"\n        f\"<sources>\\n{sources}\\n</sources>\\n\\nQuestion: {question}\")"
+    "code": "def build_prompt(question, chunks):\n    sources = \"\\n\\n\".join(\n        f\"[{i + 1}] {c['url']}\\n{c['text']}\" for i, c in enumerate(chunks))\n    return (\n        \"Answer using ONLY the sources below. Cite sources like [1] after each claim. \"\n        \"If the sources do not answer the question, reply exactly: I don't know based on the official sources.\\n\\n\"\n        f\"<sources>\\n{sources}\\n</sources>\\n\\nQuestion: {question}\")",
+    "check": {
+     "q": "The sources don't cover the question. What should the prompt tell the model to do?",
+     "a": [
+      "Search the web",
+      "Guess politely",
+      "Say it doesn't know"
+     ],
+     "ok": 2,
+     "why": "An honest \"I don't know\" with links beats a confident made-up answer."
+    }
    },
    {
     "k": "mistake",
     "h": "Trusting retrieval blindly",
     "src": 1,
-    "p": "If the top chunks are wrong, the model will either say \"I don't know\" (good) or stretch weak sources into a confident answer (bad).\n\nLog which chunks were retrieved for every question, and look at them when an answer is wrong. Most RAG failures are retrieval failures: the right section was never in the prompt. Fix those first, before touching the prompt wording."
+    "p": "If the top chunks are wrong, the model will either say \"I don't know\" (good) or stretch weak sources into a confident answer (bad).\n\nLog which chunks were retrieved for every question, and look at them when an answer is wrong. Most RAG failures are retrieval failures: the right section was never in the prompt. Fix those first, before touching the prompt wording.",
+    "check": {
+     "q": "An answer is wrong. What's the first thing to look at?",
+     "a": [
+      "The temperature",
+      "The retrieved chunks",
+      "The model name"
+     ],
+     "ok": 1,
+     "why": "If retrieval brought the wrong chunks, no prompt can fix the answer."
+    }
    },
    {
     "k": "real",
@@ -843,20 +1215,20 @@
    {
     "q": "In RAG, the model's main job becomes…",
     "a": [
-     "remembering facts",
-     "reading the given sources and answering from them",
-     "searching the web",
-     "training"
+     "searching the open web",
+     "training on the pages",
+     "remembering the facts",
+     "answering from the sources"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Retrieval supplies the facts; the model summarises and cites."
    },
    {
     "q": "An answer is wrong. What should you check first?",
     "a": [
      "The temperature",
-     "Which chunks were retrieved",
-     "The font",
+     "The retrieved chunks",
+     "The font size",
      "The model's size"
     ],
     "ok": 1,
@@ -865,15 +1237,24 @@
    {
     "q": "The sources don't cover the question. The best response is…",
     "a": [
+     "the nearest chunk, word for word",
      "a best guess",
-     "\"I don't know\" with links to check",
-     "an error page",
-     "the closest chunk verbatim"
+     "\"I don't know\" plus links",
+     "an error page"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Refusing safely is the design goal."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how RAG keeps a model's answers tied to real sources.",
+   "pts": [
+    "Embed the question and retrieve the top chunks from the vector store.",
+    "Put those chunks in the prompt, numbered with their URLs, with rules to use only them and cite every claim.",
+    "If they don't cover the question, the model says so and points to the official pages."
+   ]
+  },
+  "read": 0
  },
  "w17-3": {
   "src": [
@@ -895,15 +1276,35 @@
     "k": "example",
     "h": "Copy List with Random Pointer",
     "src": 1,
-    "p": "Each node has `next` and `random`, and `random` can point anywhere. You can't set a copy's `random` until that target's copy exists.\n\nTwo passes with a dict from old node to new node:\n- pass 1: create a copy of every node, `old_to_new[node] = Node(node.val)`\n- pass 2: wire each copy's `next` and `random` by looking up the originals' targets\n\nO(n) time, O(n) space.",
+    "p": "Two of the trickiest linked-list problems, both solved by ideas you already have. Each node has `next` and `random`, and `random` can point anywhere. You can't set a copy's `random` until that target's copy exists.\n\nTwo passes with a dict from old node to new node:\n- pass 1: create a copy of every node, `old_to_new[node] = Node(node.val)`\n- pass 2: wire each copy's `next` and `random` by looking up the originals' targets\n\nO(n) time, O(n) space.",
     "code": "class RNode:\n    def __init__(self, val):\n        self.val, self.next, self.random = val, None, None\ndef copy_random(head):\n    old_to_new = {None: None}\n    n = head\n    while n:\n        old_to_new[n] = RNode(n.val); n = n.next\n    n = head\n    while n:\n        old_to_new[n].next = old_to_new[n.next]\n        old_to_new[n].random = old_to_new[n.random]\n        n = n.next\n    return old_to_new[head]\n\na, b = RNode(7), RNode(13); a.next = b; b.random = a\nc = copy_random(a)\nprint(c is a, c.next.val, c.next.random is c)",
-    "out": "False 13 True"
+    "out": "False 13 True",
+    "check": {
+     "q": "In pass one, what goes into the dict?",
+     "a": [
+      "Copy → random",
+      "Old node → its copy",
+      "Value → index"
+     ],
+     "ok": 1,
+     "why": "Pass one makes every copy and maps each old node to it; pass two wires next and random."
+    }
    },
    {
     "k": "idea",
     "h": "An array can be a linked list",
     "src": 0,
     "p": "Find the Duplicate Number: n + 1 numbers, each from 1 to n, one repeated. Read each value as a pointer: from index i, go to index `nums[i]`.\n\nTwo indexes hold the same value, so two arrows point at the same place. That makes a **cycle**, and the duplicate is where the cycle starts. Fast and slow pointers find it with O(1) extra space and without changing the array.",
+    "check": {
+     "q": "nums = [1, 3, 4, 2, 2]. From index 0, where do you go next?",
+     "a": [
+      "Index 1",
+      "Index 3",
+      "Index 2"
+     ],
+     "ok": 0,
+     "why": "Read the value as a pointer: nums[0] = 1, so go to index 1."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 164\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"8\" y=\"18\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\">index</text><text x=\"78\" y=\"18\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">0</text><text x=\"130\" y=\"18\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">1</text><text x=\"182\" y=\"18\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">2</text><text x=\"234\" y=\"18\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">3</text><text x=\"286\" y=\"18\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">4</text><text x=\"8\" y=\"44\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\">value</text><rect x=\"58\" y=\"26\" width=\"40\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"78.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"110\" y=\"26\" width=\"40\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"130.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><rect x=\"162\" y=\"26\" width=\"40\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"182.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><rect x=\"214\" y=\"26\" width=\"40\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"234.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"266\" y=\"26\" width=\"40\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"286.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><path d=\"M78 60 C 78 84, 130 84, 130 62\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M125 70 L130 61 L135 70\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M130 60 C 130 100, 234 100, 234 62\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M229 70 L234 61 L239 70\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s2\"/><path d=\"M234 60 C 234 84, 182 84, 182 62\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><path d=\"M177 70 L182 61 L187 70\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><path d=\"M182 60 C 182 116, 286 116, 286 62\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><path d=\"M281 70 L286 61 L291 70\" style=\"fill:none;stroke:var(--ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round\" class=\"s3\"/><path d=\"M286 60 C 286 132, 182 132, 182 62\" style=\"fill:none;stroke:var(--no-ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s4\"/><path d=\"M177 70 L182 61 L187 70\" style=\"fill:none;stroke:var(--no-ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s4\"/><text x=\"170\" y=\"158\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--no-ink)\" class=\"s4\">indexes 3 and 4 both point to 2: the cycle starts at 2</text></svg>",
      "alt": "The array 1 3 4 2 2 read as pointers: 0 to 1, 1 to 3, 3 to 2, 2 to 4, 4 back to 2. Two arrows enter index 2, where the cycle begins.",
@@ -916,7 +1317,17 @@
     "src": 0,
     "p": "Phase 1: run slow and fast until they meet inside the cycle. Phase 2: move one pointer back to the start, then step both one at a time. They meet exactly at the cycle's entrance.\n\nWhy: the distance from the start to the entrance equals the distance from the meeting point onward to the entrance, measured around the loop. Trust the trace, then work through the proof on paper once.",
     "code": "def find_dup(nums):\n    slow = fast = nums[0]\n    while True:\n        slow, fast = nums[slow], nums[nums[fast]]\n        if slow == fast:\n            break\n    slow = nums[0]\n    while slow != fast:\n        slow, fast = nums[slow], nums[fast]\n    return slow\n\nprint(find_dup([1, 3, 4, 2, 2]), find_dup([3, 1, 3, 4, 2]))",
-    "out": "2 3"
+    "out": "2 3",
+    "check": {
+     "q": "In phase 2, how fast do the two pointers move?",
+     "a": [
+      "One and two steps",
+      "One step each",
+      "Two steps each"
+     ],
+     "ok": 1,
+     "why": "Both move one step at a time, and they meet at the cycle's entrance."
+    }
    },
    {
     "k": "mistake",
@@ -930,37 +1341,46 @@
    {
     "q": "Why does Copy List with Random Pointer need two passes (or a map)?",
     "a": [
-     "For speed",
-     "A random target's copy may not exist yet in one pass",
-     "To sort the list",
-     "To count nodes"
+     "A copy may not exist yet",
+     "It sorts the list",
+     "It counts the nodes",
+     "It makes it faster"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Create all copies first, then wire them."
    },
    {
     "q": "In Find the Duplicate Number, the duplicate is…",
     "a": [
-     "the meeting point of slow and fast",
-     "where the cycle starts",
      "the last index",
-     "the largest value"
+     "the largest value",
+     "the meeting point of slow and fast",
+     "where the cycle starts"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Two arrows into one index make the cycle's entrance."
    },
    {
     "q": "Keying the old-to-new dict on node.val breaks when…",
     "a": [
+     "random is set to None",
      "the list is empty",
      "two nodes share a value",
-     "the list is long",
-     "random is None"
+     "the list is very long"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Equal values overwrite each other's entry."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how Find the Duplicate Number turns into a linked-list cycle.",
+   "pts": [
+    "Treat each value as a pointer: from index i, go to index nums[i].",
+    "Two indexes hold the same value, so two arrows point at one index: that makes a cycle.",
+    "Fast and slow pointers find the cycle, and phase 2 finds its entrance, which is the duplicate."
+   ]
+  },
+  "read": 2
  },
  "w18-1": {
   "src": [
@@ -972,20 +1392,20 @@
   "cards": [
    {
     "h": "Uni first this week",
-    "p": "Your marks feed your 70% target and placement selection. List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson, and nothing new from the plan.",
-    "src": 0
+    "src": 0,
+    "p": "This week is about uni, not the roadmap. Your marks feed your 70% target and placement selection, so list what's due in the next two weeks and spend your study evenings on it. Finish early? Then do the DSA lesson."
    }
   ],
   "quiz": [
    {
     "q": "You finish your assignment early this week. What next?",
     "a": [
-     "Start next week's ML lesson",
-     "Do the DSA lesson, nothing new",
      "Take the rest of the week off from everything",
-     "Start Project 2"
+     "Start Project 2",
+     "Start next week's ML lesson",
+     "Do the DSA lesson, nothing new"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "That's this week's rule: keep the plan light during assignment weeks."
    }
   ]
@@ -1004,8 +1424,18 @@
   "cards": [
    {
     "h": "Your hardest two, again",
-    "p": "Pick the two problems that cost you the most so far. Solve them from a blank editor with no notes. Coming back after weeks is what makes a pattern stick.",
-    "src": 1
+    "src": 1,
+    "p": "Pick the two problems that cost you the most so far. Solve them from a blank editor with no notes. Coming back after weeks is what makes a pattern stick: that's **spaced practice** doing its job.",
+    "check": {
+     "q": "Which problems belong in this redo?",
+     "a": [
+      "Your two fastest solves",
+      "The two you found hardest",
+      "Two brand-new ones"
+     ],
+     "ok": 1,
+     "why": "Weak spots, revisited after a gap, are what spaced practice is for."
+    }
    }
   ],
   "quiz": [
@@ -1013,9 +1443,9 @@
     "q": "Why redo old problems instead of always doing new ones?",
     "a": [
      "New ones are too hard",
-     "Spaced repeats of weak spots build lasting recall",
+     "Spaced repeats stick",
      "LeetCode requires it",
-     "It's quicker"
+     "It's much quicker"
     ],
     "ok": 1,
     "why": "Your weak spots are what come up under interview pressure."

@@ -1,111 +1,92 @@
-w14-1.c0.h: Một lịch cho tất cả
-w14-1.c0.p: Mỗi đề cương môn học đều liệt kê bài đánh giá, tỷ trọng và hạn nộp. Đưa tất cả vào một lịch với lời nhắc trước một tuần. Đánh dấu những bài nặng (30%+): chúng quyết định điểm trung bình của bạn.
-w14-1.c1.h: Bắt đầu bài lớn sớm
-w14-1.c1.p: Chia một bài tập ra nhiều buổi tốt hơn một lần thức khuya làm dồn, cùng lý do ôn giãn cách tốt hơn học dồn.
+w14-1.c0.h: Một lịch cho mọi thứ
+w14-1.c1.h: Bắt đầu bài lớn từ sớm
 w14-1.q0.q: Bài đánh giá nào đáng bắt đầu sớm nhất?
+w14-1.q0.why: Chúng ảnh hưởng điểm trung bình của bạn nhiều nhất.
 w14-1.q0.a0: Những bài nhẹ nhất
 w14-1.q0.a1: Những bài có tỷ trọng nặng nhất
 w14-1.q0.a2: Các bài quiz
 w14-1.q0.a3: Bài nào đứng đầu theo thứ tự chữ cái
-w14-1.q0.why: Chúng ảnh hưởng điểm trung bình của bạn nhiều nhất.
 w14-2.c0.h: Các nút trỏ tiếp về phía trước
-w14-2.c0.p: **Danh sách liên kết** là một chuỗi các nút. Mỗi nút giữ một giá trị và một con trỏ đến nút tiếp theo; nút cuối trỏ đến `None`. Bản thân danh sách chỉ là một con trỏ đến nút đầu tiên, gọi là **head**.\n\nKhông có chỉ số. Để đến phần tử k bạn phải đi theo k con trỏ, nên truy cập và tìm kiếm là O(n). Đổi lại, thêm hoặc bỏ tại một nút bạn đang giữ là O(1): đổi một hai con trỏ và không có gì phải dời.
+w14-2.c0.p: Nghĩ đến trò truy tìm kho báu: mỗi manh mối chỉ chỗ của manh mối tiếp theo. **Danh sách liên kết** là một chuỗi các nút. Mỗi nút giữ một giá trị và một con trỏ đến nút tiếp theo; nút cuối trỏ đến `None`. Bản thân danh sách chỉ là một con trỏ đến nút đầu tiên, gọi là **head**.\n\nKhông có chỉ số. Để đến phần tử k bạn phải đi theo k con trỏ, nên truy cập và tìm kiếm là O(n). Đổi lại, thêm hoặc bỏ tại một nút bạn đang giữ là O(1): đổi một hai con trỏ và không có gì phải dời.
 w14-2.c1.h: Array hay danh sách liên kết
 w14-2.c1.p: - **Đọc phần tử k**: array O(1), danh sách liên kết O(k)\n- **Chèn vào đầu**: array O(n) (mọi thứ phải dời), danh sách liên kết O(1)\n- **Chèn sau một nút bạn đang giữ**: array O(n), danh sách liên kết O(1)\n- **Bộ nhớ**: array là một khối, thứ cache của CPU rất thích; danh sách rải các nút khắp nơi và thêm một con trỏ cho mỗi nút\n\nTrong Python bạn hiếm khi tự tạo nó cho công việc thật. Bạn học nó vì tư duy con trỏ là nền tảng của cây và đồ thị, và người phỏng vấn kiểm tra điều đó.
 w14-2.c2.h: Đảo ngược bằng ba con trỏ
-w14-2.c2.p: Đi qua danh sách một lần, quay ngược từng con trỏ `next`. Giữ ba tên:\n- `prev`: phần đã đảo đến giờ (bắt đầu là `None`)\n- `cur`: nút bạn đang lật\n- `nxt`: lưu lại **trước khi** ghi đè `cur.next`, nếu không phần còn lại của danh sách sẽ mất\n\nĐến cuối, `prev` là head mới. Thời gian O(n), bộ nhớ O(1).
 w14-2.c2.cap: Mỗi con trỏ next bị quay ngược; đuôi cũ trở thành head.
+w14-2.c2.p: Đi qua danh sách một lần, quay ngược từng con trỏ `next`. Giữ ba tên:\n- `prev`: phần đã đảo đến giờ (bắt đầu là `None`)\n- `cur`: nút bạn đang lật\n- `nxt`: lưu lại **trước khi** ghi đè `cur.next`, nếu không phần còn lại của danh sách sẽ mất\n\nĐến cuối, `prev` là head mới. Thời gian O(n), bộ nhớ O(1).
 w14-2.c3.h: Gộp với một head giả
 w14-2.c3.p: Để gộp hai danh sách đã sắp xếp, liên tục gắn nút nhỏ hơn trong hai nút đầu vào một cái đuôi đang dài ra.\n\nPhần khó là nút đầu tiên: kết quả chưa có head. Một nút **giả** (sentinel) giải quyết chuyện đó. Bắt đầu đuôi ở một nút bỏ đi, gắn mọi thứ sau nó, và trả về `dummy.next`. Không cần trường hợp đặc biệt cho kết quả rỗng.
 w14-2.c4.h: Làm mất phần còn lại của danh sách
-w14-2.c4.p: Bug phổ biến nhất với danh sách liên kết là ghi đè một con trỏ trước khi lưu lại nơi nó dẫn tới. Viết `cur.next = prev` trước và phần còn lại của danh sách biến mất, không có thông báo lỗi nào.\n\nTrước mỗi lần đổi con trỏ, hãy hỏi: "mình sắp làm mất cái gì?" Lưu nó vào một biến trước. Và luôn test danh sách rỗng (`None`) và danh sách một nút.
 w14-2.c4.tip: Vẽ ba cái hộp và mũi tên trên giấy, và cập nhật hình vẽ từng dòng khi bạn lần theo code.
+w14-2.c4.p: Bug phổ biến nhất với danh sách liên kết là ghi đè một con trỏ trước khi lưu lại nơi nó dẫn tới. Viết `cur.next = prev` trước và phần còn lại của danh sách biến mất, không có thông báo lỗi nào.\n\nTrước mỗi lần đổi con trỏ, hãy hỏi: "mình sắp làm mất cái gì?" Lưu nó vào một biến trước. Và luôn test danh sách rỗng (`None`) và danh sách một nút.
 w14-2.q0.q: Đến phần tử thứ 1,000 của danh sách liên kết tốn…
-w14-2.q0.a0: O(1)
-w14-2.q0.a1: O(log n)
-w14-2.q0.a2: O(n): đi theo 1,000 con trỏ
-w14-2.q0.a3: Không thể
 w14-2.q0.why: Không có chỉ số; bạn đi từ head.
 w14-2.q1.q: Trong reverse(), vì sao phải lưu `nxt = cur.next` trước?
-w14-2.q1.a0: Để nhanh hơn
-w14-2.q1.a1: Vì dòng tiếp theo ghi đè cur.next, làm mất phần còn lại của danh sách
-w14-2.q1.a2: Python bắt buộc
-w14-2.q1.a3: Để đếm số nút
 w14-2.q1.why: Khi cur.next đã trỏ ngược, không còn gì trỏ đến các nút còn lại.
+w14-2.q1.a2: Python bắt buộc
 w14-2.q2.q: Một nút head giả cho bạn lợi gì khi gộp?
-w14-2.q2.a0: So sánh nhanh hơn
-w14-2.q2.a1: Không cần trường hợp đặc biệt cho nút đầu
-w14-2.q2.a2: Ít bộ nhớ hơn
-w14-2.q2.a3: Sắp xếp
 w14-2.q2.why: Đuôi luôn có một nút để gắn vào; trả về dummy.next.
+w14-2.q2.a0: So sánh nhanh hơn
 w15-1.c0.h: Một neuron là hồi quy logistic
-w15-1.c0.p: Một **neuron** nhận đầu vào x, tính z = w · x + b, rồi áp một **hàm kích hoạt** g. Với g là sigmoid, một neuron đơn lẻ chính là hồi quy logistic của tháng trước.\n\nMột **lớp** là nhiều neuron cùng đọc các đầu vào giống nhau, mỗi neuron có trọng số riêng. Xếp trọng số của mỗi neuron thành một hàng của ma trận W, và cả lớp trở thành một dòng: **a = g(W @ x + b)**.
+w15-1.c0.p: Tin vui: bạn đã biết viên gạch nền của neural network rồi. Một **neuron** nhận đầu vào x, tính z = w · x + b, rồi áp một **hàm kích hoạt** g. Với g là sigmoid, một neuron đơn lẻ chính là hồi quy logistic của tháng trước.\n\nMột **lớp** là nhiều neuron cùng đọc các đầu vào giống nhau, mỗi neuron có trọng số riêng. Xếp trọng số của mỗi neuron thành một hàng của ma trận W, và cả lớp trở thành một dòng: **a = g(W @ x + b)**.
 w15-1.c1.h: Lớp ẩn tự học đặc trưng của chúng
 w15-1.c1.p: Đưa đầu ra của một lớp vào lớp tiếp theo, và bạn có một **mạng**. Các lớp ở giữa gọi là **lớp ẩn**: không ai bảo chúng phải tính gì.\n\nHuấn luyện tự nhào nặn chúng thành các đặc trưng hữu ích. Với giá nhà, một neuron ẩn có thể cuối cùng theo dõi "diện tích", một cái khác "chất lượng vị trí". Một mạng có một lớp ẩn đủ lớn có thể xấp xỉ gần như mọi hàm liên tục, đó là lý do công thức đơn giản này đi được xa đến vậy.
 w15-1.c2.h: Lan truyền xuôi trong NumPy
-w15-1.c2.p: Một mạng 2 lớp: 2 đầu vào, một lớp ẩn 3 neuron, 1 đầu ra.\n- `W1` có shape (3, 2): 3 neuron, mỗi neuron 2 trọng số\n- `W2` có shape (1, 3): 1 neuron đọc 3 giá trị ẩn\n\nĐưa đầu vào qua lần lượt từng lớp; đầu ra cuối cùng là dự đoán. Đây là tất cả những gì một mạng đã huấn luyện làm khi bạn dùng nó.
 w15-1.c2.cap: Mỗi lớp nhân với trọng số của nó, cộng bias và áp hàm kích hoạt; các con số lấy từ code.
+w15-1.c2.p: Một mạng 2 lớp: 2 đầu vào, một lớp ẩn 3 neuron, 1 đầu ra.\n- `W1` có shape (3, 2): 3 neuron, mỗi neuron 2 trọng số\n- `W2` có shape (1, 3): 1 neuron đọc 3 giá trị ẩn\n\nĐưa đầu vào qua lần lượt từng lớp; đầu ra cuối cùng là dự đoán. Đây là tất cả những gì một mạng đã huấn luyện làm khi bạn dùng nó.
 w15-1.c3.h: Bỏ quên hàm kích hoạt
 w15-1.c3.p: Không có hàm kích hoạt phi tuyến, hai lớp là W2 @ (W1 @ x) = (W2 @ W1) @ x: một ma trận. Một trăm lớp vẫn gộp lại thành một model tuyến tính, nên độ sâu chẳng thêm được gì.\n\nCode bên dưới kiểm tra điều đó: hai lớp tuyến tính cho đúng cùng đầu ra như một ma trận gộp. Hàm kích hoạt giữa các lớp là thứ cho phép mạng uốn cong.
 w15-1.c4.h: Batch cũng là ma trận
-w15-1.c4.p: Thực tế bạn đẩy nhiều ví dụ qua cùng lúc. Đặt chúng làm các hàng của ma trận X có shape (batch, features) và mỗi lớp trở thành `X @ W.T + b`, với b được broadcast qua các hàng.\n\nĐó là lý do GPU quan trọng: một lượt lan truyền xuôi trên một batch là vài phép nhân ma trận lớn. Một LLM trả lời bạn cũng là lượt lan truyền xuôi này, lặp lại một lần cho mỗi token nó viết ra.
 w15-1.c4.tip: Khi shape bị sai, in `.shape` sau mỗi lớp. Bug gần như luôn là thiếu một phép chuyển vị.
+w15-1.c4.p: Thực tế bạn đẩy nhiều ví dụ qua cùng lúc. Đặt chúng làm các hàng của ma trận X có shape (batch, features) và mỗi lớp trở thành `X @ W.T + b`, với b được broadcast qua các hàng.\n\nĐó là lý do GPU quan trọng: một lượt lan truyền xuôi trên một batch là vài phép nhân ma trận lớn. Một LLM trả lời bạn cũng là lượt lan truyền xuôi này, lặp lại một lần cho mỗi token nó viết ra.
 w15-1.q0.q: Một neuron với hàm kích hoạt sigmoid giống với…
+w15-1.q0.why: z = w · x + b, rồi qua sigmoid.
 w15-1.q0.a0: hồi quy tuyến tính
 w15-1.q0.a1: hồi quy logistic
 w15-1.q0.a2: k-means
 w15-1.q0.a3: cây quyết định
-w15-1.q0.why: z = w · x + b, rồi qua sigmoid.
 w15-1.q1.q: W1 có shape (3, 2). Lớp đó nhận vào và cho ra gì?
-w15-1.q1.a0: 3 đầu vào, 2 đầu ra
-w15-1.q1.a1: 2 đầu vào, 3 đầu ra
-w15-1.q1.a2: 6 đầu vào, 1 đầu ra
-w15-1.q1.a3: 2 đầu vào, 2 đầu ra
 w15-1.q1.why: 3 neuron (hàng), mỗi neuron 2 trọng số (một cho mỗi đầu vào).
+w15-1.q1.a0: 2 đầu vào, 2 đầu ra
+w15-1.q1.a1: 3 đầu vào, 2 đầu ra
+w15-1.q1.a2: 2 đầu vào, 3 đầu ra
+w15-1.q1.a3: 6 đầu vào, 1 đầu ra
 w15-1.q2.q: Hai lớp không có hàm kích hoạt ở giữa tương đương với…
+w15-1.q2.why: W2 @ W1 chỉ là một ma trận khác.
 w15-1.q2.a0: một mạng sâu hơn
 w15-1.q2.a1: một lớp tuyến tính
 w15-1.q2.a2: một cây quyết định
 w15-1.q2.a3: không gì cả
-w15-1.q2.why: W2 @ W1 chỉ là một ma trận khác.
 w15-2.c0.h: Embedding đặt ý nghĩa lên bản đồ
-w15-2.c0.p: Một **embedding model** biến một đoạn văn bản thành một vector, thường từ 384 đến 1,536 số. Nó được huấn luyện để các văn bản có nghĩa giống nhau nằm gần nhau, kể cả khi không chung từ nào. "Tôi được làm bao nhiêu giờ?" nằm gần một trang có tiêu đề "Điều kiện làm việc cho visa du học".\n\nTìm theo từ khóa sẽ bỏ lỡ cặp đó. Embedding tìm ra vì chúng so sánh ý nghĩa, không phải cách viết.
+w15-2.c0.p: Tìm "rent increase" thì bạn muốn ra trang viết "raising the rent", kể cả khi không trùng từ nào. Một **embedding model** biến một đoạn văn bản thành một vector, thường từ 384 đến 1,536 số. Nó được huấn luyện để các văn bản có nghĩa giống nhau nằm gần nhau, kể cả khi không chung từ nào. "Tôi được làm bao nhiêu giờ?" nằm gần một trang có tiêu đề "Điều kiện làm việc cho visa du học".\n\nTìm theo từ khóa sẽ bỏ lỡ cặp đó. Embedding tìm ra vì chúng so sánh ý nghĩa, không phải cách viết.
 w15-2.c1.h: Cosine similarity đo hướng
-w15-2.c1.p: **Cosine similarity** là cosin của góc giữa hai vector: 1 nghĩa là cùng hướng, 0 nghĩa là không liên quan. Công thức là tích vô hướng chia cho tích hai độ dài.\n\nMột lối tắt hữu ích: **chuẩn hóa** mọi vector về độ dài 1 một lần, lúc lưu. Sau đó cosine similarity chỉ là tích vô hướng, và chấm điểm một câu hỏi với mọi trang là một phép nhân ma trận.
 w15-2.c1.cap: Độ dài không quan trọng, chỉ hướng mới quan trọng: b dài gấp đôi a nhưng vẫn đạt điểm tuyệt đối 1.
+w15-2.c1.p: **Cosine similarity** là cosin của góc giữa hai vector: 1 nghĩa là cùng hướng, 0 nghĩa là không liên quan. Công thức là tích vô hướng chia cho tích hai độ dài.\n\nMột lối tắt hữu ích: **chuẩn hóa** mọi vector về độ dài 1 một lần, lúc lưu. Sau đó cosine similarity chỉ là tích vô hướng, và chấm điểm một câu hỏi với mọi trang là một phép nhân ma trận.
 w15-2.c2.h: Tìm trong năm trang bằng tay
 w15-2.c2.p: Giả sử các vector 3 số này đến từ một embedding model (vector thật dài hơn nhiều, nhưng phần toán giống hệt). Xếp các trang thành hàng, chuẩn hóa, nhân với câu hỏi đã chuẩn hóa, rồi sắp xếp.\n\n`argsort` sắp tăng dần, nên đảo nó bằng `[::-1]` để có kết quả khớp nhất trước. Đây là bước **truy xuất (retrieval)** của RAG.
 w15-2.c3.h: Trộn các embedding model
 w15-2.c3.p: Vector từ các model khác nhau nằm trên các bản đồ khác nhau. Một câu hỏi embed bằng model này không so được với các trang embed bằng model khác, kể cả khi cả hai đều có 384 số. Điểm số sẽ trông như con số mà chẳng có ý nghĩa gì.\n\nLưu tên model cạnh các vector của bạn. Nếu đổi model, embed lại **mọi thứ**.
 w15-2.c4.h: Đo retrieval, đừng đo bằng cảm giác
-w15-2.c4.p: Trước khi tinh chỉnh gì, tạo một bộ test nhỏ: các câu hỏi ghép với trang đáng lẽ trả lời chúng. Rồi đo:\n- **hit rate tại k**: bao nhiêu lần trang đúng nằm trong top k kết quả\n- **precision**: trong những gì bạn trả về, bao nhiêu là liên quan\n- **recall**: trong những gì liên quan, bạn trả về được bao nhiêu\n\nNếu retrieval bỏ sót trang đúng, LLM giỏi nhất thế giới cũng không trả lời được từ nó. 5 câu hỏi test của bạn là khởi đầu của bộ này.
 w15-2.c4.tip: Giữ các câu hỏi test trong một file trong repo, để mọi thay đổi đều được kiểm tra lại với chúng.
+w15-2.c4.p: Trước khi tinh chỉnh gì, tạo một bộ test nhỏ: các câu hỏi ghép với trang đáng lẽ trả lời chúng. Rồi đo:\n- **hit rate tại k**: bao nhiêu lần trang đúng nằm trong top k kết quả\n- **precision**: trong những gì bạn trả về, bao nhiêu là liên quan\n- **recall**: trong những gì liên quan, bạn trả về được bao nhiêu\n\nNếu retrieval bỏ sót trang đúng, LLM giỏi nhất thế giới cũng không trả lời được từ nó. 5 câu hỏi test của bạn là khởi đầu của bộ này.
 w15-2.q0.q: Cosine similarity bằng 1 nghĩa là hai vector…
-w15-2.q0.a0: không liên quan
-w15-2.q0.a1: chỉ cùng một hướng
-w15-2.q0.a2: ngược chiều nhau
-w15-2.q0.a3: có độ dài 1
 w15-2.q0.why: cos(0°) = 1.
 w15-2.q1.q: Sau khi chuẩn hóa mọi vector về độ dài 1, cosine similarity trở thành…
-w15-2.q1.a0: một phép cộng
-w15-2.q1.a1: một tích vô hướng
-w15-2.q1.a2: một phép sắp xếp
-w15-2.q1.a3: không thể
 w15-2.q1.why: Hai độ dài ở mẫu số đều bằng 1.
+w15-2.q1.a3: một tích vô hướng
 w15-2.q2.q: Bạn đổi embedding model nhưng giữ vector trang cũ. Kết quả là…
+w15-2.q2.why: Các model khác nhau đặt văn bản lên các bản đồ khác nhau.
 w15-2.q2.a0: ổn
 w15-2.q2.a1: điểm số vô nghĩa
 w15-2.q2.a2: tìm nhanh hơn
 w15-2.q2.a3: một thông báo lỗi
-w15-2.q2.why: Các model khác nhau đặt văn bản lên các bản đồ khác nhau.
 w15-2.q3.q: 5 câu hỏi test; trang đúng nằm trong top 3 ở 4 câu. Hit rate tại 3 là…
-w15-2.q3.a0: 0.6
-w15-2.q3.a1: 0.8
-w15-2.q3.a2: 3
-w15-2.q3.a3: 1.0
 w15-2.q3.why: 4 trên 5.
+w15-2.q3.a0: 3
+w15-2.q3.a1: 1.0
+w15-2.q3.a2: 0.6
+w15-2.q3.a3: 0.8
 w15-3.c0.h: Gọi tên pattern trước khi code
-w15-3.c0.p: Hầu hết các bài phỏng vấn là một pattern quen thuộc được ngụy trang. Nói to đó là pattern nào trước khi viết code:\n- đã sắp xếp, hoặc sắp xếp một phần, và "tìm": **tìm kiếm nhị phân**\n- một khoảng liên tiếp với một điều kiện: **sliding window**\n- các cặp cộng lại bằng một số, trong dữ liệu đã sắp xếp: **two pointers**\n- "mình đã gặp cái này chưa?": **hash map**\n\nNếu không cái nào khớp, bắt đầu từ vét cạn và tìm nút thắt.
+w15-3.c0.p: Tuần này là ôn tập: trộn các pattern bạn đã gặp. Hầu hết các bài phỏng vấn là một pattern quen thuộc được ngụy trang. Nói to đó là pattern nào trước khi viết code:\n- đã sắp xếp, hoặc sắp xếp một phần, và "tìm": **tìm kiếm nhị phân**\n- một khoảng liên tiếp với một điều kiện: **sliding window**\n- các cặp cộng lại bằng một số, trong dữ liệu đã sắp xếp: **two pointers**\n- "mình đã gặp cái này chưa?": **hash map**\n\nNếu không cái nào khớp, bắt đầu từ vét cạn và tìm nút thắt.
 w15-3.c1.h: Search in Rotated Sorted Array
 w15-3.c1.p: Tại mọi mid, ít nhất một nửa là có thứ tự. Nếu `nums[lo] <= nums[mid]`, nửa trái đã sắp xếp; ngược lại thì nửa phải.\n\nKiểm tra target có nằm trong khoảng của nửa đã sắp xếp không. Nếu có, tìm ở đó; nếu không, nó phải nằm ở nửa kia. Vẫn là O(log n).
 w15-3.c2.h: Time Based Key-Value Store
@@ -113,25 +94,25 @@ w15-3.c2.p: `set(key, value, t)` lưu một giá trị tại thời điểm t; `
 w15-3.c3.h: Ôn bằng cách đọc lại
 w15-3.c3.p: Đọc một lời giải cũ cảm giác như đang tiến bộ, nhưng nó chỉ xây dựng khả năng nhận ra, không phải khả năng nhớ lại. Bài kiểm tra là bạn có **tự viết ra** được không khi chưa xem gì.\n\nMột buổi ôn nên là: đóng ghi chú, giải lại, bấm giờ. Nếu bạn cần trợ giúp, lên lịch làm lại sau 2 đến 7 ngày. Đo tiến bộ bằng số bài bạn tự làm lại được sau một khoảng nghỉ, không phải số bài bạn đã thấy.
 w15-3.q0.q: "Chuỗi con dài nhất có nhiều nhất k chữ khác nhau" nhiều khả năng là…
-w15-3.q0.a0: tìm kiếm nhị phân
-w15-3.q0.a1: sliding window
-w15-3.q0.a2: một stack
-w15-3.q0.a3: một heap
 w15-3.q0.why: Một khoảng liên tiếp với một điều kiện.
+w15-3.q0.a0: một heap
+w15-3.q0.a1: tìm kiếm nhị phân
+w15-3.q0.a2: sliding window
+w15-3.q0.a3: một stack
 w15-3.q1.q: Trong array bị xoay, nums[lo] <= nums[mid] cho bạn biết…
-w15-3.q1.a0: nửa phải đã sắp xếp
-w15-3.q1.a1: nửa trái đã sắp xếp
-w15-3.q1.a2: target nằm ở mid
-w15-3.q1.a3: array không bị xoay
 w15-3.q1.why: Không có chỗ tụt giữa lo và mid.
+w15-3.q1.a0: nửa trái đã sắp xếp
+w15-3.q1.a1: target nằm ở mid
+w15-3.q1.a2: array không bị xoay
+w15-3.q1.a3: nửa phải đã sắp xếp
 w15-3.q2.q: bisect_right([1, 4], 3) trả về 1. TimeMap.get("foo", 3) trả về…
-w15-3.q2.a0: "bar"
-w15-3.q2.a1: "bar2"
-w15-3.q2.a2: ""
-w15-3.q2.a3: một lỗi
 w15-3.q2.why: Chỉ số 1 − 1 = 0, giá trị được đặt tại thời điểm 1.
+w15-3.q2.a0: ""
+w15-3.q2.a1: một lỗi
+w15-3.q2.a2: "bar"
+w15-3.q2.a3: "bar2"
 w16-1.c0.h: Chọn hàm kích hoạt đầu ra theo bài toán
-w16-1.c0.p: Hàm kích hoạt của lớp cuối quyết định mạng có thể cho ra gì:\n- **có/không**: sigmoid, một xác suất\n- **một trong nhiều lớp**: softmax, các xác suất cộng lại bằng 1\n- **số thực bất kỳ** (giá, nhiệt độ): không có hàm kích hoạt, gọi là linear\n- **từ 0 trở lên** (một số đếm): ReLU\n\nLoss đi theo cùng lựa chọn: log loss cho sigmoid, cross-entropy cho softmax, sai số bình phương cho linear.
+w16-1.c0.p: Tuần trước bạn dựng network; tuần này bạn cho nó học. Hàm kích hoạt của lớp cuối quyết định mạng có thể cho ra gì:\n- **có/không**: sigmoid, một xác suất\n- **một trong nhiều lớp**: softmax, các xác suất cộng lại bằng 1\n- **số thực bất kỳ** (giá, nhiệt độ): không có hàm kích hoạt, gọi là linear\n- **từ 0 trở lên** (một số đếm): ReLU\n\nLoss đi theo cùng lựa chọn: log loss cho sigmoid, cross-entropy cho softmax, sai số bình phương cho linear.
 w16-1.c1.h: ReLU cho các lớp ẩn
 w16-1.c1.p: **ReLU** là max(0, z). Nó rẻ, và với đầu vào dương độ dốc luôn bằng 1.\n\nĐộ dốc đó chính là điểm mấu chốt. Huấn luyện truyền gradient ngược qua mọi lớp, nhân các độ dốc khi đi qua. Độ dốc của sigmoid nhiều nhất là 0.25, nên mười lớp sigmoid có thể làm gradient teo lại gần như bằng 0: bài toán **gradient biến mất (vanishing gradient)**. ReLU truyền gradient qua nguyên vẹn, đó là lý do nó là lựa chọn mặc định cho lớp ẩn.
 w16-1.c2.h: Backpropagation chia phần lỗi
@@ -141,34 +122,29 @@ w16-1.c3.p: Softmax lấy lũy thừa e của mỗi điểm rồi chia cho tổn
 w16-1.c4.h: Adam điều chỉnh độ dài từng bước
 w16-1.c4.p: Gradient descent thường dùng một learning rate cho mọi trọng số. **Adam** giữ hai trung bình chạy cho mỗi trọng số:\n- gradient trung bình (**momentum**), để các bước giữ cùng hướng thay vì đi zig-zag\n- bình phương gradient trung bình, để các trọng số có gradient lớn và nhiễu bước ngắn hơn\n\nKết quả thường huấn luyện nhanh hơn nhiều mà ít phải tinh chỉnh. Learning rate mặc định của nó, 0.001, là điểm khởi đầu hợp lý.
 w16-1.c5.h: Softmax chồng lên softmax
-w16-1.c5.p: Hàm loss của nhiều thư viện nhận điểm thô (**logits**) và tự áp softmax, để ổn định về số học. Nếu model của bạn cũng kết thúc bằng softmax, nó bị áp hai lần. Huấn luyện vẫn chạy, nhưng chậm và tệ, mà không có thông báo lỗi nào.\n\nĐọc tài liệu của hàm loss: "expects logits" nghĩa là bỏ hàm kích hoạt cuối và đặt `from_logits=True` hoặc dùng hàm loss tương ứng.
 w16-1.c5.tip: Chỉ dùng softmax khi bạn cần xác suất để hiển thị hoặc đặt ngưỡng, sau khi huấn luyện.
+w16-1.c5.p: Hàm loss của nhiều thư viện nhận điểm thô (**logits**) và tự áp softmax, để ổn định về số học. Nếu model của bạn cũng kết thúc bằng softmax, nó bị áp hai lần. Huấn luyện vẫn chạy, nhưng chậm và tệ, mà không có thông báo lỗi nào.\n\nĐọc tài liệu của hàm loss: "expects logits" nghĩa là bỏ hàm kích hoạt cuối và đặt `from_logits=True` hoặc dùng hàm loss tương ứng.
 w16-1.q0.q: Chọn một trong 10 lớp chữ số. Hàm kích hoạt đầu ra là…
+w16-1.q0.why: Một trong nhiều lớp, các xác suất cộng lại bằng 1.
 w16-1.q0.a0: sigmoid
 w16-1.q0.a1: softmax
 w16-1.q0.a2: ReLU
 w16-1.q0.a3: linear
-w16-1.q0.why: Một trong nhiều lớp, các xác suất cộng lại bằng 1.
 w16-1.q1.q: Vì sao mạng sâu thích ReLU hơn sigmoid ở lớp ẩn?
-w16-1.q1.a0: Nó chính xác hơn
-w16-1.q1.a1: Độ dốc bằng 1 ngăn gradient biến mất qua nhiều lớp
-w16-1.q1.a2: Nó cho ra xác suất
-w16-1.q1.a3: Nó không cần trọng số
 w16-1.q1.why: Các độ dốc sigmoid ≤ 0.25 nhân với nhau tiến về 0.
+w16-1.q1.a1: Nó cho ra xác suất
+w16-1.q1.a2: Nó không cần trọng số
+w16-1.q1.a3: Nó chính xác hơn
 w16-1.q2.q: Vì sao trừ điểm lớn nhất bên trong softmax?
-w16-1.q2.a0: Để đổi đáp án
-w16-1.q2.a1: Để tránh tràn số trong exp
-w16-1.q2.a2: Để nhanh hơn
-w16-1.q2.a3: Để sắp xếp các điểm
 w16-1.q2.why: Kết quả y hệt, nhưng exp không bao giờ gặp số khổng lồ.
+w16-1.q2.a0: Để tránh tràn số trong exp
+w16-1.q2.a1: Để nhanh hơn
+w16-1.q2.a2: Để sắp xếp các điểm
+w16-1.q2.a3: Để đổi đáp án
 w16-1.q3.q: Thành phần momentum của Adam chủ yếu giúp bằng cách…
-w16-1.q3.a0: giữ các bước đi theo một hướng nhất quán
-w16-1.q3.a1: thêm nhiều lớp hơn
-w16-1.q3.a2: bỏ bias
-w16-1.q3.a3: chuẩn hóa đầu vào
 w16-1.q3.why: Lấy trung bình gradient làm mượt các đường zig-zag.
 w16-2.c0.h: Chia chunk theo ý nghĩa
-w16-2.c0.p: Cả trang thì quá dài để embed tốt và thường trộn nhiều chủ đề, nên một vector làm nhòe hết. Chia mỗi trang thành các **chunk**, mỗi chunk một ý. Tiêu đề là điểm cắt tự nhiên.\n\nGiữ **metadata** cho mọi chunk: URL của trang, tiêu đề, và ngày bạn tải nó. URL là thứ cho phép câu trả lời trích dẫn nguồn; tiêu đề cho chunk ngữ cảnh mà nó mất đi khi bị cắt khỏi trang.
+w16-2.c0.p: Giờ phần tìm kiếm của bạn cần một chỗ để ở: một vector database. Cả trang thì quá dài để embed tốt và thường trộn nhiều chủ đề, nên một vector làm nhòe hết. Chia mỗi trang thành các **chunk**, mỗi chunk một ý. Tiêu đề là điểm cắt tự nhiên.\n\nGiữ **metadata** cho mọi chunk: URL của trang, tiêu đề, và ngày bạn tải nó. URL là thứ cho phép câu trả lời trích dẫn nguồn; tiêu đề cho chunk ngữ cảnh mà nó mất đi khi bị cắt khỏi trang.
 w16-2.c1.h: Tách trang theo tiêu đề
 w16-2.c1.p: Beautiful Soup đi qua trang theo thứ tự. Bắt đầu một chunk mới ở mỗi tiêu đề và thêm các đoạn văn tiếp theo vào đó. Thêm tên trang và tiêu đề vào đầu văn bản mỗi chunk, để một chunk như "You must apply within 28 days" vẫn nói rõ nó về cái gì.
 w16-2.c2.h: Lưu và truy vấn trong Chroma
@@ -178,26 +154,19 @@ w16-2.c3.p: Các trang chính thức là **nguồn chân lý**. Vector store c�
 w16-2.c4.h: Chunk quá nhỏ hoặc quá lớn
 w16-2.c4.p: Chunk tí hon, như từng câu một, mất ngữ cảnh: "This doesn't apply to you" đứng một mình chẳng có nghĩa gì. Chunk khổng lồ làm loãng độ khớp và phí context window của model vào văn bản không liên quan.\n\nBắt đầu với mỗi mục một chunk, khoảng 100 đến 400 từ, và kiểm tra bằng mắt: đọc kết quả đầu tiên cho mỗi câu hỏi test. Nếu đúng mục, kích thước là ổn.
 w16-2.q0.q: Vì sao giữ URL làm metadata cho mọi chunk?
-w16-2.q0.a0: Để nhanh hơn
-w16-2.q0.a1: Để câu trả lời trích dẫn được đúng nguồn
-w16-2.q0.a2: Chroma bắt buộc
-w16-2.q0.a3: Để sắp xếp chunk
 w16-2.q0.why: Trích dẫn là mục đích của Project 1.
+w16-2.q0.a1: Chroma bắt buộc
 w16-2.q1.q: Vì sao tạo id chunk từ URL và vị trí?
-w16-2.q1.a0: Chúng trông đẹp hơn
-w16-2.q1.a1: Chạy lại sẽ cập nhật chunk thay vì nhân đôi chúng
-w16-2.q1.a2: Chroma cần số
-w16-2.q1.a3: Chúng ngắn hơn
 w16-2.q1.why: Id ổn định giúp upsert thay thế phiên bản cũ.
+w16-2.q1.a1: Chroma cần số
+w16-2.q1.a3: Chúng trông đẹp hơn
 w16-2.q2.q: Bạn đổi embedding model. Vì vector store là dữ liệu dẫn xuất, bạn…
-w16-2.q2.a0: sửa vector bằng tay
-w16-2.q2.a1: xóa nó và dựng lại từ các trang nguồn đã lưu
-w16-2.q2.a2: giữ vector cũ
-w16-2.q2.a3: mất nguồn
 w16-2.q2.why: Nguồn là chân lý; index luôn có thể dựng lại.
+w16-2.q2.a0: sửa vector bằng tay
+w16-2.q2.a2: giữ vector cũ
 w16-3.c0.h: Con trỏ nhanh và chậm
-w16-3.c0.p: Đặt hai con trỏ ở head. Mỗi vòng, **slow** đi một bước và **fast** đi hai bước.\n- Không có chu trình: fast rơi khỏi cuối (`None`) trước.\n- Có chu trình: khi cả hai đã vào trong, fast rút ngắn một bước mỗi vòng, nên chắc chắn sẽ đuổi kịp slow.\n\nNó dùng thêm O(1) bộ nhớ, trong khi một set các nút đã ghé sẽ dùng O(n). Nó gọi là **kỹ thuật người chạy (runner technique)**, và cũng tìm được giữa danh sách: khi fast đến cuối, slow ở nửa đường.
 w16-3.c0.cap: Trong chu trình, fast rút ngắn một bước mỗi vòng so với slow, nên chúng chắc chắn gặp nhau.
+w16-3.c0.p: Hai người chạy trên một đường đua: nếu đường là vòng tròn, người nhanh sẽ bắt kịp người chậm. Đặt hai con trỏ ở head. Mỗi vòng, **slow** đi một bước và **fast** đi hai bước.\n- Không có chu trình: fast rơi khỏi cuối (`None`) trước.\n- Có chu trình: khi cả hai đã vào trong, fast rút ngắn một bước mỗi vòng, nên chắc chắn sẽ đuổi kịp slow.\n\nNó dùng thêm O(1) bộ nhớ, trong khi một set các nút đã ghé sẽ dùng O(n). Nó gọi là **kỹ thuật người chạy (runner technique)**, và cũng tìm được giữa danh sách: khi fast đến cuối, slow ở nửa đường.
 w16-3.c1.h: Remove Nth Node From End
 w16-3.c1.p: Bạn không đếm ngược từ cuối danh sách liên kết đơn được, nhưng có thể dùng một **khoảng cách**. Cho con trỏ dẫn đi trước n bước, rồi dời con trỏ dẫn và con trỏ theo cùng nhau đến khi con trỏ dẫn chạm nút cuối. Con trỏ theo giờ đứng ngay **trước** nút cần xóa; bỏ qua nút đó.\n\nBắt đầu cả hai ở một nút giả để xóa chính head không phải trường hợp đặc biệt. Một lượt, bộ nhớ O(1).
 w16-3.c2.h: Kiểm tra fast mà quên fast.next
@@ -205,127 +174,337 @@ w16-3.c2.p: `fast.next.next` crash nếu `fast.next` là `None`. Điều kiện 
 w16-3.c3.h: Cùng ý tưởng bên ngoài danh sách
 w16-3.c3.p: Con trỏ nhanh và chậm chạy được trên bất cứ thứ gì mà mỗi phần tử dẫn đến đúng một phần tử tiếp theo: một hàm được áp lặp đi lặp lại, hay một array mà mỗi giá trị là một chỉ số.\n\nCùng lập luận đó phát hiện vòng lặp ở chỗ khác: một crawler đi theo các redirect quay vòng, hay một chuỗi tham chiếu tài liệu trỏ về chính nó. Khi chuỗi quá dài để lưu mọi bước, hai con trỏ tìm ra vòng lặp với bộ nhớ hằng số.
 w16-3.q0.q: Con trỏ nhanh và chậm phát hiện chu trình dùng thêm bao nhiêu bộ nhớ?
+w16-3.q0.why: Chỉ hai con trỏ.
 w16-3.q0.a0: O(n)
 w16-3.q0.a1: O(1)
 w16-3.q0.a2: O(log n)
 w16-3.q0.a3: O(n²)
-w16-3.q0.why: Chỉ hai con trỏ.
 w16-3.q1.q: Khi fast đến cuối một danh sách không có chu trình, slow đang…
+w16-3.q1.why: Slow mới đi được nửa quãng.
 w16-3.q1.a0: ở head
 w16-3.q1.a1: ở giữa
 w16-3.q1.a2: ở cuối
 w16-3.q1.a3: bị lạc
-w16-3.q1.why: Slow mới đi được nửa quãng.
 w16-3.q2.q: Để xóa nút thứ 2 từ cuối của [1,2,3,4,5], con trỏ theo phải dừng ở…
-w16-3.q2.a0: 3
-w16-3.q2.a1: 4
-w16-3.q2.a2: 5
-w16-3.q2.a3: 2
 w16-3.q2.why: Con trỏ theo đứng ngay trước 4, nút cần xóa.
+w16-3.q2.a0: 4
+w16-3.q2.a1: 5
+w16-3.q2.a2: 2
+w16-3.q2.a3: 3
 w17-1.c0.h: Ba phần, ba việc
-w17-1.c0.p: - **Tập huấn luyện** (khoảng 60%): fit các trọng số\n- **Tập validation** (khoảng 20%): so sánh các lựa chọn như đặc trưng, bậc và λ\n- **Tập test** (khoảng 20%): một điểm số trung thực, ở tận cuối\n\nMỗi lần bạn chọn thứ gì đó bằng cách nhìn điểm của một tập, tập đó thôi là trọng tài khách quan. Vì vậy tập test chỉ dùng một lần. Khi ít dữ liệu, dùng k-fold cross-validation thay vì một tập validation duy nhất.
+w17-1.c0.p: Một model có thể trông rất tốt trên giấy mà thất bại với dữ liệu thật. Mấy công cụ này cho bạn biết vì sao. - **Tập huấn luyện** (khoảng 60%): fit các trọng số\n- **Tập validation** (khoảng 20%): so sánh các lựa chọn như đặc trưng, bậc và λ\n- **Tập test** (khoảng 20%): một điểm số trung thực, ở tận cuối\n\nMỗi lần bạn chọn thứ gì đó bằng cách nhìn điểm của một tập, tập đó thôi là trọng tài khách quan. Vì vậy tập test chỉ dùng một lần. Khi ít dữ liệu, dùng k-fold cross-validation thay vì một tập validation duy nhất.
 w17-1.c1.h: Bias hay variance
 w17-1.c1.p: So sánh sai số huấn luyện với sai số validation, và cả hai với một mốc như hiệu năng của con người:\n- **Bias cao**: sai số huấn luyện đã cao hơn mốc rất nhiều. Model quá đơn giản để khớp cả những gì nó đã thấy. Thử thêm đặc trưng, model lớn hơn, hoặc giảm regularisation.\n- **Variance cao**: sai số huấn luyện thấp, nhưng sai số validation cao hơn nhiều. Model đã học thuộc. Thử thêm dữ liệu, bớt đặc trưng, hoặc tăng regularisation.\n\nCả hai có thể xảy ra cùng lúc.
 w17-1.c2.h: Đọc bốn con số
 w17-1.c2.p: Nhận dạng giọng nói, nơi con người sai 10.6%:\n- Model A: train 10.8%, validation 14.8%. Train gần bằng con người, nhưng validation tệ hơn 4 điểm: **variance cao**\n- Model B: train 15.0%, validation 15.5%. Đã tệ hơn con người 4.4 điểm ngay trên dữ liệu nó được huấn luyện: **bias cao**\n\nKhông có mốc con người, 15% sai số huấn luyện của B có thể trông như vấn đề variance. Mốc cho bạn biết "tốt" nghĩa là gì với bài toán này.
 w17-1.c3.h: Learning curve cho biết thêm dữ liệu có giúp không
-w17-1.c3.p: Huấn luyện trên 10%, 20%, ..., 100% tập huấn luyện và vẽ cả hai sai số theo kích thước.\n- Bias cao: cả hai đường sớm đi ngang, sát nhau và cao. **Thêm dữ liệu không giúp được**; hãy đổi model.\n- Variance cao: một khoảng cách rộng tiếp tục thu hẹp khi dữ liệu tăng. **Thêm dữ liệu sẽ giúp.**\n\nThu thập dữ liệu rất tốn kém, nên một learning curve có thể tiết kiệm cho bạn hàng tuần gom ví dụ mà không làm điểm nhích lên.
 w17-1.c3.cap: Xanh là sai số huấn luyện, đỏ là sai số validation, mỗi đường vẽ theo kích thước tập huấn luyện.
+w17-1.c3.p: Huấn luyện trên 10%, 20%, ..., 100% tập huấn luyện và vẽ cả hai sai số theo kích thước.\n- Bias cao: cả hai đường sớm đi ngang, sát nhau và cao. **Thêm dữ liệu không giúp được**; hãy đổi model.\n- Variance cao: một khoảng cách rộng tiếp tục thu hẹp khi dữ liệu tăng. **Thêm dữ liệu sẽ giúp.**\n\nThu thập dữ liệu rất tốn kém, nên một learning curve có thể tiết kiệm cho bạn hàng tuần gom ví dụ mà không làm điểm nhích lên.
 w17-1.c4.h: Đoán thay vì nhìn
-w17-1.c4.p: Khi model sai, nước đi hấp dẫn là thay đổi thứ gì đó lớn: model mới, thêm lớp. Hãy làm **phân tích lỗi** trước. Lấy 50 đến 100 ví dụ validation nó làm sai, đọc chúng, và gắn nhãn lý do cho mỗi cái.\n\nNếu 40% là một kiểu lỗi và 3% là kiểu khác, bạn biết nên sửa cái nào trước. Mười phút đọc thường hiệu quả hơn một tuần tinh chỉnh.
 w17-1.c4.tip: Giữ các lỗi đã gắn nhãn trong một bảng tính; số đếm trở thành danh sách việc cần làm của bạn.
+w17-1.c4.p: Khi model sai, nước đi hấp dẫn là thay đổi thứ gì đó lớn: model mới, thêm lớp. Hãy làm **phân tích lỗi** trước. Lấy 50 đến 100 ví dụ validation nó làm sai, đọc chúng, và gắn nhãn lý do cho mỗi cái.\n\nNếu 40% là một kiểu lỗi và 3% là kiểu khác, bạn biết nên sửa cái nào trước. Mười phút đọc thường hiệu quả hơn một tuần tinh chỉnh.
 w17-1.q0.q: Sai số huấn luyện 1%, sai số validation 12%. Model này có…
-w17-1.q0.a0: bias cao
-w17-1.q0.a1: variance cao
-w17-1.q0.a2: cả hai
-w17-1.q0.a3: không cái nào
 w17-1.q0.why: Nó khớp dữ liệu đã thấy tốt hơn dữ liệu chưa thấy rất nhiều.
+w17-1.q0.a1: bias cao
+w17-1.q0.a2: variance cao
 w17-1.q1.q: Sai số con người 2%, huấn luyện 9%, validation 10%. Việc đầu tiên nên thử là…
-w17-1.q1.a0: thêm dữ liệu
-w17-1.q1.a1: model lớn hơn hoặc thêm đặc trưng
-w17-1.q1.a2: tăng regularisation
-w17-1.q1.a3: tập test nhỏ hơn
 w17-1.q1.why: Bias cao: nó còn chưa khớp tốt dữ liệu huấn luyện.
+w17-1.q1.a0: tăng regularisation
+w17-1.q1.a1: tập test nhỏ hơn
 w17-1.q2.q: Trên learning curve, cả hai sai số đều cao và đi ngang, khoảng cách nhỏ. Thêm dữ liệu sẽ…
-w17-1.q2.a0: giúp rất nhiều
-w17-1.q2.a1: hầu như không giúp
-w17-1.q2.a2: làm tệ hơn
-w17-1.q2.a3: loại bỏ bias
 w17-1.q2.why: Đó là bias cao; model không dùng được thêm dữ liệu.
+w17-1.q2.a0: làm tệ hơn
+w17-1.q2.a1: loại bỏ bias
+w17-1.q2.a2: giúp rất nhiều
+w17-1.q2.a3: hầu như không giúp
 w17-1.q3.q: Vì sao chỉ dùng tập test một lần?
-w17-1.q3.a0: Nó nhỏ
-w17-1.q3.a1: Chọn theo điểm của nó biến nó thành một phần của huấn luyện
-w17-1.q3.a2: Nó chậm
-w17-1.q3.a3: Quy định
 w17-1.q3.why: Nhìn nhiều lần làm điểm test lạc quan quá mức.
 w17-2.c0.h: RAG trong bốn bước
-w17-2.c0.p: **Retrieval-augmented generation** (sinh văn bản có hỗ trợ truy xuất):\n- embed câu hỏi\n- lấy các chunk đứng đầu từ vector store\n- đặt các chunk đó vào prompt, mỗi chunk gắn nhãn URL của nó\n- model trả lời từ chúng và trích dẫn chúng\n\nViệc của model đổi từ "nhớ đáp án" thành "đọc các nguồn này và tóm tắt". Model đáng tin hơn rất nhiều ở việc thứ hai, và bạn kiểm tra được, vì mọi khẳng định đều trỏ đến một nguồn.
+w17-2.c0.p: Đây là lúc dự án của bạn bắt đầu trả lời câu hỏi kèm nguồn. **Retrieval-augmented generation** (sinh văn bản có hỗ trợ truy xuất):\n- embed câu hỏi\n- lấy các chunk đứng đầu từ vector store\n- đặt các chunk đó vào prompt, mỗi chunk gắn nhãn URL của nó\n- model trả lời từ chúng và trích dẫn chúng\n\nViệc của model đổi từ "nhớ đáp án" thành "đọc các nguồn này và tóm tắt". Model đáng tin hơn rất nhiều ở việc thứ hai, và bạn kiểm tra được, vì mọi khẳng định đều trỏ đến một nguồn.
 w17-2.c1.h: Prompt là hợp đồng
 w17-2.c1.p: Đánh số mỗi nguồn và kèm URL của nó. Rồi nêu rõ quy tắc: chỉ dùng các nguồn này, trích số nguồn cho mọi khẳng định, và nếu chúng không bao quát câu hỏi, hãy nói vậy. Đặt các nguồn trước và câu hỏi sau cùng.
 w17-2.c2.h: Tin retrieval một cách mù quáng
 w17-2.c2.p: Nếu các chunk đứng đầu sai, model sẽ hoặc nói "Tôi không biết" (tốt) hoặc kéo dãn những nguồn yếu thành một câu trả lời tự tin (tệ).\n\nGhi log các chunk được lấy ra cho mọi câu hỏi, và xem chúng khi câu trả lời sai. Hầu hết lỗi RAG là lỗi retrieval: mục đúng chưa bao giờ có trong prompt. Sửa những lỗi đó trước, trước khi động đến câu chữ của prompt.
 w17-2.c3.h: Biết từ chối là một tính năng
-w17-2.c3.p: Với visa và quyền đi làm, một câu trả lời sai có thể khiến ai đó mất visa. "Tôi không biết, đây là các trang chính thức để kiểm tra" là câu trả lời **tốt** khi nguồn không bao quát câu hỏi.\n\nTheo dõi hai con số trên bộ test của bạn: bao nhiêu lần câu trả lời đúng và có trích dẫn, và bao nhiêu lần hệ thống từ chối khi đáng lẽ phải từ chối. Hai con số đó là thứ phần dự án trong CV của bạn sẽ dẫn ra.
 w17-2.c3.tip: Thêm các câu hỏi test mà nguồn không trả lời được, và kiểm tra hệ thống từ chối chúng.
+w17-2.c3.p: Với visa và quyền đi làm, một câu trả lời sai có thể khiến ai đó mất visa. "Tôi không biết, đây là các trang chính thức để kiểm tra" là câu trả lời **tốt** khi nguồn không bao quát câu hỏi.\n\nTheo dõi hai con số trên bộ test của bạn: bao nhiêu lần câu trả lời đúng và có trích dẫn, và bao nhiêu lần hệ thống từ chối khi đáng lẽ phải từ chối. Hai con số đó là thứ phần dự án trong CV của bạn sẽ dẫn ra.
 w17-2.q0.q: Trong RAG, việc chính của model trở thành…
-w17-2.q0.a0: nhớ các sự thật
-w17-2.q0.a1: đọc các nguồn được đưa và trả lời từ chúng
-w17-2.q0.a2: tìm trên web
-w17-2.q0.a3: huấn luyện
 w17-2.q0.why: Retrieval cung cấp sự thật; model tóm tắt và trích dẫn.
 w17-2.q1.q: Một câu trả lời sai. Nên kiểm tra gì đầu tiên?
-w17-2.q1.a0: Temperature
-w17-2.q1.a1: Những chunk nào đã được lấy ra
-w17-2.q1.a2: Font chữ
-w17-2.q1.a3: Kích thước model
 w17-2.q1.why: Hầu hết lỗi RAG là lỗi retrieval.
+w17-2.q1.a0: Temperature
+w17-2.q1.a3: Kích thước model
 w17-2.q2.q: Nguồn không bao quát câu hỏi. Phản hồi tốt nhất là…
-w17-2.q2.a0: một phỏng đoán tốt nhất
-w17-2.q2.a1: "Tôi không biết" kèm link để kiểm tra
-w17-2.q2.a2: một trang lỗi
-w17-2.q2.a3: nguyên văn chunk gần nhất
 w17-2.q2.why: Từ chối an toàn là mục tiêu thiết kế.
+w17-2.q2.a1: một phỏng đoán tốt nhất
+w17-2.q2.a3: một trang lỗi
 w17-3.c0.h: Copy List with Random Pointer
-w17-3.c0.p: Mỗi nút có `next` và `random`, và `random` có thể trỏ đến bất cứ đâu. Bạn không thể đặt `random` cho một bản sao cho đến khi bản sao của đích tồn tại.\n\nHai lượt với một dict từ nút cũ sang nút mới:\n- lượt 1: tạo bản sao cho mọi nút, `old_to_new[node] = Node(node.val)`\n- lượt 2: nối `next` và `random` của mỗi bản sao bằng cách tra đích của nút gốc\n\nThời gian O(n), bộ nhớ O(n).
+w17-3.c0.p: Hai bài linked list khó nhằn nhất, cả hai đều giải bằng những ý bạn đã có. Mỗi nút có `next` và `random`, và `random` có thể trỏ đến bất cứ đâu. Bạn không thể đặt `random` cho một bản sao cho đến khi bản sao của đích tồn tại.\n\nHai lượt với một dict từ nút cũ sang nút mới:\n- lượt 1: tạo bản sao cho mọi nút, `old_to_new[node] = Node(node.val)`\n- lượt 2: nối `next` và `random` của mỗi bản sao bằng cách tra đích của nút gốc\n\nThời gian O(n), bộ nhớ O(n).
 w17-3.c1.h: Một array có thể là danh sách liên kết
-w17-3.c1.p: Find the Duplicate Number: n + 1 số, mỗi số từ 1 đến n, một số bị lặp. Đọc mỗi giá trị như một con trỏ: từ chỉ số i, đi đến chỉ số `nums[i]`.\n\nHai chỉ số giữ cùng một giá trị, nên hai mũi tên trỏ vào cùng một chỗ. Điều đó tạo một **chu trình**, và số trùng là nơi chu trình bắt đầu. Con trỏ nhanh và chậm tìm ra nó với O(1) bộ nhớ thêm và không thay đổi array.
 w17-3.c1.cap: Đi theo giá trị như chỉ số tiếp theo; giá trị lặp là nơi hai mũi tên gặp nhau.
+w17-3.c1.p: Find the Duplicate Number: n + 1 số, mỗi số từ 1 đến n, một số bị lặp. Đọc mỗi giá trị như một con trỏ: từ chỉ số i, đi đến chỉ số `nums[i]`.\n\nHai chỉ số giữ cùng một giá trị, nên hai mũi tên trỏ vào cùng một chỗ. Điều đó tạo một **chu trình**, và số trùng là nơi chu trình bắt đầu. Con trỏ nhanh và chậm tìm ra nó với O(1) bộ nhớ thêm và không thay đổi array.
 w17-3.c2.h: Tìm nơi chu trình bắt đầu
 w17-3.c2.p: Giai đoạn 1: chạy slow và fast đến khi chúng gặp nhau trong chu trình. Giai đoạn 2: dời một con trỏ về đầu, rồi cho cả hai đi từng bước một. Chúng gặp nhau đúng ở lối vào chu trình.\n\nVì sao: khoảng cách từ đầu đến lối vào bằng khoảng cách từ điểm gặp đi tiếp đến lối vào, đo vòng quanh vòng lặp. Tin vào phần lần theo, rồi tự làm chứng minh trên giấy một lần.
 w17-3.c3.h: Vô tình dùng giá trị làm khóa dict
-w17-3.c3.p: Bản sao chạy đúng vì các nút là khóa dict **theo danh tính**: hai nút khác nhau có cùng giá trị vẫn là hai khóa khác nhau. Nếu bạn dùng `node.val` làm khóa, các nút có giá trị bằng nhau ghi đè lên nhau và con trỏ bị nối vào sai bản sao.\n\nLuôn dùng chính object nút làm khóa. Test với giá trị lặp, như [7, 7, 7], để bắt lỗi này.
 w17-3.c3.tip: Sau khi sao chép, kiểm tra không có nút sao chép nào `is` một nút gốc; một nút dùng chung nghĩa là bạn đã nối ngược vào danh sách cũ.
+w17-3.c3.p: Bản sao chạy đúng vì các nút là khóa dict **theo danh tính**: hai nút khác nhau có cùng giá trị vẫn là hai khóa khác nhau. Nếu bạn dùng `node.val` làm khóa, các nút có giá trị bằng nhau ghi đè lên nhau và con trỏ bị nối vào sai bản sao.\n\nLuôn dùng chính object nút làm khóa. Test với giá trị lặp, như [7, 7, 7], để bắt lỗi này.
 w17-3.q0.q: Vì sao Copy List with Random Pointer cần hai lượt (hoặc một map)?
-w17-3.q0.a0: Để nhanh hơn
-w17-3.q0.a1: Trong một lượt, bản sao của đích random có thể chưa tồn tại
-w17-3.q0.a2: Để sắp xếp danh sách
-w17-3.q0.a3: Để đếm số nút
 w17-3.q0.why: Tạo mọi bản sao trước, rồi mới nối chúng.
 w17-3.q1.q: Trong Find the Duplicate Number, số trùng là…
-w17-3.q1.a0: điểm gặp của slow và fast
-w17-3.q1.a1: nơi chu trình bắt đầu
-w17-3.q1.a2: chỉ số cuối
-w17-3.q1.a3: giá trị lớn nhất
 w17-3.q1.why: Hai mũi tên cùng vào một chỉ số tạo nên lối vào chu trình.
+w17-3.q1.a0: chỉ số cuối
+w17-3.q1.a1: giá trị lớn nhất
+w17-3.q1.a2: điểm gặp của slow và fast
+w17-3.q1.a3: nơi chu trình bắt đầu
 w17-3.q2.q: Dùng node.val làm khóa cho dict cũ-sang-mới sẽ hỏng khi…
-w17-3.q2.a0: danh sách rỗng
-w17-3.q2.a1: hai nút có cùng giá trị
-w17-3.q2.a2: danh sách dài
-w17-3.q2.a3: random là None
 w17-3.q2.why: Các giá trị bằng nhau ghi đè mục của nhau.
-w18-1.c0.h: Tuần này ưu tiên việc học ở trường
-w18-1.c0.p: Điểm số của bạn ảnh hưởng mục tiêu 70% và việc chọn placement. Liệt kê những gì đến hạn trong hai tuần tới và dành các buổi tối học cho chúng. Nếu xong sớm, làm bài DSA, và không học gì mới trong kế hoạch.
+w17-3.q2.a1: danh sách rỗng
+w17-3.q2.a2: hai nút có cùng giá trị
+w18-1.c0.h: Tuần này uni trước
 w18-1.q0.q: Tuần này bạn làm xong bài tập sớm. Tiếp theo làm gì?
-w18-1.q0.a0: Bắt đầu bài ML của tuần sau
-w18-1.q0.a1: Làm bài DSA, không học gì mới
-w18-1.q0.a2: Nghỉ hết mọi thứ phần còn lại của tuần
-w18-1.q0.a3: Bắt đầu Project 2
 w18-1.q0.why: Đó là quy tắc tuần này: giữ kế hoạch nhẹ trong các tuần có bài tập.
-w18-2.c0.h: Hai bài khó nhất của bạn, làm lại
-w18-2.c0.p: Chọn hai bài làm bạn tốn công nhất đến giờ. Giải chúng từ editor trống, không ghi chú. Quay lại sau nhiều tuần là điều làm một pattern bám lại.
+w18-1.q0.a0: Nghỉ hết mọi thứ phần còn lại của tuần
+w18-1.q0.a1: Bắt đầu Project 2
+w18-1.q0.a2: Bắt đầu bài ML của tuần sau
+w18-1.q0.a3: Làm bài DSA, không học gì mới
+w18-2.c0.h: Hai bài khó nhất, làm lại
 w18-2.q0.q: Vì sao làm lại bài cũ thay vì luôn làm bài mới?
-w18-2.q0.a0: Bài mới quá khó
-w18-2.q0.a1: Ôn giãn cách các điểm yếu xây dựng khả năng nhớ lâu dài
-w18-2.q0.a2: LeetCode bắt buộc
-w18-2.q0.a3: Nó nhanh hơn
 w18-2.q0.why: Điểm yếu của bạn là thứ lộ ra dưới áp lực phỏng vấn.
+w18-2.q0.a0: Bài mới quá khó
+w18-2.q0.a2: LeetCode bắt buộc
+w14-1.c0.p: Hạn nộp bài trong học kỳ đến bất ngờ khi chúng nằm rải rác trong sáu bản unit outline khác nhau. Nên hãy gom hết vào **một cái lịch**: mọi bài đánh giá, tỷ trọng và hạn nộp, kèm nhắc nhở trước một tuần. Đánh dấu những bài nặng (từ 30% trở lên): chúng quyết định điểm trung bình của bạn.
+w14-1.c0.cq: Bài nào đáng được bắt đầu sớm nhất?
+w14-1.c0.ca0: Một bài reflection 10%
+w14-1.c0.ca1: Một quiz hàng tuần 5%
+w14-1.c0.ca2: Một assignment 40%
+w14-1.c0.cwhy: Bài nặng quyết định điểm trung bình, nên chúng được ưu tiên thời gian trước.
+w14-1.c1.p: Chia một assignment ra nhiều buổi tốt hơn một đêm thức khuya làm dồn, cùng lý do luyện tập giãn cách hơn nhồi nhét: bạn quay lại với đầu óc tỉnh táo và bắt được chỗ còn sót.
+w14-2.c0.cq: Một list là 4 → 9 → 2 → None. Có bao nhiêu node?
+w14-2.c0.cwhy: Ba giá trị, ba node. None chỉ đánh dấu điểm cuối.
+w14-2.c1.cq: Bạn thêm vào đầu một triệu lần. Cái nào nhanh hơn?
+w14-2.c1.ca0: Nhanh như nhau
+w14-2.c1.ca1: List Python
+w14-2.c1.ca2: Linked list
+w14-2.c1.cwhy: Chèn vào đầu một array phải dời mọi thứ: mỗi lần O(n). Linked list chỉ cần cho node mới trỏ vào head cũ: O(1).
+w14-2.c2.cq: Đảo ngược 1 → 2 → 3. Sau bước đầu tiên, node 1 trỏ vào đâu?
+w14-2.c2.ca0: Node 2
+w14-2.c2.ca2: Node 3
+w14-2.c2.cwhy: 1 thành đuôi mới, nên next của nó chuyển sang prev, mà prev lúc đầu là None.
+w14-2.c4.cq: Bạn viết `cur.next = prev` trước khi lưu `cur.next`. Chuyện gì xảy ra?
+w14-2.c4.ca0: Không có gì thay đổi
+w14-2.c4.ca1: Python báo lỗi
+w14-2.c4.ca2: Phần còn lại mất mà không báo gì
+w14-2.c4.cwhy: Con trỏ duy nhất đến phần còn lại của list bị ghi đè, và không có lỗi nào hiện ra.
+w14-2.ex.q: Giải thích cách bạn đảo ngược một linked list trong một lượt mà không mất node nào.
+w14-2.ex.p0: Giữ ba cái tên: prev (phần đã đảo), cur (node đang lật), nxt (phần còn lại).
+w14-2.ex.p1: Lưu nxt = cur.next trước, rồi cho cur.next trỏ vào prev.
+w14-2.ex.p2: Dời prev và cur lên một bước; khi cur là None thì prev là head mới.
+w14-2.q0.a0: O(n), đi qua 1,000 con trỏ
+w14-2.q0.a1: Không làm được
+w14-2.q0.a2: O(1), đến thẳng luôn
+w14-2.q0.a3: O(log n), bằng cách chia đôi
+w14-2.q1.a0: Để nó nhanh hơn
+w14-2.q1.a1: Dòng kế tiếp ghi đè lên nó
+w14-2.q1.a3: Để đếm số node
+w14-2.q2.a1: Không cần xử lý node đầu riêng
+w14-2.q2.a2: Tốn ít bộ nhớ hơn
+w14-2.q2.a3: Nó sắp xếp list
+w15-1.c0.cq: w = [1, 2], x = [3, 1], b = −5, activation sigmoid. z trước activation bằng bao nhiêu?
+w15-1.c0.cwhy: 1×3 + 2×1 − 5 = 0, nên neuron cho ra σ(0) = 0.5.
+w15-1.c2.cq: Một hidden layer có 8 neuron và đầu vào có 5 đặc trưng. W1 có shape gì?
+w15-1.c2.cwhy: Mỗi neuron một hàng, mỗi đầu vào một trọng số: (8, 5).
+w15-1.c3.cq: Mười layer không có activation thì mạnh ngang…
+w15-1.c3.ca0: một decision tree
+w15-1.c3.ca1: mười layer
+w15-1.c3.ca2: một layer tuyến tính
+w15-1.c3.cwhy: Các ma trận nhân lại thành một ma trận, nên cả chồng layer chỉ là một model tuyến tính.
+w15-1.ex.q: Giải thích vì sao neural network cần một activation phi tuyến giữa các layer.
+w15-1.ex.p0: Mỗi layer không có activation chỉ là một phép nhân ma trận.
+w15-1.ex.p1: Nhiều phép nhân ma trận liên tiếp gộp lại thành một ma trận, nên độ sâu chẳng thêm được gì.
+w15-1.ex.p2: Một activation phi tuyến như ReLU hay sigmoid chặn sự gộp đó, nên các layer học được pattern cong.
+w15-2.c0.cq: Hai đoạn chữ nào nên nằm gần nhau nhất?
+w15-2.c0.ca0: "bond refund" và "getting my deposit back"
+w15-2.c0.ca1: "bond refund" và "James Bond"
+w15-2.c0.ca2: "refund" và "refuel"
+w15-2.c0.cwhy: Embedding đặt các đoạn chữ theo nghĩa, không theo chữ cái giống nhau.
+w15-2.c1.cq: Cosine similarity của [1, 0] và [0, 1] là bao nhiêu?
+w15-2.c1.cwhy: Chúng vuông góc 90°, nên chỉ về những hướng không liên quan.
+w15-2.c3.cq: Bạn đổi embedding model. Phải làm lại gì?
+w15-2.c3.ca0: Embed lại mọi trang
+w15-2.c3.ca1: Không gì cả
+w15-2.c3.ca2: Chỉ các trang mới
+w15-2.c3.cwhy: Vector từ các model khác nhau không so được với nhau, nên cả index phải dựng lại.
+w15-2.ex.q: Giải thích cách embedding search tìm đúng trang cho một câu hỏi.
+w15-2.ex.p0: Một embedding model biến câu hỏi và mọi trang thành vector, nghĩa giống nhau thì nằm gần nhau.
+w15-2.ex.p1: Cosine similarity chấm điểm vector của câu hỏi chỉ cùng hướng với vector của từng trang đến mức nào.
+w15-2.ex.p2: Những trang điểm cao nhất là khớp nhất; kiểm tra bằng một bộ câu hỏi test nhỏ.
+w15-2.q0.a0: cả hai dài bằng 1
+w15-2.q0.a1: không liên quan nhau
+w15-2.q0.a2: chỉ cùng một hướng
+w15-2.q0.a3: ngược hẳn nhau
+w15-2.q1.a0: một list đã sắp xếp
+w15-2.q1.a1: không tính được
+w15-2.q1.a2: một phép cộng thường
+w15-3.c0.cq: "Với mỗi ngày, còn bao nhiêu ngày nữa mới có ngày ấm hơn?" Pattern nào?
+w15-3.c0.ca0: Hai con trỏ
+w15-3.c0.cwhy: Các ngày đang chờ một giá trị lớn hơn về sau: đó là monotonic stack.
+w15-3.c1.cq: nums = [5, 6, 7, 1, 2], lo = 0, mid = 2. Nửa nào đã sắp xếp?
+w15-3.c1.ca0: Nửa phải
+w15-3.c1.ca1: Không nửa nào
+w15-3.c1.ca2: Nửa trái
+w15-3.c1.cwhy: nums[lo] = 5 ≤ nums[mid] = 7, nên nửa trái có thứ tự.
+w15-3.c3.cq: Buổi ôn nào tạo ra khả năng nhớ lại thật sự?
+w15-3.c3.ca0: Giải một bài từ đầu, rồi đối chiếu
+w15-3.c3.ca1: Xem video giải bài
+w15-3.c3.ca2: Đọc lại ba lời giải
+w15-3.c3.cwhy: Tự viết ra đáp án từ trí nhớ vừa là bài kiểm tra, vừa là bài luyện.
+w15-3.ex.q: Giải thích vì sao ôn bằng cách đọc lại lời giải cũ không hiệu quả lắm.
+w15-3.ex.p0: Đọc lại chỉ tạo ra sự nhận ra: lời giải trông quen quen.
+w15-3.ex.p1: Phỏng vấn cần nhớ lại: tự viết lời giải từ trang trắng.
+w15-3.ex.p2: Nên ôn bằng cách giải từ đầu, rồi đối chiếu, và làm lại những bài sai sau một thời gian.
+w16-1.c0.cq: Một model phân ảnh thành mèo, chó hoặc chim. Dùng output activation nào?
+w16-1.c0.ca2: Không có
+w16-1.c0.cwhy: Một trong nhiều lớp: softmax cho ra các xác suất cộng lại bằng 1.
+w16-1.c1.cq: ReLU(−3) bằng bao nhiêu?
+w16-1.c1.cwhy: ReLU là max(0, z), nên số âm thành 0.
+w16-1.c3.cq: Softmax của hai điểm bằng nhau, [2, 2], là…
+w16-1.c3.cwhy: Điểm bằng nhau thì chia đều, và phải cộng lại bằng 1.
+w16-1.c5.cq: Hàm loss của bạn tự áp softmax. Layer cuối của model nên xuất ra gì?
+w16-1.c5.ca0: Xác suất
+w16-1.c5.ca1: Logit thô
+w16-1.c5.ca2: Nhãn one-hot
+w16-1.c5.cwhy: Đưa nó điểm thô, không thì softmax chạy hai lần và ép dẹt mọi thứ.
+w16-1.ex.q: Giải thích backpropagation làm gì, bằng lời của bạn.
+w16-1.ex.p0: Việc train cần độ dốc của chi phí theo từng trọng số.
+w16-1.ex.p1: Backprop bắt đầu từ lỗi ở đầu ra và truyền ngược lại, từng layer một, bằng quy tắc chuỗi.
+w16-1.ex.p2: Một lượt quét ngược chia cho mỗi trọng số phần lỗi của nó, và gradient descent dùng các độ dốc đó.
+w16-1.q1.a0: Độ dốc 1 chống tiêu biến
+w16-1.q3.a0: bỏ các số hạng bias
+w16-1.q3.a1: chuẩn hóa mọi đầu vào
+w16-1.q3.a2: giữ hướng đi ổn định
+w16-1.q3.a3: thêm layer vào
+w16-2.c0.cq: Một trang nói về quy định thuê nhà và hoàn tiền bond. Nên lưu thế nào?
+w16-2.c0.ca0: Mỗi chủ đề một chunk
+w16-2.c0.ca1: Mỗi từ một chunk
+w16-2.c0.ca2: Cả trang một vector
+w16-2.c0.cwhy: Một vector sẽ làm nhòe cả hai chủ đề; mỗi ý một chunk giữ cho từng lần khớp được rõ ràng.
+w16-2.c2.cq: Bạn chạy lại indexer. Vì sao dùng id tạo từ URL và vị trí?
+w16-2.c2.ca0: Chạy lại thì cập nhật, không nhân đôi
+w16-2.c2.ca1: Chroma cần số
+w16-2.c2.ca2: Chúng sắp xếp các chunk
+w16-2.c2.cwhy: Cùng một chunk có cùng id, nên nó được thay thế chứ không thêm lần hai.
+w16-2.c3.cq: Vector store của bạn bị hỏng. Bạn làm gì?
+w16-2.c3.ca0: Sửa vector bằng tay
+w16-2.c3.ca1: Dựng lại từ các trang
+w16-2.c3.ca2: Bỏ dự án luôn
+w16-2.c3.cwhy: Nó là dữ liệu dẫn xuất: bạn luôn tạo lại được từ các nguồn đã lưu.
+w16-2.ex.q: Giải thích vì sao vector store được tính là dữ liệu dẫn xuất, và vì sao điều đó quan trọng.
+w16-2.ex.p0: Các trang chính thức là nguồn sự thật; vector store là một bản sao được định dạng lại để tìm nhanh.
+w16-2.ex.p1: Nó hỏng, hoặc đổi embedding model, thì bạn dựng lại từ các nguồn đã lưu.
+w16-2.ex.p2: Nên hãy giữ các nguồn, và làm indexer chạy lại an toàn với id ổn định.
+w16-2.q0.a0: Câu trả lời trích dẫn được
+w16-2.q0.a2: Nó sắp xếp các chunk
+w16-2.q0.a3: Để nó nhanh hơn
+w16-2.q1.a0: Chạy lại cập nhật, không chép
+w16-2.q1.a2: Chúng ngắn hơn nhiều
+w16-2.q2.a1: dựng lại từ trang đã lưu
+w16-2.q2.a3: mất các trang nguồn
+w16-3.c0.cq: Một list không có vòng. Con trỏ nhanh thế nào?
+w16-3.c0.ca0: Nó gặp con chậm
+w16-3.c0.ca1: Nó đến None
+w16-3.c0.ca2: Nó chạy vòng mãi
+w16-3.c0.cwhy: Không có vòng thì con nhanh chạy hết list luôn.
+w16-3.c1.cq: Xóa node thứ 2 từ cuối của 1 → 2 → 3 → 4 → 5. Còn lại gì?
+w16-3.c1.cwhy: Node thứ 2 từ cuối là 4, nên 3 trỏ thẳng đến 5.
+w16-3.c2.cq: List nào làm `while fast:` với `fast = fast.next.next` bị lỗi?
+w16-3.c2.ca0: Một vòng 2 node
+w16-3.c2.ca1: Một list trống
+w16-3.c2.ca2: Một list 1 node
+w16-3.c2.cwhy: Với một node, fast.next là None, nên fast.next.next lỗi.
+w16-3.ex.q: Giải thích vì sao con trỏ nhanh và chậm chắc chắn gặp nhau nếu có vòng.
+w16-3.ex.p0: Khi cả hai đã ở trong vòng, mỗi lượt con nhanh lại gần con chậm thêm một bước.
+w16-3.ex.p1: Khoảng cách giảm một mỗi lượt, nên chắc chắn về 0.
+w16-3.ex.p2: Nếu không có vòng, con nhanh đến None trước.
+w17-1.c0.cq: Bạn so năm giá trị λ. Tập nào chọn ra giá trị thắng?
+w17-1.c0.cwhy: Tập validation để ra quyết định; tập test cho một điểm trung thực duy nhất ở cuối.
+w17-1.c1.cq: Lỗi của người 1%, train 8%, validation 9%. Vấn đề là gì?
+w17-1.c1.ca2: Không có vấn đề
+w17-1.c1.cwhy: Lỗi train đã cao hơn hẳn mức của người: model quá đơn giản.
+w17-1.c3.cq: Cả hai đường cong phẳng ra sớm, gần nhau và ở mức cao. Thêm dữ liệu có giúp không?
+w17-1.c3.ca0: Không, không mấy
+w17-1.c3.ca1: Chỉ dữ liệu test
+w17-1.c3.ca2: Có, rất nhiều
+w17-1.c3.cwhy: Đó là high bias: model không tận dụng được thêm dữ liệu. Hãy làm nó mạnh hơn.
+w17-1.ex.q: Giải thích cách bạn phân biệt high bias với high variance bằng các con số lỗi.
+w17-1.ex.p0: So lỗi train với một mốc, như lỗi của người: cao hơn hẳn là high bias.
+w17-1.ex.p1: So lỗi validation với lỗi train: chênh lệch lớn là high variance.
+w17-1.ex.p2: High bias cần model lớn hơn hoặc thêm đặc trưng; high variance cần thêm dữ liệu hoặc regularization.
+w17-1.q0.a0: không cái nào
+w17-1.q0.a3: cả hai
+w17-1.q1.a2: thêm dữ liệu train
+w17-1.q1.a3: một model lớn hơn
+w17-1.q3.a0: Nó quá nhỏ
+w17-1.q3.a1: Chọn theo nó là rò rỉ
+w17-1.q3.a2: Nó quá chậm
+w17-1.q3.a3: Quy định bảo vậy
+w17-2.c0.cq: Trong RAG, ngoài câu hỏi thì prompt có gì?
+w17-2.c0.ca0: Các chunk được truy xuất tốt nhất
+w17-2.c0.ca1: Trọng số của model
+w17-2.c0.ca2: Cả website
+w17-2.c0.cwhy: Chỉ vài chunk tốt nhất, mỗi chunk kèm URL, để model trả lời và trích dẫn.
+w17-2.c1.cq: Các nguồn không bao quát câu hỏi. Prompt nên bảo model làm gì?
+w17-2.c1.ca0: Tìm trên web
+w17-2.c1.ca1: Đoán một cách lịch sự
+w17-2.c1.ca2: Nói là không biết
+w17-2.c1.cwhy: Một câu "tôi không biết" trung thực kèm link tốt hơn một câu trả lời bịa đầy tự tin.
+w17-2.c2.cq: Một câu trả lời sai. Thứ đầu tiên cần xem là gì?
+w17-2.c2.ca0: Temperature
+w17-2.c2.ca1: Các chunk được truy xuất
+w17-2.c2.ca2: Tên model
+w17-2.c2.cwhy: Nếu bước truy xuất mang về sai chunk, không prompt nào sửa được câu trả lời.
+w17-2.ex.q: Giải thích cách RAG giữ câu trả lời của model gắn với nguồn thật.
+w17-2.ex.p0: Embed câu hỏi và truy xuất các chunk tốt nhất từ vector store.
+w17-2.ex.p1: Đưa các chunk đó vào prompt, đánh số kèm URL, với quy định chỉ dùng chúng và trích dẫn mọi khẳng định.
+w17-2.ex.p2: Nếu chúng không bao quát câu hỏi, model nói rõ và chỉ đến các trang chính thức.
+w17-2.q0.a0: tìm kiếm trên web
+w17-2.q0.a1: train trên các trang
+w17-2.q0.a2: ghi nhớ các sự thật
+w17-2.q0.a3: trả lời từ các nguồn
+w17-2.q1.a1: Các chunk được truy xuất
+w17-2.q1.a2: Cỡ chữ
+w17-2.q2.a0: chunk gần nhất, nguyên văn
+w17-2.q2.a2: "Tôi không biết" kèm link
+w17-3.c0.cq: Ở lượt một, cái gì được đưa vào dict?
+w17-3.c0.ca0: Bản sao → random
+w17-3.c0.ca1: Node cũ → bản sao của nó
+w17-3.c0.ca2: Giá trị → chỉ số
+w17-3.c0.cwhy: Lượt một tạo mọi bản sao và nối mỗi node cũ với bản sao; lượt hai nối next và random.
+w17-3.c1.cq: nums = [1, 3, 4, 2, 2]. Từ chỉ số 0, bạn đi đến đâu tiếp?
+w17-3.c1.ca0: Chỉ số 1
+w17-3.c1.ca1: Chỉ số 3
+w17-3.c1.ca2: Chỉ số 2
+w17-3.c1.cwhy: Đọc giá trị như một con trỏ: nums[0] = 1, nên đi đến chỉ số 1.
+w17-3.c2.cq: Ở pha 2, hai con trỏ đi nhanh thế nào?
+w17-3.c2.ca0: Một bước và hai bước
+w17-3.c2.ca1: Mỗi con một bước
+w17-3.c2.ca2: Mỗi con hai bước
+w17-3.c2.cwhy: Cả hai đi từng bước một, và chúng gặp nhau ở lối vào của vòng.
+w17-3.ex.q: Giải thích cách Find the Duplicate Number biến thành một vòng trong linked list.
+w17-3.ex.p0: Coi mỗi giá trị là một con trỏ: từ chỉ số i, đi đến chỉ số nums[i].
+w17-3.ex.p1: Hai chỉ số giữ cùng một giá trị, nên hai mũi tên chỉ vào cùng một chỉ số: đó là một vòng.
+w17-3.ex.p2: Con trỏ nhanh và chậm tìm ra vòng, và pha 2 tìm lối vào của nó, chính là số bị trùng.
+w17-3.q0.a0: Bản sao có thể chưa tồn tại
+w17-3.q0.a1: Nó sắp xếp list
+w17-3.q0.a2: Nó đếm số node
+w17-3.q0.a3: Để nó nhanh hơn
+w17-3.q2.a0: random được gán None
+w17-3.q2.a3: list rất dài
+w18-1.c0.p: Tuần này dành cho uni, không phải roadmap. Điểm của bạn ảnh hưởng đến mục tiêu 70% và việc được chọn đi placement, nên hãy liệt kê những gì phải nộp trong hai tuần tới và dành các buổi tối học cho nó. Xong sớm? Thì làm bài DSA.
+w18-2.c0.p: Chọn hai bài làm bạn tốn công nhất từ trước đến giờ. Giải lại từ editor trống, không ghi chú. Quay lại sau vài tuần là thứ làm một pattern nhớ lâu: đó là **spaced practice** đang làm việc của nó.
+w18-2.c0.cq: Những bài nào nên đưa vào lần làm lại này?
+w18-2.c0.ca0: Hai bài bạn giải nhanh nhất
+w18-2.c0.ca1: Hai bài bạn thấy khó nhất
+w18-2.c0.ca2: Hai bài hoàn toàn mới
+w18-2.c0.cwhy: Điểm yếu, được quay lại sau một khoảng thời gian, chính là mục đích của spaced practice.
+w18-2.q0.a1: Lặp lại giãn cách nhớ lâu
+w18-2.q0.a3: Nó nhanh hơn nhiều
