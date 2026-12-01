@@ -146,3 +146,87 @@ Q['w40-2'] = [
  dict(q="For [[1,10],[2,3],[4,5]], the fewest removals is…", a=["0", "1", "2", "3"], ok=1, why="Remove [1, 10]."),
  dict(q="A greedy proof usually shows that…", a=["greedy is fast", "the greedy choice can be swapped into an optimal solution without making it worse", "DP is slower", "sorting is needed"], ok=1, why="That's the exchange argument."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+adopt('w36-1', 'w36-2', 'w39-1', 'w40-1')
+lead('w36-1', 'Map semester 2 on day one', "Same trick as semester 1, and it works even better the second time.")
+check('w36-1', 'Map semester 2 on day one', "When should the reminder for an assessment go off?", ["A week before", "On the due date", "After it's marked"], 0, "A week's warning leaves time to start it properly.")
+lead('w36-2', 'Confirm it in writing', "One email now can save you a lot of stress later.")
+check('w36-2', 'Confirm it in writing', "How long before your start does Swinburne want registration done?", ["At least 6 months", "Two weeks", "Any time"], 0, "Registration needs to be in at least 6 months ahead.")
+qfix('w36-2', 0, ['For your resume', 'It proves registration', 'To reply all', 'There is no reason'])
+
+lead('w36-3', 'Reuse answers to smaller problems', "Dynamic programming sounds scary. It's really just not doing the same work twice.")
+check('w36-3', 'Reuse answers to smaller problems', "ways(1) = 1 and ways(2) = 2. What's ways(4)?", ["4", "5", "6"], 1, "ways(3) = 2 + 1 = 3, then ways(4) = 3 + 2 = 5.")
+check('w36-3', 'Memoise, then go bottom-up', "With memoisation, how many times is ways(10) computed?", ["Once", "Ten times", "It depends"], 0, "The cache stores it the first time; every later call just looks it up.")
+check('w36-3', 'Greedy is not DP', "Coins [1, 3, 4], amount 6. Greedy takes 4, 1, 1. What's the best?", ["3, 3", "4, 1, 1", "1 × 6"], 0, "Two coins (3 + 3) beat greedy's three. That's why Coin Change needs DP.")
+qfix('w36-3', 0, ['a sorted input', 'overlapping subproblems', 'a graph structure', 'no recursion at all'])
+E['w36-3'] = dict(read=1, q="Explain why memoisation turns Climbing Stairs from exponential into O(n).",
+ pts=["Plain recursion recomputes the same smaller answers again and again.", "Memoisation saves each answer the first time it's computed.", "So each step from 1 to n is computed once: O(n) time."])
+
+lead('w37-1', 'Authentication vs authorisation', "Project 2 gets accounts, and accounts mean security questions.")
+check('w37-1', 'Authentication vs authorisation', "A logged-in user opens another organisation's data. Which check failed?", ["Authentication", "Authorisation", "Neither"], 1, "They are who they say they are; they just aren't allowed to see that.")
+check('w37-1', 'An audit log is append-only', "Someone wants to tidy up an old audit row. What's allowed?", ["Edit it", "Delete it", "Nothing, only add new rows"], 2, "An audit log is only trustworthy if past rows never change.")
+check('w37-1', 'Trusting what the client sends', "Where should the user's role come from?", ["A hidden form field", "The server's database", "The request body"], 1, "Anything the browser sends can be changed by the user.")
+qfix('w37-1', 0, ['who you are', "what you're allowed", 'your password', "your token's expiry"])
+qfix('w37-1', 1, ['The request body', 'A hidden form field', 'Verified token and DB', 'The URL only'])
+qfix('w37-1', 2, ['It runs faster', "History can't be changed", 'It saves space', 'SQLite needs it'])
+qfix('w37-1', 3, ['For sorting rows', 'It shows the law version', "SQL requires it", 'It shortens answers'])
+E['w37-1'] = dict(read=1, q="Explain the difference between authentication and authorisation, with an example from Project 2.",
+ pts=["Authentication checks who you are: the password and the token it issues.", "Authorisation checks what you may do: on every request, is this user in this organisation?", "The organisation and role come from the verified token and the database, never from what the client sends."])
+
+lead('w37-2', 'House Robber', "Two classic DP problems, and why greedy gets the second one wrong.")
+check('w37-2', 'House Robber', "Houses [2, 7, 9, 3, 1]. What's the most you can take?", ["12", "11", "10"], 0, "Rob 2, 9 and 1: 2 + 9 + 1 = 12.")
+check('w37-2', 'Forgetting the impossible case', "Coins [2], amount 3. What should Coin Change return?", ["1", "−1", "0"], 1, "3 can't be made from 2s, so the answer is −1.")
+qfix('w37-2', 0, ['best[i] = best[i-1] + nums[i]', 'max(best[i-1], best[i-2] + nums[i])', 'best[i] = nums[i] for every i', 'min(best[i-1], nums[i]) each time'])
+qfix('w37-2', 2, ['It runs faster', "Impossible amounts can't win", 'Python needs it', 'It saves memory'])
+E['w37-2'] = dict(read=1, q="Explain the Coin Change recurrence and why greedy fails.",
+ pts=["dp[a] is the fewest coins for amount a: 1 + the smallest dp[a − c] over every coin c.", "Start with infinity so impossible amounts never win, and dp[0] = 0.", "Greedy grabs the biggest coin first, which can need more coins, like 4 + 1 + 1 instead of 3 + 3."])
+
+lead('w38-1', 'Same recipe, second app', "Good news: you've deployed once already, so this is mostly repeat.")
+check('w38-1', 'Config in the environment', "Where does the JWT signing secret go?", ["In the code", "An environment variable", "The Docker image"], 1, "Secrets and settings that differ by machine live in the environment.")
+check('w38-1', 'Measure speed with percentiles', "Mean 200 ms, p99 4,000 ms. What does that tell you?", ["Everything is fast", "A few requests are very slow", "The mean is wrong"], 1, "The average hides a slow tail that real users still hit.")
+check('w38-1', 'Stateless servers scale out', "Why can you run three copies of a stateless app?", ["Any copy serves any request", "They share memory", "Each user has a server"], 0, "State lives in the token and the database, not in the server.")
+qfix('w38-1', 0, ['In the code', 'An env variable', 'In the README', 'In the image'])
+qfix('w38-1', 1, ['everything is fast', 'a few are very slow', 'the mean is wrong', 'nothing at all'])
+qfix('w38-1', 2, ['They use less CPU', 'Any copy serves anyone', "They skip the database", "They're written in Python"])
+E['w38-1'] = dict(read=2, q="Explain why you look at p95 and p99 instead of the average response time.",
+ pts=["The average mixes everyone together, so a few very slow requests barely move it.", "p95 and p99 show how slow the slowest 5% and 1% of requests are.", "Those are real users having a bad time, so they're what you fix."])
+
+lead('w38-2', 'Longest Increasing Subsequence', "Two more DP problems, where the trick is saying exactly what dp[i] means.")
+check('w38-2', 'Longest Increasing Subsequence', "nums = [3, 1, 4, 2, 5]. What's the LIS length?", ["3", "4", "5"], 0, "For example 1, 4, 5 or 3, 4, 5: length 3.")
+check('w38-2', 'Word Break', "Can \"applepen\" be split using [\"apple\", \"pen\"]?", ["Yes", "No", "Only half"], 0, "apple + pen.")
+check('w38-2', 'Two-dimensional states', "LCS of \"abc\" and \"ac\" has length…", ["1", "2", "3"], 1, "\"ac\" appears in both, in order.")
+qfix('w38-2', 0, ['the LIS of the whole array', 'the LIS that ends at i', 'the count of items below i', 'nums[i] after sorting'])
+E['w38-2'] = dict(read=0, q="Explain why \"ending at i\" makes Longest Increasing Subsequence solvable.",
+ pts=["dp[i] is the longest increasing subsequence that ends exactly at index i.", "So dp[i] = 1 + the best dp[j] for any earlier j with a smaller value.", "The answer is the largest dp[i]; a vague state like \"the answer for i\" wouldn't tell you which j to use."])
+
+lead('w39-1', 'Show the hard parts', "Project 2's README should show off what was hard.")
+check('w39-1', 'Show the hard parts', "What should the first screen tell a recruiter?", ["Every dependency", "What it does, and how well", "Your commit history"], 1, "What it does, who it's for and the results, then details lower down.")
+qfix('w39-1', 0, ['Every dependency', 'What it does and how well', 'Your commit history', 'The licence'])
+
+lead('w39-2', 'Situation, Task, Action, Result', "\"Tell me about a time when…\" is coming. Have your stories ready.")
+check('w39-2', 'Situation, Task, Action, Result', "Which part should take the most time in your answer?", ["Situation", "Action", "Task"], 1, "What you did is what they're assessing, so it gets the most detail.")
+check('w39-2', 'Four stories cover most questions', "Where do your best \"hard problem\" stories usually come from?", ["Your projects", "Movies", "Other people"], 0, "Real problems you solved in your own projects.")
+check('w39-2', 'Saying “we” the whole time', "Which line tells them what you did?", ["We built the API", "I wrote the retrieval tests", "The team shipped it"], 1, "Say \"I\" for your own actions.")
+qfix('w39-2', 1, ['a summary of the Situation', 'what changed, with a number', "your team members' names", 'a question for the interviewer'])
+E['w39-2'] = dict(read=0, q="Explain the STAR method, using one of your own stories.",
+ pts=["Situation and Task: a sentence or two on where you were and what you were responsible for.", "Action: what you personally did, step by step, using \"I\".", "Result: what changed, with a number if possible, and what you learned."])
+
+lead('w39-3', 'Sort by start, then sweep', "Calendars, bookings, time ranges: interval problems are everywhere.")
+check('w39-3', 'Sort by start, then sweep', "Merge [[1, 3], [2, 6], [8, 10]]. What do you get?", ["[[1, 6], [8, 10]]", "[[1, 10]]", "[[1, 3], [2, 10]]"], 0, "[1, 3] and [2, 6] overlap into [1, 6]; [8, 10] stays.")
+check('w39-3', 'Touching ends: overlap or not?', "A meeting ends at 4 and the next starts at 4. Do they clash?", ["Yes", "No", "Depends on the room"], 1, "One ends as the other starts, so they don't clash; but check what the problem means.")
+E['w39-3'] = dict(read=0, q="Explain how sorting makes Merge Intervals easy.",
+ pts=["Sort intervals by their start.", "Then any interval that overlaps the current one comes right after it.", "Sweep once: extend the current interval while the next one starts before it ends, otherwise start a new one."])
+
+lead('w40-1', 'A 30-second intro', "Careers fairs reward people who've practised one short intro.")
+check('w40-1', 'A 30-second intro', "How should your intro end?", ["Hand over your resume", "Ask how they recruit", "Ask about salary"], 1, "A question keeps the conversation going and tells you how to apply.")
+check('w40-1', 'Follow up the same day', "When do you connect on LinkedIn?", ["The same day", "A month later", "Never"], 0, "A quick, specific note while they still remember you.")
+qfix('w40-1', 0, ['Hand over a resume, leave', 'Ask how they recruit, connect', 'Ask about the salary', 'Say nothing at all'])
+
+lead('w40-2', 'Keep the one that ends first', "One interval problem, solved by a greedy choice you can prove.")
+check('w40-2', 'Keep the one that ends first', "Which interval do you keep first from [[1, 4], [2, 3], [3, 5]]?", ["[1, 4]", "[2, 3]", "[3, 5]"], 1, "[2, 3] ends earliest, leaving the most room for the rest.")
+check('w40-2', 'Sorting by start instead', "Why does sorting by start fail?", ["A long early one blocks many", "Sorting is too slow", "Starts can be equal"], 0, "One long interval that starts first can push out several short ones.")
+qfix('w40-2', 2, ['greedy is fast', 'swapping it in costs nothing', 'DP is slower', 'sorting is needed'])
+E['w40-2'] = dict(read=0, q="Explain why keeping the interval that ends first is a safe greedy choice.",
+ pts=["Sort by end time and keep any interval that starts at or after the last kept end.", "Swapping the first interval of any best answer for the earliest-ending one can't create an overlap.", "So the greedy choice is always part of some best answer, and repeating it gives the most intervals kept."])

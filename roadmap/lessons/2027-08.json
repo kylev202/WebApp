@@ -9,20 +9,30 @@
   "cards": [
    {
     "h": "Map semester 2 on day one",
-    "p": "Read every unit outline, list each assessment with its weight and due date, and add them all to your calendar with a reminder a week before. Mark the heavy ones.",
-    "src": 0
+    "p": "Same trick as semester 1, and it works even better the second time. Read every unit outline, list each assessment with its weight and due date, and add them all to your calendar with a reminder a week before. Mark the heavy ones.",
+    "src": 0,
+    "check": {
+     "q": "When should the reminder for an assessment go off?",
+     "a": [
+      "On the due date",
+      "After it's marked",
+      "A week before"
+     ],
+     "ok": 2,
+     "why": "A week's warning leaves time to start it properly."
+    }
    }
   ],
   "quiz": [
    {
     "q": "When is the best time to put all due dates in your calendar?",
     "a": [
+     "Never, Canvas is enough",
      "The week before exams",
      "In week 1 of semester",
-     "When each is announced in class",
-     "Never, Canvas is enough"
+     "When each is announced in class"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "You can plan around clashes early."
    }
   ]
@@ -37,20 +47,30 @@
   "cards": [
    {
     "h": "Confirm it in writing",
-    "p": "Swinburne asks for registration at least 6 months before your start. Email the placements team to confirm yours is complete for 2028, finish anything missing this week, and keep their confirmation email.",
-    "src": 0
+    "p": "One email now can save you a lot of stress later. Swinburne asks for registration at least 6 months before your start. Email the placements team to confirm yours is complete for 2028, finish anything missing this week, and keep their confirmation email.",
+    "src": 0,
+    "check": {
+     "q": "How long before your start does Swinburne want registration done?",
+     "a": [
+      "Two weeks",
+      "Any time",
+      "At least 6 months"
+     ],
+     "ok": 2,
+     "why": "Registration needs to be in at least 6 months ahead."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Why keep the confirmation email?",
     "a": [
-     "For your resume",
-     "It's proof your registration was complete if anything is questioned later",
+     "It proves registration",
      "To reply all",
-     "No reason"
+     "There is no reason",
+     "For your resume"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Written records protect you."
    }
   ]
@@ -75,7 +95,17 @@
     "k": "idea",
     "h": "Reuse answers to smaller problems",
     "src": 0,
-    "p": "Climbing Stairs: you can climb 1 or 2 steps at a time; how many ways are there to reach step n? Your last move was either a 1-step from n − 1 or a 2-step from n − 2, so:\n\nways(n) = ways(n − 1) + ways(n − 2)\n\n**Dynamic programming** applies when two things are true: the best (or total) answer is built from answers to smaller versions (**optimal substructure**), and those smaller versions come up again and again (**overlapping subproblems**)."
+    "p": "Dynamic programming sounds scary. It's really just not doing the same work twice. Climbing Stairs: you can climb 1 or 2 steps at a time; how many ways are there to reach step n? Your last move was either a 1-step from n − 1 or a 2-step from n − 2, so:\n\nways(n) = ways(n − 1) + ways(n − 2)\n\n**Dynamic programming** applies when two things are true: the best (or total) answer is built from answers to smaller versions (**optimal substructure**), and those smaller versions come up again and again (**overlapping subproblems**).",
+    "check": {
+     "q": "ways(1) = 1 and ways(2) = 2. What's ways(4)?",
+     "a": [
+      "6",
+      "4",
+      "5"
+     ],
+     "ok": 2,
+     "why": "ways(3) = 2 + 1 = 3, then ways(4) = 3 + 2 = 5."
+    }
    },
    {
     "k": "example",
@@ -96,7 +126,17 @@
     "src": 1,
     "p": "**Memoisation** (top-down): keep the recursion, but cache each answer the first time you compute it. `functools.cache` does it in one line. Now each n is computed once: O(n).\n\n**Tabulation** (bottom-up): fill a table from the smallest case upward, so every value you need is already there. Here only the last two values matter, so the table shrinks to two variables: O(n) time, O(1) space.",
     "code": "from functools import cache\n@cache\ndef ways_memo(n):\n    return 1 if n <= 1 else ways_memo(n - 1) + ways_memo(n - 2)\n\ndef ways_loop(n):\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return b\n\nprint(ways_memo(25), ways_loop(25), ways_loop(50))",
-    "out": "121393 121393 20365011074"
+    "out": "121393 121393 20365011074",
+    "check": {
+     "q": "With memoisation, how many times is ways(10) computed?",
+     "a": [
+      "Ten times",
+      "It depends",
+      "Once"
+     ],
+     "ok": 2,
+     "why": "The cache stores it the first time; every later call just looks it up."
+    }
    },
    {
     "k": "idea",
@@ -109,7 +149,17 @@
     "h": "Greedy is not DP",
     "src": 0,
     "p": "Greedy takes the best-looking step now and never reconsiders. It works only when that local choice is provably safe. DP considers **every** way to build the answer from smaller ones and keeps the best.\n\nCoin change with coins [1, 3, 4] and amount 6 shows the difference: greedy takes 4 + 1 + 1 (3 coins), but 3 + 3 (2 coins) is better. That counterexample is next week's lesson.",
-    "tip": "Draw the recursion tree for a small n and circle the repeated calls; that's the overlap DP removes."
+    "tip": "Draw the recursion tree for a small n and circle the repeated calls; that's the overlap DP removes.",
+    "check": {
+     "q": "Coins [1, 3, 4], amount 6. Greedy takes 4, 1, 1. What's the best?",
+     "a": [
+      "1 × 6",
+      "3, 3",
+      "4, 1, 1"
+     ],
+     "ok": 1,
+     "why": "Two coins (3 + 3) beat greedy's three. That's why Coin Change needs DP."
+    }
    }
   ],
   "quiz": [
@@ -118,8 +168,8 @@
     "a": [
      "a sorted input",
      "overlapping subproblems",
-     "a graph",
-     "no recursion"
+     "a graph structure",
+     "no recursion at all"
     ],
     "ok": 1,
     "why": "Repeated subproblems are what caching saves."
@@ -127,26 +177,35 @@
    {
     "q": "Memoised Climbing Stairs runs in…",
     "a": [
+     "O(n²)",
      "O(2ⁿ)",
      "O(n)",
-     "O(log n)",
-     "O(n²)"
+     "O(log n)"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Each n is computed once."
    },
    {
     "q": "Bottom-up Climbing Stairs needs how much extra space?",
     "a": [
+     "O(log n)",
      "O(n)",
      "O(1)",
-     "O(n²)",
-     "O(log n)"
+     "O(n²)"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Only the last two values are kept."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why memoisation turns Climbing Stairs from exponential into O(n).",
+   "pts": [
+    "Plain recursion recomputes the same smaller answers again and again.",
+    "Memoisation saves each answer the first time it's computed.",
+    "So each step from 1 to n is computed once: O(n) time."
+   ]
+  },
+  "read": 1
  },
  "w37-1": {
   "src": [
@@ -164,7 +223,17 @@
     "k": "idea",
     "h": "Authentication vs authorisation",
     "src": 0,
-    "p": "- **Authentication**: who are you? Checking a password and issuing a token\n- **Authorisation**: what may you do? Checking, on every request, that this user belongs to this organisation and has this role\n\nThe most common serious web flaw is broken authorisation: logged-in users reaching data that isn't theirs, often just by changing an id in the URL. Logging in is not permission."
+    "p": "Project 2 gets accounts, and accounts mean security questions. - **Authentication**: who are you? Checking a password and issuing a token\n- **Authorisation**: what may you do? Checking, on every request, that this user belongs to this organisation and has this role\n\nThe most common serious web flaw is broken authorisation: logged-in users reaching data that isn't theirs, often just by changing an id in the URL. Logging in is not permission.",
+    "check": {
+     "q": "A logged-in user opens another organisation's data. Which check failed?",
+     "a": [
+      "Authorisation",
+      "Neither",
+      "Authentication"
+     ],
+     "ok": 0,
+     "why": "They are who they say they are; they just aren't allowed to see that."
+    }
    },
    {
     "k": "example",
@@ -177,7 +246,17 @@
     "k": "idea",
     "h": "An audit log is append-only",
     "src": 1,
-    "p": "An **audit log** records every event as it happened: who asked what, when, which sections were cited, what the answer was. It answers \"who saw what, and what did we tell them?\" months later.\n\nIts power comes from being **immutable**: rows are only ever added, never edited or deleted by the app. If something goes wrong, you can replay exactly what happened. Give the app's database user INSERT rights on that table but not UPDATE or DELETE."
+    "p": "An **audit log** records every event as it happened: who asked what, when, which sections were cited, what the answer was. It answers \"who saw what, and what did we tell them?\" months later.\n\nIts power comes from being **immutable**: rows are only ever added, never edited or deleted by the app. If something goes wrong, you can replay exactly what happened. Give the app's database user INSERT rights on that table but not UPDATE or DELETE.",
+    "check": {
+     "q": "Someone wants to tidy up an old audit row. What's allowed?",
+     "a": [
+      "Nothing, only add new rows",
+      "Edit it",
+      "Delete it"
+     ],
+     "ok": 0,
+     "why": "An audit log is only trustworthy if past rows never change."
+    }
    },
    {
     "k": "example",
@@ -191,55 +270,74 @@
     "h": "Trusting what the client sends",
     "src": 0,
     "p": "Anything from the browser can be changed by the user: hidden fields, the role in a form, the org id in a request body, even a token's contents if you don't verify its signature.\n\nThe server decides identity from a **verified** token and permissions from its own database, on every request. Store passwords only as slow, salted hashes (bcrypt or argon2), never plain text.",
-    "tip": "Write a test where user A requests user B's organisation and expects 404."
+    "tip": "Write a test where user A requests user B's organisation and expects 404.",
+    "check": {
+     "q": "Where should the user's role come from?",
+     "a": [
+      "The request body",
+      "A hidden form field",
+      "The server's database"
+     ],
+     "ok": 2,
+     "why": "Anything the browser sends can be changed by the user."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Authorisation answers…",
     "a": [
-     "who you are",
-     "what you're allowed to do",
      "your password",
-     "your token's expiry"
+     "your token's expiry",
+     "who you are",
+     "what you're allowed"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Authentication is identity; authorisation is permission."
    },
    {
     "q": "Where should the user's organisation and role come from?",
     "a": [
-     "The request body",
      "A hidden form field",
-     "The verified token and the server's database",
-     "The URL only"
+     "Verified token and DB",
+     "The URL only",
+     "The request body"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "Anything the client sends can be altered."
    },
    {
     "q": "Why make the audit log append-only?",
     "a": [
-     "Speed",
-     "So the record of what happened can't be quietly changed",
-     "To save space",
-     "SQLite needs it"
+     "History can't be changed",
+     "It saves space",
+     "SQLite needs it",
+     "It runs faster"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Its value is being trustworthy later."
    },
    {
     "q": "Why store each Act's compilation date with an answer?",
     "a": [
-     "For sorting",
-     "Laws change; it shows which version the answer used",
-     "It's required by SQL",
-     "To shorten answers"
+     "For sorting rows",
+     "It shows the law version",
+     "SQL requires it",
+     "It shortens answers"
     ],
     "ok": 1,
     "why": "The audit must show what the answer relied on at the time."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain the difference between authentication and authorisation, with an example from Project 2.",
+   "pts": [
+    "Authentication checks who you are: the password and the token it issues.",
+    "Authorisation checks what you may do: on every request, is this user in this organisation?",
+    "The organisation and role come from the verified token and the database, never from what the client sends."
+   ]
+  },
+  "read": 1
  },
  "w37-2": {
   "src": [
@@ -257,9 +355,19 @@
     "k": "example",
     "h": "House Robber",
     "src": 0,
-    "p": "You can't rob two adjacent houses. Let `best[i]` be the most you can take from the first i houses. For house i, either skip it (keep `best[i − 1]`) or rob it (its value plus `best[i − 2]`):\n\nbest[i] = max(best[i − 1], best[i − 2] + nums[i])\n\nAgain only two previous values are needed: O(n) time, O(1) space.",
+    "p": "Two classic DP problems, and why greedy gets the second one wrong. You can't rob two adjacent houses. Let `best[i]` be the most you can take from the first i houses. For house i, either skip it (keep `best[i − 1]`) or rob it (its value plus `best[i − 2]`):\n\nbest[i] = max(best[i − 1], best[i − 2] + nums[i])\n\nAgain only two previous values are needed: O(n) time, O(1) space.",
     "code": "def rob(nums):\n    prev, cur = 0, 0\n    for x in nums:\n        prev, cur = cur, max(cur, prev + x)\n    return cur\n\nprint(rob([1, 2, 3, 1]), rob([2, 7, 9, 3, 1]))",
-    "out": "4 12"
+    "out": "4 12",
+    "check": {
+     "q": "Houses [2, 7, 9, 3, 1]. What's the most you can take?",
+     "a": [
+      "11",
+      "10",
+      "12"
+     ],
+     "ok": 2,
+     "why": "Rob 2, 9 and 1: 2 + 9 + 1 = 12."
+    }
    },
    {
     "k": "example",
@@ -284,44 +392,63 @@
     "k": "mistake",
     "h": "Forgetting the impossible case",
     "src": 1,
-    "p": "Some amounts can't be made, like 3 from coins [2]. Start the table with infinity, not 0 or −1, so `min()` never picks an impossible path, and convert infinity to −1 only at the end.\n\nStarting with 0 makes every amount look free; starting with −1 makes impossible paths win every `min()`."
+    "p": "Some amounts can't be made, like 3 from coins [2]. Start the table with infinity, not 0 or −1, so `min()` never picks an impossible path, and convert infinity to −1 only at the end.\n\nStarting with 0 makes every amount look free; starting with −1 makes impossible paths win every `min()`.",
+    "check": {
+     "q": "Coins [2], amount 3. What should Coin Change return?",
+     "a": [
+      "1",
+      "−1",
+      "0"
+     ],
+     "ok": 1,
+     "why": "3 can't be made from 2s, so the answer is −1."
+    }
    }
   ],
   "quiz": [
    {
     "q": "House Robber's recurrence is…",
     "a": [
+     "min(best[i-1], nums[i]) each time",
      "best[i] = best[i-1] + nums[i]",
-     "best[i] = max(best[i-1], best[i-2] + nums[i])",
-     "best[i] = nums[i]",
-     "best[i] = min(best[i-1], nums[i])"
+     "max(best[i-1], best[i-2] + nums[i])",
+     "best[i] = nums[i] for every i"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Skip house i, or rob it and add the best up to i − 2."
    },
    {
     "q": "Coins [1, 3, 4], amount 6: the fewest coins is…",
     "a": [
+     "1",
      "3",
      "2",
-     "6",
-     "1"
+     "6"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "3 + 3. Greedy's 4 + 1 + 1 uses 3 coins."
    },
    {
     "q": "Why start the Coin Change table with infinity?",
     "a": [
-     "Speed",
-     "So impossible amounts never win a min()",
+     "Impossible amounts can't win",
      "Python needs it",
-     "To save memory"
+     "It saves memory",
+     "It runs faster"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Infinity marks 'no way yet' safely."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain the Coin Change recurrence and why greedy fails.",
+   "pts": [
+    "dp[a] is the fewest coins for amount a: 1 + the smallest dp[a − c] over every coin c.",
+    "Start with infinity so impossible amounts never win, and dp[0] = 0.",
+    "Greedy grabs the biggest coin first, which can need more coins, like 4 + 1 + 1 instead of 3 + 3."
+   ]
+  },
+  "read": 1
  },
  "w38-1": {
   "src": [
@@ -343,14 +470,24 @@
     "k": "idea",
     "h": "Same recipe, second app",
     "src": 0,
-    "p": "Reuse the Docker and AWS setup from Project 1: same image style, same security group rules, same restart policy, and check the billing alert is still active. Put both apps' setup steps in scripts so a new server is a single command.\n\nWhat changes is configuration: a different port, a different database file, different secrets. Keeping those **outside** the code is what makes reuse easy."
+    "p": "Good news: you've deployed once already, so this is mostly repeat. Reuse the Docker and AWS setup from Project 1: same image style, same security group rules, same restart policy, and check the billing alert is still active. Put both apps' setup steps in scripts so a new server is a single command.\n\nWhat changes is configuration: a different port, a different database file, different secrets. Keeping those **outside** the code is what makes reuse easy."
    },
    {
     "k": "idea",
     "h": "Config in the environment",
     "src": 2,
     "p": "Anything that differs between your laptop and the server (API keys, the JWT signing secret, database paths, allowed origins) belongs in environment variables, read once at startup. The code stays identical everywhere.\n\nFail fast: if a required variable is missing, stop at startup with a clear error, rather than crashing on the first request an hour later.",
-    "code": "import os\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Settings:\n    jwt_secret: str = os.environ[\"JWT_SECRET\"]          # KeyError at startup if missing\n    db_path: str = os.environ.get(\"DB_PATH\", \"data/app.db\")\n    allowed_origin: str = os.environ.get(\"ALLOWED_ORIGIN\", \"http://localhost:3000\")\n\nsettings = Settings()"
+    "code": "import os\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Settings:\n    jwt_secret: str = os.environ[\"JWT_SECRET\"]          # KeyError at startup if missing\n    db_path: str = os.environ.get(\"DB_PATH\", \"data/app.db\")\n    allowed_origin: str = os.environ.get(\"ALLOWED_ORIGIN\", \"http://localhost:3000\")\n\nsettings = Settings()",
+    "check": {
+     "q": "Where does the JWT signing secret go?",
+     "a": [
+      "An environment variable",
+      "The Docker image",
+      "In the code"
+     ],
+     "ok": 0,
+     "why": "Secrets and settings that differ by machine live in the environment."
+    }
    },
    {
     "k": "idea",
@@ -359,6 +496,16 @@
     "p": "An average hides your slowest users. Sort the response times and read **percentiles** instead:\n- **p50** (the median): half of requests are faster than this\n- **p95, p99**: the slowest 5% or 1% are slower than this\n\nThe slow tail matters: a page that makes 10 requests is held up by the slowest one, so most page loads meet your p90 or worse.",
     "code": "rng = np.random.default_rng(0)\nms = np.concatenate([rng.normal(300, 50, 980), rng.normal(4000, 500, 20)])\nprint(f\"mean {ms.mean():.0f} ms\")\nprint(f\"p50 {np.percentile(ms, 50):.0f} ms, p95 {np.percentile(ms, 95):.0f} ms, p99 {np.percentile(ms, 99):.0f} ms\")",
     "out": "mean 369 ms\np50 298 ms, p95 388 ms, p99 3838 ms",
+    "check": {
+     "q": "Mean 200 ms, p99 4,000 ms. What does that tell you?",
+     "a": [
+      "Everything is fast",
+      "A few requests are very slow",
+      "The mean is wrong"
+     ],
+     "ok": 1,
+     "why": "The average hides a slow tail that real users still hit."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"120\" x2=\"330\" y2=\"120\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><rect x=\"30\" y=\"112\" width=\"10\" height=\"8\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"42\" y=\"90\" width=\"10\" height=\"30\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"54\" y=\"50\" width=\"10\" height=\"70\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"66\" y=\"24\" width=\"10\" height=\"96\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"78\" y=\"50\" width=\"10\" height=\"70\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"90\" y=\"90\" width=\"10\" height=\"30\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"102\" y=\"112\" width=\"10\" height=\"8\" rx=\"2\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:1px\" class=\"s1\"/><rect x=\"270\" y=\"116\" width=\"10\" height=\"4\" rx=\"2\" style=\"fill:var(--bg);stroke:var(--no-ink);stroke-width:1.5px\" class=\"s2\"/><rect x=\"282\" y=\"112\" width=\"10\" height=\"8\" rx=\"2\" style=\"fill:var(--bg);stroke:var(--no-ink);stroke-width:1.5px\" class=\"s2\"/><rect x=\"294\" y=\"116\" width=\"10\" height=\"4\" rx=\"2\" style=\"fill:var(--bg);stroke:var(--no-ink);stroke-width:1.5px\" class=\"s2\"/><line x1=\"72\" y1=\"120\" x2=\"72\" y2=\"14\" style=\"stroke:var(--g);stroke-width:2px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s3\"/><text x=\"76\" y=\"22\" text-anchor=\"start\" style=\"font-size:11px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">p50 298</text><line x1=\"110\" y1=\"120\" x2=\"110\" y2=\"40\" style=\"stroke:var(--gold);stroke-width:2px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s3\"/><text x=\"114\" y=\"48\" text-anchor=\"start\" style=\"font-size:11px;font-weight:700;fill:var(--ink)\" class=\"s3\">p95 388</text><line x1=\"282\" y1=\"120\" x2=\"282\" y2=\"40\" style=\"stroke:var(--no-ink);stroke-width:2px;stroke-linecap:round;stroke-dasharray:4 4\" class=\"s4\"/><text x=\"278\" y=\"34\" text-anchor=\"end\" style=\"font-size:11px;font-weight:700;fill:var(--no-ink)\" class=\"s4\">p99 3,838</text><text x=\"60\" y=\"140\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">~300 ms</text><text x=\"288\" y=\"140\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--no-ink)\" class=\"s2\">~4,000 ms</text></svg>",
      "alt": "A histogram: most requests cluster around 300 ms, with a small separate group near 4,000 ms. p50 is 298 ms, p95 388 ms, and p99 3,838 ms.",
@@ -370,44 +517,63 @@
     "h": "Stateless servers scale out",
     "src": 0,
     "p": "Because users carry a signed token and all data lives in the database, any copy of the app can answer any request. The server keeps no memory of users between requests: it's **stateless**.\n\nThat's what lets you run two or ten copies behind a load balancer when traffic grows, and replace one without logging anyone out. The database then becomes the part that's hard to scale, which is a good problem to understand before your interviews.",
-    "tip": "Test the deployed app as two different users in two browsers, and try to read the other's data."
+    "tip": "Test the deployed app as two different users in two browsers, and try to read the other's data.",
+    "check": {
+     "q": "Why can you run three copies of a stateless app?",
+     "a": [
+      "Any copy serves any request",
+      "They share memory",
+      "Each user has a server"
+     ],
+     "ok": 0,
+     "why": "State lives in the token and the database, not in the server."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Where should the JWT signing secret live?",
     "a": [
+     "In the image",
      "In the code",
-     "In an environment variable on the server",
-     "In the README",
-     "In the Docker image"
+     "An env variable",
+     "In the README"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Config that differs per environment stays out of the code."
    },
    {
     "q": "Mean response time is 369 ms but p99 is 3,838 ms. This tells you…",
     "a": [
-     "everything is fast",
-     "a small share of requests is very slow",
+     "a few are very slow",
      "the mean is wrong",
-     "nothing"
+     "nothing at all",
+     "everything is fast"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The tail hides behind the average."
    },
    {
     "q": "Why can stateless servers scale out easily?",
     "a": [
+     "They skip the database",
+     "They're written in Python",
      "They use less CPU",
-     "Any copy can serve any request, since state is in the token and database",
-     "They don't need a database",
-     "They're written in Python"
+     "Any copy serves anyone"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "No user state is tied to one machine."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why you look at p95 and p99 instead of the average response time.",
+   "pts": [
+    "The average mixes everyone together, so a few very slow requests barely move it.",
+    "p95 and p99 show how slow the slowest 5% and 1% of requests are.",
+    "Those are real users having a bad time, so they're what you fix."
+   ]
+  },
+  "read": 2
  },
  "w38-2": {
   "src": [
@@ -425,9 +591,19 @@
     "k": "example",
     "h": "Longest Increasing Subsequence",
     "src": 0,
-    "p": "Define the state carefully: `dp[i]` = length of the longest increasing subsequence that **ends at index i**. Then each `dp[i]` looks back at every earlier j with a smaller value:\n\ndp[i] = 1 + max(dp[j]) for j < i with nums[j] < nums[i]\n\nThe answer is the largest `dp[i]`, not `dp[-1]`, because the best subsequence may end anywhere. O(n²).",
+    "p": "Two more DP problems, where the trick is saying exactly what dp[i] means. Define the state carefully: `dp[i]` = length of the longest increasing subsequence that **ends at index i**. Then each `dp[i]` looks back at every earlier j with a smaller value:\n\ndp[i] = 1 + max(dp[j]) for j < i with nums[j] < nums[i]\n\nThe answer is the largest `dp[i]`, not `dp[-1]`, because the best subsequence may end anywhere. O(n²).",
     "code": "def lis(nums):\n    dp = [1] * len(nums)\n    for i in range(len(nums)):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                dp[i] = max(dp[i], dp[j] + 1)\n    return max(dp, default=0), dp\n\nprint(lis([10, 9, 2, 5, 3, 7, 101, 18]))",
-    "out": "(4, [1, 1, 1, 2, 2, 3, 4, 4])"
+    "out": "(4, [1, 1, 1, 2, 2, 3, 4, 4])",
+    "check": {
+     "q": "nums = [3, 1, 4, 2, 5]. What's the LIS length?",
+     "a": [
+      "5",
+      "3",
+      "4"
+     ],
+     "ok": 1,
+     "why": "For example 1, 4, 5 or 3, 4, 5: length 3."
+    }
    },
    {
     "k": "example",
@@ -435,7 +611,17 @@
     "src": 1,
     "p": "`dp[i]` = can the first i characters be split into dictionary words? `dp[0]` is true (the empty prefix). For each i, look for a split point j where `dp[j]` is true and `s[j:i]` is a word.\n\nPut the words in a set so each check is O(1) on average. O(n²) splits, each with a slice of up to n characters.",
     "code": "def word_break(s, words):\n    words = set(words)\n    dp = [True] + [False] * len(s)\n    for i in range(1, len(s) + 1):\n        dp[i] = any(dp[j] and s[j:i] in words for j in range(i))\n    return dp[-1]\n\nprint(word_break(\"leetcode\", [\"leet\", \"code\"]), word_break(\"catsandog\", [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]))",
-    "out": "True False"
+    "out": "True False",
+    "check": {
+     "q": "Can \"applepen\" be split using [\"apple\", \"pen\"]?",
+     "a": [
+      "Only half",
+      "Yes",
+      "No"
+     ],
+     "ok": 1,
+     "why": "apple + pen."
+    }
    },
    {
     "k": "idea",
@@ -443,7 +629,17 @@
     "src": 0,
     "p": "Some problems need two indexes. **Longest common subsequence** of strings a and b: `dp[i][j]` is the answer for the first i letters of a and the first j of b.\n- letters match: `dp[i][j] = dp[i−1][j−1] + 1`\n- otherwise: `max(dp[i−1][j], dp[i][j−1])`\n\nThe same table shape powers diff tools, spell checkers (edit distance) and DNA alignment.",
     "code": "def lcs(a, b):\n    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            dp[i][j] = dp[i-1][j-1] + 1 if a[i-1] == b[j-1] else max(dp[i-1][j], dp[i][j-1])\n    return dp[-1][-1]\n\nprint(lcs(\"ABCBDAB\", \"BDCABA\"))",
-    "out": "4"
+    "out": "4",
+    "check": {
+     "q": "LCS of \"abc\" and \"ac\" has length…",
+     "a": [
+      "2",
+      "3",
+      "1"
+     ],
+     "ok": 0,
+     "why": "\"ac\" appears in both, in order."
+    }
    },
    {
     "k": "mistake",
@@ -457,37 +653,46 @@
    {
     "q": "In LIS, dp[i] means…",
     "a": [
+     "the count of items below i",
+     "nums[i] after sorting",
      "the LIS of the whole array",
-     "the longest increasing subsequence ending at i",
-     "the number of elements below i",
-     "nums[i] sorted"
+     "the LIS that ends at i"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Ending at i is what lets later elements extend it."
    },
    {
     "q": "The LIS answer is…",
     "a": [
+     "len(nums)",
      "dp[-1]",
      "max(dp)",
-     "dp[0]",
-     "len(nums)"
+     "dp[0]"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "The best subsequence can end at any index."
    },
    {
     "q": "Word Break's dp[0] is…",
     "a": [
-     "False",
      "True",
      "0",
-     "undefined"
+     "undefined",
+     "False"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The empty prefix is trivially split."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why \"ending at i\" makes Longest Increasing Subsequence solvable.",
+   "pts": [
+    "dp[i] is the longest increasing subsequence that ends exactly at index i.",
+    "So dp[i] = 1 + the best dp[j] for any earlier j with a smaller value.",
+    "The answer is the largest dp[i]; a vague state like \"the answer for i\" wouldn't tell you which j to use."
+   ]
+  },
+  "read": 0
  },
  "w39-1": {
   "src": [
@@ -503,20 +708,30 @@
   "cards": [
    {
     "h": "Show the hard parts",
-    "p": "Project 2's interesting bits are search over long Acts, accounts and audit logging. Explain each in a few numbered steps, with the architecture diagram and the results table (top-5 accuracy, refusal rate).",
-    "src": 0
+    "p": "Project 2's README should show off what was hard. Project 2's interesting bits are search over long Acts, accounts and audit logging. Explain each in a few numbered steps, with the architecture diagram and the results table (top-5 accuracy, refusal rate).",
+    "src": 0,
+    "check": {
+     "q": "What should the first screen tell a recruiter?",
+     "a": [
+      "Your commit history",
+      "Every dependency",
+      "What it does, and how well"
+     ],
+     "ok": 2,
+     "why": "What it does, who it's for and the results, then details lower down."
+    }
    }
   ],
   "quiz": [
    {
     "q": "What should a recruiter learn in the first screen of the README?",
     "a": [
-     "Every dependency",
-     "What it does, for whom, and how well it works",
      "Your commit history",
-     "The licence"
+     "The licence",
+     "Every dependency",
+     "What it does and how well"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Problem, demo, results."
    }
   ]
@@ -537,7 +752,17 @@
     "k": "idea",
     "h": "Situation, Task, Action, Result",
     "src": 0,
-    "p": "A behavioural answer (\"tell me about a time…\") works best as a short story:\n- **Situation**: where and when, in one or two sentences\n- **Task**: what you were responsible for\n- **Action**: what **you** did, step by step. This is most of the answer\n- **Result**: what changed, with a number if possible, and what you learned\n\nAim for under 2 minutes. Interviewers score the Action and Result; keep the setup short."
+    "p": "\"Tell me about a time when…\" is coming. Have your stories ready. A behavioural answer (\"tell me about a time…\") works best as a short story:\n- **Situation**: where and when, in one or two sentences\n- **Task**: what you were responsible for\n- **Action**: what **you** did, step by step. This is most of the answer\n- **Result**: what changed, with a number if possible, and what you learned\n\nAim for under 2 minutes. Interviewers score the Action and Result; keep the setup short.",
+    "check": {
+     "q": "Which part should take the most time in your answer?",
+     "a": [
+      "Task",
+      "Situation",
+      "Action"
+     ],
+     "ok": 2,
+     "why": "What you did is what they're assessing, so it gets the most detail."
+    }
    },
    {
     "k": "example",
@@ -549,34 +774,54 @@
     "k": "idea",
     "h": "Four stories cover most questions",
     "src": 0,
-    "p": "Prepare real stories for:\n- **teamwork or conflict**: a disagreement at work or in a uni group, and how you resolved it\n- **a hard problem you solved**: usually from a project\n- **a mistake or failure**: what went wrong, what you changed afterwards\n- **pressure or competing deadlines**: work shifts plus assignments\n\nOne story can be bent to fit several questions. Keep notes on each so you can retell it in your own words, not recite it."
+    "p": "Prepare real stories for:\n- **teamwork or conflict**: a disagreement at work or in a uni group, and how you resolved it\n- **a hard problem you solved**: usually from a project\n- **a mistake or failure**: what went wrong, what you changed afterwards\n- **pressure or competing deadlines**: work shifts plus assignments\n\nOne story can be bent to fit several questions. Keep notes on each so you can retell it in your own words, not recite it.",
+    "check": {
+     "q": "Where do your best \"hard problem\" stories usually come from?",
+     "a": [
+      "Movies",
+      "Other people",
+      "Your projects"
+     ],
+     "ok": 2,
+     "why": "Real problems you solved in your own projects."
+    }
    },
    {
     "k": "mistake",
     "h": "Saying “we” the whole time",
     "src": 1,
     "p": "Interviewers want to know what **you** did. \"We built the system\" hides your part. Say \"I\" for your actions and give credit to others clearly where it's due.\n\nOther common slips: no result at all, a result with no number when one existed, and a \"failure\" story that's secretly a boast. Pick a real mistake and show what you learned.",
-    "tip": "Record yourself telling each story once; most people discover they spend too long on the Situation."
+    "tip": "Record yourself telling each story once; most people discover they spend too long on the Situation.",
+    "check": {
+     "q": "Which line tells them what you did?",
+     "a": [
+      "We built the API",
+      "I wrote the retrieval tests",
+      "The team shipped it"
+     ],
+     "ok": 1,
+     "why": "Say \"I\" for your own actions."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Which part of a STAR answer should take the most time?",
     "a": [
+     "Result",
      "Situation",
      "Task",
-     "Action",
-     "Result"
+     "Action"
     ],
-    "ok": 2,
+    "ok": 3,
     "why": "It shows what you actually did."
    },
    {
     "q": "A good Result includes…",
     "a": [
      "a summary of the Situation",
-     "what changed, with a number if possible",
-     "the team's names",
+     "what changed, with a number",
+     "your team members' names",
      "a question for the interviewer"
     ],
     "ok": 1,
@@ -585,15 +830,24 @@
    {
     "q": "Why avoid saying \"we\" throughout?",
     "a": [
-     "It's rude",
      "It hides what you personally did",
      "It's too long",
-     "Interviewers dislike teamwork"
+     "Interviewers dislike teamwork",
+     "It's rude"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "They're assessing you, not your team."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain the STAR method, using one of your own stories.",
+   "pts": [
+    "Situation and Task: a sentence or two on where you were and what you were responsible for.",
+    "Action: what you personally did, step by step, using \"I\".",
+    "Result: what changed, with a number if possible, and what you learned."
+   ]
+  },
+  "read": 0
  },
  "w39-3": {
   "src": [
@@ -611,9 +865,19 @@
     "k": "idea",
     "h": "Sort by start, then sweep",
     "src": 0,
-    "p": "Most interval problems become easy once intervals are sorted by start. Then any interval that overlaps the current one must come right after it.\n\nMerge Intervals: keep a result list. For each interval, if it starts before the last merged one ends, extend that one's end; otherwise start a new one. Sorting costs O(n log n) and the sweep O(n).",
+    "p": "Calendars, bookings, time ranges: interval problems are everywhere. Most interval problems become easy once intervals are sorted by start. Then any interval that overlaps the current one must come right after it.\n\nMerge Intervals: keep a result list. For each interval, if it starts before the last merged one ends, extend that one's end; otherwise start a new one. Sorting costs O(n log n) and the sweep O(n).",
     "code": "def merge(iv):\n    out = []\n    for s, e in sorted(iv):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n\nprint(merge([[1, 3], [8, 10], [2, 6], [15, 18]]))",
     "out": "[[1, 6], [8, 10], [15, 18]]",
+    "check": {
+     "q": "Merge [[1, 3], [2, 6], [8, 10]]. What do you get?",
+     "a": [
+      "[[1, 6], [8, 10]]",
+      "[[1, 10]]",
+      "[[1, 3], [2, 10]]"
+     ],
+     "ok": 0,
+     "why": "[1, 3] and [2, 6] overlap into [1, 6]; [8, 10] stays."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 138\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"37\" y=\"8\" width=\"34\" height=\"16\" rx=\"4\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"54.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1-3</text><rect x=\"54\" y=\"28\" width=\"68\" height=\"16\" rx=\"4\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"88.0\" y=\"40\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2-6</text><rect x=\"156\" y=\"48\" width=\"34\" height=\"16\" rx=\"4\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"173.0\" y=\"60\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">8-10</text><rect x=\"275\" y=\"68\" width=\"51\" height=\"16\" rx=\"4\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"300.5\" y=\"80\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">15-18</text><rect x=\"37\" y=\"100\" width=\"85\" height=\"16\" rx=\"4\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"79.5\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1-6</text><rect x=\"156\" y=\"100\" width=\"34\" height=\"16\" rx=\"4\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"173.0\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">8-10</text><rect x=\"275\" y=\"100\" width=\"51\" height=\"16\" rx=\"4\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"300.5\" y=\"112\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">15-18</text><text x=\"330\" y=\"132\" text-anchor=\"end\" style=\"font-size:11px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">merged</text></svg>",
      "alt": "Intervals 1-3, 2-6, 8-10 and 15-18 drawn as bars, sorted by start. 1-3 and 2-6 overlap and merge into 1-6; the result is 1-6, 8-10, 15-18.",
@@ -633,7 +897,17 @@
     "h": "Touching ends: overlap or not?",
     "src": 0,
     "p": "Do [1, 4] and [4, 5] overlap? It depends on the problem: meetings that end at 4 and start at 4 don't clash, but merged ranges usually join them. Ask, and match the comparison: `<=` merges touching ends, `<` keeps them apart.\n\nAlso sort a copy, or say that you're sorting the input in place. Changing a caller's list without saying so is a real bug in production code.",
-    "tip": "Draw the intervals as bars on a number line before coding; overlaps are obvious on paper."
+    "tip": "Draw the intervals as bars on a number line before coding; overlaps are obvious on paper.",
+    "check": {
+     "q": "A meeting ends at 4 and the next starts at 4. Do they clash?",
+     "a": [
+      "No",
+      "Depends on the room",
+      "Yes"
+     ],
+     "ok": 0,
+     "why": "One ends as the other starts, so they don't clash; but check what the problem means."
+    }
    },
    {
     "k": "real",
@@ -646,23 +920,23 @@
    {
     "q": "Merge Intervals first sorts by…",
     "a": [
-     "end",
      "start",
      "length",
-     "nothing"
+     "nothing",
+     "end"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Then overlaps are adjacent."
    },
    {
     "q": "merge([[1,4],[4,5]]) with `s <= last_end` gives…",
     "a": [
+     "an error",
      "[[1,4],[4,5]]",
      "[[1,5]]",
-     "[[4,4]]",
-     "an error"
+     "[[4,4]]"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "<= treats touching ends as overlapping."
    },
    {
@@ -676,7 +950,16 @@
     "ok": 1,
     "why": "One pass: before, overlapping, after."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how sorting makes Merge Intervals easy.",
+   "pts": [
+    "Sort intervals by their start.",
+    "Then any interval that overlaps the current one comes right after it.",
+    "Sweep once: extend the current interval while the next one starts before it ends, otherwise start a new one."
+   ]
+  },
+  "read": 0
  },
  "w40-1": {
   "src": [
@@ -692,25 +975,45 @@
   "cards": [
    {
     "h": "A 30-second intro",
-    "p": "Name, course, what you're looking for (a 2028 AI placement), then one line on each project with a result. End with a question for them: Do you take placement students, and how do you recruit?",
-    "src": 0
+    "p": "Careers fairs reward people who've practised one short intro. Name, course, what you're looking for (a 2028 AI placement), then one line on each project with a result. End with a question for them: Do you take placement students, and how do you recruit?",
+    "src": 0,
+    "check": {
+     "q": "How should your intro end?",
+     "a": [
+      "Ask about salary",
+      "Hand over your resume",
+      "Ask how they recruit"
+     ],
+     "ok": 2,
+     "why": "A question keeps the conversation going and tells you how to apply."
+    }
    },
    {
     "h": "Follow up the same day",
     "p": "Connect on LinkedIn with a short note mentioning where you met and what you talked about. People remember a quick, specific follow-up.",
-    "src": 1
+    "src": 1,
+    "check": {
+     "q": "When do you connect on LinkedIn?",
+     "a": [
+      "The same day",
+      "A month later",
+      "Never"
+     ],
+     "ok": 0,
+     "why": "A quick, specific note while they still remember you."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Best way to end a conversation with an employer at a careers event?",
     "a": [
-     "Hand over your resume and leave",
-     "Ask how they recruit placement students, then connect on LinkedIn that day",
-     "Ask about salary",
-     "Say nothing"
+     "Ask about the salary",
+     "Say nothing at all",
+     "Hand over a resume, leave",
+     "Ask how they recruit, connect"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "A question plus a follow-up keeps the door open."
    }
   ]
@@ -727,7 +1030,17 @@
     "k": "idea",
     "h": "Keep the one that ends first",
     "src": 0,
-    "p": "Non-overlapping Intervals: remove the fewest intervals so the rest don't overlap. Turn it around: keep the **most** intervals that don't overlap, then subtract.\n\nThe greedy rule: sort by **end** time, and always keep the interval that finishes earliest among those that fit. Finishing early leaves the most room for everything after it.",
+    "p": "One interval problem, solved by a greedy choice you can prove. Non-overlapping Intervals: remove the fewest intervals so the rest don't overlap. Turn it around: keep the **most** intervals that don't overlap, then subtract.\n\nThe greedy rule: sort by **end** time, and always keep the interval that finishes earliest among those that fit. Finishing early leaves the most room for everything after it.",
+    "check": {
+     "q": "Which interval do you keep first from [[1, 4], [2, 3], [3, 5]]?",
+     "a": [
+      "[1, 4]",
+      "[2, 3]",
+      "[3, 5]"
+     ],
+     "ok": 1,
+     "why": "[2, 3] ends earliest, leaving the most room for the rest."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"44\" y=\"8\" width=\"216\" height=\"16\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--no-ink);stroke-width:2px\" class=\"s1\"/><text x=\"152.0\" y=\"20\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1-10</text><rect x=\"68\" y=\"30\" width=\"24\" height=\"16\" rx=\"4\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"80.0\" y=\"42\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2-3</text><rect x=\"116\" y=\"30\" width=\"24\" height=\"16\" rx=\"4\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"128.0\" y=\"42\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4-5</text><text x=\"330\" y=\"20\" text-anchor=\"end\" style=\"font-size:11px;font-weight:700;fill:var(--no-ink)\" class=\"s2\">remove 1</text><text x=\"330\" y=\"42\" text-anchor=\"end\" style=\"font-size:11px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">keep 2</text><text x=\"170\" y=\"76\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">sorted by end: 2-3, 4-5, then 1-10 starts too early</text></svg>",
      "alt": "One long interval 1-10 overlaps two short ones, 2-3 and 4-5. Keeping the earliest-ending intervals keeps both short ones and removes only 1-10.",
@@ -753,43 +1066,62 @@
     "h": "Sorting by start instead",
     "src": 0,
     "p": "Sorting by start and keeping the earliest-starting interval fails: one long interval that starts first can block many short ones. For [[1, 10], [2, 3], [4, 5]], keeping [1, 10] means removing two intervals, while removing [1, 10] alone is enough.\n\nWhen a greedy rule comes to mind, look for a small counterexample before trusting it.",
-    "tip": "Activity scheduling, meeting rooms and this problem all use 'earliest end first'."
+    "tip": "Activity scheduling, meeting rooms and this problem all use 'earliest end first'.",
+    "check": {
+     "q": "Why does sorting by start fail?",
+     "a": [
+      "A long early one blocks many",
+      "Sorting is too slow",
+      "Starts can be equal"
+     ],
+     "ok": 0,
+     "why": "One long interval that starts first can push out several short ones."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Non-overlapping Intervals sorts by…",
     "a": [
-     "start",
-     "end",
      "length",
-     "midpoint"
+     "midpoint",
+     "start",
+     "end"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Earliest end leaves the most room."
    },
    {
     "q": "For [[1,10],[2,3],[4,5]], the fewest removals is…",
     "a": [
-     "0",
-     "1",
      "2",
-     "3"
+     "3",
+     "0",
+     "1"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Remove [1, 10]."
    },
    {
     "q": "A greedy proof usually shows that…",
     "a": [
+     "sorting is needed",
      "greedy is fast",
-     "the greedy choice can be swapped into an optimal solution without making it worse",
-     "DP is slower",
-     "sorting is needed"
+     "swapping it in costs nothing",
+     "DP is slower"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "That's the exchange argument."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why keeping the interval that ends first is a safe greedy choice.",
+   "pts": [
+    "Sort by end time and keep any interval that starts at or after the last kept end.",
+    "Swapping the first interval of any best answer for the earliest-ending one can't create an overlap.",
+    "So the greedy choice is always part of some best answer, and repeating it gives the most intervals kept."
+   ]
+  },
+  "read": 0
  }
 }
