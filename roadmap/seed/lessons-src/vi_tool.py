@@ -2,7 +2,7 @@
 #   python3 -I vi_tool.py export 2026-12   prints every translatable English string as "key: text" (newlines as \n)
 #   python3 -I vi_tool.py build [month…]   reads vi/<month>.txt (same keys, Vietnamese text) and writes lessons/vi/<month>.json
 # Translated: card headings, text, tips and figure captions; quiz questions, answers and explanations; and in build lessons
-# the project brief (title, goal, details, hints, doc link labels, intro, outro). Code, outputs, figures, sources,
+# the project brief (title, goal, details, hints, doc link labels, intro, outro); card quick checks (cq, ca<n>, cwhy) and explain it back (ex.q, ex.p<n>). Code, outputs, figures, sources,
 # example runs and IDE test names stay in English. A key missing from vi/<month>.txt falls back to English in the app.
 import json, os, re, sys
 
@@ -18,6 +18,15 @@ def strings(month):
             for f in ('h', 'p', 'tip'):
                 if c.get(f): out.append((f'{lid}.c{i}.{f}', c[f]))
             if (c.get('fig') or {}).get('cap'): out.append((f'{lid}.c{i}.cap', c['fig']['cap']))
+            ch = c.get('check')
+            if ch:
+                out.append((f'{lid}.c{i}.cq', ch['q']))
+                for j, a in enumerate(ch['a']): out.append((f'{lid}.c{i}.ca{j}', a))
+                out.append((f'{lid}.c{i}.cwhy', ch['why']))
+        ex = les.get('explain')
+        if ex:
+            out.append((f'{lid}.ex.q', ex['q']))
+            for j, pt in enumerate(ex['pts']): out.append((f'{lid}.ex.p{j}', pt))
         for i, q in enumerate(les.get('quiz', [])):
             out.append((f'{lid}.q{i}.q', q['q']))
             for j, a in enumerate(q['a']): out.append((f'{lid}.q{i}.a{j}', a))
@@ -64,6 +73,18 @@ def build(month):
         o = out.setdefault(lid, {})
         m = re.fullmatch(r'c(\d+)\.(h|p|tip|cap)', rest)
         if m: o.setdefault('cards', {}).setdefault(m[1], {})[m[2]] = v; continue
+        m = re.fullmatch(r'c(\d+)\.(cq|cwhy|ca(\d+))', rest)
+        if m:
+            ch = o.setdefault('cards', {}).setdefault(m[1], {}).setdefault('check', {})
+            if m[3] is not None: ch.setdefault('a', {})[m[3]] = v
+            else: ch['q' if m[2] == 'cq' else 'why'] = v
+            continue
+        m = re.fullmatch(r'ex\.(q|p(\d+))', rest)
+        if m:
+            ex = o.setdefault('explain', {})
+            if m[2] is not None: ex.setdefault('pts', {})[m[2]] = v
+            else: ex['q'] = v
+            continue
         m = re.fullmatch(r'q(\d+)\.(q|why|a(\d+))', rest)
         if m:
             q = o.setdefault('quiz', {}).setdefault(m[1], {})

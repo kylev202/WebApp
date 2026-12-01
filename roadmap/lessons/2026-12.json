@@ -24,76 +24,150 @@
   ],
   "cards": [
    {
-    "h": "Values have types",
-    "p": "Python works with numbers (int and float), text (str) and lists. The type decides what you can do: you can add numbers, join strings with +, and index a list from 0.\n\nDivision with / always gives a float. Use // when you want a whole number.",
-    "code": "hours = 7.5\nname = \"Kyle\"\nshifts = [4, 6, 5]\nprint(17 / 5, 17 // 5)   # 3.4 3\nprint(shifts[0], shifts[-1])  # 4 5",
-    "src": 0
+    "k": "idea",
+    "h": "Every value has a type",
+    "src": 0,
+    "p": "Say you log a shift: 7.5 hours, your name, and a list of shift lengths. Python sees three kinds of value there: a **float** (7.5), a **str** (text in quotes) and a **list**. Whole numbers are **int**.\n\nThe type decides what you can do with a value. You can add numbers, join strings with `+`, and grab list items by position, starting from 0. `shifts[-1]` counts from the end.\n\nOne catch: `/` always gives you a float. If you want a whole number, use `//`.",
+    "code": "hours = 7.5\nname = \"Kyle\"\nshifts = [4, 6, 5]\nprint(17 / 5, 17 // 5)\nprint(shifts[0], shifts[-1])",
+    "out": "3.4 3\n4 5",
+    "check": {
+     "q": "What does `[8, 3, 9, 2][-2]` give?",
+     "a": [
+      "9",
+      "2",
+      "3"
+     ],
+     "ok": 0,
+     "why": "-1 is the last item, so -2 is the one just before it: 9."
+    }
    },
    {
+    "k": "idea",
     "h": "Decide with if, repeat with for",
-    "p": "if / elif / else runs a block only when its condition is true. for walks through every item in a list (or anything you can loop over). range(n) gives 0 up to n - 1.\n\nIndentation is the syntax: the indented lines are the block.",
-    "code": "for h in shifts:\n    if h >= 6:\n        print(h, \"long shift\")\n    else:\n        print(h, \"short shift\")\n\nfor i in range(3):\n    print(i)   # 0 1 2",
-    "src": 2
+    "src": 2,
+    "p": "Most programs come down to two moves: make a decision, and repeat a step.\n\n`if` / `elif` / `else` runs a block only when its condition is true. `for` walks through every item in a list, one at a time. `range(n)` gives you 0 up to n - 1, so `range(3)` is 0, 1, 2.\n\nHow does Python know what's inside the block? **Indentation**. The indented lines are the block, so those spaces really matter.",
+    "code": "for h in shifts:\n    if h >= 6:\n        print(h, \"long shift\")\n    else:\n        print(h, \"short shift\")\n\nfor i in range(3):\n    print(i)",
+    "out": "4 short shift\n6 long shift\n5 short shift\n0\n1\n2",
+    "check": {
+     "q": "What's the last number `for i in range(4): print(i)` prints?",
+     "a": [
+      "5",
+      "4",
+      "3"
+     ],
+     "ok": 2,
+     "why": "range(4) stops before 4, so it prints 0, 1, 2 and 3."
+    }
    },
    {
-    "h": "while repeats until a condition is false",
-    "p": "Use while when you don't know in advance how many times to loop. break leaves the loop early; continue skips to the next round. Make sure something inside changes the condition, or it never stops.",
-    "code": "total = 0\nwhile total < 20:\n    total += 6\nprint(total)  # 24",
-    "src": 1
+    "k": "idea",
+    "h": "while repeats until something changes",
+    "src": 1,
+    "p": "Sometimes you don't know how many rounds you need. Say you keep adding 6-hour shifts until you pass 20 hours. That's a job for **while**: it repeats as long as its condition is true.\n\n`break` jumps out of the loop early, and `continue` skips to the next round.\n\nThe classic trap: if nothing inside the loop changes the condition, it never stops. That's an **infinite loop**.",
+    "code": "total = 0\nwhile total < 20:\n    total += 6\nprint(total)",
+    "out": "24",
+    "check": {
+     "q": "`n = 1`, then `while n < 10: n = n * 2`. What is n after the loop?",
+     "a": [
+      "16",
+      "8",
+      "10"
+     ],
+     "ok": 0,
+     "why": "n goes 1, 2, 4, 8, 16. At 16, n < 10 is false, so the loop stops."
+    }
    },
    {
+    "k": "idea",
     "h": "Functions package a step you reuse",
-    "p": "def names a block of code. Parameters can have defaults, and callers can pass arguments by name. return sends a value back; without it the function returns None.",
-    "code": "def pay(hours, rate=28.0):\n    return hours * rate\n\nprint(pay(5))            # 140.0\nprint(pay(5, rate=30))   # 150",
-    "src": 3
+    "src": 3,
+    "p": "If you work out pay in five places, write it once as a **function**. `def` gives a block of code a name.\n\n**Parameters** are its inputs. They can have defaults, like `rate=28.0`, so a caller can leave them out or pass another value by name.\n\n`return` sends a value back to whoever called it. Leave it out and the function quietly returns **None**.",
+    "code": "def pay(hours, rate=28.0):\n    return hours * rate\n\nprint(pay(5))\nprint(pay(5, rate=30))",
+    "out": "140.0\n150",
+    "check": {
+     "q": "`def bonus(x): x * 2` has no `return`. What is `bonus(5)`?",
+     "a": [
+      "An error",
+      "None",
+      "10"
+     ],
+     "ok": 1,
+     "why": "Without return, a function gives back None, even if it did some maths on the way."
+    }
+   },
+   {
+    "k": "try",
+    "h": "Finish the function",
+    "src": 3,
+    "p": "This function should label a shift as long or short, but one word is missing. Work out what goes in the blank before you look at the options.",
+    "code": "def label(hours):\n    if hours >= 6:\n        ____ \"long\"\n    return \"short\"\n\nlabel(8)   # should give \"long\"",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "return",
+      "print",
+      "break"
+     ],
+     "ok": 0,
+     "why": "return hands \"long\" back and ends the function. With print, it would show \"long\" and then still return \"short\"."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "What does 17 // 5 give in Python?",
+    "q": "What does `17 // 5` give in Python?",
     "a": [
-     "3.4",
      "3",
+     "3.4",
      "2",
      "4"
     ],
-    "ok": 1,
-    "why": "// is floor division: it drops the fractional part."
+    "ok": 0,
+    "why": "// is floor division: it drops the part after the decimal point."
    },
    {
-    "q": "What does range(3) produce when you loop over it?",
+    "q": "What does `range(3)` produce when you loop over it?",
     "a": [
      "1, 2, 3",
      "0, 1, 2, 3",
-     "0, 1, 2",
-     "3, 2, 1"
+     "3, 2, 1",
+     "0, 1, 2"
     ],
-    "ok": 2,
+    "ok": 3,
     "why": "range(n) starts at 0 and stops before n."
    },
    {
-    "q": "A function has no return statement. What does calling it give back?",
+    "q": "A function has no `return`. What does calling it give back?",
     "a": [
      "0",
-     "An error",
      "None",
+     "An error",
      "An empty string"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "Every Python function returns None unless it returns something else."
    },
    {
-    "q": "In def pay(hours, rate=28.0), what is rate=28.0?",
+    "q": "In `def pay(hours, rate=28.0)`, what is `rate=28.0`?",
     "a": [
      "A global variable",
-     "A default value for rate",
-     "A type hint",
-     "A required argument"
+     "A required argument",
+     "A type hint for rate",
+     "A default value"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "If the caller leaves rate out, it is 28.0."
    }
-  ]
+  ],
+  "explain": {
+   "q": "A friend asks what the difference is between `print` and `return` inside a function. How would you explain it?",
+   "pts": [
+    "`print` shows a value on the screen, and that's all it does.",
+    "`return` hands a value back to the code that called the function, so it can be stored or used.",
+    "A function with no `return` gives back `None`."
+   ]
+  },
+  "read": 0
  },
  "w01-2": {
   "src": [
@@ -116,28 +190,94 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "Lists: ordered and changeable",
-    "p": "A list keeps items in order and you can change it: append, insert, remove, sort. Use it when order matters or items repeat.",
-    "code": "marks = [72, 65, 80]\nmarks.append(91)\nmarks.sort()\nprint(marks)  # [65, 72, 80, 91]",
-    "src": 0
+    "src": 0,
+    "p": "Think of your uni marks for the semester. They come in an order, the same mark can show up twice, and you'll add more later. That's a **list**.\n\nA list keeps items in order and lets you change it: `append` adds to the end, `insert` puts an item at a position, `remove` takes one out, and `sort` puts them in order.",
+    "code": "marks = [72, 65, 80]\nmarks.append(91)\nmarks.sort()\nprint(marks)",
+    "out": "[65, 72, 80, 91]",
+    "check": {
+     "q": "`a = [3, 1, 2]`, then `a.append(0)`, then `a.sort()`. What is `a`?",
+     "a": [
+      "[0, 1, 2, 3]",
+      "[3, 1, 2, 0]",
+      "[1, 2, 3, 0]"
+     ],
+     "ok": 0,
+     "why": "append adds 0 to the end, then sort puts all four in order."
+    }
    },
    {
-    "h": "Tuples: fixed groups",
-    "p": "A tuple is like a list you can't change. Use it for a small fixed record, such as (date, hours), or to return two values from a function. Tuples can be dictionary keys; lists can't.",
-    "code": "shift = (\"2026-12-03\", 6)\ndate, hours = shift   # unpacking",
-    "src": 3
+    "k": "idea",
+    "h": "Tuples: small fixed records",
+    "src": 3,
+    "p": "A **tuple** is like a list you can't change once it's made. Use it for a small record that belongs together, like (date, hours) for one shift, or to return two values from a function.\n\nYou can **unpack** a tuple straight into names: `date, hours = shift`.\n\nBecause a tuple never changes, it can be a dictionary key. A list can't.",
+    "code": "shift = (\"2026-12-03\", 6)\ndate, hours = shift\nprint(date)\nprint(hours)",
+    "out": "2026-12-03\n6",
+    "check": {
+     "q": "Which of these can you NOT do with `t = (1, 2)`?",
+     "a": [
+      "read t[0]",
+      "set t[0] = 5",
+      "a, b = t"
+     ],
+     "ok": 1,
+     "why": "Tuples can't be changed after they're made, so assigning to t[0] raises an error."
+    }
    },
    {
+    "k": "idea",
     "h": "Dicts look things up by key",
-    "p": "A dictionary maps keys to values. Looking up a key is fast no matter how big the dict is. get() returns a default instead of crashing when the key is missing.",
-    "code": "units = {\"COS10009\": 74, \"COS20007\": 81}\nprint(units[\"COS20007\"])     # 81\nprint(units.get(\"MAT1\", 0))  # 0\nfor code, mark in units.items():\n    print(code, mark)",
-    "src": 1
+    "src": 1,
+    "p": "Now you want the mark for COS20007. Searching a list item by item would be slow and clumsy. A **dictionary** maps **keys** to **values**: ask for the key and you get the value straight back, however big the dict gets.\n\n`d[key]` crashes if the key isn't there. `d.get(key, default)` gives you the default instead. `.items()` lets you loop over keys and values together.",
+    "code": "units = {\"COS10009\": 74, \"COS20007\": 81}\nprint(units[\"COS20007\"])\nprint(units.get(\"MAT1\", 0))\nfor code, mark in units.items():\n    print(code, mark)",
+    "out": "81\n0\nCOS10009 74\nCOS20007 81",
+    "check": {
+     "q": "`d = {\"a\": 1}`. What does `d.get(\"b\", 0)` give?",
+     "a": [
+      "0",
+      "KeyError",
+      "None"
+     ],
+     "ok": 0,
+     "why": "The key is missing, so get() returns the default you passed: 0."
+    }
    },
    {
-    "h": "Sets keep unique items; comprehensions build collections",
-    "p": "A set drops duplicates and checks membership fast. A comprehension builds a list, dict or set in one line from a loop.",
-    "code": "days = {\"Mon\", \"Tue\", \"Mon\"}\nprint(len(days))  # 2\nlong = [h for h in [4, 6, 8] if h > 5]  # [6, 8]\nsq = {n: n * n for n in range(4)}",
-    "src": 2
+    "k": "idea",
+    "h": "Sets keep one of each",
+    "src": 2,
+    "p": "A **set** keeps only unique items. Put \"Mon\" in twice and it's stored once.\n\nChecking whether something is in a set is fast, which makes sets perfect for \"have I seen this before?\" questions.",
+    "code": "days = {\"Mon\", \"Tue\", \"Mon\"}\nprint(len(days))\nprint(\"Tue\" in days)",
+    "out": "2\nTrue",
+    "check": {
+     "q": "What is `len(set([1, 1, 2, 2, 2]))`?",
+     "a": [
+      "3",
+      "5",
+      "2"
+     ],
+     "ok": 2,
+     "why": "The set keeps one 1 and one 2, so its length is 2."
+    }
+   },
+   {
+    "k": "idea",
+    "h": "Comprehensions build a collection in one line",
+    "src": 0,
+    "p": "A **comprehension** is a loop and a filter squashed into one line. Read `[h for h in hours if h > 5]` as: give me each h from hours, but only if it's over 5.\n\nThe same idea builds dicts with `{key: value for ...}` and sets with `{x for ...}`.",
+    "code": "hours = [4, 6, 8]\nlong = [h for h in hours if h > 5]\nsq = {n: n * n for n in range(4)}\nprint(long)\nprint(sq)",
+    "out": "[6, 8]\n{0: 0, 1: 1, 2: 4, 3: 9}",
+    "check": {
+     "q": "What does `[x * 10 for x in [1, 2, 3] if x != 2]` give?",
+     "a": [
+      "[1, 3]",
+      "[10, 20, 30]",
+      "[10, 30]"
+     ],
+     "ok": 2,
+     "why": "It skips 2, then multiplies what's left by 10."
+    }
    }
   ],
   "quiz": [
@@ -146,46 +286,55 @@
     "a": [
      "list",
      "tuple",
-     "dict",
-     "set"
+     "set",
+     "dict"
     ],
-    "ok": 2,
+    "ok": 3,
     "why": "A dict maps a key (the code) to a value (the mark) with fast lookups."
    },
    {
-    "q": "What is len({\"Mon\", \"Tue\", \"Mon\"})?",
+    "q": "What is `len({\"Mon\", \"Tue\", \"Mon\"})`?",
     "a": [
      "3",
-     "2",
      "1",
+     "2",
      "An error"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Sets keep only unique items, so \"Mon\" is stored once."
    },
    {
     "q": "Which of these can be a dictionary key?",
     "a": [
-     "[1, 2]",
      "(1, 2)",
+     "[1, 2]",
      "{1, 2}",
      "{\"a\": 1}"
     ],
-    "ok": 1,
-    "why": "Keys must be immutable (hashable). Tuples are; lists, sets and dicts are not."
+    "ok": 0,
+    "why": "Keys must never change. Tuples can't change; lists, sets and dicts can."
    },
    {
-    "q": "What does [h for h in [4, 6, 8] if h > 5] give?",
+    "q": "What does `[h for h in [4, 6, 8] if h > 5]` give?",
     "a": [
      "[4]",
      "[6, 8]",
-     "[True, True]",
-     "[4, 6, 8]"
+     "[4, 6, 8]",
+     "[True, True]"
     ],
     "ok": 1,
-    "why": "The comprehension keeps only items where the condition is true."
+    "why": "The comprehension keeps only the items where the condition is true."
    }
-  ]
+  ],
+  "explain": {
+   "q": "When would you pick a dict over a list? Explain it with an example of your own.",
+   "pts": [
+    "A list keeps items in order, and you find things by position.",
+    "A dict looks things up by a key, like a unit code to its mark.",
+    "Dict lookups stay fast however big it gets; searching a list gets slower as it grows."
+   ]
+  },
+  "read": 0
  },
  "w01-3": {
   "src": [
@@ -212,76 +361,148 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "Modules split code into files",
-    "p": "Any .py file is a module you can import. Code under if __name__ == \"__main__\": runs only when you run that file directly, not when another file imports it.",
+    "src": 0,
+    "p": "Once a program grows past a screen or two, you split it up. Every `.py` file is a **module**, and any other file can `import` it.\n\nOne catch: importing a file runs it from top to bottom. So code you only want when you run that file yourself goes under `if __name__ == \"__main__\":`. On import, that block is skipped.",
     "code": "# money.py\ndef gst(x):\n    return x * 0.1\n\nif __name__ == \"__main__\":\n    print(gst(50))\n\n# main.py\nfrom money import gst",
-    "src": 0
+    "check": {
+     "q": "main.py does `import money`. Does the code under money.py's `if __name__ == \"__main__\":` run?",
+     "a": [
+      "No, it's skipped",
+      "Only the first time",
+      "Yes, every time"
+     ],
+     "ok": 0,
+     "why": "On import, __name__ is \"money\", not \"__main__\", so that block is skipped."
+    }
    },
    {
-    "h": "f-strings and files",
-    "p": "f-strings put values straight into text, with formatting after a colon. Open files in a with block: it closes the file for you, even if an error happens.",
-    "code": "total = 1234.5\nprint(f\"Total: ${total:,.2f}\")  # Total: $1,234.50\n\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"first line\\n\")\nwith open(\"notes.txt\") as f:\n    for line in f:\n        print(line.strip())",
-    "src": 1
+    "k": "idea",
+    "h": "f-strings put values into text",
+    "src": 1,
+    "p": "Gluing text together with `+` gets messy fast. An **f-string** lets you drop values straight into the text: put an `f` before the quotes and each value in `{}`.\n\nAfter a colon you can say how to format it. `:,.2f` means commas for thousands and 2 decimal places.",
+    "code": "total = 1234.5\nhours = 6\nprint(f\"Total: ${total:,.2f}\")\nprint(f\"{hours} hours at ${total / hours:.1f} an hour\")",
+    "out": "Total: $1,234.50\n6 hours at $205.8 an hour",
+    "check": {
+     "q": "What does `f\"{3.14159:.2f}\"` give?",
+     "a": [
+      "3.14159",
+      "3.1",
+      "3.14"
+     ],
+     "ok": 2,
+     "why": ".2f rounds to 2 decimal places."
+    }
    },
    {
-    "h": "JSON saves your data",
-    "p": "json.dump writes Python dicts and lists to a file as JSON; json.load reads them back. That's how a small app remembers things between runs.",
+    "k": "idea",
+    "h": "Open files with a with block",
+    "src": 1,
+    "p": "To read or write a file, `open` it inside a **with** block. When the block ends, Python closes the file for you, even if an error happens halfway through.\n\nThe second argument is the mode: `\"w\"` writes (and wipes what was there), `\"a\"` adds to the end, and leaving it out means read.",
+    "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"first line\\n\")\nwith open(\"notes.txt\") as f:\n    for line in f:\n        print(line.strip())",
+    "check": {
+     "q": "A file already has 10 lines. You open it with `\"w\"` and write 1 line. How many lines now?",
+     "a": [
+      "1",
+      "10",
+      "11"
+     ],
+     "ok": 0,
+     "why": "\"w\" starts the file empty. Use \"a\" when you want to add to the end."
+    }
+   },
+   {
+    "k": "idea",
+    "h": "JSON saves your data between runs",
+    "src": 3,
+    "p": "Close a program and its variables are gone. To remember things, save them to a file. **JSON** is a text format that looks almost exactly like Python dicts and lists.\n\n`json.dump(data, f)` writes it and `json.load(f)` reads it back. That's how a small to-do app keeps your tasks.",
     "code": "import json\nwith open(\"todo.json\", \"w\") as f:\n    json.dump({\"tasks\": [\"study\"]}, f)\nwith open(\"todo.json\") as f:\n    data = json.load(f)",
-    "src": 3
+    "check": {
+     "q": "Your to-do app forgets every task when it closes. What's missing?",
+     "a": [
+      "a nicer f-string",
+      "a longer task list",
+      "saving with json.dump"
+     ],
+     "ok": 2,
+     "why": "Nothing is written to disk, so the tasks vanish with the program. Save them with json.dump, load them with json.load."
+    }
    },
    {
+    "k": "idea",
     "h": "try / except keeps you running",
-    "p": "Wrap code that can fail. Catch the specific error you expect, not every error. finally runs whatever happens.",
+    "src": 4,
+    "p": "Some code can fail for reasons outside your control: the file isn't there, or the user types a word instead of a number. Wrap that code in **try**, and say what to do instead in **except**.\n\nCatch the **specific** error you expect, like `FileNotFoundError`. A bare `except:` hides your real bugs too. `finally` runs no matter what happened.",
     "code": "try:\n    with open(\"missing.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"No file yet. Create one first.\")\nfinally:\n    print(\"done\")",
-    "src": 4
+    "out": "No file yet. Create one first.\ndone",
+    "check": {
+     "q": "Why is `except FileNotFoundError:` better than a bare `except:`?",
+     "a": [
+      "Python needs the name",
+      "It runs a lot faster",
+      "Other bugs still show up"
+     ],
+     "ok": 2,
+     "why": "A bare except swallows every error, including your own mistakes, so you never see them."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "Why open files with a with block?",
+    "q": "Why open files with a `with` block?",
     "a": [
-     "It's faster",
-     "It closes the file automatically, even after an error",
-     "It's the only way to read text",
-     "It makes the file read-only"
+     "It reads the file faster",
+     "It makes the file read-only",
+     "It closes the file for you",
+     "It's the only way to read"
     ],
-    "ok": 1,
-    "why": "with calls close() for you when the block ends."
+    "ok": 2,
+    "why": "with calls close() for you when the block ends, even after an error."
    },
    {
-    "q": "What does f\"{1234.5:,.2f}\" produce?",
+    "q": "What does `f\"{1234.5:,.2f}\"` produce?",
     "a": [
      "1234.5",
-     "1,234.50",
      "1234.50",
-     "1,234.5"
+     "1,234.5",
+     "1,234.50"
     ],
-    "ok": 1,
-    "why": ", adds thousands separators and .2f gives 2 decimal places."
+    "ok": 3,
+    "why": "The comma adds thousands separators and .2f gives 2 decimal places."
    },
    {
-    "q": "Code under if __name__ == \"__main__\": runs when…",
+    "q": "Code under `if __name__ == \"__main__\":` runs when…",
     "a": [
-     "the file is imported",
      "the file is run directly",
-     "always",
-     "never"
+     "the file is imported",
+     "every time, always",
+     "never, it's a comment"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "On import, __name__ is the module's name, so the block is skipped."
    },
    {
     "q": "Which is better practice?",
     "a": [
-     "except: (catch everything)",
+     "except: (catch all)",
+     "except Exception: pass",
      "except FileNotFoundError:",
-     "No try at all",
-     "except Exception: pass"
+     "no try block at all"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Catch the specific error you expect so real bugs still show up."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Your program crashes when its save file doesn't exist yet. Explain how you'd fix it with try / except.",
+   "pts": [
+    "Put the code that opens the file inside `try`.",
+    "Catch `FileNotFoundError` in `except`, and start with empty data instead.",
+    "Catch only that error, so other bugs still show up."
+   ]
+  },
+  "read": 2
  },
  "w01-4": {
   "src": [
@@ -300,59 +521,121 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "A class is a blueprint",
-    "p": "A class bundles data (attributes) with the functions that use it (methods). Each object you make from it has its own data. __init__ runs when you create one, and self is the object itself.",
-    "code": "class Shift:\n    def __init__(self, date, start, end):\n        self.date = date\n        self.start = start\n        self.end = end\n\n    def hours(self):\n        return self.end - self.start\n\ns = Shift(\"2026-12-03\", 9, 15)\nprint(s.hours())  # 6",
-    "src": 0
+    "src": 0,
+    "p": "Say you track work shifts. Each shift has a date, a start and an end, and you keep asking the same question: how many hours? A **class** bundles that data with the functions that use it.\n\nThe data are **attributes** and the functions are **methods**. `__init__` runs when you create an object and sets up its data. `self` is the object itself, so `self.end` means this shift's end.",
+    "code": "class Shift:\n    def __init__(self, date, start, end):\n        self.date = date\n        self.start = start\n        self.end = end\n\n    def hours(self):\n        return self.end - self.start\n\ns = Shift(\"2026-12-03\", 9, 15)\nprint(s.hours())",
+    "out": "6",
+    "check": {
+     "q": "`s = Shift(\"Fri\", 10, 14)`. What is `s.hours()`?",
+     "a": [
+      "10",
+      "14",
+      "4"
+     ],
+     "ok": 2,
+     "why": "hours() returns end minus start: 14 - 10 = 4."
+    }
    },
    {
-    "h": "Objects work well in lists",
-    "p": "Once a shift is an object, a list of shifts is easy to total, sort or filter.",
-    "code": "week = [Shift(\"Mon\", 9, 15), Shift(\"Wed\", 12, 17)]\nprint(sum(s.hours() for s in week))  # 11",
-    "src": 1
+    "k": "idea",
+    "h": "Lots of objects, one list",
+    "src": 1,
+    "p": "Once a shift is an object, a week is just a list of shifts. Totalling, sorting or filtering becomes one line, because each object knows how to answer `hours()` for itself.",
+    "code": "week = [Shift(\"Mon\", 9, 15), Shift(\"Wed\", 12, 17)]\nprint(sum(s.hours() for s in week))",
+    "out": "11",
+    "check": {
+     "q": "`week = [Shift(\"Mon\", 9, 12), Shift(\"Tue\", 13, 17)]`. What is `sum(s.hours() for s in week)`?",
+     "a": [
+      "4",
+      "7",
+      "29"
+     ],
+     "ok": 1,
+     "why": "3 hours plus 4 hours is 7."
+    }
    },
    {
+    "k": "idea",
     "h": "Inheritance reuses a class",
-    "p": "A subclass gets everything from its parent and can add or change methods. super() calls the parent's version.",
-    "code": "class NightShift(Shift):\n    def pay(self, rate):\n        return self.hours() * rate * 1.25",
-    "src": 2
+    "src": 2,
+    "p": "A night shift is still a shift, it just pays more. Instead of copying the whole class, write a **subclass**: `class NightShift(Shift)` gets every attribute and method from `Shift`, and you only add what's different.\n\nIf the subclass needs the parent's version of a method, `super()` calls it.",
+    "code": "class NightShift(Shift):\n    def pay(self, rate):\n        return self.hours() * rate * 1.25\n\nn = NightShift(\"Sat\", 20, 24)\nprint(n.hours())\nprint(n.pay(30))",
+    "out": "4\n150.0",
+    "check": {
+     "q": "Does `NightShift` need its own `hours()` method to answer `n.hours()`?",
+     "a": [
+      "No, it inherits it",
+      "Only with super()",
+      "Yes, or it crashes"
+     ],
+     "ok": 0,
+     "why": "A subclass gets all its parent's methods, so hours() comes from Shift."
+    }
+   },
+   {
+    "k": "try",
+    "h": "Add a method",
+    "src": 0,
+    "p": "Add an `is_long()` method that says whether a shift is 6 hours or more. One word is missing. Which one?",
+    "code": "class Shift:\n    ...\n    def is_long(____):\n        return self.hours() >= 6",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "Shift",
+      "shift",
+      "self"
+     ],
+     "ok": 2,
+     "why": "Every method takes the object as its first parameter, and by convention it's called self."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "What is self inside a method?",
+    "q": "What is `self` inside a method?",
     "a": [
      "The class itself",
-     "The object the method was called on",
-     "A keyword for private data",
-     "The parent class"
+     "The parent class",
+     "The object it was called on",
+     "A keyword for private data"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Python passes the object as the first argument, named self by convention."
    },
    {
-    "q": "When does __init__ run?",
+    "q": "When does `__init__` run?",
     "a": [
+     "When you create an object",
      "When the class is defined",
-     "When you create a new object",
      "When the program ends",
-     "Only if you call it by name"
+     "Only when called by name"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Shift(...) creates an object and calls __init__ to set it up."
    },
    {
-    "q": "NightShift(Shift) means NightShift…",
+    "q": "`NightShift(Shift)` means NightShift…",
     "a": [
-     "replaces Shift",
-     "inherits Shift's attributes and methods",
      "can't call hours()",
-     "is a list of shifts"
+     "is a list of shifts",
+     "replaces Shift for good",
+     "inherits Shift's methods"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "A subclass inherits from its parent and can add more."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what `self` is to someone who has only ever written plain functions.",
+   "pts": [
+    "`self` is the object the method was called on.",
+    "When you write `s.hours()`, Python passes `s` in as `self`.",
+    "That's how one method can work with each object's own data."
+   ]
+  },
+  "read": 0
  },
  "w01-5": {
   "src": [
@@ -376,55 +659,65 @@
   "cards": [
    {
     "h": "Plan before you type",
-    "p": "For each program, write in plain words: what goes in, what it does, what comes out. Then list the functions you need. Small functions are easier to test and fix.\n\nWord counter: read file, lowercase, split, count with a dict, print the top 10.",
-    "src": 0
+    "src": 0,
+    "p": "Before any code, write three lines for each program in plain words: what goes in, what it does, what comes out. Then list the functions you'll need. Small functions are easier to test and fix.\n\nFor the word counter that might be: read the file, lowercase it, split it into words, count them with a dict, print the top 10."
    },
    {
-    "h": "Useful tools for this build",
-    "p": "sorted() with key= sorts a dict's items by count. random.randint(1, 100) picks the secret number. int(input()) inside try/except ValueError stops a crash when someone types a word.",
+    "h": "Tools you’ll want for this build",
+    "src": 2,
+    "p": "Three things from the docs that make this week easier:\n- `sorted(..., key=...)` sorts a dict's items by count\n- `random.randint(1, 100)` picks the secret number, and both ends are included\n- `int(input())` inside `try` / `except ValueError` stops a crash when someone types a word",
     "code": "top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:10]\n\nimport random\nsecret = random.randint(1, 100)\ntry:\n    guess = int(input(\"Guess: \"))\nexcept ValueError:\n    print(\"Type a number\")",
-    "src": 2
+    "check": {
+     "q": "Someone types `ten` when `int(input())` asks for a number. Which error do you catch?",
+     "a": [
+      "TypeError",
+      "ValueError",
+      "KeyError"
+     ],
+     "ok": 1,
+     "why": "int(\"ten\") can't turn that text into a number, so it raises ValueError."
+    }
    },
    {
     "h": "Put it on GitHub",
-    "p": "Create a repo, then commit each program with a clear message and push. A short README saying what each script does turns it into proof of skill.",
-    "code": "git init\ngit add .\ngit commit -m \"Add word counter, to-do list and guessing game\"\ngit branch -M main\ngit remote add origin https://github.com/<you>/python-basics.git\ngit push -u origin main",
-    "src": 3
+    "src": 3,
+    "p": "Make a repo, commit each program with a clear message, and push. Add a short README that says what each script does: that turns three practice scripts into proof you can code.",
+    "code": "git init\ngit add .\ngit commit -m \"Add word counter, to-do list and guessing game\"\ngit branch -M main\ngit remote add origin https://github.com/<you>/python-basics.git\ngit push -u origin main"
    }
   ],
   "quiz": [
    {
-    "q": "Which call stops int(input()) crashing when the user types \"ten\"?",
+    "q": "Which stops `int(input())` crashing when the user types \"ten\"?",
     "a": [
-     "if/else",
-     "try/except ValueError",
-     "while True",
-     "str()"
+     "an if / else check",
+     "a while True loop",
+     "except ValueError",
+     "wrapping it in str()"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "int(\"ten\") raises ValueError, which you can catch."
    },
    {
-    "q": "random.randint(1, 100) can return…",
+    "q": "`random.randint(1, 100)` can return…",
     "a": [
      "1 to 99",
      "0 to 100",
-     "1 to 100, both included",
-     "a float"
+     "any float",
+     "1 to 100"
     ],
-    "ok": 2,
+    "ok": 3,
     "why": "randint includes both ends."
    },
    {
     "q": "Why build these without AI?",
     "a": [
      "AI can't write Python",
-     "It shows what you really know and builds recall",
+     "It shows what you know",
      "GitHub blocks AI code",
-     "It's faster"
+     "It's quicker that way"
     ],
     "ok": 1,
-    "why": "Struggling a little is what makes the skill stick."
+    "why": "Struggling a little is what makes a skill stick, and it shows you what you really know."
    }
   ],
   "lab": {
@@ -798,70 +1091,114 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "Names point at values",
-    "p": "Assignment never copies. b = a makes b another name for the same list, so changing it through b changes it for a too. Lists, dicts and sets are mutable; ints, strings and tuples are not.",
-    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)       # [1, 2, 3]\nprint(a is b)  # True",
-    "src": 0
+    "src": 0,
+    "p": "Here's a surprise that catches everyone. You write `b = a`, change b, and a changes too. Why?\n\nBecause assignment never copies. A variable is a **name** stuck on a value, and `b = a` sticks a second name on the same list.\n\nThis only bites with **mutable** values, the ones you can change in place: lists, dicts and sets. Ints, strings and tuples are **immutable**, so sharing them is harmless.",
+    "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nprint(a is b)",
+    "out": "[1, 2, 3]\nTrue",
+    "check": {
+     "q": "`d = {}`, `e = d`, then `e[\"k\"] = 1`. What is `d` now?",
+     "a": [
+      "An error",
+      "{}",
+      "{\"k\": 1}"
+     ],
+     "ok": 2,
+     "why": "d and e are two names for one dict, so the change shows through both."
+    }
    },
    {
+    "k": "idea",
     "h": "is versus ==, copy versus deepcopy",
-    "p": "== asks: same value? is asks: same object? copy() makes a new outer list but shares the inner ones; deepcopy() copies everything.",
-    "code": "import copy\ngrid = [[0, 0], [0, 0]]\nshallow = copy.copy(grid)\ndeep = copy.deepcopy(grid)\ngrid[0][0] = 9\nprint(shallow[0][0], deep[0][0])  # 9 0",
-    "src": 2
+    "src": 2,
+    "p": "`==` asks: do these have the same value? `is` asks: are these the very same object?\n\nWhen you do want a copy, there are two kinds. `copy.copy()` makes a new outer list, but the lists inside it are still shared. `copy.deepcopy()` copies everything, all the way down.",
+    "code": "import copy\ngrid = [[0, 0], [0, 0]]\nshallow = copy.copy(grid)\ndeep = copy.deepcopy(grid)\ngrid[0][0] = 9\nprint(shallow[0][0], deep[0][0])",
+    "out": "9 0",
+    "check": {
+     "q": "`a = [1, 2]` and `b = [1, 2]`. What are `a == b` and `a is b`?",
+     "a": [
+      "False and False",
+      "True and True",
+      "True and False"
+     ],
+     "ok": 2,
+     "why": "Same values, so == is True. But they're two separate lists, so is is False."
+    }
    },
    {
-    "h": "Some operations are slow",
-    "p": "append is O(1), but insert(0, x) shifts every item, so it's O(n). Checking x in a list is O(n); in a set or dict it's O(1) on average. Measure with timeit before guessing.",
+    "k": "idea",
+    "h": "Some list operations are slow",
+    "src": 1,
+    "p": "Adding to the end of a list with `append` is quick: O(1). But `insert(0, x)` has to shift every item along one place, so it's O(n).\n\nSame story for searching. `x in my_list` checks the items one by one, O(n), while `x in my_set` jumps straight there, O(1) on average.\n\nDon't guess which is faster: measure it with `timeit`.",
     "code": "import timeit\nprint(timeit.timeit(\"l.append(1)\", \"l=[]\", number=100_000))\nprint(timeit.timeit(\"l.insert(0, 1)\", \"l=[]\", number=100_000))",
-    "src": 1
+    "check": {
+     "q": "You check `if name in seen:` inside a loop over 100,000 names. What should `seen` be?",
+     "a": [
+      "a set",
+      "a tuple",
+      "a list"
+     ],
+     "ok": 0,
+     "why": "Membership in a set is O(1) on average; in a list or tuple it's a full scan every time."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "a = [1]; b = a; b.append(2). What is a?",
+    "q": "`a = [1]; b = a; b.append(2)`. What is a?",
     "a": [
      "[1]",
-     "[1, 2]",
      "[2]",
+     "[1, 2]",
      "An error"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "a and b name the same list."
    },
    {
-    "q": "Average cost of x in some_set?",
+    "q": "Average cost of `x in some_set`?",
     "a": [
+     "O(1)",
      "O(n)",
      "O(log n)",
-     "O(1)",
      "O(n²)"
     ],
-    "ok": 2,
+    "ok": 0,
     "why": "Sets are hash tables, so membership is constant time on average."
    },
    {
     "q": "Which call is O(n) on a Python list?",
     "a": [
      "append(x)",
-     "insert(0, x)",
      "len(l)",
-     "l[-1]"
+     "l[-1]",
+     "insert(0, x)"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Inserting at the front moves every other item."
    },
    {
-    "q": "After shallow = copy.copy(grid), changing grid[0][0]…",
+    "q": "After `shallow = copy.copy(grid)`, changing `grid[0][0]`…",
     "a": [
-     "changes shallow too",
      "never affects shallow",
+     "changes shallow too",
      "raises an error",
-     "deletes grid"
+     "deletes the grid"
     ],
-    "ok": 0,
+    "ok": 1,
     "why": "A shallow copy shares the inner lists."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why changing b also changed a after `b = a`.",
+   "pts": [
+    "Assignment doesn't copy: it gives the same value a second name.",
+    "a and b point at one list, so a change through either shows in both.",
+    "To get a separate list, copy it: `a.copy()`, or `copy.deepcopy(a)` for nested lists."
+   ]
+  },
+  "read": 0
  },
  "w02-2": {
   "src": [
@@ -885,19 +1222,39 @@
   "cards": [
    {
     "h": "Start from the outside",
-    "p": "Read the README first: what problem it solves and how people use it. Then find the entry point, usually the package's __init__.py or a main function, and the public functions it exposes.",
-    "src": 0
+    "src": 0,
+    "p": "Opening a strange codebase and reading file one, line one, is how you get lost. Start from the outside instead.\n\nRead the **README** first: what problem does it solve, and how do people use it? Then find the **entry point**, usually the package's `__init__.py` or a main function, and list the public functions it offers.",
+    "check": {
+     "q": "A repo has 40 files and a README. Where do you start?",
+     "a": [
+      "The README",
+      "The first file A to Z",
+      "The biggest file"
+     ],
+     "ok": 0,
+     "why": "The README tells you what the code is for and how it's used, which is your map for everything else."
+    }
    },
    {
     "h": "Run the tests before reading deeply",
-    "p": "Clone the repo, install it in a virtual environment and run its tests. Passing tests prove your setup works, and each test is a small example of how the code is meant to be used.",
+    "src": 3,
+    "p": "Clone it, install it in a virtual environment, and run its tests. If they pass, your setup works. And every test is a tiny example of how the code is meant to be used, which is gold when you're trying to understand it.",
     "code": "git clone https://github.com/theskumar/python-dotenv.git\ncd python-dotenv\npython -m venv .venv && source .venv/bin/activate\npip install -e . pytest\npytest",
-    "src": 3
+    "check": {
+     "q": "Why are the tests useful when you're reading someone else's code?",
+     "a": [
+      "They make it run faster",
+      "They show how it's used",
+      "They delete dead code"
+     ],
+     "ok": 1,
+     "why": "Each test calls the code the way its authors meant it to be called, with the expected result."
+    }
    },
    {
     "h": "Follow one call all the way down",
-    "p": "Pick one public function, such as load_dotenv(), and trace it: what it calls, what data passes through, where it returns. Write one paragraph per module: what it does, its main functions, one thing you didn't know.",
-    "src": 0
+    "src": 0,
+    "p": "Pick one public function, like `load_dotenv()`, and trace it: what does it call, what data passes through, where does it return?\n\nThen write one short paragraph per module: what it does, its main functions, and one thing you didn't know before."
    }
   ],
   "quiz": [
@@ -905,36 +1262,45 @@
     "q": "What should you read first in an unfamiliar repo?",
     "a": [
      "The longest file",
-     "The README",
      "The git history",
-     "The licence"
+     "The licence",
+     "The README"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The README tells you the purpose and the public API."
    },
    {
     "q": "Why run the tests early?",
     "a": [
-     "To make them faster",
-     "They confirm your setup works and show intended usage",
-     "Tests change the code",
-     "GitHub requires it"
+     "They make the code faster",
+     "They show how code is used",
+     "They rewrite the code for you",
+     "GitHub needs them to pass"
     ],
     "ok": 1,
-    "why": "Tests are working examples of the code's behaviour."
+    "why": "Passing tests prove your setup works, and each one is a working example of the code."
    },
    {
     "q": "A good way to understand a library is to…",
     "a": [
-     "read every file alphabetically",
-     "trace one public function from call to return",
-     "rewrite it first",
-     "only read comments"
+     "read every file A to Z",
+     "trace one function through",
+     "rewrite it from scratch",
+     "only read the comments"
     ],
     "ok": 1,
     "why": "Following one real path gives you a map of the code."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain your plan for understanding a library you've never seen before.",
+   "pts": [
+    "Read the README to learn what it does and how it's used.",
+    "Run the tests to prove your setup works and to see real usage.",
+    "Trace one public function from the call to the return."
+   ]
+  },
+  "read": 0
  },
  "w02-3": {
   "src": [
@@ -950,13 +1316,33 @@
   "cards": [
    {
     "h": "Testing yourself beats re-reading",
-    "p": "Pulling an answer out of memory strengthens it far more than reading the same page again. That's retrieval practice, one of the best-supported study methods.\n\nSo after reading a module, close it and answer questions about it.",
-    "src": 0
+    "src": 0,
+    "p": "Re-reading feels productive because the page looks familiar. But familiar isn't the same as remembered.\n\nPulling an answer out of your own head makes it stick far better. That's **retrieval practice**, one of the best-supported study methods there is. So after reading a module, close it and answer questions about it.",
+    "check": {
+     "q": "Which helps you remember a module more?",
+     "a": [
+      "Highlighting key lines",
+      "Reading it twice more",
+      "Answering questions on it"
+     ],
+     "ok": 2,
+     "why": "Recalling from memory strengthens it; re-reading and highlighting mostly feel good."
+    }
    },
    {
     "h": "How to run the quiz",
-    "p": "Paste one module into a chat with Claude and say “Quiz me on W2-L3”. Ask for one question at a time and no answers until you reply. Answer from memory, then check the code. Re-read only the parts you missed, then ask for 5 more questions on them.",
-    "src": 0
+    "src": 0,
+    "p": "Paste one module into a chat with Claude and say “Quiz me on W2-L3”. Ask for one question at a time, and no answers until you reply.\n\nAnswer from memory, then check against the code. Re-read only the parts you missed, then ask for 5 more questions on those.",
+    "check": {
+     "q": "You got 3 of 8 questions wrong. What next?",
+     "a": [
+      "Re-read the whole module",
+      "Re-read those, then retest",
+      "Move on to the next one"
+     ],
+     "ok": 1,
+     "why": "Focus on the gaps: re-read just those parts, then get quizzed on them again."
+    }
    }
   ],
   "quiz": [
@@ -964,25 +1350,34 @@
     "q": "Which study method is most effective for remembering code?",
     "a": [
      "Re-reading the file",
-     "Highlighting",
-     "Answering questions from memory",
-     "Copying it out"
+     "Highlighting the code",
+     "Copying it out by hand",
+     "Answering from memory"
     ],
-    "ok": 2,
-    "why": "Retrieval practice (self-testing) beats passive review."
+    "ok": 3,
+    "why": "Retrieval practice (testing yourself) beats passive review."
    },
    {
     "q": "When you get a question wrong, you should…",
     "a": [
-     "skip it",
-     "re-read that part, then get quizzed on it again",
-     "start the whole module again",
-     "look up the answer and move on"
+     "re-read it, then get retested",
+     "skip it and keep going",
+     "start the module again",
+     "look it up and move on"
     ],
-    "ok": 1,
-    "why": "Focused repeats on weak spots are where learning happens."
+    "ok": 0,
+    "why": "Focused repeats on weak spots are where the learning happens."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain to a friend why quizzing yourself beats re-reading your notes.",
+   "pts": [
+    "Re-reading feels easy because the page looks familiar, not because you remember it.",
+    "Pulling an answer from memory strengthens it: that's retrieval practice.",
+    "Wrong answers show you exactly what to study next."
+   ]
+  },
+  "read": 0
  },
  "w02-4": {
   "src": [
@@ -1008,30 +1403,70 @@
     "k": "idea",
     "h": "Big O: how work grows",
     "src": 1,
-    "p": "Big O describes how running time (or memory) **grows** as the input size n grows. It ignores constants and smaller terms because, for large n, the biggest term wins:\n- O(2n) is O(n)\n- O(n² + n) is O(n²)\n\nStrictly, Big O is an **upper bound**: the work grows no faster than this. When people say a loop \"is O(n)\" they usually mean it grows exactly in step with n, which textbooks write as Θ(n)."
+    "p": "Say your code takes 1 second on 1,000 items. What about 2,000? A million? **Big O** answers that: it describes how running time (or memory) **grows** as the input size n grows.\n\nIt ignores constants and smaller terms, because once n is big, the biggest term wins:\n- O(2n) is just O(n)\n- O(n² + n) is just O(n²)\n\nStrictly, Big O is an **upper bound**: the work grows no faster than this. When people say a loop \"is O(n)\" they usually mean it grows exactly in step with n, which textbooks write as Θ(n).",
+    "check": {
+     "q": "Simplify O(3n² + 5n + 2).",
+     "a": [
+      "O(n²)",
+      "O(n)",
+      "O(3n²)"
+     ],
+     "ok": 0,
+     "why": "Keep the biggest term and drop its constant: O(n²)."
+    }
    },
    {
     "k": "example",
     "h": "Growth beats a faster computer",
     "src": 2,
-    "p": "A classic comparison: computer A runs 10 billion instructions a second and uses a sort that needs about 2n² steps. Computer B is 1,000 times slower but uses a sort that needs about 50·n·log₂n steps.\n\nSort 10 million numbers. A takes over 5 hours. B finishes in about 20 minutes. A better algorithm beat 1,000 times more hardware, and the gap widens as n grows.",
+    "p": "Here's a classic race. Computer A runs 10 billion instructions a second but uses a sort that needs about 2n² steps. Computer B is 1,000 times slower but uses a sort that needs about 50·n·log₂n steps.\n\nSort 10 million numbers. Who wins? A takes over 5 hours. B finishes in about 20 minutes. The better algorithm beat 1,000 times more hardware, and the gap only widens as n grows.",
     "code": "import math\nn = 10_000_000\nslow_algo_fast_pc = 2 * n**2 / 1e10\nfast_algo_slow_pc = 50 * n * math.log2(n) / 1e7\nprint(f\"computer A: {slow_algo_fast_pc / 3600:.1f} hours\")\nprint(f\"computer B: {fast_algo_slow_pc / 60:.1f} minutes\")",
-    "out": "computer A: 5.6 hours\ncomputer B: 19.4 minutes"
+    "out": "computer A: 5.6 hours\ncomputer B: 19.4 minutes",
+    "check": {
+     "q": "n grows 10 times. How much more work does an O(n²) sort do?",
+     "a": [
+      "100 times",
+      "20 times",
+      "10 times"
+     ],
+     "ok": 0,
+     "why": "Work grows with n squared: 10² = 100."
+    }
    },
    {
     "k": "idea",
     "h": "Count loops: add or multiply",
     "src": 0,
-    "p": "Read the shape of the code:\n- One loop over n items: **O(n)**\n- Two loops **one after the other**: add them, O(n + m)\n- A loop **inside** a loop: multiply them, O(n × m), or O(n²) on the same list\n- Halving what's left each step: **O(log n)**\n\nSpace works the same way. A new list of n items is O(n) extra space; a few variables are O(1).",
-    "code": "for x in a: ...          # O(n)\nfor y in b: ...          # + O(m), not times\n\nfor x in a:\n    for y in a: ...      # O(n²)"
+    "p": "You can usually read the cost straight off the shape of the code:\n- One loop over n items: **O(n)**\n- Two loops **one after the other**: add them, O(n + m)\n- A loop **inside** a loop: multiply them, O(n × m), or O(n²) on the same list\n- Halving what's left each step: **O(log n)**\n\nSpace works the same way. A new list of n items is O(n) extra space; a few variables are O(1).",
+    "code": "for x in a: ...          # O(n)\nfor y in b: ...          # + O(m), not times\n\nfor x in a:\n    for y in a: ...      # O(n²)",
+    "check": {
+     "q": "A loop over n names, and inside it a loop over the 26 letters. What's the cost?",
+     "a": [
+      "O(n²)",
+      "O(26)",
+      "O(n)"
+     ],
+     "ok": 2,
+     "why": "26 × n is a constant times n, so it's O(n). Only loops that grow with the input count."
+    }
    },
    {
     "k": "idea",
     "h": "Why append is O(1) on average",
     "src": 2,
-    "p": "A Python list is a **dynamic array**: a block with spare room. When it fills up, Python allocates a bigger block and copies everything across, which costs O(n) that one time.\n\nBecause the block grows by a constant factor, those copies are rare. Over n appends the total copying stays under 2n, so each append costs **O(1) amortized**: averaged over the whole sequence, not guaranteed for every single call.",
+    "p": "A Python list is a **dynamic array**: a block of memory with some spare room. When the room runs out, Python grabs a bigger block and copies everything across. That one append costs O(n).\n\nSo why do people say append is O(1)? The block grows by a constant factor, so those copies are rare. Over n appends the total copying stays under 2n, so averaged over the whole run, each append is **O(1) amortized**. It's an average, not a promise for every single call.",
     "code": "cap, size, copies = 1, 0, 0\nfor _ in range(1000):\n    if size == cap:\n        copies += size  # move everything to a block twice as big\n        cap *= 2\n    size += 1\nprint(f\"{copies} items copied over 1000 appends\")",
     "out": "1023 items copied over 1000 appends",
+    "check": {
+     "q": "Is every single `append` call O(1)?",
+     "a": [
+      "No, a few copy everything",
+      "No, they're all O(n)",
+      "Yes, always"
+     ],
+     "ok": 0,
+     "why": "The append that fills the block copies all n items. It's the average that's O(1)."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"8\" y=\"21\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">cap 1</text><rect x=\"70\" y=\"6\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"83.0\" y=\"22.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">•</text><text x=\"8\" y=\"59\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">cap 2</text><rect x=\"70\" y=\"44\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"83.0\" y=\"60.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">•</text><rect x=\"100\" y=\"44\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"113.0\" y=\"60.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">•</text><text x=\"140\" y=\"61\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--no-ink)\" class=\"s2\">copy 1</text><text x=\"8\" y=\"97\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">cap 4</text><rect x=\"70\" y=\"82\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"83.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">•</text><rect x=\"100\" y=\"82\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"113.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">•</text><rect x=\"130\" y=\"82\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"143.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">•</text><rect x=\"160\" y=\"82\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"173.0\" y=\"98.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">•</text><text x=\"200\" y=\"99\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--no-ink)\" class=\"s3\">copy 2</text><text x=\"8\" y=\"135\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s4\">cap 8</text><rect x=\"70\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"83.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">•</text><rect x=\"100\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"113.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">•</text><rect x=\"130\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"143.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">•</text><rect x=\"160\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"173.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">•</text><rect x=\"190\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"203.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">•</text><rect x=\"220\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s4\"/><text x=\"233.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\"></text><rect x=\"250\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s4\"/><text x=\"263.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\"></text><rect x=\"280\" y=\"120\" width=\"26\" height=\"24\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s4\"/><text x=\"293.0\" y=\"136.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\"></text><text x=\"170\" y=\"162\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s4\">copy 4, then 3 free appends</text></svg>",
      "alt": "Rows of blocks with capacity 1, 2, 4 and 8. Each time the block fills, the items are copied into one twice as big, then several appends need no copy.",
@@ -1042,16 +1477,43 @@
     "k": "example",
     "h": "Move Zeroes with a write index",
     "src": 3,
-    "p": "Keep a **write index** w. Read every item; when it isn't zero, write it at w and move w on. Then fill the rest with zeros.\n\nWhy it's correct: before each step, everything left of w is exactly the non-zero items seen so far, in their original order. That sentence is a **loop invariant**. Check it holds at the start, stays true each step, and at the end it proves the answer. O(n) time, O(1) extra space.",
+    "p": "Problem: move every 0 to the end of a list, in place, keeping the other numbers in order.\n\nKeep a **write index** w. Read every item; when it isn't zero, write it at w and move w on. Then fill the rest with zeros.\n\nHow do you know it's right? Before each step, everything left of w is exactly the non-zero items seen so far, in order. That sentence is a **loop invariant**: true at the start, still true after each step, and at the end it proves the answer. O(n) time, O(1) extra space.",
     "code": "def move_zeroes(nums):\n    w = 0\n    for x in nums:\n        if x != 0:\n            nums[w] = x\n            w += 1\n    for i in range(w, len(nums)):\n        nums[i] = 0\n    return nums\n\nprint(move_zeroes([0, 1, 0, 3, 12]))",
     "out": "[1, 3, 12, 0, 0]"
+   },
+   {
+    "k": "try",
+    "h": "Remove Element with the same idea",
+    "src": 3,
+    "p": "New problem: remove every copy of `val` from `nums` in place and return how many items are left. It's the same write-index pattern. What goes in the blank?",
+    "code": "def remove_element(nums, val):\n    w = 0\n    for x in nums:\n        if ____:\n            nums[w] = x\n            w += 1\n    return w\n\nremove_element([3, 2, 2, 3], 3)   # should give 2",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "w < len(nums)",
+      "x == val",
+      "x != val"
+     ],
+     "ok": 2,
+     "why": "Keep every item that isn't val: write it at w and move w on. For [3, 2, 2, 3] that keeps the two 2s."
+    }
    },
    {
     "k": "mistake",
     "h": "Loops hidden inside one line",
     "src": 0,
     "p": "Some single lines run a loop for you, so a \"one loop\" solution can really be O(n²):\n- `x in my_list` scans the list: O(n). The same test on a set is O(1).\n- `my_list.pop(0)` and `insert(0, x)` shift every item: O(n). `pop()` from the end is O(1).\n- Slicing `a[1:]` copies: O(n) time and space.\n\nWhen you write the Big O comment, look inside each line, not just at the loops.",
-    "tip": "Before optimising, ask what the best possible runtime is. If you must read every item, you can't beat O(n)."
+    "tip": "Before optimising, ask what the best possible runtime is. If you must read every item, you can't beat O(n).",
+    "check": {
+     "q": "Inside a loop over n items, you call `my_list.pop(0)` each time. What's the total cost?",
+     "a": [
+      "O(n²)",
+      "O(1)",
+      "O(n)"
+     ],
+     "ok": 0,
+     "why": "pop(0) shifts every item, O(n), and it runs n times: O(n²)."
+    }
    }
   ],
   "quiz": [
@@ -1059,7 +1521,7 @@
     "q": "A loop over n items, followed by a separate loop over the same n items, is…",
     "a": [
      "O(n²)",
-     "O(2n), which is O(n)",
+     "O(n)",
      "O(log n)",
      "O(n³)"
     ],
@@ -1071,21 +1533,21 @@
     "a": [
      "1 s",
      "2 s",
-     "4 s",
-     "8 s"
+     "8 s",
+     "4 s"
     ],
-    "ok": 2,
-    "why": "Doubling n squares to 4 times the work."
+    "ok": 3,
+    "why": "Doubling n means 2² = 4 times the work."
    },
    {
     "q": "Appending to a Python list is O(1) amortized because…",
     "a": [
-     "it never copies",
-     "it copies rarely, as the block grows by a factor each time",
+     "copies are rare as it grows",
+     "it never copies anything",
      "lists are linked lists",
-     "Python sorts it"
+     "Python sorts it first"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Total copying over n appends stays under 2n, so the average per append is constant."
    },
    {
@@ -1099,7 +1561,16 @@
     "ok": 2,
     "why": "`in` on a list is its own O(m) scan, run n times."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why appending to a Python list is called O(1) amortized.",
+   "pts": [
+    "The list is a block with spare room, so most appends just fill a free slot.",
+    "When it's full, Python copies everything into a block about twice as big: O(n), but only now and then.",
+    "Those copies are rare enough that the average cost per append stays constant."
+   ]
+  },
+  "read": 1
  },
  "w03-1": {
   "src": [
@@ -1126,76 +1597,130 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "Decorators wrap a function",
-    "p": "A decorator takes a function and returns a new one that adds behaviour before or after it. @timer above def is shorthand for f = timer(f). FastAPI's @app.get is a decorator.",
+    "src": 0,
+    "p": "Say you want to time ten different functions. You could paste timing code into each one, or write it once as a **decorator**: a function that takes a function and returns a new one with extra behaviour before or after.\n\n`@timer` above `def f` is just shorthand for `f = timer(f)`. You've already met one: FastAPI's `@app.get` is a decorator.",
     "code": "import time, functools\ndef timer(fn):\n    @functools.wraps(fn)\n    def wrapper(*args, **kwargs):\n        t = time.perf_counter()\n        out = fn(*args, **kwargs)\n        print(fn.__name__, time.perf_counter() - t)\n        return out\n    return wrapper",
-    "src": 0
+    "check": {
+     "q": "`@log` sits above `def greet():`. What does Python actually do?",
+     "a": [
+      "log(greet())",
+      "log = greet(log)",
+      "greet = log(greet)"
+     ],
+     "ok": 2,
+     "why": "The decorator receives the function and its return value replaces it."
+    }
    },
    {
+    "k": "idea",
     "h": "Generators make values one at a time",
-    "p": "A function with yield returns a generator. It pauses at each yield and resumes on the next request, so it can stream a huge file without loading it all.",
-    "code": "def lines(path):\n    with open(path) as f:\n        for line in f:\n            yield line.rstrip()",
-    "src": 1
+    "src": 1,
+    "p": "A normal function builds its whole answer, then returns it. A function with **yield** returns a **generator** instead: it hands back one value, pauses, and carries on from the same spot when you ask for the next one.\n\nThat's how you can stream a 5 GB log file line by line without ever loading it all into memory.",
+    "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))\n\ndef lines(path):\n    with open(path) as f:\n        for line in f:\n            yield line.rstrip()",
+    "out": "[3, 2, 1]",
+    "check": {
+     "q": "`def evens(): yield 0; yield 2`. What is `list(evens())`?",
+     "a": [
+      "[0, 2]",
+      "0",
+      "[2]"
+     ],
+     "ok": 0,
+     "why": "list() keeps asking the generator for values until it runs out: 0, then 2."
+    }
    },
    {
+    "k": "idea",
     "h": "Context managers set up and clean up",
-    "p": "with runs setup code, your block, then cleanup, even after an error. contextlib.contextmanager turns a generator into one.",
-    "code": "from contextlib import contextmanager\n@contextmanager\ndef timed(label):\n    t = time.perf_counter()\n    yield\n    print(label, time.perf_counter() - t)\n\nwith timed(\"load\"):\n    data = list(lines(\"big.txt\"))",
-    "src": 2
+    "src": 2,
+    "p": "You've used `with open(...)` already. That's a **context manager**: it runs setup code, then your block, then cleanup.\n\nYou can write your own. `@contextmanager` turns a generator into one: code before `yield` is the setup, and code after it is the cleanup. Put the cleanup in `finally` so it still runs if your block crashes.",
+    "code": "from contextlib import contextmanager\n@contextmanager\ndef timed(label):\n    t = time.perf_counter()\n    try:\n        yield\n    finally:\n        print(label, time.perf_counter() - t)\n\nwith timed(\"load\"):\n    data = list(lines(\"big.txt\"))",
+    "check": {
+     "q": "In a `@contextmanager` function, when does the code after `yield` run?",
+     "a": [
+      "Before the with block",
+      "After the with block",
+      "Only after an error"
+     ],
+     "ok": 1,
+     "why": "Code before yield runs on the way in, code after it runs on the way out."
+    }
    },
    {
+    "k": "idea",
     "h": "Type hints and async",
-    "p": "Type hints document what goes in and out; mypy checks them. async def plus await lets one thread juggle many waiting tasks; asyncio.gather runs them together.",
+    "src": 4,
+    "p": "**Type hints** like `def job(n: int) -> int` write down what goes in and what comes out. Python doesn't enforce them while running; a tool like mypy checks them before you run.\n\n`async def` and `await` let one thread juggle lots of tasks that are waiting, like network calls. While one task waits, another runs. `asyncio.gather` starts them together, so three 1-second waits take about 1 second, not 3.",
     "code": "import asyncio\nasync def job(n: int) -> int:\n    await asyncio.sleep(1)\n    return n\n\nasync def main() -> None:\n    print(await asyncio.gather(job(1), job(2), job(3)))  # ~1 s, not 3\n\nasyncio.run(main())",
-    "src": 4
+    "check": {
+     "q": "Five tasks each `await asyncio.sleep(2)`, run together with `gather`. About how long?",
+     "a": [
+      "2 s",
+      "5 s",
+      "10 s"
+     ],
+     "ok": 0,
+     "why": "The waits overlap, so it takes about as long as the longest one: 2 s."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "@timer above def f(): is the same as…",
+    "q": "`@timer` above `def f():` is the same as…",
     "a": [
      "f = timer",
-     "f = timer(f)",
      "timer = f(timer)",
-     "f(timer)"
+     "f(timer)",
+     "f = timer(f)"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The decorator receives the function and returns its replacement."
    },
    {
     "q": "Why use a generator to read a 5 GB log file?",
     "a": [
-     "It's the only way to open files",
-     "It yields one line at a time, so memory stays small",
-     "It makes the file smaller",
-     "It runs in parallel"
+     "It shrinks the file on disk",
+     "It reads lines in parallel",
+     "It keeps one line in memory",
+     "It's the only way to read"
     ],
-    "ok": 1,
-    "why": "Generators produce values lazily."
+    "ok": 2,
+    "why": "Generators produce values one at a time, so memory stays small."
    },
    {
-    "q": "asyncio.gather of 3 tasks that each sleep 1 s takes about…",
+    "q": "`asyncio.gather` of 3 tasks that each sleep 1 s takes about…",
     "a": [
-     "3 s",
      "1 s",
+     "3 s",
      "0 s",
-     "it depends on CPU cores"
+     "it depends on cores"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The waits overlap, because await hands control to the other tasks."
    },
    {
     "q": "Do Python type hints stop wrong types at runtime?",
     "a": [
      "Yes, always",
-     "No, tools like mypy check them before running",
-     "Only in classes",
-     "Only for ints"
+     "Only inside classes",
+     "No, mypy checks them",
+     "Only for int values"
     ],
-    "ok": 1,
-    "why": "Hints are not enforced by the interpreter."
+    "ok": 2,
+    "why": "The interpreter doesn't enforce hints; a checker like mypy does, before you run."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what a decorator is to someone who knows functions but has never seen one.",
+   "pts": [
+    "A decorator is a function that takes a function and returns a new one.",
+    "The new function adds behaviour before or after calling the original.",
+    "`@timer` above `def f` means `f = timer(f)`."
+   ]
+  },
+  "read": 0
  },
  "w03-2": {
   "src": [
@@ -1215,55 +1740,75 @@
   "cards": [
    {
     "h": "argparse reads command-line options",
-    "p": "argparse turns python organise.py ~/Downloads --dry-run into named values, and writes --help for you.",
+    "src": 0,
+    "p": "You want to run `python organise.py ~/Downloads --dry-run`. **argparse** turns that into named values you can use, `args.folder` and `args.dry_run`, and writes a `--help` page for free.",
     "code": "import argparse\np = argparse.ArgumentParser(description=\"Sort files by type\")\np.add_argument(\"folder\")\np.add_argument(\"--dry-run\", action=\"store_true\")\nargs = p.parse_args()",
-    "src": 0
+    "check": {
+     "q": "For the `--dry-run` flag, what name does your code read?",
+     "a": [
+      "args.dry-run",
+      "args.dry_run",
+      "args.dryrun"
+     ],
+     "ok": 1,
+     "why": "argparse swaps the dash for an underscore, because a Python name can't contain a dash."
+    }
    },
    {
     "h": "pathlib handles paths",
-    "p": "Path objects join with /, give you .suffix and .name, and can iterate a folder. They work on Windows, macOS and Linux alike.",
+    "src": 1,
+    "p": "**Path** objects join with `/`, give you `.suffix` and `.name`, and can loop over a folder with `.iterdir()`. The same code works on Windows, macOS and Linux.",
     "code": "from pathlib import Path\nfor f in Path(args.folder).iterdir():\n    if f.is_file():\n        dest = f.parent / f.suffix.lstrip(\".\").lower()\n        dest.mkdir(exist_ok=True)",
-    "src": 1
+    "check": {
+     "q": "What is `Path(\"report.final.PDF\").suffix`?",
+     "a": [
+      "\".final.PDF\"",
+      "\".PDF\"",
+      "\"pdf\""
+     ],
+     "ok": 1,
+     "why": "suffix is only the last part after a dot, with the dot, and it keeps the case."
+    }
    },
    {
     "h": "Move safely",
-    "p": "Test on a copy of a folder. Support --dry-run that only prints what would happen. shutil.move does the real move.",
-    "code": "import shutil\nif args.dry_run:\n    print(f\"{f.name} -> {dest}\")\nelse:\n    shutil.move(str(f), dest / f.name)",
-    "src": 2
+    "src": 2,
+    "p": "Moving real files is scary, so build in a safety net. Test on a copy of a folder, and add `--dry-run`, which only prints what would happen. `shutil.move` does the real move once you're happy.",
+    "code": "import shutil\nif args.dry_run:\n    print(f\"{f.name} -> {dest}\")\nelse:\n    shutil.move(str(f), dest / f.name)"
    }
   ],
   "quiz": [
    {
-    "q": "What does action=\"store_true\" do for --dry-run?",
+    "q": "What does `action=\"store_true\"` do for `--dry-run`?",
     "a": [
-     "Requires a value after the flag",
-     "Sets it to True when the flag is present",
-     "Makes the flag mandatory",
-     "Stores the text 'true'"
+     "Needs a value after it",
+     "Makes the flag required",
+     "Stores the text 'true'",
+     "True if the flag is given"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "It's a simple on/off switch."
    },
    {
-    "q": "Path(\"photo.JPG\").suffix is…",
+    "q": "`Path(\"photo.JPG\").suffix` is…",
     "a": [
      "\"photo\"",
-     "\"JPG\"",
      "\".JPG\"",
+     "\"JPG\"",
      "\"jpg\""
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "suffix includes the dot and keeps the case."
    },
    {
-    "q": "Why add a --dry-run option?",
+    "q": "Why add a `--dry-run` option?",
     "a": [
-     "It's faster",
-     "You can see what would move before anything changes",
-     "argparse needs it",
-     "It deletes duplicates"
+     "It makes the tool faster",
+     "argparse needs one flag",
+     "You preview every move",
+     "It removes duplicates"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "It protects real files while you test."
    }
   ],
@@ -1440,15 +1985,35 @@
     "k": "idea",
     "h": "A hash table turns a key into a slot",
     "src": 1,
-    "p": "A **hash function** turns a key into a number, and the table uses that number to pick one of m slots (often `hash(key) % m`). Finding a key means computing its slot and looking there, with no scanning.\n\nThere are far more possible keys than slots, so two keys will sometimes land in the same slot. That's a **collision**, and every hash table needs a plan for it.",
+    "p": "How does a dict find your key without scanning? A **hash function** turns the key into a number, and the table uses that number to pick one of m slots, often `hash(key) % m`. Finding a key means working out its slot and looking right there.\n\nBut there are far more possible keys than slots, so sometimes two keys land in the same one. That's a **collision**, and every hash table needs a plan for it.",
     "code": "m = 8\nprint([k % m for k in [10, 18, 26, 7]])",
-    "out": "[2, 2, 2, 7]"
+    "out": "[2, 2, 2, 7]",
+    "check": {
+     "q": "With 8 slots and slot = key % 8, which key collides with 3?",
+     "a": [
+      "13",
+      "8",
+      "11"
+     ],
+     "ok": 2,
+     "why": "11 % 8 is 3, the same slot as 3."
+    }
    },
    {
     "k": "idea",
     "h": "Collisions and the load factor",
     "src": 1,
-    "p": "One fix is **chaining**: each slot holds a short list of the keys that landed there. A lookup hashes to a slot, then checks that slot's list.\n\nThe **load factor** α = n / m is the average list length. An average lookup costs O(1 + α). Real tables resize, roughly doubling m, whenever α gets too high, so α stays small and lookups stay **O(1) on average**. If every key hit one slot, a lookup would be O(n): that's the worst case.",
+    "p": "One plan is **chaining**: each slot holds a short list of the keys that landed there. A lookup goes to the slot, then checks that little list.\n\nThe **load factor** α = n / m is the average list length, and an average lookup costs O(1 + α). Real tables resize, roughly doubling m, whenever α gets too high. That keeps α small and lookups **O(1) on average**. If every key hit one slot, a lookup would be O(n): that's the worst case.",
+    "check": {
+     "q": "12 keys in 4 slots, with chaining. What's the load factor?",
+     "a": [
+      "3",
+      "0.33",
+      "48"
+     ],
+     "ok": 0,
+     "why": "α = n / m = 12 / 4 = 3 keys per slot on average."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"8\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"21.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">0</text><rect x=\"20\" y=\"28\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"20\" y=\"48\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"61.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"20\" y=\"68\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"81.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><rect x=\"20\" y=\"88\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"101.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><rect x=\"20\" y=\"108\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"121.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><rect x=\"20\" y=\"128\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"141.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">6</text><rect x=\"20\" y=\"148\" width=\"30\" height=\"18\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"35.0\" y=\"161.5\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">7</text><g class=\"s2\"><line x1=\"52\" y1=\"57\" x2=\"84\" y2=\"57\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M84.0 57.0L77.7 60.0L77.7 54.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"86\" y=\"46\" width=\"40\" height=\"22\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"106.0\" y=\"61.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">10</text><g class=\"s2\"><line x1=\"128\" y1=\"57\" x2=\"152\" y2=\"57\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M152.0 57.0L145.7 60.0L145.7 54.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"154\" y=\"46\" width=\"40\" height=\"22\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"174.0\" y=\"61.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">18</text><g class=\"s2\"><line x1=\"196\" y1=\"57\" x2=\"220\" y2=\"57\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M220.0 57.0L213.7 60.0L213.7 54.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"222\" y=\"46\" width=\"40\" height=\"22\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"242.0\" y=\"61.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">26</text><g class=\"s3\"><line x1=\"52\" y1=\"157\" x2=\"84\" y2=\"157\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M84.0 157.0L77.7 160.0L77.7 154.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"86\" y=\"146\" width=\"40\" height=\"22\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"106.0\" y=\"161.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">7</text><text x=\"174\" y=\"92\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">slot 2 holds a chain of 3</text><text x=\"250\" y=\"140\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">α = 4 / 8</text><text x=\"250\" y=\"158\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">= 0.5</text></svg>",
      "alt": "Eight slots numbered 0 to 7. Keys 10, 18 and 26 all land in slot 2 and form a chain; key 7 sits alone in slot 7. Load factor 4 over 8 equals 0.5.",
@@ -1459,23 +2024,50 @@
     "k": "idea",
     "h": "How full is too full",
     "src": 2,
-    "p": "Python's `dict` uses **open addressing** instead: on a collision it probes other slots in the same array until it finds a free one. With load factor α, an unsuccessful search needs about 1 / (1 − α) probes.\n\nAt half full that's 2 probes. At 90% full it's 10. That's why `dict` grows long before it's full, at about two-thirds.",
+    "p": "Python's `dict` uses a different plan, **open addressing**: on a collision it tries other slots in the same array until it finds a free one. With load factor α, a search for a missing key needs about 1 / (1 − α) tries.\n\nHalf full: 2 tries. 90% full: 10. That's why `dict` grows long before it's full, at about two-thirds.",
     "code": "print([round(1 / (1 - a), 1) for a in [0.5, 0.66, 0.9, 0.99]])",
-    "out": "[2.0, 2.9, 10.0, 100.0]"
+    "out": "[2.0, 2.9, 10.0, 100.0]",
+    "check": {
+     "q": "About how many tries does a missing-key search take at 75% full?",
+     "a": [
+      "1.3",
+      "4",
+      "75"
+     ],
+     "ok": 1,
+     "why": "1 / (1 − 0.75) = 1 / 0.25 = 4."
+    }
    },
    {
     "k": "example",
     "h": "Two Sum in one pass",
     "src": 0,
-    "p": "Checking every pair is O(n²). Instead, walk the list once and keep a dict from **value to index** for everything you've seen. For each x, the partner you need is `target - x`; if it's already in the dict, you're done.\n\nEach lookup is O(1) on average, so the whole thing is **O(n) time, O(n) space**. You trade memory for speed.",
+    "p": "Problem: find the two numbers that add up to a target. Checking every pair is O(n²).\n\nBetter: walk the list once and keep a dict from **value to index** for everything you've seen. For each x, the partner you need is `target - x`. If it's already in the dict, you're done.\n\nEach lookup is O(1) on average, so the whole thing is **O(n) time, O(n) space**. You trade memory for speed.",
     "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i\n\nprint(two_sum([2, 7, 11, 15], 9))\nprint(two_sum([3, 2, 4], 6))",
     "out": "[0, 1]\n[1, 2]"
+   },
+   {
+    "k": "try",
+    "h": "Contains Duplicate with a set",
+    "src": 2,
+    "p": "Same trick, simpler problem: return True if any number appears twice. Keep a set of what you've seen so far. What goes in the blank?",
+    "code": "def has_dup(nums):\n    seen = set()\n    for x in nums:\n        if ____:\n            return True\n        seen.add(x)\n    return False",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "x not in seen",
+      "x in nums",
+      "x in seen"
+     ],
+     "ok": 2,
+     "why": "If x is already in seen, you've met it before. `x in nums` is always true, so it would say True for every list."
+    }
    },
    {
     "k": "example",
     "h": "Group Anagrams: pick the key",
     "src": 2,
-    "p": "Anagrams share the same letters, so give each word a **key** that is the same for all of them and use a dict of lists.\n\n- Sorted letters: `tuple(sorted(w))` costs O(k log k) per word of length k\n- Letter counts: a 26-number tuple costs O(k) per word\n\nBoth work. The count key is faster for long words; the sorted key is simpler to write.",
+    "p": "Anagrams share the same letters, so give each word a **key** that's the same for all of them, and use a dict of lists.\n\n- Sorted letters: `tuple(sorted(w))` costs O(k log k) per word of length k\n- Letter counts: a 26-number tuple costs O(k) per word\n\nBoth work. The count key is faster for long words; the sorted key is simpler to write.",
     "code": "from collections import defaultdict\ndef group(words):\n    g = defaultdict(list)\n    for w in words:\n        g[tuple(sorted(w))].append(w)\n    return list(g.values())\n\nprint(group([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]))",
     "out": "[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]"
    },
@@ -1483,9 +2075,19 @@
     "k": "mistake",
     "h": "Keys must not change",
     "src": 1,
-    "p": "A key's slot is worked out from its hash when you insert it. If the key could change later, its hash would change too, and the table would look in the wrong slot.\n\nThat's why Python only accepts **hashable** keys: strings, numbers and tuples of them. A list can't be a key; turn it into a tuple first.",
+    "p": "A key's slot is worked out from its hash when you insert it. If the key could change later, its hash would change too, and the table would look in the wrong slot.\n\nThat's why Python only accepts **hashable** keys: strings, numbers and tuples of them. A list can't be a key, so turn it into a tuple first.",
     "code": "try:\n    d = {[1, 2]: \"x\"}\nexcept TypeError as e:\n    print(e)\nd = {(1, 2): \"x\"}\nprint(d[(1, 2)])",
-    "out": "unhashable type: 'list'\nx"
+    "out": "unhashable type: 'list'\nx",
+    "check": {
+     "q": "You want to use the list `[2, 5]` as a dict key. What's the fix?",
+     "a": [
+      "make it a tuple",
+      "sort it first",
+      "make it a set"
+     ],
+     "ok": 0,
+     "why": "A tuple can't change, so it's hashable. A set can change, so it isn't."
+    }
    }
   ],
   "quiz": [
@@ -1493,47 +2095,56 @@
     "q": "Two Sum with a dict runs in…",
     "a": [
      "O(n²) time",
-     "O(n) time, O(n) space",
      "O(log n) time",
+     "O(n) time, O(n) space",
      "O(n) time, O(1) space"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "One pass with O(1) average lookups, and the dict can hold up to n items."
    },
    {
     "q": "With chaining, the load factor α = n / m is…",
     "a": [
-     "the number of slots",
-     "the average number of keys per slot",
-     "the hash of the key",
-     "always 1"
+     "the average keys per slot",
+     "the total number of slots",
+     "the hash value of the key",
+     "always exactly equal to 1"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "n keys spread over m slots: on average α keys per slot."
    },
    {
     "q": "Why does a hash table resize before it's full?",
     "a": [
-     "To save memory",
-     "Because lookups get slower as the load factor rises",
-     "To sort the keys",
-     "Python requires it"
+     "To save memory space",
+     "To keep the keys sorted",
+     "Python requires it",
+     "Lookups slow as it fills"
     ],
-    "ok": 1,
-    "why": "Open addressing needs about 1 / (1 − α) probes, which explodes near full."
+    "ok": 3,
+    "why": "Open addressing needs about 1 / (1 − α) tries, which explodes near full."
    },
    {
     "q": "Which can be a dict key in Python?",
     "a": [
      "[1, 2]",
-     "{1, 2}",
      "(1, 2)",
+     "{1, 2}",
      "{'a': 1}"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "Tuples of hashable values are hashable; lists, sets and dicts can change, so they aren't."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how a dict can find a key without checking every item.",
+   "pts": [
+    "A hash function turns the key into a number that picks a slot.",
+    "The dict looks straight in that slot, so there's no scanning.",
+    "Collisions are handled by chains or probing, and the table resizes to keep lookups O(1) on average."
+   ]
+  },
+  "read": 1
  },
  "w04-1": {
   "src": [
@@ -1556,58 +2167,121 @@
   ],
   "cards": [
    {
+    "k": "idea",
     "h": "A vector is an arrow, or a list of numbers",
-    "p": "[3, 2] means 3 right and 2 up. Adding vectors puts arrows tip to tail; multiplying by a number (a scalar) stretches or shrinks the arrow.",
-    "code": "import numpy as np\nv = np.array([3, 2])\nw = np.array([1, -1])\nprint(v + w, 2 * v)  # [4 1] [6 4]",
-    "src": 0
+    "src": 0,
+    "p": "`[3, 2]` means: go 3 right and 2 up. That's a **vector**, and you can picture it as an arrow.\n\nAdding vectors puts the arrows tip to tail. Multiplying by a plain number, a **scalar**, stretches or shrinks the arrow. In NumPy, both work exactly how you'd hope.",
+    "code": "import numpy as np\nv = np.array([3, 2])\nw = np.array([1, -1])\nprint(v + w, 2 * v)",
+    "out": "[4 1] [6 4]",
+    "check": {
+     "q": "What is `3 * [1, -2]` as a vector?",
+     "a": [
+      "[3, -2]",
+      "[3, -6]",
+      "[4, 1]"
+     ],
+     "ok": 1,
+     "why": "A scalar multiplies every part: 3 × 1 = 3 and 3 × −2 = −6."
+    }
    },
    {
+    "k": "idea",
     "h": "Linear combinations and span",
-    "p": "a·v + b·w is a linear combination. All the places you can reach that way are the span. Two arrows that don't point the same way span the whole 2D plane.",
-    "src": 0
+    "src": 0,
+    "p": "Take two arrows v and w. Stretch each one by some amount and add them: a·v + b·w. That's a **linear combination**.\n\nEvery point you can reach that way is the **span**. Two arrows that don't lie on the same line can reach every point on the flat 2D plane. Two arrows on the same line only ever reach that line.",
+    "code": "print(2 * v + 3 * w)",
+    "out": "[9 1]",
+    "check": {
+     "q": "v = [1, 2] and w = [2, 4]. What's their span?",
+     "a": [
+      "The whole plane",
+      "Just one line",
+      "Just one point"
+     ],
+     "ok": 1,
+     "why": "w is just 2 × v, so they lie on the same line and can only reach that line."
+    }
    },
    {
+    "k": "idea",
     "h": "A matrix moves space",
-    "p": "A 2x2 matrix's columns say where the basis arrows [1, 0] and [0, 1] land. Multiplying a vector by the matrix moves it the same way. Neural network layers do exactly this, in many dimensions.",
-    "code": "A = np.array([[0, -1],\n              [1,  0]])   # rotate 90°\nprint(A @ np.array([1, 0]))  # [0 1]",
-    "src": 1
+    "src": 1,
+    "p": "A 2x2 **matrix** is a recipe for moving every point in the plane. Its columns tell you where the two basic arrows, [1, 0] and [0, 1], end up, and every other vector follows along.\n\nMultiplying a vector by the matrix (`@` in NumPy) moves it that way. A neural network layer does exactly this, just in many more dimensions.",
+    "code": "A = np.array([[0, -1],\n              [1,  0]])   # rotate 90°\nprint(A @ np.array([1, 0]))",
+    "out": "[0 1]",
+    "check": {
+     "q": "A matrix has columns [2, 0] and [0, 2]. What does it do to every vector?",
+     "a": [
+      "Rotates it 90°",
+      "Doubles its length",
+      "Flips it over"
+     ],
+     "ok": 1,
+     "why": "Both basic arrows get twice as long, so every vector does too."
+    }
+   },
+   {
+    "k": "try",
+    "h": "Read the matrix",
+    "src": 1,
+    "p": "This matrix should flip the plane left to right, so [1, 0] lands on [-1, 0] and [0, 1] stays put. Remember: the first column is where [1, 0] lands. What number goes in the blank?",
+    "code": "A = np.array([[____, 0],\n              [   0, 1]])\n# A @ [1, 0] should give [-1, 0]",
+    "check": {
+     "q": "What number goes in the blank?",
+     "a": [
+      "0",
+      "1",
+      "-1"
+     ],
+     "ok": 2,
+     "why": "The first column must be [-1, 0], so the top-left number is -1."
+    }
    }
   ],
   "quiz": [
    {
     "q": "What is [3, 2] + [1, -1]?",
     "a": [
-     "[4, 1]",
      "[3, -2]",
+     "[4, 1]",
      "[2, 3]",
      "[4, 3]"
     ],
-    "ok": 0,
-    "why": "Add component by component."
+    "ok": 1,
+    "why": "Add part by part: 3 + 1 and 2 + (−1)."
    },
    {
     "q": "The columns of a 2x2 matrix tell you…",
     "a": [
-     "its determinant",
-     "where the two basis vectors land",
-     "its inverse",
-     "the vector's length"
+     "the size of the matrix",
+     "the length of a vector",
+     "where [1, 0] and [0, 1] go",
+     "the inverse of the matrix"
     ],
-    "ok": 1,
-    "why": "That's the picture from 3Blue1Brown episode 3."
+    "ok": 2,
+    "why": "That's the picture from 3Blue1Brown's episode 3."
    },
    {
     "q": "In NumPy, which operator does matrix multiplication?",
     "a": [
      "*",
-     "@",
      "**",
-     "x"
+     "x",
+     "@"
     ],
-    "ok": 1,
-    "why": "* multiplies element by element; @ is the matrix product."
+    "ok": 3,
+    "why": "* multiplies part by part; @ is the matrix product."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what a 2x2 matrix does to a vector, using its columns.",
+   "pts": [
+    "The first column is where [1, 0] lands; the second is where [0, 1] lands.",
+    "Any vector [x, y] lands on x times the first column plus y times the second.",
+    "So the matrix moves the whole plane, and `A @ v` tells you where v ends up."
+   ]
+  },
+  "read": 0
  },
  "w04-2": {
   "src": [
@@ -1629,19 +2303,39 @@
     "k": "idea",
     "h": "Brute force first, then trim",
     "src": 2,
-    "p": "A reliable way into any problem:\n- Say the **brute-force** answer out loud, even if it's slow\n- Give its time and space cost\n- Look for **B**ottlenecks, **U**nnecessary work and **D**uplicated work\n\nThat last step is called **BUD**. The brute force isn't wasted: it gives you something correct to compare against, and in an interview it shows you can always produce a working answer."
+    "p": "Stuck on a problem? Here's a way in that always works:\n- Say the **brute-force** answer out loud, even if it's slow\n- Give its time and space cost\n- Look for **B**ottlenecks, **U**nnecessary work and **D**uplicated work\n\nThat last step is called **BUD**. The brute force isn't wasted: it gives you something correct to compare against, and in an interview it shows you can always produce a working answer.",
+    "check": {
+     "q": "Your brute force sorts the same list again on every pass of a loop. Which BUD letter is that?",
+     "a": [
+      "Unnecessary",
+      "Duplicated",
+      "Bottleneck"
+     ],
+     "ok": 1,
+     "why": "It's the same work done again and again: sort once, before the loop."
+    }
    },
    {
     "k": "idea",
     "h": "Know the best you could hope for",
     "src": 2,
-    "p": "Ask what the **best conceivable runtime** is. Both problems this week must look at every number at least once, so nothing can beat O(n).\n\nOnce your solution is O(n), stop squeezing time. The only thing left to improve is **space**: can you drop the extra dict or list and use O(1)?"
+    "p": "Ask what the **best conceivable runtime** is. Both problems this week have to look at every number at least once, so nothing can beat O(n).\n\nOnce your solution is O(n), stop squeezing time. The only thing left to improve is **space**: can you drop the extra dict or list and use O(1)?",
+    "check": {
+     "q": "Your \"find the largest number\" solution is O(n). Can any algorithm be faster?",
+     "a": [
+      "No, it must read all",
+      "Yes, sort it first",
+      "Yes, binary search"
+     ],
+     "ok": 0,
+     "why": "Any number you skip could be the largest, so every item has to be read: O(n) is the floor."
+    }
    },
    {
     "k": "example",
     "h": "Majority Element: three answers",
     "src": 0,
-    "p": "The majority element appears more than n/2 times.\n- **Sort** and take the middle item: O(n log n), since the majority must cover the middle\n- **Count** with a dict: O(n) time, O(n) space\n- **Boyer–Moore voting**: keep a candidate and a count. A match adds 1, anything else subtracts 1, and at 0 the next item becomes the candidate. The majority can't be cancelled out. O(n) time, **O(1) space**.",
+    "p": "The majority element appears more than n/2 times. Three ways to find it:\n- **Sort** and take the middle item: O(n log n), since the majority must cover the middle\n- **Count** with a dict: O(n) time, O(n) space\n- **Boyer–Moore voting**: keep a candidate and a count. A match adds 1, anything else subtracts 1, and at 0 the next item becomes the candidate. The majority can't be cancelled out. O(n) time, **O(1) space**.",
     "code": "def majority(nums):\n    cand, count = None, 0\n    for x in nums:\n        if count == 0:\n            cand = x\n        count += 1 if x == cand else -1\n    return cand\n\nprint(majority([2, 2, 1, 1, 1, 2, 2]))",
     "out": "2",
     "fig": {
@@ -1654,17 +2348,44 @@
     "k": "example",
     "h": "Missing Number: sum or XOR",
     "src": 1,
-    "p": "The numbers 0..n add up to n(n+1)/2. Subtract the real sum and the gap is the missing number.\n\nA second trick uses **XOR** (`^`): x ^ x = 0 and x ^ 0 = x. XOR every index and every value together; each number that's present cancels itself, leaving the missing one. Both are O(n) time, O(1) space. XOR never builds a big total, which matters in languages where integers can overflow.",
+    "p": "The numbers 0..n add up to n(n+1)/2. Subtract the real sum, and the gap is the missing number.\n\nA second trick uses **XOR** (`^`): x ^ x = 0 and x ^ 0 = x. XOR every index and every value together; each number that's present cancels itself out, leaving the missing one. Both are O(n) time, O(1) space. XOR never builds a big total, which matters in languages where integers can overflow.",
     "code": "def missing_sum(nums):\n    n = len(nums)\n    return n * (n + 1) // 2 - sum(nums)\n\ndef missing_xor(nums):\n    r = len(nums)\n    for i, x in enumerate(nums):\n        r ^= i ^ x\n    return r\n\nprint(missing_sum([3, 0, 1]), missing_xor([3, 0, 1]))",
     "out": "2 2"
+   },
+   {
+    "k": "try",
+    "h": "Single Number with XOR",
+    "src": 2,
+    "p": "Every number appears twice except one. Find it in O(n) time and O(1) space. The XOR trick does it in a few lines. What goes in the blank?",
+    "code": "def single(nums):\n    r = 0\n    for x in nums:\n        ____\n    return r\n\nsingle([4, 1, 2, 1, 2])   # should give 4",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "r = x",
+      "r += x",
+      "r ^= x"
+     ],
+     "ok": 2,
+     "why": "Pairs cancel because x ^ x = 0, so after XORing everything only the single number is left."
+    }
    },
    {
     "k": "mistake",
     "h": "Test the edges, not just the example",
     "src": 1,
-    "p": "The given example almost never breaks your code. The edges do. Before you submit, run the smallest and strangest inputs:\n- one item\n- the answer at the very start or very end (missing 0, missing n)\n- all items the same\n\nWrite them as `assert` lines so they run every time you change the code.",
+    "p": "The example in the problem almost never breaks your code. The edges do. Before you submit, run the smallest and strangest inputs:\n- one item\n- the answer at the very start or very end (missing 0, missing n)\n- all items the same\n\nWrite them as `assert` lines so they run every time you change the code.",
     "code": "assert missing_sum([1]) == 0      # missing at the start\nassert missing_sum([0]) == 1      # missing at the end\nassert majority([5]) == 5\nassert majority([1, 1, 1]) == 1\nprint(\"all edge cases pass\")",
-    "out": "all edge cases pass"
+    "out": "all edge cases pass",
+    "check": {
+     "q": "Which input is most likely to catch a bug in a Missing Number solution?",
+     "a": [
+      "[3, 0, 1]",
+      "[0]",
+      "[0, 1, 3]"
+     ],
+     "ok": 1,
+     "why": "[0] is the smallest input and its answer, 1, sits at the very end, where off-by-one bugs live."
+    }
    }
   ],
   "quiz": [
@@ -1672,47 +2393,56 @@
     "q": "Sum of 0..n is…",
     "a": [
      "n²",
-     "n(n+1)/2",
      "2n",
-     "n(n-1)"
+     "n(n-1)",
+     "n(n+1)/2"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Pair the ends: 0 + n, 1 + (n−1), and so on."
    },
    {
     "q": "Boyer–Moore voting uses how much extra space?",
     "a": [
-     "O(n)",
      "O(1)",
+     "O(n)",
      "O(log n)",
      "O(n²)"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Just a candidate and a counter."
    },
    {
     "q": "Your Missing Number solution is O(n) time. What's left to improve?",
     "a": [
-     "Time, to O(log n)",
-     "Space, if it uses an extra set or list",
-     "Nothing can change",
-     "Sort first"
-    ],
-    "ok": 1,
-    "why": "You must read every number, so O(n) is the best conceivable runtime. Only space can improve."
-   },
-   {
-    "q": "What is 6 ^ 6 ^ 3 in Python?",
-    "a": [
-     "15",
-     "0",
-     "3",
-     "6"
+     "Time, down to O(log n)",
+     "Nothing at all",
+     "Space, if it uses a set",
+     "Sort the input first"
     ],
     "ok": 2,
+    "why": "You must read every number, so O(n) is the best possible time. Only space can improve."
+   },
+   {
+    "q": "What is `6 ^ 6 ^ 3` in Python?",
+    "a": [
+     "15",
+     "3",
+     "0",
+     "6"
+    ],
+    "ok": 1,
     "why": "6 ^ 6 is 0, and 0 ^ 3 is 3."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how Boyer–Moore voting finds the majority element using O(1) space.",
+   "pts": [
+    "Keep one candidate and a count: a match adds 1, anything else subtracts 1.",
+    "When the count hits 0, the next item becomes the candidate.",
+    "The majority appears more than n/2 times, so it can't be cancelled out and is the candidate at the end."
+   ]
+  },
+  "read": 2
  },
  "w04-3": {
   "src": [
@@ -1728,37 +2458,47 @@
   "cards": [
    {
     "h": "Rebuilding shows the real gaps",
-    "p": "Rewriting from a blank folder is a test, not a copy. Each time you get stuck, you've found something you only thought you knew. Note it down: those notes are your revision list.",
-    "src": 0
+    "src": 0,
+    "p": "Rewriting from a blank folder is a test, not a copy job. Every time you get stuck, you've found something you only thought you knew. Write it down: that list is your revision plan.",
+    "check": {
+     "q": "You can't remember how to save to JSON. What's the best move?",
+     "a": [
+      "Open your Week 1 code",
+      "Read the docs, note it",
+      "Leave saving out"
+     ],
+     "ok": 1,
+     "why": "The docs are allowed, and the note turns the gap into something to revise."
+    }
    },
    {
     "h": "Compare, then improve",
-    "p": "When each script runs, put it next to the Week 1 version. Is it shorter? Clearer names? Better error handling? Write 3 things you now do better and 3 you forgot.",
-    "src": 1
+    "src": 1,
+    "p": "Once each script runs, put it next to your Week 1 version. Is it shorter? Clearer names? Better error handling? Write down 3 things you now do better and 3 you forgot."
    }
   ],
   "quiz": [
    {
-    "q": "You get stuck rewriting the to-do list's save step. Best next move?",
+    "q": "What makes this rewrite useful as practice?",
     "a": [
-     "Open your Week 1 file",
-     "Check the Python docs for json, then note the gap",
-     "Ask AI to write it",
-     "Skip saving"
+     "It's quicker than new work",
+     "Getting stuck shows gaps",
+     "It fills up your GitHub",
+     "The tests are all new"
     ],
     "ok": 1,
-    "why": "The docs are allowed; the note turns a gap into a revision item."
+    "why": "Each place you get stuck is something you only thought you knew."
    },
    {
     "q": "Why compare with your Week 1 version?",
     "a": [
-     "To copy missing lines",
-     "To see what you forgot and what you now do better",
-     "Git needs it",
-     "It isn't useful"
+     "To copy the missing lines",
+     "Git needs both versions",
+     "To see what you forgot",
+     "It isn't really useful"
     ],
-    "ok": 1,
-    "why": "It measures your progress honestly."
+    "ok": 2,
+    "why": "It measures your progress honestly: what you forgot and what you now do better."
    }
   ],
   "lab": {
@@ -2128,19 +2868,41 @@
   "cards": [
    {
     "h": "Design the functions first",
-    "p": "A budget tracker might need: add_expense(), load(), save(), monthly_summary(). Each does one job. main() reads the command and calls the right one. Sketch this on paper before coding.",
+    "src": 0,
+    "p": "150 lines sounds like a lot, but it's really six or seven small functions. Sketch them on paper first. A budget tracker might need `load()`, `save()`, `add_expense()` and `monthly_summary()`, each doing one job, with `main()` reading the command and calling the right one.",
     "code": "def load(path) -> list[dict]: ...\ndef save(path, expenses) -> None: ...\ndef add_expense(expenses, amount, category, date) -> None: ...\ndef monthly_summary(expenses, month) -> dict[str, float]: ...",
-    "src": 0
+    "check": {
+     "q": "Your `add_expense()` also prints the monthly summary. What's wrong with that?",
+     "a": [
+      "Nothing, it saves time",
+      "It does two jobs",
+      "It needs a class"
+     ],
+     "ok": 1,
+     "why": "One function, one job: printing the summary belongs in monthly_summary()."
+    }
    },
    {
     "h": "Keep data simple",
-    "p": "Store each expense as a dict with date, amount and category, in a list saved to JSON. Group by category with a dict. datetime.date.fromisoformat() turns \"2026-12-20\" into a date.",
-    "src": 2
+    "src": 2,
+    "p": "Store each expense as a dict with date, amount and category, keep them in a list, and save the list to JSON. To total by category, use a dict. `date.fromisoformat(\"2026-12-20\")` turns text into a real date you can compare.",
+    "code": "from datetime import date\nexpenses = [\n    {\"date\": \"2026-12-20\", \"amount\": 12.5, \"category\": \"food\"},\n    {\"date\": \"2026-12-21\", \"amount\": 30.0, \"category\": \"transport\"},\n    {\"date\": \"2026-12-22\", \"amount\": 8.0, \"category\": \"food\"},\n]\ntotals = {}\nfor e in expenses:\n    totals[e[\"category\"]] = totals.get(e[\"category\"], 0) + e[\"amount\"]\nprint(totals)\nprint(date.fromisoformat(\"2026-12-20\") < date.fromisoformat(\"2027-01-02\"))",
+    "out": "{'food': 20.5, 'transport': 30.0}\nTrue",
+    "check": {
+     "q": "There's no rent in `totals` yet. What does `totals.get(\"rent\", 0) + 500` give?",
+     "a": [
+      "a KeyError",
+      "None + 500",
+      "500"
+     ],
+     "ok": 2,
+     "why": "get() returns the default 0 for a missing key, and 0 + 500 is 500."
+    }
    },
    {
     "h": "Use the review well",
-    "p": "Paste your code to Claude with “Review my code for W5-L1”. Fix the top 3 issues yourself, in your own words. Follow PEP 8 for names and layout so others can read it.",
-    "src": 1
+    "src": 1,
+    "p": "When it works, paste it to Claude with “Review my code for W5-L1”. Then fix the top 3 issues yourself, in your own words. Follow PEP 8 for names and layout, so other people can read it easily."
    }
   ],
   "quiz": [
@@ -2148,22 +2910,22 @@
     "q": "Why plan the functions on paper first?",
     "a": [
      "Python requires it",
-     "It gives each piece one clear job before code gets tangled",
      "It's faster to type",
+     "Each piece gets one job",
      "Reviewers ask for it"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Structure first keeps a 150-line program readable."
    },
    {
     "q": "PEP 8 recommends function names like…",
     "a": [
      "MonthlySummary",
-     "monthlySummary",
      "monthly_summary",
+     "monthlySummary",
      "MONTHLY_SUMMARY"
     ],
-    "ok": 2,
+    "ok": 1,
     "why": "Functions and variables use lowercase with underscores."
    }
   ],
@@ -2223,33 +2985,43 @@
   "cards": [
    {
     "h": "Spaced repeats beat cramming",
-    "p": "Coming back to a problem after a gap makes it stick far better than solving it twice in a row. The ones you failed in December are exactly the ones worth repeating now.",
-    "src": 1
+    "src": 1,
+    "p": "Solving a problem twice in a row feels great, but the second time is mostly short-term memory. Coming back after a gap of days is what makes it stick. That's **spaced practice**.\n\nThe problems you failed in December are exactly the ones worth repeating now.",
+    "check": {
+     "q": "Which plan makes a tricky problem stick best?",
+     "a": [
+      "Solve it 3 times today",
+      "Today, then next week",
+      "Read the answer 3 times"
+     ],
+     "ok": 1,
+     "why": "The gap makes you dig it out of memory again, and that's what builds long-term recall."
+    }
    },
    {
     "h": "Blank editor, no notes",
-    "p": "Redo each failed problem from scratch. Say the pattern out loud first (hash map? two pointers?). Only count it when it passes on the first submit.",
-    "src": 0
+    "src": 0,
+    "p": "Redo each failed problem from scratch. Say the pattern out loud first: hash map? two pointers? Only count it as done when it passes on the first submit."
    }
   ],
   "quiz": [
    {
     "q": "Which problems are most worth redoing?",
     "a": [
-     "Ones you solved fast",
-     "Ones you failed or needed the solution for",
-     "Random new ones",
-     "Only hard ones"
+     "Ones you solved quickly",
+     "Brand new random ones",
+     "Only the hard ones",
+     "Ones you failed before"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Failed problems mark your real gaps."
    },
    {
     "q": "Spaced practice means…",
     "a": [
      "practising in long blocks",
-     "revisiting material after gaps of time",
-     "studying with breaks every 5 minutes",
+     "coming back after gaps",
+     "a break every 5 minutes",
      "skipping revision"
     ],
     "ok": 1,
@@ -2266,18 +3038,18 @@
   ],
   "cards": [
    {
-    "h": "Tick it only if it's true",
-    "p": "The checkpoint is a test, not a formality. Do each part for real, without notes. If one part fails, write the gap in this week's note and plan it into the first January week.",
-    "src": 0
+    "h": "Tick it only if it’s true",
+    "src": 0,
+    "p": "The checkpoint is a test, not a box to tick. Do each part for real, without notes. If one part fails, that's useful: write the gap in this week's note and plan it into the first week of January."
    }
   ],
   "quiz": [
    {
     "q": "You can do 4 of the 5 checkpoint parts. What do you do?",
     "a": [
-     "Tick it anyway",
-     "Leave it open, note the gap and fix it in January",
-     "Skip January",
+     "Tick it, 4 is close",
+     "Leave it open, plan a fix",
+     "Skip ahead to January",
      "Delete the checkpoint"
     ],
     "ok": 1,

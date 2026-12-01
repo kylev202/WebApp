@@ -1,147 +1,612 @@
-w01-1.c0.h: Giá trị có kiểu dữ liệu
-w01-1.c0.p: Python làm việc với số (int và float), chuỗi (str) và list. Kiểu dữ liệu quyết định bạn làm được gì: cộng các số, nối chuỗi bằng +, và lấy phần tử của list bắt đầu từ chỉ số 0.\n\nPhép chia / luôn cho ra float. Dùng // khi bạn muốn số nguyên.
-w01-1.c1.h: Quyết định bằng if, lặp bằng for
-w01-1.c1.p: if / elif / else chỉ chạy một khối lệnh khi điều kiện của nó đúng. for đi qua từng phần tử trong list (hoặc bất cứ thứ gì lặp qua được). range(n) cho từ 0 đến n - 1.\n\nThụt lề chính là cú pháp: các dòng thụt vào là một khối.
-w01-1.c2.h: while lặp cho đến khi điều kiện sai
-w01-1.c2.p: Dùng while khi bạn không biết trước phải lặp bao nhiêu lần. break thoát vòng lặp sớm; continue bỏ qua phần còn lại để sang vòng tiếp theo. Nhớ để thứ gì đó bên trong làm thay đổi điều kiện, nếu không vòng lặp sẽ chạy mãi.
-w01-1.c3.h: Hàm đóng gói một bước bạn dùng lại
-w01-1.c3.p: def đặt tên cho một khối code. Tham số có thể có giá trị mặc định, và người gọi có thể truyền đối số theo tên. return trả một giá trị về; không có return thì hàm trả về None.
-w01-1.q0.q: 17 // 5 trong Python cho ra gì?
-w01-1.q0.a0: 3.4
-w01-1.q0.a1: 3
-w01-1.q0.a2: 2
-w01-1.q0.a3: 4
-w01-1.q0.why: // là phép chia lấy phần nguyên: nó bỏ phần thập phân.
-w01-1.q1.q: Lặp qua range(3) sẽ được những số nào?
-w01-1.q1.a0: 1, 2, 3
-w01-1.q1.a1: 0, 1, 2, 3
-w01-1.q1.a2: 0, 1, 2
-w01-1.q1.a3: 3, 2, 1
+w01-1.c0.h: Giá trị nào cũng có kiểu
+w01-1.c0.p: Giả sử bạn ghi lại một ca làm: 7.5 giờ, tên bạn, và một list độ dài các ca. Python thấy ba kiểu giá trị ở đây: **float** (7.5), **str** (chữ nằm trong ngoặc kép) và **list**. Số nguyên thì là **int**.\n\nKiểu quyết định bạn làm được gì với giá trị đó. Bạn cộng được các số, nối chuỗi bằng `+`, và lấy phần tử của list theo vị trí, bắt đầu từ 0. `shifts[-1]` thì đếm từ cuối lên.\n\nCó một chỗ hay vấp: `/` luôn cho ra float. Muốn ra số nguyên thì dùng `//`.
+w01-1.c0.cq: `[8, 3, 9, 2][-2]` cho ra gì?
+w01-1.c0.cwhy: -1 là phần tử cuối, nên -2 là phần tử ngay trước nó: 9.
+w01-1.c1.h: Quyết định bằng if, lặp lại bằng for
+w01-1.c1.p: Hầu hết chương trình chỉ xoay quanh hai việc: ra quyết định, và lặp lại một bước.\n\n`if` / `elif` / `else` chỉ chạy một khối khi điều kiện đúng. `for` đi qua từng phần tử trong list, lần lượt từng cái. `range(n)` cho bạn các số từ 0 đến n - 1, nên `range(3)` là 0, 1, 2.\n\nVậy Python biết dòng nào nằm trong khối bằng cách nào? Nhờ **thụt lề**. Các dòng thụt vào chính là khối, nên mấy khoảng trắng đó quan trọng thật đấy.
+w01-1.c1.cq: `for i in range(4): print(i)` in ra số cuối cùng là bao nhiêu?
+w01-1.c1.cwhy: range(4) dừng trước 4, nên nó in 0, 1, 2 và 3.
+w01-1.c2.h: while lặp đến khi có gì đó thay đổi
+w01-1.c2.p: Có lúc bạn không biết trước cần bao nhiêu vòng. Ví dụ bạn cứ cộng thêm ca 6 tiếng cho đến khi vượt 20 tiếng. Đó là việc của **while**: nó lặp chừng nào điều kiện còn đúng.\n\n`break` thoát khỏi vòng lặp sớm, còn `continue` bỏ qua phần còn lại để sang vòng tiếp theo.\n\nCái bẫy kinh điển: nếu không có gì trong vòng lặp làm điều kiện thay đổi, nó sẽ chạy mãi. Đó là **vòng lặp vô hạn**.
+w01-1.c2.cq: `n = 1`, rồi `while n < 10: n = n * 2`. Sau vòng lặp n bằng bao nhiêu?
+w01-1.c2.cwhy: n đi 1, 2, 4, 8, 16. Đến 16 thì n < 10 sai, nên vòng lặp dừng.
+w01-1.c3.h: Hàm gói lại một bước bạn dùng nhiều lần
+w01-1.c3.p: Nếu bạn tính lương ở năm chỗ khác nhau, hãy viết nó một lần thành **hàm**. `def` đặt tên cho một khối code.\n\n**Tham số** là đầu vào của hàm. Tham số có thể có giá trị mặc định, như `rate=28.0`, nên người gọi có thể bỏ trống hoặc truyền giá trị khác theo tên.\n\n`return` gửi một giá trị về cho chỗ đã gọi hàm. Không có nó thì hàm lặng lẽ trả về **None**.
+w01-1.c3.cq: `def bonus(x): x * 2` không có `return`. `bonus(5)` là gì?
+w01-1.c3.ca0: Báo lỗi
+w01-1.c3.cwhy: Không có return thì hàm trả về None, kể cả khi nó có tính toán gì đó ở giữa.
+w01-1.c4.h: Viết nốt hàm này
+w01-1.c4.p: Hàm này cần gắn nhãn ca làm là dài hay ngắn, nhưng thiếu mất một từ. Hãy tự nghĩ xem chỗ trống là gì trước khi nhìn các đáp án.
+w01-1.c4.cq: Chỗ trống điền gì?
+w01-1.c4.cwhy: return trả "long" về và kết thúc hàm. Nếu dùng print, nó sẽ hiện "long" rồi vẫn trả về "short".
+w01-1.ex.q: Một người bạn hỏi `print` và `return` trong hàm khác nhau chỗ nào. Bạn sẽ giải thích thế nào?
+w01-1.ex.p0: `print` hiện một giá trị lên màn hình, và chỉ có vậy.
+w01-1.ex.p1: `return` trả một giá trị về cho đoạn code đã gọi hàm, để nó lưu lại hoặc dùng tiếp.
+w01-1.ex.p2: Hàm không có `return` sẽ trả về `None`.
+w01-1.q0.q: Trong Python, `17 // 5` cho ra gì?
+w01-1.q0.why: // là phép chia lấy phần nguyên: nó bỏ phần sau dấu thập phân.
+w01-1.q1.q: Khi lặp qua `range(3)`, bạn nhận được những số nào?
 w01-1.q1.why: range(n) bắt đầu từ 0 và dừng trước n.
-w01-1.q2.q: Một hàm không có lệnh return. Gọi nó sẽ nhận lại gì?
-w01-1.q2.a0: 0
-w01-1.q2.a1: Một lỗi
-w01-1.q2.a2: None
-w01-1.q2.a3: Một chuỗi rỗng
-w01-1.q2.why: Mọi hàm Python đều trả về None trừ khi nó return thứ khác.
-w01-1.q3.q: Trong def pay(hours, rate=28.0), rate=28.0 là gì?
+w01-1.q2.q: Một hàm không có `return`. Gọi nó thì nhận lại gì?
+w01-1.q2.a2: Báo lỗi
+w01-1.q2.a3: Chuỗi rỗng
+w01-1.q2.why: Mọi hàm Python đều trả về None, trừ khi nó trả về thứ khác.
+w01-1.q3.q: Trong `def pay(hours, rate=28.0)`, `rate=28.0` là gì?
 w01-1.q3.a0: Một biến toàn cục
-w01-1.q3.a1: Giá trị mặc định cho rate
-w01-1.q3.a2: Một type hint
-w01-1.q3.a3: Một đối số bắt buộc
-w01-1.q3.why: Nếu người gọi không truyền rate, nó bằng 28.0.
-w01-2.c0.h: List: có thứ tự và thay đổi được
-w01-2.c0.p: List giữ các phần tử theo thứ tự và bạn có thể thay đổi nó: append, insert, remove, sort. Dùng list khi thứ tự quan trọng hoặc phần tử có thể lặp lại.
-w01-2.c1.h: Tuple: nhóm cố định
-w01-2.c1.p: Tuple giống một list không thay đổi được. Dùng nó cho một bản ghi nhỏ cố định, như (date, hours), hoặc để trả về hai giá trị từ một hàm. Tuple làm được khóa của dictionary; list thì không.
-w01-2.c2.h: Dict tra cứu theo khóa
-w01-2.c2.p: Dictionary ánh xạ khóa sang giá trị. Tra một khóa luôn nhanh dù dict lớn cỡ nào. get() trả về giá trị mặc định thay vì báo lỗi khi không có khóa đó.
-w01-2.c3.h: Set giữ phần tử không trùng; comprehension tạo tập hợp
-w01-2.c3.p: Set bỏ các phần tử trùng và kiểm tra "có trong đó không" rất nhanh. Comprehension tạo một list, dict hoặc set từ một vòng lặp chỉ trong một dòng.
-w01-2.q0.q: Bạn cần tra điểm của một môn theo mã môn, thật nhanh. Kiểu nào hợp nhất?
-w01-2.q0.a0: list
-w01-2.q0.a1: tuple
-w01-2.q0.a2: dict
-w01-2.q0.a3: set
-w01-2.q0.why: Dict ánh xạ một khóa (mã môn) sang một giá trị (điểm) và tra cứu nhanh.
-w01-2.q1.q: len({"Mon", "Tue", "Mon"}) bằng bao nhiêu?
-w01-2.q1.a0: 3
-w01-2.q1.a1: 2
-w01-2.q1.a2: 1
-w01-2.q1.a3: Một lỗi
+w01-1.q3.a1: Một tham số bắt buộc
+w01-1.q3.a2: Gợi ý kiểu cho rate
+w01-1.q3.a3: Một giá trị mặc định
+w01-1.q3.why: Nếu người gọi không truyền rate, nó là 28.0.
+w01-2.c0.h: List: có thứ tự và sửa được
+w01-2.c0.p: Nghĩ về điểm các môn trong học kỳ của bạn. Chúng có thứ tự, một điểm có thể xuất hiện hai lần, và bạn sẽ thêm điểm sau này. Đó là một **list**.\n\nList giữ các phần tử theo thứ tự và cho bạn sửa: `append` thêm vào cuối, `insert` chèn vào một vị trí, `remove` bỏ một phần tử ra, và `sort` sắp xếp chúng.
+w01-2.c0.cq: `a = [3, 1, 2]`, rồi `a.append(0)`, rồi `a.sort()`. `a` là gì?
+w01-2.c0.cwhy: append thêm 0 vào cuối, rồi sort xếp cả bốn số theo thứ tự.
+w01-2.c1.h: Tuple: bản ghi nhỏ, cố định
+w01-2.c1.p: **Tuple** giống một list không sửa được sau khi đã tạo. Dùng nó cho một bản ghi nhỏ đi cùng nhau, như (ngày, số giờ) của một ca, hoặc để trả về hai giá trị từ một hàm.\n\nBạn có thể **unpack** tuple thẳng vào các tên: `date, hours = shift`.\n\nVì tuple không bao giờ đổi, nó làm được key của dictionary. List thì không.
+w01-2.c1.cq: Với `t = (1, 2)`, việc nào bạn KHÔNG làm được?
+w01-2.c1.ca0: đọc t[0]
+w01-2.c1.ca1: gán t[0] = 5
+w01-2.c1.cwhy: Tuple không sửa được sau khi tạo, nên gán vào t[0] sẽ báo lỗi.
+w01-2.c2.h: Dict tra cứu theo key
+w01-2.c2.p: Giờ bạn muốn điểm môn COS20007. Dò từng phần tử trong list thì vừa chậm vừa vụng. **Dictionary** nối **key** với **value**: đưa key vào là nhận value ngay, dict to đến đâu cũng vậy.\n\n`d[key]` sẽ lỗi nếu không có key đó. `d.get(key, default)` thì trả về giá trị mặc định. `.items()` cho bạn lặp qua key và value cùng lúc.
+w01-2.c2.cq: `d = {"a": 1}`. `d.get("b", 0)` cho ra gì?
+w01-2.c2.cwhy: Không có key đó, nên get() trả về giá trị mặc định bạn truyền vào: 0.
+w01-2.c3.h: Set giữ mỗi thứ một cái
+w01-2.c3.p: **Set** chỉ giữ các phần tử không trùng nhau. Bỏ "Mon" vào hai lần thì nó chỉ lưu một lần.\n\nKiểm tra một thứ có nằm trong set không rất nhanh, nên set hợp với kiểu câu hỏi "mình gặp cái này chưa nhỉ?".
+w01-2.c3.cq: `len(set([1, 1, 2, 2, 2]))` bằng bao nhiêu?
+w01-2.c3.cwhy: Set giữ một số 1 và một số 2, nên độ dài là 2.
+w01-2.c4.h: Comprehension tạo một tập hợp chỉ trong một dòng
+w01-2.c4.p: **Comprehension** là một vòng lặp kèm bộ lọc gói gọn trong một dòng. Đọc `[h for h in hours if h > 5]` thế này: cho mình từng h trong hours, nhưng chỉ khi nó lớn hơn 5.\n\nCùng ý đó tạo được dict bằng `{key: value for ...}` và set bằng `{x for ...}`.
+w01-2.c4.cq: `[x * 10 for x in [1, 2, 3] if x != 2]` cho ra gì?
+w01-2.c4.cwhy: Nó bỏ qua 2, rồi nhân các số còn lại với 10.
+w01-2.ex.q: Khi nào bạn chọn dict thay vì list? Giải thích bằng một ví dụ của riêng bạn.
+w01-2.ex.p0: List giữ các phần tử theo thứ tự, và bạn tìm theo vị trí.
+w01-2.ex.p1: Dict tra cứu theo key, như mã môn để ra điểm của môn đó.
+w01-2.ex.p2: Tra dict vẫn nhanh dù nó to đến đâu; dò list thì càng dài càng chậm.
+w01-2.q0.q: Bạn cần tra điểm một môn theo mã môn, thật nhanh. Kiểu nào hợp nhất?
+w01-2.q0.why: Dict nối key (mã môn) với value (điểm) và tra cứu rất nhanh.
+w01-2.q1.q: `len({"Mon", "Tue", "Mon"})` bằng bao nhiêu?
+w01-2.q1.a3: Báo lỗi
 w01-2.q1.why: Set chỉ giữ phần tử không trùng, nên "Mon" chỉ được lưu một lần.
-w01-2.q2.q: Cái nào dưới đây làm được khóa của dictionary?
-w01-2.q2.a0: [1, 2]
-w01-2.q2.a1: (1, 2)
-w01-2.q2.a2: {1, 2}
-w01-2.q2.a3: {"a": 1}
-w01-2.q2.why: Khóa phải bất biến (hashable). Tuple thì được; list, set và dict thì không.
-w01-2.q3.q: [h for h in [4, 6, 8] if h > 5] cho ra gì?
-w01-2.q3.a0: [4]
-w01-2.q3.a1: [6, 8]
-w01-2.q3.a2: [True, True]
-w01-2.q3.a3: [4, 6, 8]
+w01-2.q2.q: Cái nào dưới đây làm được key của dictionary?
+w01-2.q2.why: Key không bao giờ được thay đổi. Tuple không đổi được; list, set và dict thì đổi được.
+w01-2.q3.q: `[h for h in [4, 6, 8] if h > 5]` cho ra gì?
 w01-2.q3.why: Comprehension chỉ giữ những phần tử thỏa điều kiện.
-w01-3.c0.h: Module chia code thành nhiều file
-w01-3.c0.p: File .py nào cũng là một module bạn import được. Code nằm dưới if __name__ == "__main__": chỉ chạy khi bạn chạy trực tiếp file đó, không chạy khi file khác import nó.
-w01-3.c1.h: f-string và file
-w01-3.c1.p: f-string chèn giá trị thẳng vào chuỗi, định dạng viết sau dấu hai chấm. Mở file trong khối with: nó tự đóng file cho bạn, kể cả khi có lỗi.
-w01-3.c2.h: JSON lưu dữ liệu của bạn
-w01-3.c2.p: json.dump ghi dict và list của Python ra file dạng JSON; json.load đọc chúng lại. Đó là cách một app nhỏ nhớ dữ liệu giữa các lần chạy.
-w01-3.c3.h: try / except giữ chương trình chạy tiếp
-w01-3.c3.p: Bọc phần code có thể lỗi. Bắt đúng loại lỗi bạn đoán trước, không bắt mọi lỗi. finally luôn chạy dù chuyện gì xảy ra.
-w01-3.q0.q: Vì sao nên mở file bằng khối with?
-w01-3.q0.a0: Nó nhanh hơn
-w01-3.q0.a1: Nó tự đóng file, kể cả sau khi có lỗi
-w01-3.q0.a2: Đó là cách duy nhất để đọc chữ
-w01-3.q0.a3: Nó làm file chỉ đọc được
-w01-3.q0.why: with gọi close() cho bạn khi khối lệnh kết thúc.
-w01-3.q1.q: f"{1234.5:,.2f}" cho ra gì?
-w01-3.q1.a0: 1234.5
-w01-3.q1.a1: 1,234.50
-w01-3.q1.a2: 1234.50
-w01-3.q1.a3: 1,234.5
-w01-3.q1.why: , thêm dấu phân cách hàng nghìn và .2f cho 2 chữ số thập phân.
-w01-3.q2.q: Code dưới if __name__ == "__main__": chạy khi…
-w01-3.q2.a0: file được import
-w01-3.q2.a1: file được chạy trực tiếp
+w01-3.c0.h: Module chia code ra nhiều file
+w01-3.c0.p: Khi chương trình dài hơn một hai màn hình, bạn chia nó ra. Mỗi file `.py` là một **module**, và file khác có thể `import` nó.\n\nCó một chỗ hay vấp: import một file là chạy nó từ trên xuống dưới. Nên code nào bạn chỉ muốn chạy khi tự chạy file đó thì đặt dưới `if __name__ == "__main__":`. Khi bị import, khối đó được bỏ qua.
+w01-3.c0.cq: main.py viết `import money`. Code dưới `if __name__ == "__main__":` của money.py có chạy không?
+w01-3.c0.ca0: Không, nó bị bỏ qua
+w01-3.c0.ca1: Chỉ lần đầu tiên
+w01-3.c0.ca2: Có, lần nào cũng chạy
+w01-3.c0.cwhy: Khi import, __name__ là "money" chứ không phải "__main__", nên khối đó bị bỏ qua.
+w01-3.c1.h: f-string đưa giá trị vào chữ
+w01-3.c1.p: Nối chữ bằng `+` rất nhanh rối. **f-string** cho bạn đặt giá trị thẳng vào chữ: thêm `f` trước dấu ngoặc kép và để mỗi giá trị trong `{}`.\n\nSau dấu hai chấm bạn nói cách định dạng. `:,.2f` nghĩa là có dấu phẩy ngăn hàng nghìn và 2 chữ số thập phân.
+w01-3.c1.cq: `f"{3.14159:.2f}"` cho ra gì?
+w01-3.c1.cwhy: .2f làm tròn đến 2 chữ số thập phân.
+w01-3.c2.h: Mở file trong khối with
+w01-3.c2.p: Muốn đọc hay ghi file, hãy `open` nó trong khối **with**. Khi khối kết thúc, Python tự đóng file cho bạn, kể cả khi có lỗi giữa chừng.\n\nĐối số thứ hai là chế độ: `"w"` để ghi (và xóa sạch nội dung cũ), `"a"` để ghi thêm vào cuối, còn bỏ trống nghĩa là đọc.
+w01-3.c2.cq: Một file đang có 10 dòng. Bạn mở nó bằng `"w"` và ghi 1 dòng. Giờ file có bao nhiêu dòng?
+w01-3.c2.cwhy: "w" làm file trống trước khi ghi. Muốn thêm vào cuối thì dùng "a".
+w01-3.c3.h: JSON giữ dữ liệu giữa các lần chạy
+w01-3.c3.p: Tắt chương trình là các biến mất hết. Muốn nhớ gì thì phải lưu ra file. **JSON** là định dạng chữ trông gần y hệt dict và list của Python.\n\n`json.dump(data, f)` ghi nó ra và `json.load(f)` đọc lại. Một app to-do nhỏ giữ công việc của bạn theo cách đó.
+w01-3.c3.cq: App to-do của bạn quên sạch công việc mỗi khi tắt. Thiếu cái gì?
+w01-3.c3.ca0: một f-string đẹp hơn
+w01-3.c3.ca1: một list dài hơn
+w01-3.c3.ca2: lưu bằng json.dump
+w01-3.c3.cwhy: Không có gì được ghi xuống ổ đĩa, nên công việc biến mất cùng chương trình. Lưu bằng json.dump, đọc lại bằng json.load.
+w01-3.c4.h: try / except giữ chương trình chạy tiếp
+w01-3.c4.p: Có những đoạn code có thể lỗi vì lý do ngoài tầm tay bạn: file không có, hoặc người dùng gõ chữ thay vì số. Bọc đoạn code đó trong **try**, và nói nên làm gì thay thế trong **except**.\n\nHãy bắt đúng **loại lỗi cụ thể** bạn đoán trước, như `FileNotFoundError`. Một `except:` trống trơn sẽ giấu luôn cả bug thật của bạn. `finally` thì chạy dù có chuyện gì xảy ra.
+w01-3.c4.cq: Vì sao `except FileNotFoundError:` tốt hơn một `except:` trống trơn?
+w01-3.c4.ca0: Python cần cái tên đó
+w01-3.c4.ca1: Nó chạy nhanh hơn nhiều
+w01-3.c4.ca2: Bug khác vẫn hiện ra
+w01-3.c4.cwhy: Một except trống nuốt mọi lỗi, kể cả lỗi do chính bạn viết sai, nên bạn không bao giờ thấy chúng.
+w01-3.ex.q: Chương trình của bạn bị lỗi khi file lưu chưa tồn tại. Giải thích cách bạn sửa bằng try / except.
+w01-3.ex.p0: Đặt đoạn code mở file vào trong `try`.
+w01-3.ex.p1: Bắt `FileNotFoundError` trong `except`, và bắt đầu với dữ liệu trống.
+w01-3.ex.p2: Chỉ bắt đúng lỗi đó, để các bug khác vẫn hiện ra.
+w01-3.q0.q: Vì sao nên mở file bằng khối `with`?
+w01-3.q0.a0: Nó đọc file nhanh hơn
+w01-3.q0.a1: Nó làm file chỉ đọc được
+w01-3.q0.a2: Nó tự đóng file cho bạn
+w01-3.q0.a3: Đó là cách duy nhất để đọc
+w01-3.q0.why: with tự gọi close() khi khối kết thúc, kể cả sau khi có lỗi.
+w01-3.q1.q: `f"{1234.5:,.2f}"` cho ra gì?
+w01-3.q1.why: Dấu phẩy thêm phần ngăn hàng nghìn và .2f cho 2 chữ số thập phân.
+w01-3.q2.q: Code dưới `if __name__ == "__main__":` chạy khi…
+w01-3.q2.a0: file được chạy trực tiếp
+w01-3.q2.a1: file bị import
 w01-3.q2.a2: lúc nào cũng chạy
-w01-3.q2.a3: không bao giờ
+w01-3.q2.a3: không bao giờ, đó là comment
 w01-3.q2.why: Khi import, __name__ là tên module, nên khối đó bị bỏ qua.
-w01-3.q3.q: Cách nào tốt hơn?
-w01-3.q3.a0: except: (bắt mọi thứ)
-w01-3.q3.a1: except FileNotFoundError:
-w01-3.q3.a2: Không dùng try
-w01-3.q3.a3: except Exception: pass
-w01-3.q3.why: Bắt đúng lỗi bạn đoán trước để các bug thật vẫn lộ ra.
+w01-3.q3.q: Cách nào là thói quen tốt hơn?
+w01-3.q3.a0: except: (bắt hết)
+w01-3.q3.a3: không dùng try gì cả
+w01-3.q3.why: Bắt đúng lỗi bạn đoán trước, để bug thật vẫn hiện ra.
 w01-4.c0.h: Class là một bản thiết kế
-w01-4.c0.p: Class gói dữ liệu (thuộc tính) cùng với các hàm dùng dữ liệu đó (phương thức). Mỗi object tạo từ class có dữ liệu riêng. __init__ chạy khi bạn tạo object, và self chính là object đó.
-w01-4.c1.h: Object dùng rất hợp trong list
-w01-4.c1.p: Khi mỗi ca làm là một object, một list các ca rất dễ cộng tổng, sắp xếp hay lọc.
-w01-4.c2.h: Kế thừa dùng lại một class
-w01-4.c2.p: Class con nhận mọi thứ từ class cha và có thể thêm hoặc sửa phương thức. super() gọi phiên bản của class cha.
-w01-4.q0.q: self bên trong một phương thức là gì?
+w01-4.c0.p: Giả sử bạn theo dõi các ca làm. Mỗi ca có ngày, giờ bắt đầu và giờ kết thúc, và bạn cứ hỏi đi hỏi lại một câu: ca này mấy tiếng? **Class** gói dữ liệu đó cùng với các hàm dùng nó.\n\nDữ liệu là **attribute**, còn các hàm là **method**. `__init__` chạy khi bạn tạo một object và gán dữ liệu cho nó. `self` chính là object đó, nên `self.end` nghĩa là giờ kết thúc của ca này.
+w01-4.c0.cq: `s = Shift("Fri", 10, 14)`. `s.hours()` bằng bao nhiêu?
+w01-4.c0.cwhy: hours() trả về giờ kết thúc trừ giờ bắt đầu: 14 - 10 = 4.
+w01-4.c1.h: Nhiều object, một list
+w01-4.c1.p: Khi mỗi ca là một object, một tuần chỉ là một list các ca. Cộng tổng, sắp xếp hay lọc đều chỉ còn một dòng, vì mỗi object tự biết trả lời `hours()` của chính nó.
+w01-4.c1.cq: `week = [Shift("Mon", 9, 12), Shift("Tue", 13, 17)]`. `sum(s.hours() for s in week)` bằng bao nhiêu?
+w01-4.c1.cwhy: 3 tiếng cộng 4 tiếng là 7.
+w01-4.c2.h: Kế thừa để dùng lại một class
+w01-4.c2.p: Ca đêm vẫn là một ca, chỉ là lương cao hơn. Thay vì chép lại cả class, hãy viết một **subclass**: `class NightShift(Shift)` nhận mọi attribute và method của `Shift`, và bạn chỉ thêm phần khác biệt.\n\nNếu subclass cần phiên bản method của lớp cha, `super()` sẽ gọi nó.
+w01-4.c2.cq: `NightShift` có cần method `hours()` riêng để trả lời `n.hours()` không?
+w01-4.c2.ca0: Không, nó kế thừa
+w01-4.c2.ca1: Chỉ khi có super()
+w01-4.c2.ca2: Có, không thì lỗi
+w01-4.c2.cwhy: Subclass nhận mọi method của lớp cha, nên hours() lấy từ Shift.
+w01-4.c3.h: Thêm một method
+w01-4.c3.p: Thêm method `is_long()` cho biết một ca có từ 6 tiếng trở lên không. Thiếu mất một từ. Từ nào?
+w01-4.c3.cq: Chỗ trống điền gì?
+w01-4.c3.cwhy: Method nào cũng nhận object làm tham số đầu tiên, và theo quy ước nó tên là self.
+w01-4.ex.q: Giải thích `self` là gì cho một người mới chỉ viết hàm bình thường.
+w01-4.ex.p0: `self` là object mà method đang được gọi trên đó.
+w01-4.ex.p1: Khi bạn viết `s.hours()`, Python truyền `s` vào làm `self`.
+w01-4.ex.p2: Nhờ vậy một method dùng được dữ liệu riêng của từng object.
+w01-4.q0.q: `self` trong một method là gì?
 w01-4.q0.a0: Chính class đó
-w01-4.q0.a1: Object mà phương thức được gọi trên đó
-w01-4.q0.a2: Từ khóa cho dữ liệu riêng tư
-w01-4.q0.a3: Class cha
-w01-4.q0.why: Python truyền object làm đối số đầu tiên, theo quy ước đặt tên là self.
-w01-4.q1.q: __init__ chạy khi nào?
-w01-4.q1.a0: Khi class được định nghĩa
-w01-4.q1.a1: Khi bạn tạo một object mới
+w01-4.q0.a1: Lớp cha
+w01-4.q0.a2: Object đang gọi method
+w01-4.q0.a3: Từ khóa cho dữ liệu riêng
+w01-4.q0.why: Python truyền object vào làm đối số đầu tiên, theo quy ước tên là self.
+w01-4.q1.q: `__init__` chạy khi nào?
+w01-4.q1.a0: Khi bạn tạo một object
+w01-4.q1.a1: Khi class được định nghĩa
 w01-4.q1.a2: Khi chương trình kết thúc
-w01-4.q1.a3: Chỉ khi bạn gọi nó theo tên
+w01-4.q1.a3: Chỉ khi gọi đích danh
 w01-4.q1.why: Shift(...) tạo một object và gọi __init__ để thiết lập nó.
-w01-4.q2.q: NightShift(Shift) nghĩa là NightShift…
-w01-4.q2.a0: thay thế Shift
-w01-4.q2.a1: kế thừa thuộc tính và phương thức của Shift
-w01-4.q2.a2: không gọi được hours()
-w01-4.q2.a3: là một list các ca
-w01-4.q2.why: Class con kế thừa từ class cha và có thể thêm thứ mới.
+w01-4.q2.q: `NightShift(Shift)` nghĩa là NightShift…
+w01-4.q2.a0: không gọi được hours()
+w01-4.q2.a1: là một list các ca
+w01-4.q2.a2: thay thế hẳn Shift
+w01-4.q2.a3: kế thừa method của Shift
+w01-4.q2.why: Subclass kế thừa từ lớp cha và có thể thêm vào.
 w01-5.c0.h: Lên kế hoạch trước khi gõ
-w01-5.c0.p: Với mỗi chương trình, viết bằng lời đơn giản: đầu vào là gì, nó làm gì, đầu ra là gì. Rồi liệt kê các hàm bạn cần. Hàm nhỏ thì dễ kiểm tra và sửa hơn.\n\nBộ đếm từ: đọc file, chuyển chữ thường, tách từ, đếm bằng dict, in top 10.
-w01-5.c1.h: Công cụ hữu ích cho bài này
-w01-5.c1.p: sorted() với key= sắp xếp các cặp trong dict theo số lần. random.randint(1, 100) chọn số bí mật. int(input()) đặt trong try/except ValueError giúp không bị crash khi ai đó gõ chữ.
+w01-5.c0.p: Trước khi viết code, hãy viết ba dòng cho mỗi chương trình bằng lời thường: cái gì đi vào, nó làm gì, cái gì đi ra. Rồi liệt kê các hàm bạn cần. Hàm nhỏ thì dễ test và dễ sửa hơn.\n\nVới chương trình đếm từ, có thể là: đọc file, chuyển sang chữ thường, tách thành các từ, đếm bằng một dict, in ra 10 từ nhiều nhất.
+w01-5.c1.h: Công cụ bạn sẽ cần cho bài này
+w01-5.c1.p: Ba thứ trong tài liệu giúp tuần này dễ thở hơn:\n- `sorted(..., key=...)` sắp xếp các cặp của dict theo số lần đếm\n- `random.randint(1, 100)` chọn số bí mật, và tính cả hai đầu\n- `int(input())` đặt trong `try` / `except ValueError` để không bị lỗi khi ai đó gõ chữ
+w01-5.c1.cq: Ai đó gõ `ten` khi `int(input())` hỏi một con số. Bạn bắt lỗi nào?
+w01-5.c1.cwhy: int("ten") không biến chữ đó thành số được, nên nó báo ValueError.
 w01-5.c2.h: Đưa lên GitHub
-w01-5.c2.p: Tạo một repo, rồi commit từng chương trình với message rõ ràng và push. Một README ngắn nói mỗi script làm gì sẽ biến nó thành bằng chứng kỹ năng.
-w01-5.q0.q: Cách nào giúp int(input()) không crash khi người dùng gõ "ten"?
-w01-5.q0.a0: if/else
-w01-5.q0.a1: try/except ValueError
-w01-5.q0.a2: while True
-w01-5.q0.a3: str()
-w01-5.q0.why: int("ten") ném ra ValueError, và bạn bắt được lỗi đó.
-w01-5.q1.q: random.randint(1, 100) có thể trả về…
+w01-5.c2.p: Tạo một repo, commit từng chương trình với message rõ ràng, rồi push. Thêm một README ngắn nói mỗi script làm gì: vậy là ba bài tập nhỏ trở thành bằng chứng bạn biết code.
+w01-5.q0.q: Cái gì giữ cho `int(input())` không lỗi khi người dùng gõ "ten"?
+w01-5.q0.a0: một phép kiểm tra if / else
+w01-5.q0.a1: một vòng while True
+w01-5.q0.a3: bọc nó trong str()
+w01-5.q0.why: int("ten") báo ValueError, và bạn bắt được lỗi đó.
+w01-5.q1.q: `random.randint(1, 100)` có thể trả về…
 w01-5.q1.a0: 1 đến 99
 w01-5.q1.a1: 0 đến 100
-w01-5.q1.a2: 1 đến 100, tính cả hai đầu
-w01-5.q1.a3: một số float
+w01-5.q1.a2: một số float bất kỳ
+w01-5.q1.a3: 1 đến 100
 w01-5.q1.why: randint tính cả hai đầu.
-w01-5.q2.q: Vì sao nên tự viết mấy chương trình này mà không dùng AI?
+w01-5.q2.q: Vì sao làm mấy bài này mà không dùng AI?
 w01-5.q2.a0: AI không viết được Python
-w01-5.q2.a1: Nó cho thấy bạn thật sự biết gì và giúp bạn nhớ lâu
-w01-5.q2.a2: GitHub chặn code do AI viết
-w01-5.q2.a3: Nó nhanh hơn
-w01-5.q2.why: Vật lộn một chút chính là điều làm kỹ năng bám lại.
+w01-5.q2.a1: Nó cho thấy bạn biết gì
+w01-5.q2.a2: GitHub chặn code AI
+w01-5.q2.a3: Làm vậy nhanh hơn
+w01-5.q2.why: Vật lộn một chút mới làm kỹ năng ở lại, và nó cho bạn thấy mình thật sự biết gì.
+w02-1.c0.h: Tên trỏ vào giá trị
+w02-1.c0.p: Có một chuyện bất ngờ mà ai cũng dính. Bạn viết `b = a`, sửa b, và a cũng đổi theo. Tại sao vậy?\n\nVì phép gán không bao giờ sao chép. Một biến là một **cái tên** dán lên một giá trị, và `b = a` chỉ dán thêm một cái tên thứ hai lên cùng list đó.\n\nChuyện này chỉ gây rắc rối với giá trị **mutable**, tức là sửa tại chỗ được: list, dict và set. Int, string và tuple là **immutable**, nên dùng chung cũng chẳng sao.
+w02-1.c0.cq: `d = {}`, `e = d`, rồi `e["k"] = 1`. Giờ `d` là gì?
+w02-1.c0.ca0: Báo lỗi
+w02-1.c0.cwhy: d và e là hai cái tên cho cùng một dict, nên thay đổi hiện ra ở cả hai.
+w02-1.c1.h: is với ==, copy với deepcopy
+w02-1.c1.p: `==` hỏi: hai thứ này có cùng giá trị không? `is` hỏi: đây có phải đúng một object không?\n\nKhi bạn thật sự muốn một bản sao, có hai loại. `copy.copy()` tạo một list ngoài mới, nhưng các list bên trong vẫn dùng chung. `copy.deepcopy()` sao chép mọi thứ, đến tận cùng.
+w02-1.c1.cq: `a = [1, 2]` và `b = [1, 2]`. `a == b` và `a is b` là gì?
+w02-1.c1.ca0: False và False
+w02-1.c1.ca1: True và True
+w02-1.c1.ca2: True và False
+w02-1.c1.cwhy: Cùng giá trị, nên == là True. Nhưng đó là hai list riêng, nên is là False.
+w02-1.c2.h: Có những thao tác list chậm
+w02-1.c2.p: Thêm vào cuối list bằng `append` rất nhanh: O(1). Nhưng `insert(0, x)` phải dời mọi phần tử sang một chỗ, nên nó là O(n).\n\nTìm kiếm cũng vậy. `x in my_list` kiểm tra từng phần tử một, O(n), còn `x in my_set` nhảy thẳng đến chỗ cần, trung bình O(1).\n\nĐừng đoán cái nào nhanh hơn: đo bằng `timeit`.
+w02-1.c2.cq: Bạn kiểm tra `if name in seen:` trong một vòng lặp qua 100,000 cái tên. `seen` nên là gì?
+w02-1.c2.ca0: một set
+w02-1.c2.ca1: một tuple
+w02-1.c2.ca2: một list
+w02-1.c2.cwhy: Kiểm tra trong set trung bình là O(1); trong list hay tuple thì lần nào cũng phải dò hết.
+w02-1.ex.q: Giải thích vì sao sửa b lại làm a đổi theo sau khi viết `b = a`.
+w02-1.ex.p0: Phép gán không sao chép: nó chỉ cho cùng một giá trị thêm một cái tên.
+w02-1.ex.p1: a và b trỏ vào một list duy nhất, nên sửa qua tên nào cũng thấy ở cả hai.
+w02-1.ex.p2: Muốn có list riêng thì sao chép nó: `a.copy()`, hoặc `copy.deepcopy(a)` cho list lồng nhau.
+w02-1.q0.q: `a = [1]; b = a; b.append(2)`. a là gì?
+w02-1.q0.a3: Báo lỗi
+w02-1.q0.why: a và b là tên của cùng một list.
+w02-1.q1.q: Chi phí trung bình của `x in some_set` là bao nhiêu?
+w02-1.q1.why: Set là hash table, nên kiểm tra phần tử trung bình mất thời gian hằng số.
+w02-1.q2.q: Lệnh nào là O(n) trên một list Python?
+w02-1.q2.why: Chèn vào đầu phải dời mọi phần tử còn lại.
+w02-1.q3.q: Sau `shallow = copy.copy(grid)`, sửa `grid[0][0]` thì…
+w02-1.q3.a0: không bao giờ ảnh hưởng shallow
+w02-1.q3.a1: shallow cũng đổi theo
+w02-1.q3.a2: báo lỗi
+w02-1.q3.a3: xóa luôn grid
+w02-1.q3.why: Bản sao nông dùng chung các list bên trong.
+w02-2.c0.h: Bắt đầu từ bên ngoài
+w02-2.c0.p: Mở một codebase lạ rồi đọc từ file đầu, dòng đầu là cách nhanh nhất để lạc. Hãy bắt đầu từ bên ngoài.\n\nĐọc **README** trước: nó giải quyết vấn đề gì, và mọi người dùng nó ra sao? Rồi tìm **entry point**, thường là `__init__.py` của package hoặc một hàm main, và liệt kê các hàm public nó cung cấp.
+w02-2.c0.cq: Một repo có 40 file và một README. Bạn bắt đầu từ đâu?
+w02-2.c0.ca0: README
+w02-2.c0.ca1: File đầu tiên theo A đến Z
+w02-2.c0.ca2: File to nhất
+w02-2.c0.cwhy: README cho bạn biết code dùng để làm gì và dùng thế nào, đó là tấm bản đồ cho mọi thứ còn lại.
+w02-2.c1.h: Chạy test trước khi đọc sâu
+w02-2.c1.p: Clone về, cài vào một virtual environment, rồi chạy test. Nếu test pass, môi trường của bạn ổn. Hơn nữa mỗi test là một ví dụ nhỏ về cách code được dùng, rất quý khi bạn đang cố hiểu nó.
+w02-2.c1.cq: Vì sao test có ích khi bạn đọc code của người khác?
+w02-2.c1.ca0: Chúng làm code chạy nhanh hơn
+w02-2.c1.ca1: Chúng cho thấy cách dùng code
+w02-2.c1.ca2: Chúng xóa code thừa
+w02-2.c1.cwhy: Mỗi test gọi code đúng theo cách tác giả muốn nó được gọi, kèm kết quả mong đợi.
+w02-2.c2.h: Lần theo một lời gọi đến tận cùng
+w02-2.c2.p: Chọn một hàm public, như `load_dotenv()`, và lần theo nó: nó gọi những gì, dữ liệu nào đi qua, nó trả về ở đâu?\n\nRồi viết một đoạn ngắn cho mỗi module: nó làm gì, các hàm chính, và một điều trước đây bạn chưa biết.
+w02-2.ex.q: Giải thích kế hoạch của bạn để hiểu một thư viện bạn chưa từng thấy.
+w02-2.ex.p0: Đọc README để biết nó làm gì và được dùng ra sao.
+w02-2.ex.p1: Chạy test để chắc môi trường ổn và xem cách dùng thật.
+w02-2.ex.p2: Lần theo một hàm public từ lúc gọi đến lúc trả về.
+w02-2.q0.q: Trong một repo lạ, bạn nên đọc gì trước?
+w02-2.q0.a0: File dài nhất
+w02-2.q0.a1: Lịch sử git
+w02-2.q0.a2: Giấy phép
+w02-2.q0.a3: README
+w02-2.q0.why: README cho bạn biết mục đích và API public.
+w02-2.q1.q: Vì sao nên chạy test sớm?
+w02-2.q1.a0: Chúng làm code nhanh hơn
+w02-2.q1.a1: Chúng cho thấy cách dùng code
+w02-2.q1.a2: Chúng viết lại code giùm bạn
+w02-2.q1.a3: GitHub bắt chúng phải pass
+w02-2.q1.why: Test pass chứng tỏ môi trường ổn, và mỗi test là một ví dụ chạy được của code.
+w02-2.q2.q: Một cách tốt để hiểu một thư viện là…
+w02-2.q2.a0: đọc mọi file từ A đến Z
+w02-2.q2.a1: lần theo một hàm từ đầu đến cuối
+w02-2.q2.a2: viết lại nó từ đầu
+w02-2.q2.a3: chỉ đọc comment
+w02-2.q2.why: Đi theo một đường thật cho bạn tấm bản đồ của code.
+w02-3.c0.h: Tự kiểm tra hơn hẳn đọc lại
+w02-3.c0.p: Đọc lại có cảm giác hiệu quả vì trang giấy trông quen quen. Nhưng quen không có nghĩa là nhớ.\n\nTự lôi câu trả lời ra từ đầu mình mới làm nó nhớ lâu hơn nhiều. Đó là **retrieval practice**, một trong những cách học có bằng chứng vững nhất. Nên đọc xong một module thì gập lại và trả lời câu hỏi về nó.
+w02-3.c0.cq: Cách nào giúp bạn nhớ một module tốt hơn?
+w02-3.c0.ca0: Tô sáng các dòng chính
+w02-3.c0.ca1: Đọc lại thêm hai lần
+w02-3.c0.ca2: Trả lời câu hỏi về nó
+w02-3.c0.cwhy: Nhớ lại từ trí nhớ làm nó chắc hơn; đọc lại và tô sáng chủ yếu chỉ tạo cảm giác yên tâm.
+w02-3.c1.h: Cách tự quiz
+w02-3.c1.p: Dán một module vào chat với Claude và nói “Quiz me on W2-L3”. Yêu cầu hỏi từng câu một, và không đưa đáp án cho đến khi bạn trả lời.\n\nTrả lời từ trí nhớ, rồi đối chiếu với code. Chỉ đọc lại những phần bạn sai, rồi xin thêm 5 câu hỏi về đúng những phần đó.
+w02-3.c1.cq: Bạn sai 3 trên 8 câu. Tiếp theo làm gì?
+w02-3.c1.ca0: Đọc lại cả module
+w02-3.c1.ca1: Đọc lại phần đó, rồi quiz lại
+w02-3.c1.ca2: Sang module tiếp theo
+w02-3.c1.cwhy: Tập trung vào chỗ hổng: chỉ đọc lại những phần đó, rồi được quiz lại về chúng.
+w02-3.ex.q: Giải thích cho một người bạn vì sao tự quiz hơn hẳn đọc lại ghi chú.
+w02-3.ex.p0: Đọc lại thấy dễ vì trang giấy trông quen, chứ không phải vì bạn nhớ.
+w02-3.ex.p1: Lôi câu trả lời ra từ trí nhớ làm nó chắc hơn: đó là retrieval practice.
+w02-3.ex.p2: Câu trả lời sai chỉ cho bạn đúng chỗ cần học tiếp.
+w02-3.q0.q: Cách học nào hiệu quả nhất để nhớ code?
+w02-3.q0.a0: Đọc lại file
+w02-3.q0.a1: Tô sáng code
+w02-3.q0.a2: Chép tay lại
+w02-3.q0.a3: Trả lời từ trí nhớ
+w02-3.q0.why: Retrieval practice (tự kiểm tra) hơn hẳn ôn thụ động.
+w02-3.q1.q: Khi trả lời sai một câu, bạn nên…
+w02-3.q1.a0: đọc lại phần đó, rồi kiểm tra lại
+w02-3.q1.a1: bỏ qua và làm tiếp
+w02-3.q1.a2: học lại cả module
+w02-3.q1.a3: tra đáp án rồi đi tiếp
+w02-3.q1.why: Lặp lại có trọng tâm vào chỗ yếu chính là lúc việc học diễn ra.
+w02-4.c0.h: Big O: công việc tăng thế nào
+w02-4.c0.p: Giả sử code của bạn chạy mất 1 giây với 1,000 phần tử. Còn 2,000 thì sao? Một triệu? **Big O** trả lời câu đó: nó mô tả thời gian chạy (hoặc bộ nhớ) **tăng** thế nào khi kích thước đầu vào n tăng.\n\nNó bỏ qua hằng số và các số hạng nhỏ hơn, vì khi n đủ lớn thì số hạng lớn nhất thắng:\n- O(2n) chỉ là O(n)\n- O(n² + n) chỉ là O(n²)\n\nNói chặt chẽ thì Big O là một **cận trên**: công việc tăng không nhanh hơn mức này. Khi người ta nói một vòng lặp "là O(n)", ý họ thường là nó tăng đúng theo n, sách vở viết là Θ(n).
+w02-4.c0.cq: Rút gọn O(3n² + 5n + 2).
+w02-4.c0.cwhy: Giữ số hạng lớn nhất và bỏ hằng số của nó: O(n²).
+w02-4.c1.h: Tốc độ tăng thắng cả máy nhanh hơn
+w02-4.c1.p: Đây là một cuộc đua kinh điển. Máy A chạy 10 tỷ lệnh mỗi giây nhưng dùng thuật toán sắp xếp cần khoảng 2n² bước. Máy B chậm hơn 1,000 lần nhưng dùng thuật toán cần khoảng 50·n·log₂n bước.\n\nSắp xếp 10 triệu số. Ai thắng? A mất hơn 5 tiếng. B xong trong khoảng 20 phút. Thuật toán tốt hơn đã thắng phần cứng mạnh gấp 1,000 lần, và khoảng cách chỉ càng rộng khi n tăng.
+w02-4.c1.cq: n tăng 10 lần. Một thuật toán sắp xếp O(n²) phải làm nhiều hơn bao nhiêu?
+w02-4.c1.ca0: 100 lần
+w02-4.c1.ca1: 20 lần
+w02-4.c1.ca2: 10 lần
+w02-4.c1.cwhy: Công việc tăng theo bình phương của n: 10² = 100.
+w02-4.c2.h: Đếm vòng lặp: cộng hay nhân
+w02-4.c2.p: Thường bạn đọc được chi phí ngay từ hình dáng của code:\n- Một vòng lặp qua n phần tử: **O(n)**\n- Hai vòng lặp **nối tiếp nhau**: cộng lại, O(n + m)\n- Một vòng lặp **bên trong** vòng lặp khác: nhân lên, O(n × m), hoặc O(n²) nếu cùng một list\n- Mỗi bước giảm một nửa phần còn lại: **O(log n)**\n\nBộ nhớ cũng tính như vậy. Một list mới n phần tử tốn thêm O(n); vài biến lẻ là O(1).
+w02-4.c2.cq: Một vòng lặp qua n cái tên, bên trong là vòng lặp qua 26 chữ cái. Chi phí là bao nhiêu?
+w02-4.c2.cwhy: 26 × n là một hằng số nhân n, nên vẫn là O(n). Chỉ những vòng lặp tăng theo đầu vào mới tính.
+w02-4.c3.h: Vì sao append trung bình là O(1)
+w02-4.c3.p: List của Python là một **dynamic array**: một khối bộ nhớ có chừa chỗ trống. Khi hết chỗ, Python lấy một khối to hơn và chép hết mọi thứ sang. Lần append đó tốn O(n).\n\nVậy sao người ta nói append là O(1)? Vì khối to lên theo một hệ số cố định, nên những lần chép như vậy rất hiếm. Qua n lần append, tổng số lần chép vẫn dưới 2n, nên tính trung bình cả quá trình, mỗi lần append là **O(1) amortized**. Đó là trung bình, không phải lời hứa cho từng lần gọi.
+w02-4.c3.cap: Mỗi lần mở rộng chép lại mọi thứ, nhưng lần mở rộng sau xa gấp đôi, nên tính trung bình mỗi lần append chỉ tốn hằng số.
+w02-4.c3.cq: Có phải lần gọi `append` nào cũng là O(1)?
+w02-4.c3.ca0: Không, vài lần chép tất cả
+w02-4.c3.ca1: Không, tất cả là O(n)
+w02-4.c3.ca2: Đúng, luôn luôn
+w02-4.c3.cwhy: Lần append làm đầy khối phải chép cả n phần tử. Chỉ có trung bình mới là O(1).
+w02-4.c4.h: Move Zeroes với một chỉ số ghi
+w02-4.c4.p: Bài toán: dời mọi số 0 xuống cuối list, ngay tại chỗ, giữ nguyên thứ tự các số còn lại.\n\nGiữ một **chỉ số ghi** w. Đọc từng phần tử; khi nó khác 0, ghi nó vào vị trí w rồi tăng w. Xong thì điền số 0 vào phần còn lại.\n\nLàm sao biết nó đúng? Trước mỗi bước, mọi thứ bên trái w đúng là các số khác 0 đã gặp, theo thứ tự. Câu đó là một **loop invariant**: đúng lúc bắt đầu, vẫn đúng sau mỗi bước, và đến cuối thì nó chứng minh đáp án. Thời gian O(n), bộ nhớ thêm O(1).
+w02-4.c5.h: Remove Element với cùng ý tưởng
+w02-4.c5.p: Bài mới: xóa mọi bản sao của `val` khỏi `nums` ngay tại chỗ và trả về số phần tử còn lại. Vẫn là mẫu chỉ số ghi. Chỗ trống điền gì?
+w02-4.c5.cq: Chỗ trống điền gì?
+w02-4.c5.cwhy: Giữ mọi phần tử khác val: ghi nó vào w rồi tăng w. Với [3, 2, 2, 3] thì giữ lại hai số 2.
+w02-4.c6.h: Vòng lặp giấu trong một dòng
+w02-4.c6.p: Có những dòng tự chạy một vòng lặp giùm bạn, nên lời giải "một vòng lặp" thật ra có thể là O(n²):\n- `x in my_list` dò cả list: O(n). Cùng phép thử đó trên set là O(1).\n- `my_list.pop(0)` và `insert(0, x)` dời mọi phần tử: O(n). `pop()` ở cuối là O(1).\n- Cắt list `a[1:]` là sao chép: O(n) cả thời gian lẫn bộ nhớ.\n\nKhi ghi chú Big O, hãy nhìn vào bên trong từng dòng, không chỉ nhìn các vòng lặp.
+w02-4.c6.tip: Trước khi tối ưu, hãy hỏi thời gian chạy tốt nhất có thể là bao nhiêu. Nếu phải đọc mọi phần tử, bạn không thể nhanh hơn O(n).
+w02-4.c6.cq: Trong một vòng lặp qua n phần tử, lần nào bạn cũng gọi `my_list.pop(0)`. Tổng chi phí là bao nhiêu?
+w02-4.c6.cwhy: pop(0) dời mọi phần tử, O(n), và nó chạy n lần: O(n²).
+w02-4.ex.q: Giải thích vì sao append vào list Python được gọi là O(1) amortized.
+w02-4.ex.p0: List là một khối có chừa chỗ trống, nên phần lớn lần append chỉ việc điền vào một ô trống.
+w02-4.ex.p1: Khi đầy, Python chép mọi thứ sang một khối to khoảng gấp đôi: O(n), nhưng chỉ thỉnh thoảng.
+w02-4.ex.p2: Những lần chép đó đủ hiếm để chi phí trung bình mỗi lần append vẫn là hằng số.
+w02-4.q0.q: Một vòng lặp qua n phần tử, theo sau là một vòng lặp riêng qua cùng n phần tử đó, là…
+w02-4.q0.why: Các bước nối tiếp nhau thì cộng lại: n + n = 2n, và Big O bỏ số 2.
+w02-4.q1.q: Nếu một thuật toán O(n²) mất 1 s với n = 1,000, thì n = 2,000 mất khoảng bao lâu?
+w02-4.q1.why: n gấp đôi nghĩa là công việc gấp 2² = 4 lần.
+w02-4.q2.q: Append vào list Python là O(1) amortized vì…
+w02-4.q2.a0: hiếm khi phải chép khi nó lớn lên
+w02-4.q2.a1: nó không bao giờ chép gì
+w02-4.q2.a2: list là linked list
+w02-4.q2.a3: Python sắp xếp nó trước
+w02-4.q2.why: Tổng số lần chép qua n lần append vẫn dưới 2n, nên trung bình mỗi lần là hằng số.
+w02-4.q3.q: Trong một vòng for qua một list, lần nào bạn cũng gọi `x in other_list`. Tổng cộng là…
+w02-4.q3.why: `in` trên list là một lần dò O(m) riêng, chạy n lần.
+w03-1.c0.h: Decorator bọc lấy một hàm
+w03-1.c0.p: Giả sử bạn muốn đo thời gian của mười hàm khác nhau. Bạn có thể dán code đo giờ vào từng hàm, hoặc viết nó một lần thành **decorator**: một hàm nhận vào một hàm và trả về một hàm mới có thêm hành vi trước hoặc sau.\n\n`@timer` đặt trên `def f` chỉ là cách viết tắt của `f = timer(f)`. Bạn đã gặp một cái rồi đấy: `@app.get` của FastAPI là một decorator.
+w03-1.c0.cq: `@log` nằm trên `def greet():`. Thật ra Python làm gì?
+w03-1.c0.cwhy: Decorator nhận hàm vào, và giá trị nó trả về sẽ thay thế hàm đó.
+w03-1.c1.h: Generator tạo giá trị từng cái một
+w03-1.c1.p: Một hàm bình thường làm xong cả kết quả rồi mới trả về. Một hàm có **yield** thì trả về một **generator**: nó đưa ra một giá trị, tạm dừng, rồi chạy tiếp từ đúng chỗ đó khi bạn xin giá trị tiếp theo.\n\nNhờ vậy bạn đọc được một file log 5 GB từng dòng một mà không bao giờ phải nạp hết vào bộ nhớ.
+w03-1.c1.cq: `def evens(): yield 0; yield 2`. `list(evens())` là gì?
+w03-1.c1.cwhy: list() cứ xin generator giá trị cho đến khi hết: 0, rồi 2.
+w03-1.c2.h: Context manager chuẩn bị và dọn dẹp
+w03-1.c2.p: Bạn đã dùng `with open(...)` rồi. Đó là một **context manager**: nó chạy phần chuẩn bị, rồi khối của bạn, rồi phần dọn dẹp.\n\nBạn có thể tự viết một cái. `@contextmanager` biến một generator thành context manager: code trước `yield` là phần chuẩn bị, code sau nó là phần dọn dẹp. Đặt phần dọn dẹp trong `finally` để nó vẫn chạy nếu khối của bạn bị lỗi.
+w03-1.c2.cq: Trong một hàm `@contextmanager`, code sau `yield` chạy khi nào?
+w03-1.c2.ca0: Trước khối with
+w03-1.c2.ca1: Sau khối with
+w03-1.c2.ca2: Chỉ sau khi có lỗi
+w03-1.c2.cwhy: Code trước yield chạy lúc đi vào, code sau nó chạy lúc đi ra.
+w03-1.c3.h: Type hint và async
+w03-1.c3.p: **Type hint** như `def job(n: int) -> int` ghi lại cái gì đi vào và cái gì đi ra. Python không ép kiểu khi đang chạy; một công cụ như mypy kiểm tra trước khi bạn chạy.\n\n`async def` và `await` cho một thread xoay xở nhiều tác vụ đang phải chờ, như gọi mạng. Trong lúc một tác vụ chờ, tác vụ khác chạy. `asyncio.gather` khởi động chúng cùng lúc, nên ba lần chờ 1 giây chỉ mất khoảng 1 giây, không phải 3.
+w03-1.c3.cq: Năm tác vụ, mỗi cái `await asyncio.sleep(2)`, chạy cùng nhau bằng `gather`. Mất khoảng bao lâu?
+w03-1.c3.cwhy: Các lần chờ chồng lên nhau, nên chỉ mất cỡ lần chờ dài nhất: 2 s.
+w03-1.ex.q: Giải thích decorator là gì cho người đã biết hàm nhưng chưa thấy decorator bao giờ.
+w03-1.ex.p0: Decorator là một hàm nhận vào một hàm và trả về một hàm mới.
+w03-1.ex.p1: Hàm mới thêm hành vi trước hoặc sau khi gọi hàm gốc.
+w03-1.ex.p2: `@timer` đặt trên `def f` nghĩa là `f = timer(f)`.
+w03-1.q0.q: `@timer` đặt trên `def f():` tương đương với…
+w03-1.q0.why: Decorator nhận hàm vào và trả về hàm thay thế.
+w03-1.q1.q: Vì sao dùng generator để đọc một file log 5 GB?
+w03-1.q1.a0: Nó làm file trên ổ nhỏ lại
+w03-1.q1.a1: Nó đọc các dòng song song
+w03-1.q1.a2: Nó chỉ giữ một dòng trong bộ nhớ
+w03-1.q1.a3: Đó là cách duy nhất để đọc
+w03-1.q1.why: Generator tạo giá trị từng cái một, nên bộ nhớ luôn nhỏ.
+w03-1.q2.q: `asyncio.gather` với 3 tác vụ, mỗi cái ngủ 1 s, mất khoảng…
+w03-1.q2.a3: tùy số nhân CPU
+w03-1.q2.why: Các lần chờ chồng lên nhau, vì await nhường quyền cho các tác vụ khác.
+w03-1.q3.q: Type hint của Python có chặn sai kiểu lúc chạy không?
+w03-1.q3.a0: Có, luôn luôn
+w03-1.q3.a1: Chỉ trong class
+w03-1.q3.a2: Không, mypy kiểm tra chúng
+w03-1.q3.a3: Chỉ với giá trị int
+w03-1.q3.why: Trình thông dịch không ép hint; một công cụ kiểm tra như mypy làm việc đó, trước khi bạn chạy.
+w03-2.c0.h: argparse đọc tùy chọn dòng lệnh
+w03-2.c0.p: Bạn muốn chạy `python organise.py ~/Downloads --dry-run`. **argparse** biến lệnh đó thành các giá trị có tên để bạn dùng, `args.folder` và `args.dry_run`, và tự viết luôn trang `--help` cho bạn.
+w03-2.c0.cq: Với cờ `--dry-run`, code của bạn đọc tên nào?
+w03-2.c0.cwhy: argparse đổi dấu gạch ngang thành dấu gạch dưới, vì tên trong Python không chứa được dấu gạch ngang.
+w03-2.c1.h: pathlib xử lý đường dẫn
+w03-2.c1.p: Object **Path** nối với nhau bằng `/`, cho bạn `.suffix` và `.name`, và lặp qua một thư mục bằng `.iterdir()`. Cùng một code chạy được trên Windows, macOS và Linux.
+w03-2.c1.cq: `Path("report.final.PDF").suffix` là gì?
+w03-2.c1.cwhy: suffix chỉ là phần cuối cùng sau dấu chấm, kèm dấu chấm, và giữ nguyên chữ hoa chữ thường.
+w03-2.c2.h: Di chuyển an toàn
+w03-2.c2.p: Di chuyển file thật khá đáng sợ, nên hãy làm sẵn lưới an toàn. Test trên bản sao của một thư mục, và thêm `--dry-run`, chỉ in ra những gì sẽ xảy ra. `shutil.move` làm việc di chuyển thật khi bạn đã yên tâm.
+w03-2.q0.q: `action="store_true"` làm gì cho `--dry-run`?
+w03-2.q0.a0: Cần một giá trị phía sau
+w03-2.q0.a1: Bắt buộc phải có cờ
+w03-2.q0.a2: Lưu chữ 'true'
+w03-2.q0.a3: True nếu có cờ đó
+w03-2.q0.why: Nó là một công tắc bật/tắt đơn giản.
+w03-2.q1.q: `Path("photo.JPG").suffix` là…
+w03-2.q1.why: suffix gồm cả dấu chấm và giữ nguyên chữ hoa chữ thường.
+w03-2.q2.q: Vì sao thêm tùy chọn `--dry-run`?
+w03-2.q2.a0: Nó làm công cụ nhanh hơn
+w03-2.q2.a1: argparse cần một cờ
+w03-2.q2.a2: Bạn xem trước mọi lần di chuyển
+w03-2.q2.a3: Nó xóa file trùng
+w03-2.q2.why: Nó bảo vệ file thật trong lúc bạn test.
+w03-3.c0.h: Hash table biến key thành một ô
+w03-3.c0.p: Dict tìm key của bạn mà không phải dò bằng cách nào? Một **hash function** biến key thành một con số, và bảng dùng số đó để chọn một trong m ô, thường là `hash(key) % m`. Tìm một key nghĩa là tính ra ô của nó rồi nhìn ngay vào đó.\n\nNhưng số key có thể có nhiều hơn số ô rất nhiều, nên thỉnh thoảng hai key rơi vào cùng một ô. Đó là **va chạm** (collision), và hash table nào cũng cần một cách xử lý nó.
+w03-3.c0.cq: Có 8 ô và ô = key % 8. Key nào va chạm với 3?
+w03-3.c0.cwhy: 11 % 8 bằng 3, cùng ô với 3.
+w03-3.c1.h: Va chạm và load factor
+w03-3.c1.p: Một cách là **chaining**: mỗi ô giữ một list ngắn các key rơi vào đó. Khi tra cứu, bảng đến đúng ô rồi kiểm tra list nhỏ đó.\n\n**Load factor** α = n / m là độ dài trung bình của các list, và một lần tra cứu trung bình tốn O(1 + α). Bảng thật sẽ mở rộng, khoảng gấp đôi m, mỗi khi α lên quá cao. Nhờ vậy α luôn nhỏ và tra cứu **trung bình O(1)**. Nếu mọi key đều rơi vào một ô, tra cứu sẽ là O(n): đó là trường hợp xấu nhất.
+w03-3.c1.cap: Các key va chạm dùng chung một chuỗi; load factor là độ dài trung bình của chuỗi.
+w03-3.c1.cq: 12 key trong 4 ô, dùng chaining. Load factor là bao nhiêu?
+w03-3.c1.cwhy: α = n / m = 12 / 4 = trung bình 3 key mỗi ô.
+w03-3.c2.h: Đầy đến mức nào là quá đầy
+w03-3.c2.p: `dict` của Python dùng một cách khác, **open addressing**: khi va chạm, nó thử các ô khác trong cùng mảng cho đến khi gặp ô trống. Với load factor α, tìm một key không có mất khoảng 1 / (1 − α) lần thử.\n\nĐầy một nửa: 2 lần thử. Đầy 90%: 10 lần. Vì thế `dict` mở rộng từ rất sớm, khi đầy khoảng hai phần ba.
+w03-3.c2.cq: Khi bảng đầy 75%, tìm một key không có mất khoảng bao nhiêu lần thử?
+w03-3.c2.cwhy: 1 / (1 − 0.75) = 1 / 0.25 = 4.
+w03-3.c3.h: Two Sum trong một lượt
+w03-3.c3.p: Bài toán: tìm hai số cộng lại bằng target. Kiểm tra mọi cặp là O(n²).\n\nCách tốt hơn: đi qua list một lần và giữ một dict từ **giá trị sang chỉ số** cho mọi số đã gặp. Với mỗi x, số bạn cần là `target - x`. Nếu nó đã có trong dict thì xong.\n\nMỗi lần tra trung bình O(1), nên cả bài là **thời gian O(n), bộ nhớ O(n)**. Bạn đổi bộ nhớ lấy tốc độ.
+w03-3.c4.h: Contains Duplicate với một set
+w03-3.c4.p: Cùng mẹo đó, bài đơn giản hơn: trả về True nếu có số nào xuất hiện hai lần. Giữ một set các số đã gặp. Chỗ trống điền gì?
+w03-3.c4.cq: Chỗ trống điền gì?
+w03-3.c4.cwhy: Nếu x đã có trong seen thì bạn gặp nó rồi. `x in nums` lúc nào cũng đúng, nên list nào nó cũng trả về True.
+w03-3.c5.h: Group Anagrams: chọn key
+w03-3.c5.p: Các anagram có cùng bộ chữ cái, nên hãy cho mỗi từ một **key** giống nhau cho cả nhóm, và dùng một dict chứa các list.\n\n- Chữ cái đã sắp xếp: `tuple(sorted(w))` tốn O(k log k) cho mỗi từ dài k\n- Đếm chữ cái: một tuple 26 số tốn O(k) cho mỗi từ\n\nCả hai đều được. Key đếm nhanh hơn với từ dài; key sắp xếp thì viết đơn giản hơn.
+w03-3.c6.h: Key không được thay đổi
+w03-3.c6.p: Ô của một key được tính từ hash của nó lúc bạn thêm vào. Nếu key có thể đổi về sau, hash của nó cũng đổi, và bảng sẽ tìm nhầm ô.\n\nVì thế Python chỉ nhận key **hashable**: string, số, và tuple chứa chúng. List không làm key được, nên hãy đổi nó thành tuple trước.
+w03-3.c6.cq: Bạn muốn dùng list `[2, 5]` làm key của dict. Sửa thế nào?
+w03-3.c6.ca0: đổi thành tuple
+w03-3.c6.ca1: sắp xếp nó trước
+w03-3.c6.ca2: đổi thành set
+w03-3.c6.cwhy: Tuple không đổi được, nên nó hashable. Set đổi được, nên không phải.
+w03-3.ex.q: Giải thích dict tìm được một key mà không cần kiểm tra mọi phần tử bằng cách nào.
+w03-3.ex.p0: Hash function biến key thành một con số để chọn ô.
+w03-3.ex.p1: Dict nhìn thẳng vào ô đó, nên không phải dò.
+w03-3.ex.p2: Va chạm được xử lý bằng chuỗi hoặc thử ô khác, và bảng mở rộng để giữ tra cứu trung bình O(1).
+w03-3.q0.q: Two Sum dùng dict chạy trong…
+w03-3.q0.a0: thời gian O(n²)
+w03-3.q0.a1: thời gian O(log n)
+w03-3.q0.a2: thời gian O(n), bộ nhớ O(n)
+w03-3.q0.a3: thời gian O(n), bộ nhớ O(1)
+w03-3.q0.why: Một lượt với tra cứu trung bình O(1), và dict có thể chứa đến n phần tử.
+w03-3.q1.q: Với chaining, load factor α = n / m là…
+w03-3.q1.a0: số key trung bình mỗi ô
+w03-3.q1.a1: tổng số ô của bảng
+w03-3.q1.a2: giá trị hash của key
+w03-3.q1.a3: luôn đúng bằng 1
+w03-3.q1.why: n key chia cho m ô: trung bình α key mỗi ô.
+w03-3.q2.q: Vì sao hash table mở rộng trước khi đầy?
+w03-3.q2.a0: Để tiết kiệm bộ nhớ
+w03-3.q2.a1: Để giữ key theo thứ tự
+w03-3.q2.a2: Python bắt buộc vậy
+w03-3.q2.a3: Càng đầy tra càng chậm
+w03-3.q2.why: Open addressing cần khoảng 1 / (1 − α) lần thử, con số này tăng vọt khi gần đầy.
+w03-3.q3.q: Cái nào làm được key của dict trong Python?
+w03-3.q3.why: Tuple chứa giá trị hashable thì hashable; list, set và dict đổi được, nên không phải.
+w04-1.c0.h: Vector là một mũi tên, hoặc một list số
+w04-1.c0.p: `[3, 2]` nghĩa là: sang phải 3 và lên trên 2. Đó là một **vector**, và bạn có thể hình dung nó như một mũi tên.\n\nCộng vector là nối các mũi tên đầu nối đuôi. Nhân với một số bình thường, gọi là **scalar**, sẽ kéo dài hoặc thu ngắn mũi tên. Trong NumPy, cả hai đều chạy đúng như bạn mong đợi.
+w04-1.c0.cq: `3 * [1, -2]` là vector nào?
+w04-1.c0.cwhy: Scalar nhân với từng thành phần: 3 × 1 = 3 và 3 × −2 = −6.
+w04-1.c1.h: Tổ hợp tuyến tính và span
+w04-1.c1.p: Lấy hai mũi tên v và w. Kéo giãn mỗi cái một chút rồi cộng lại: a·v + b·w. Đó là một **tổ hợp tuyến tính**.\n\nMọi điểm bạn đến được theo cách đó là **span**. Hai mũi tên không nằm trên cùng một đường thẳng đến được mọi điểm trên mặt phẳng 2D. Hai mũi tên cùng một đường thẳng thì chỉ đến được đường thẳng đó thôi.
+w04-1.c1.cq: v = [1, 2] và w = [2, 4]. Span của chúng là gì?
+w04-1.c1.ca0: Cả mặt phẳng
+w04-1.c1.ca1: Chỉ một đường thẳng
+w04-1.c1.ca2: Chỉ một điểm
+w04-1.c1.cwhy: w chỉ là 2 × v, nên chúng nằm trên cùng một đường thẳng và chỉ đến được đường đó.
+w04-1.c2.h: Ma trận di chuyển cả không gian
+w04-1.c2.p: Một **ma trận** 2x2 là công thức để di chuyển mọi điểm trên mặt phẳng. Các cột của nó cho biết hai mũi tên cơ bản, [1, 0] và [0, 1], sẽ đến đâu, và mọi vector khác đi theo.\n\nNhân một vector với ma trận (`@` trong NumPy) sẽ di chuyển nó theo cách đó. Một layer của neural network làm đúng việc này, chỉ là với nhiều chiều hơn.
+w04-1.c2.cq: Một ma trận có các cột [2, 0] và [0, 2]. Nó làm gì với mọi vector?
+w04-1.c2.ca0: Xoay nó 90°
+w04-1.c2.ca1: Nhân đôi độ dài
+w04-1.c2.ca2: Lật nó lại
+w04-1.c2.cwhy: Cả hai mũi tên cơ bản dài gấp đôi, nên mọi vector cũng vậy.
+w04-1.c3.h: Đọc ma trận
+w04-1.c3.p: Ma trận này cần lật mặt phẳng từ trái sang phải, nên [1, 0] đến [-1, 0] còn [0, 1] giữ nguyên. Nhớ nhé: cột đầu tiên là chỗ [1, 0] đến. Chỗ trống là số nào?
+w04-1.c3.cq: Chỗ trống điền số nào?
+w04-1.c3.cwhy: Cột đầu tiên phải là [-1, 0], nên số ở góc trên bên trái là -1.
+w04-1.ex.q: Giải thích ma trận 2x2 làm gì với một vector, dựa vào các cột của nó.
+w04-1.ex.p0: Cột đầu tiên là chỗ [1, 0] đến; cột thứ hai là chỗ [0, 1] đến.
+w04-1.ex.p1: Vector [x, y] bất kỳ đến chỗ x lần cột đầu cộng y lần cột thứ hai.
+w04-1.ex.p2: Vậy ma trận di chuyển cả mặt phẳng, và `A @ v` cho biết v đến đâu.
+w04-1.q0.q: [3, 2] + [1, -1] bằng bao nhiêu?
+w04-1.q0.why: Cộng từng thành phần: 3 + 1 và 2 + (−1).
+w04-1.q1.q: Các cột của một ma trận 2x2 cho bạn biết…
+w04-1.q1.a0: kích thước của ma trận
+w04-1.q1.a1: độ dài của một vector
+w04-1.q1.a2: [1, 0] và [0, 1] đi đến đâu
+w04-1.q1.a3: ma trận nghịch đảo của nó
+w04-1.q1.why: Đó là hình ảnh trong tập 3 của 3Blue1Brown.
+w04-1.q2.q: Trong NumPy, toán tử nào nhân ma trận?
+w04-1.q2.why: * nhân từng thành phần; @ là phép nhân ma trận.
+w04-2.c0.h: Brute force trước, rồi gọt dần
+w04-2.c0.p: Bí một bài? Đây là cách vào bài lúc nào cũng dùng được:\n- Nói to lời giải **brute-force**, dù nó chậm\n- Nêu chi phí thời gian và bộ nhớ của nó\n- Tìm **B**ottleneck (nút thắt), **U**nnecessary work (việc thừa) và **D**uplicated work (việc lặp lại)\n\nBước cuối gọi là **BUD**. Brute force không phí công đâu: nó cho bạn một đáp án đúng để so sánh, và trong phỏng vấn nó cho thấy bạn luôn đưa ra được một lời giải chạy được.
+w04-2.c0.cq: Lời giải brute force của bạn sắp xếp lại cùng một list ở mỗi vòng lặp. Đó là chữ nào trong BUD?
+w04-2.c0.cwhy: Đó là cùng một việc làm đi làm lại: sắp xếp một lần, trước vòng lặp.
+w04-2.c1.h: Biết mức tốt nhất có thể
+w04-2.c1.p: Hãy hỏi **thời gian chạy tốt nhất có thể** là bao nhiêu. Cả hai bài tuần này đều phải nhìn mỗi số ít nhất một lần, nên không gì nhanh hơn O(n) được.\n\nKhi lời giải đã là O(n), thôi đừng vắt thêm thời gian. Thứ duy nhất còn cải thiện được là **bộ nhớ**: bạn có bỏ được dict hay list phụ để dùng O(1) không?
+w04-2.c1.cq: Lời giải "tìm số lớn nhất" của bạn là O(n). Có thuật toán nào nhanh hơn không?
+w04-2.c1.ca0: Không, phải đọc hết
+w04-2.c1.ca1: Có, sắp xếp trước
+w04-2.c1.ca2: Có, binary search
+w04-2.c1.cwhy: Số nào bạn bỏ qua cũng có thể là số lớn nhất, nên phải đọc mọi phần tử: O(n) là mức sàn.
+w04-2.c2.h: Majority Element: ba lời giải
+w04-2.c2.p: Phần tử đa số xuất hiện hơn n/2 lần. Ba cách tìm nó:\n- **Sắp xếp** rồi lấy phần tử ở giữa: O(n log n), vì phần tử đa số chắc chắn phủ qua giữa\n- **Đếm** bằng dict: thời gian O(n), bộ nhớ O(n)\n- **Boyer–Moore voting**: giữ một ứng viên và một bộ đếm. Trùng thì cộng 1, khác thì trừ 1, và khi về 0 thì phần tử tiếp theo thành ứng viên. Phần tử đa số không thể bị triệt tiêu hết. Thời gian O(n), **bộ nhớ O(1)**.
+w04-2.c2.cap: Trùng thì thêm một phiếu, khác thì bớt một; cuối cùng phần tử đa số vẫn đứng vững.
+w04-2.c3.h: Missing Number: dùng tổng hoặc XOR
+w04-2.c3.p: Các số từ 0..n cộng lại bằng n(n+1)/2. Trừ đi tổng thật, phần chênh lệch chính là số bị thiếu.\n\nMẹo thứ hai dùng **XOR** (`^`): x ^ x = 0 và x ^ 0 = x. XOR mọi chỉ số và mọi giá trị với nhau; số nào có mặt sẽ tự triệt tiêu, chỉ còn lại số bị thiếu. Cả hai đều là thời gian O(n), bộ nhớ O(1). XOR không bao giờ tạo ra một tổng lớn, điều này quan trọng ở những ngôn ngữ mà số nguyên có thể bị tràn.
+w04-2.c4.h: Single Number với XOR
+w04-2.c4.p: Mọi số đều xuất hiện hai lần trừ một số. Tìm nó với thời gian O(n) và bộ nhớ O(1). Mẹo XOR làm được trong vài dòng. Chỗ trống điền gì?
+w04-2.c4.cq: Chỗ trống điền gì?
+w04-2.c4.cwhy: Các cặp triệt tiêu nhau vì x ^ x = 0, nên XOR hết mọi thứ thì chỉ còn lại số lẻ loi.
+w04-2.c5.h: Test các trường hợp biên, không chỉ ví dụ
+w04-2.c5.p: Ví dụ trong đề gần như không bao giờ làm code bạn sai. Các trường hợp biên mới làm. Trước khi nộp, hãy chạy những đầu vào nhỏ nhất và lạ nhất:\n- chỉ một phần tử\n- đáp án nằm ngay đầu hoặc ngay cuối (thiếu 0, thiếu n)\n- mọi phần tử giống nhau\n\nViết chúng thành các dòng `assert` để chúng chạy mỗi lần bạn sửa code.
+w04-2.c5.cq: Đầu vào nào dễ bắt lỗi nhất trong một lời giải Missing Number?
+w04-2.c5.cwhy: [0] là đầu vào nhỏ nhất và đáp án của nó, 1, nằm ngay cuối, đúng chỗ lỗi lệch một hay xảy ra.
+w04-2.ex.q: Giải thích Boyer–Moore voting tìm phần tử đa số với bộ nhớ O(1) như thế nào.
+w04-2.ex.p0: Giữ một ứng viên và một bộ đếm: trùng thì cộng 1, khác thì trừ 1.
+w04-2.ex.p1: Khi bộ đếm về 0, phần tử tiếp theo thành ứng viên.
+w04-2.ex.p2: Phần tử đa số xuất hiện hơn n/2 lần, nên không thể bị triệt tiêu hết và là ứng viên còn lại ở cuối.
+w04-2.q0.q: Tổng 0..n bằng…
+w04-2.q0.why: Ghép hai đầu: 0 + n, 1 + (n−1), và cứ thế.
+w04-2.q1.q: Boyer–Moore voting dùng bao nhiêu bộ nhớ thêm?
+w04-2.q1.why: Chỉ một ứng viên và một bộ đếm.
+w04-2.q2.q: Lời giải Missing Number của bạn là O(n). Còn gì để cải thiện?
+w04-2.q2.a0: Thời gian, xuống O(log n)
+w04-2.q2.a1: Không còn gì cả
+w04-2.q2.a2: Bộ nhớ, nếu nó dùng set
+w04-2.q2.a3: Sắp xếp đầu vào trước
+w04-2.q2.why: Bạn phải đọc mọi số, nên O(n) là thời gian tốt nhất. Chỉ còn bộ nhớ là cải thiện được.
+w04-2.q3.q: Trong Python, `6 ^ 6 ^ 3` bằng bao nhiêu?
+w04-2.q3.why: 6 ^ 6 bằng 0, và 0 ^ 3 bằng 3.
+w04-3.c0.h: Viết lại mới lộ ra lỗ hổng thật
+w04-3.c0.p: Viết lại từ một thư mục trống là một bài kiểm tra, không phải chép bài. Mỗi lần bạn bí, bạn vừa tìm ra một thứ mình tưởng là biết. Ghi nó lại: danh sách đó là kế hoạch ôn tập của bạn.
+w04-3.c0.cq: Bạn không nhớ cách lưu ra JSON. Nên làm gì?
+w04-3.c0.ca0: Mở code Tuần 1 ra xem
+w04-3.c0.ca1: Đọc tài liệu, ghi lại
+w04-3.c0.ca2: Bỏ phần lưu đi
+w04-3.c0.cwhy: Được phép xem tài liệu, và việc ghi lại biến lỗ hổng thành một mục cần ôn.
+w04-3.c1.h: So sánh, rồi cải thiện
+w04-3.c1.p: Khi từng script chạy được, đặt nó cạnh bản Tuần 1. Nó ngắn hơn không? Tên rõ hơn không? Xử lý lỗi tốt hơn không? Ghi ra 3 thứ giờ bạn làm tốt hơn và 3 thứ bạn đã quên.
+w04-3.q0.q: Điều gì làm bài viết lại này thành một bài tập có ích?
+w04-3.q0.a0: Nó nhanh hơn làm bài mới
+w04-3.q0.a1: Bí ở đâu là lộ lỗ hổng ở đó
+w04-3.q0.a2: Nó làm GitHub đầy hơn
+w04-3.q0.a3: Các test đều mới hết
+w04-3.q0.why: Mỗi chỗ bạn bí là một thứ bạn tưởng là mình biết.
+w04-3.q1.q: Vì sao so sánh với bản Tuần 1?
+w04-3.q1.a0: Để chép các dòng còn thiếu
+w04-3.q1.a1: Git cần cả hai bản
+w04-3.q1.a2: Để thấy mình đã quên gì
+w04-3.q1.a3: Việc đó chẳng có ích
+w04-3.q1.why: Nó đo tiến bộ của bạn một cách thật thà: bạn đã quên gì và giờ làm tốt hơn ở đâu.
+w05-1.c0.h: Thiết kế các hàm trước
+w05-1.c0.p: 150 dòng nghe nhiều, nhưng thật ra chỉ là sáu bảy hàm nhỏ. Phác chúng ra giấy trước. Một app theo dõi chi tiêu có thể cần `load()`, `save()`, `add_expense()` và `monthly_summary()`, mỗi hàm làm một việc, còn `main()` đọc lệnh và gọi đúng hàm.
+w05-1.c0.cq: `add_expense()` của bạn còn in luôn bản tổng kết tháng. Vậy có vấn đề gì?
+w05-1.c0.ca0: Không sao, đỡ mất công
+w05-1.c0.ca1: Nó làm hai việc
+w05-1.c0.ca2: Nó cần một class
+w05-1.c0.cwhy: Một hàm, một việc: in bản tổng kết là việc của monthly_summary().
+w05-1.c1.h: Giữ dữ liệu đơn giản
+w05-1.c1.p: Lưu mỗi khoản chi là một dict có ngày, số tiền và hạng mục, để chúng trong một list, và lưu list đó ra JSON. Muốn cộng theo hạng mục thì dùng một dict. `date.fromisoformat("2026-12-20")` biến chữ thành một ngày thật để bạn so sánh được.
+w05-1.c1.cq: Trong `totals` chưa có rent. `totals.get("rent", 0) + 500` cho ra gì?
+w05-1.c1.ca0: một KeyError
+w05-1.c1.cwhy: get() trả về giá trị mặc định 0 cho key không có, và 0 + 500 là 500.
+w05-1.c2.h: Tận dụng phần review
+w05-1.c2.p: Khi chương trình chạy được, dán nó cho Claude kèm “Review my code for W5-L1”. Rồi tự sửa 3 vấn đề lớn nhất, bằng cách của bạn. Theo PEP 8 khi đặt tên và trình bày, để người khác đọc dễ.
+w05-1.q0.q: Vì sao nên lên kế hoạch các hàm trên giấy trước?
+w05-1.q0.a0: Python bắt buộc vậy
+w05-1.q0.a1: Gõ nhanh hơn
+w05-1.q0.a2: Mỗi phần có một việc rõ ràng
+w05-1.q0.a3: Người review yêu cầu
+w05-1.q0.why: Có cấu trúc trước thì chương trình 150 dòng vẫn dễ đọc.
+w05-1.q1.q: PEP 8 khuyên đặt tên hàm kiểu…
+w05-1.q1.why: Hàm và biến dùng chữ thường nối bằng dấu gạch dưới.
+w05-2.c0.h: Lặp lại giãn cách hơn hẳn nhồi nhét
+w05-2.c0.p: Giải một bài hai lần liền nhau thấy rất sướng, nhưng lần thứ hai chủ yếu là nhờ trí nhớ ngắn hạn. Quay lại sau vài ngày mới làm nó nhớ lâu. Đó là **spaced practice** (luyện tập giãn cách).\n\nNhững bài bạn làm sai trong tháng 12 chính là những bài đáng làm lại bây giờ.
+w05-2.c0.cq: Kế hoạch nào giúp một bài khó nhớ lâu nhất?
+w05-2.c0.ca0: Giải 3 lần trong hôm nay
+w05-2.c0.ca1: Hôm nay, rồi tuần sau
+w05-2.c0.ca2: Đọc đáp án 3 lần
+w05-2.c0.cwhy: Khoảng cách buộc bạn phải lục lại trí nhớ, và chính điều đó tạo trí nhớ dài hạn.
+w05-2.c1.h: Editor trống, không ghi chú
+w05-2.c1.p: Làm lại từng bài đã sai từ đầu. Nói to pattern trước: hash map? two pointers? Chỉ tính là xong khi nó pass ngay lần nộp đầu tiên.
+w05-2.q0.q: Những bài nào đáng làm lại nhất?
+w05-2.q0.a0: Bài bạn giải nhanh
+w05-2.q0.a1: Bài mới ngẫu nhiên
+w05-2.q0.a2: Chỉ bài khó
+w05-2.q0.a3: Bài bạn từng làm sai
+w05-2.q0.why: Bài làm sai đánh dấu đúng lỗ hổng thật của bạn.
+w05-2.q1.q: Spaced practice nghĩa là…
+w05-2.q1.a0: luyện tập thành khối dài
+w05-2.q1.a1: quay lại sau những khoảng nghỉ
+w05-2.q1.a2: nghỉ mỗi 5 phút
+w05-2.q1.a3: bỏ qua phần ôn tập
+w05-2.q1.why: Khoảng nghỉ giữa các lần lặp lại làm trí nhớ chắc hơn.
+w05-3.c0.h: Chỉ tick khi nó đúng thật
+w05-3.c0.p: Checkpoint là một bài kiểm tra, không phải ô để tick cho xong. Làm từng phần thật sự, không xem ghi chú. Nếu một phần chưa đạt, đó là điều có ích: ghi lỗ hổng vào ghi chú tuần này và xếp nó vào tuần đầu tiên của tháng 1.
+w05-3.q0.q: Bạn làm được 4 trong 5 phần của checkpoint. Bạn làm gì?
+w05-3.q0.a0: Tick luôn, 4 là gần đủ
+w05-3.q0.a1: Để mở, lên kế hoạch sửa
+w05-3.q0.a2: Nhảy sang tháng 1
+w05-3.q0.a3: Xóa checkpoint
+w05-3.q0.why: Một checkpoint trung thực giữ cho lỗ hổng nhỏ không lớn thêm.
 w01-5.lab.intro: Ba chương trình nhỏ, chỉ dùng tài liệu Python, không dùng AI. Mỗi chương trình có brief và test riêng: làm cho mọi test pass, rồi đưa cả ba lên GitHub.
 w01-5.lab.outro: Khi cả ba đều pass, đưa chúng vào một repository GitHub kèm README ngắn (các bước có trong phần chi tiết của bài này).
 w01-5.lab.words.title: Bộ đếm từ
@@ -182,170 +647,6 @@ w01-5.lab.guess.hint2: Giữ một biến đếm, chỉ cộng 1 sau khi lần �
 w01-5.lab.guess.need0: random.randint
 w01-5.lab.guess.need1: int() và ValueError
 w01-5.lab.guess.need2: Vòng lặp while và break
-w02-1.c0.h: Tên trỏ đến giá trị
-w02-1.c0.p: Phép gán không bao giờ sao chép. b = a làm b thành một tên khác của cùng một list, nên sửa nó qua b cũng sửa luôn cho a. List, dict và set thay đổi được (mutable); int, chuỗi và tuple thì không.
-w02-1.c1.h: is so với ==, copy so với deepcopy
-w02-1.c1.p: == hỏi: cùng giá trị không? is hỏi: cùng một object không? copy() tạo list ngoài mới nhưng dùng chung các list bên trong; deepcopy() sao chép tất cả.
-w02-1.c2.h: Có những thao tác chậm
-w02-1.c2.p: append là O(1), nhưng insert(0, x) phải dời mọi phần tử, nên là O(n). Kiểm tra x in một list là O(n); trong set hay dict thì trung bình O(1). Hãy đo bằng timeit trước khi đoán.
-w02-1.q0.q: a = [1]; b = a; b.append(2). a bằng gì?
-w02-1.q0.a0: [1]
-w02-1.q0.a1: [1, 2]
-w02-1.q0.a2: [2]
-w02-1.q0.a3: Một lỗi
-w02-1.q0.why: a và b là tên của cùng một list.
-w02-1.q1.q: Chi phí trung bình của x in some_set?
-w02-1.q1.a0: O(n)
-w02-1.q1.a1: O(log n)
-w02-1.q1.a2: O(1)
-w02-1.q1.a3: O(n²)
-w02-1.q1.why: Set là bảng băm (hash table), nên kiểm tra phần tử có trong set mất thời gian hằng số ở mức trung bình.
-w02-1.q2.q: Lệnh nào là O(n) trên một list Python?
-w02-1.q2.a0: append(x)
-w02-1.q2.a1: insert(0, x)
-w02-1.q2.a2: len(l)
-w02-1.q2.a3: l[-1]
-w02-1.q2.why: Chèn vào đầu phải dời mọi phần tử khác.
-w02-1.q3.q: Sau shallow = copy.copy(grid), sửa grid[0][0] thì…
-w02-1.q3.a0: shallow cũng đổi theo
-w02-1.q3.a1: không bao giờ ảnh hưởng shallow
-w02-1.q3.a2: báo lỗi
-w02-1.q3.a3: xóa grid
-w02-1.q3.why: Bản sao nông (shallow copy) dùng chung các list bên trong.
-w02-2.c0.h: Bắt đầu từ bên ngoài
-w02-2.c0.p: Đọc README trước: nó giải quyết vấn đề gì và mọi người dùng nó thế nào. Rồi tìm điểm vào, thường là __init__.py của package hoặc một hàm main, và các hàm public mà nó cung cấp.
-w02-2.c1.h: Chạy test trước khi đọc sâu
-w02-2.c1.p: Clone repo, cài vào một môi trường ảo (virtual environment) và chạy test của nó. Test pass chứng tỏ môi trường của bạn ổn, và mỗi test là một ví dụ nhỏ về cách code được thiết kế để dùng.
-w02-2.c2.h: Đi theo một lời gọi đến tận cùng
-w02-2.c2.p: Chọn một hàm public, như load_dotenv(), và lần theo nó: nó gọi gì, dữ liệu đi qua đâu, trả về ở đâu. Viết một đoạn cho mỗi module: nó làm gì, các hàm chính, một điều bạn chưa biết.
-w02-2.q0.q: Trong một repo lạ, nên đọc gì trước?
-w02-2.q0.a0: File dài nhất
-w02-2.q0.a1: README
-w02-2.q0.a2: Lịch sử git
-w02-2.q0.a3: Giấy phép (licence)
-w02-2.q0.why: README cho bạn biết mục đích và API public.
-w02-2.q1.q: Vì sao nên chạy test sớm?
-w02-2.q1.a0: Để chúng nhanh hơn
-w02-2.q1.a1: Chúng xác nhận môi trường của bạn ổn và cho thấy cách dùng đúng
-w02-2.q1.a2: Test làm thay đổi code
-w02-2.q1.a3: GitHub bắt buộc
-w02-2.q1.why: Test là ví dụ chạy được về hành vi của code.
-w02-2.q2.q: Một cách tốt để hiểu một thư viện là…
-w02-2.q2.a0: đọc mọi file theo thứ tự chữ cái
-w02-2.q2.a1: lần theo một hàm public từ lúc gọi đến lúc trả về
-w02-2.q2.a2: viết lại nó trước
-w02-2.q2.a3: chỉ đọc comment
-w02-2.q2.why: Đi theo một đường thật cho bạn bản đồ của code.
-w02-3.c0.h: Tự kiểm tra hiệu quả hơn đọc lại
-w02-3.c0.p: Tự lôi câu trả lời ra từ trí nhớ làm nó vững hơn nhiều so với đọc lại cùng một trang. Đó là luyện truy xuất (retrieval practice), một trong những cách học có nhiều bằng chứng nhất.\n\nVì vậy sau khi đọc một module, hãy đóng nó lại và trả lời câu hỏi về nó.
-w02-3.c1.h: Cách làm bài quiz
-w02-3.c1.p: Dán một module vào cuộc trò chuyện với Claude và nói “Quiz me on W2-L3”. Yêu cầu hỏi từng câu một và không đưa đáp án cho đến khi bạn trả lời. Trả lời bằng trí nhớ, rồi đối chiếu với code. Chỉ đọc lại những phần bạn sai, rồi xin thêm 5 câu về các phần đó.
-w02-3.q0.q: Cách học nào hiệu quả nhất để nhớ code?
-w02-3.q0.a0: Đọc lại file
-w02-3.q0.a1: Tô đậm
-w02-3.q0.a2: Trả lời câu hỏi bằng trí nhớ
-w02-3.q0.a3: Chép lại
-w02-3.q0.why: Luyện truy xuất (tự kiểm tra) hiệu quả hơn ôn tập thụ động.
-w02-3.q1.q: Khi trả lời sai một câu, bạn nên…
-w02-3.q1.a0: bỏ qua
-w02-3.q1.a1: đọc lại phần đó, rồi được hỏi lại về nó
-w02-3.q1.a2: học lại cả module từ đầu
-w02-3.q1.a3: tra đáp án rồi đi tiếp
-w02-3.q1.why: Lặp lại tập trung vào điểm yếu là lúc việc học thật sự diễn ra.
-w02-4.c0.h: Big O: khối lượng việc tăng thế nào
-w02-4.c0.p: Big O mô tả thời gian chạy (hoặc bộ nhớ) **tăng** thế nào khi kích thước đầu vào n tăng. Nó bỏ qua hằng số và các số hạng nhỏ hơn vì khi n lớn, số hạng lớn nhất quyết định:\n- O(2n) là O(n)\n- O(n² + n) là O(n²)\n\nNói chặt chẽ, Big O là một **cận trên**: khối lượng việc tăng không nhanh hơn mức này. Khi người ta nói một vòng lặp "là O(n)", họ thường muốn nói nó tăng đúng theo n, mà sách giáo khoa viết là Θ(n).
-w02-4.c1.h: Tốc độ tăng thắng cả máy tính nhanh hơn
-w02-4.c1.p: Một so sánh kinh điển: máy A chạy 10 tỷ lệnh mỗi giây và dùng một thuật toán sắp xếp cần khoảng 2n² bước. Máy B chậm hơn 1.000 lần nhưng dùng thuật toán cần khoảng 50·n·log₂n bước.\n\nSắp xếp 10 triệu số. Máy A mất hơn 5 giờ. Máy B xong trong khoảng 20 phút. Một thuật toán tốt hơn đã thắng phần cứng mạnh gấp 1.000 lần, và khoảng cách càng lớn khi n tăng.
-w02-4.c2.h: Đếm vòng lặp: cộng hay nhân
-w02-4.c2.p: Đọc hình dạng của code:\n- Một vòng lặp qua n phần tử: **O(n)**\n- Hai vòng lặp **nối tiếp nhau**: cộng lại, O(n + m)\n- Một vòng lặp **bên trong** vòng lặp khác: nhân lại, O(n × m), hoặc O(n²) nếu cùng một list\n- Mỗi bước giảm một nửa phần còn lại: **O(log n)**\n\nBộ nhớ cũng tính như vậy. Một list mới có n phần tử tốn thêm O(n) bộ nhớ; vài biến thì O(1).
-w02-4.c3.h: Vì sao append là O(1) ở mức trung bình
-w02-4.c3.p: List của Python là một **mảng động**: một khối bộ nhớ có chừa chỗ trống. Khi đầy, Python cấp một khối lớn hơn và chép mọi thứ sang, tốn O(n) cho lần đó.\n\nVì khối tăng theo một hệ số cố định, những lần chép đó rất hiếm. Qua n lần append, tổng số lần chép vẫn dưới 2n, nên mỗi append tốn **O(1) khấu hao (amortized)**: tính trung bình trên cả chuỗi, không đảm bảo cho từng lần gọi.
-w02-4.c3.cap: Mỗi lần mở rộng chép lại mọi thứ, nhưng lần mở rộng sau xa gấp đôi, nên việc chép tính trung bình ra hằng số cho mỗi lần append.
-w02-4.c4.h: Move Zeroes với chỉ số ghi
-w02-4.c4.p: Giữ một **chỉ số ghi** w. Đọc từng phần tử; khi nó khác 0, ghi nó vào vị trí w và tăng w. Rồi điền 0 vào phần còn lại.\n\nVì sao đúng: trước mỗi bước, mọi thứ bên trái w chính là các phần tử khác 0 đã gặp, theo đúng thứ tự ban đầu. Câu đó là một **bất biến vòng lặp (loop invariant)**. Kiểm tra nó đúng lúc bắt đầu, vẫn đúng sau mỗi bước, và đến cuối nó chứng minh kết quả. Thời gian O(n), bộ nhớ thêm O(1).
-w02-4.c5.h: Vòng lặp ẩn trong một dòng
-w02-4.c5.p: Có những dòng tự chạy một vòng lặp cho bạn, nên lời giải "một vòng lặp" có thể thật ra là O(n²):\n- `x in my_list` quét cả list: O(n). Cùng phép kiểm tra trên set là O(1).\n- `my_list.pop(0)` và `insert(0, x)` dời mọi phần tử: O(n). `pop()` ở cuối là O(1).\n- Cắt list `a[1:]` tạo bản sao: O(n) thời gian và bộ nhớ.\n\nKhi viết chú thích Big O, hãy nhìn vào bên trong từng dòng, không chỉ nhìn các vòng lặp.
-w02-4.c5.tip: Trước khi tối ưu, hãy hỏi thời gian chạy tốt nhất có thể là bao nhiêu. Nếu bắt buộc phải đọc mọi phần tử, bạn không thể nhanh hơn O(n).
-w02-4.q0.q: Một vòng lặp qua n phần tử, sau đó là một vòng lặp riêng qua cùng n phần tử, là…
-w02-4.q0.a0: O(n²)
-w02-4.q0.a1: O(2n), tức là O(n)
-w02-4.q0.a2: O(log n)
-w02-4.q0.a3: O(n³)
-w02-4.q0.why: Các bước nối tiếp thì cộng: n + n = 2n, và Big O bỏ số 2.
-w02-4.q1.q: Nếu một thuật toán O(n²) mất 1 giây với n = 1.000, thì với n = 2.000 mất khoảng bao lâu?
-w02-4.q1.a0: 1 giây
-w02-4.q1.a1: 2 giây
-w02-4.q1.a2: 4 giây
-w02-4.q1.a3: 8 giây
-w02-4.q1.why: n gấp đôi thì bình phương lên thành gấp 4 lần khối lượng việc.
-w02-4.q2.q: Append vào list Python là O(1) khấu hao vì…
-w02-4.q2.a0: nó không bao giờ chép
-w02-4.q2.a1: nó hiếm khi chép, vì khối bộ nhớ tăng theo một hệ số mỗi lần
-w02-4.q2.a2: list là danh sách liên kết
-w02-4.q2.a3: Python sắp xếp nó
-w02-4.q2.why: Tổng số lần chép qua n lần append vẫn dưới 2n, nên trung bình mỗi append là hằng số.
-w02-4.q3.q: Trong một vòng for duy nhất qua một list, mỗi lần bạn gọi `x in other_list`. Tổng cộng là…
-w02-4.q3.a0: O(n)
-w02-4.q3.a1: O(1)
-w02-4.q3.a2: O(n × m)
-w02-4.q3.a3: O(log n)
-w02-4.q3.why: `in` trên list là một lần quét O(m) riêng, chạy n lần.
-w03-1.c0.h: Decorator bọc một hàm
-w03-1.c0.p: Decorator nhận một hàm và trả về hàm mới có thêm hành vi trước hoặc sau nó. @timer đặt trên def là cách viết tắt của f = timer(f). @app.get của FastAPI là một decorator.
-w03-1.c1.h: Generator tạo giá trị từng cái một
-w03-1.c1.p: Hàm có yield trả về một generator. Nó dừng ở mỗi yield và chạy tiếp ở lần yêu cầu sau, nên có thể đọc dần một file khổng lồ mà không phải nạp hết vào bộ nhớ.
-w03-1.c2.h: Context manager thiết lập và dọn dẹp
-w03-1.c2.p: with chạy code thiết lập, rồi khối lệnh của bạn, rồi dọn dẹp, kể cả sau khi có lỗi. contextlib.contextmanager biến một generator thành context manager.
-w03-1.c3.h: Type hint và async
-w03-1.c3.p: Type hint ghi rõ cái gì đi vào và đi ra; mypy kiểm tra chúng. async def cùng await cho một luồng xoay xở nhiều tác vụ đang chờ; asyncio.gather chạy chúng cùng lúc.
-w03-1.q0.q: @timer đặt trên def f(): tương đương với…
-w03-1.q0.a0: f = timer
-w03-1.q0.a1: f = timer(f)
-w03-1.q0.a2: timer = f(timer)
-w03-1.q0.a3: f(timer)
-w03-1.q0.why: Decorator nhận hàm và trả về hàm thay thế.
-w03-1.q1.q: Vì sao dùng generator để đọc file log 5 GB?
-w03-1.q1.a0: Đó là cách duy nhất để mở file
-w03-1.q1.a1: Nó trả về từng dòng một, nên bộ nhớ dùng rất ít
-w03-1.q1.a2: Nó làm file nhỏ lại
-w03-1.q1.a3: Nó chạy song song
-w03-1.q1.why: Generator tạo giá trị theo kiểu lười (lazily), cần đến đâu tạo đến đó.
-w03-1.q2.q: asyncio.gather với 3 tác vụ, mỗi tác vụ sleep 1 giây, mất khoảng…
-w03-1.q2.a0: 3 giây
-w03-1.q2.a1: 1 giây
-w03-1.q2.a2: 0 giây
-w03-1.q2.a3: tùy số nhân CPU
-w03-1.q2.why: Các khoảng chờ chồng lên nhau, vì await nhường quyền điều khiển cho tác vụ khác.
-w03-1.q3.q: Type hint của Python có chặn sai kiểu lúc chạy không?
-w03-1.q3.a0: Có, luôn luôn
-w03-1.q3.a1: Không, công cụ như mypy kiểm tra trước khi chạy
-w03-1.q3.a2: Chỉ trong class
-w03-1.q3.a3: Chỉ với int
-w03-1.q3.why: Trình thông dịch không bắt buộc tuân theo hint.
-w03-2.c0.h: argparse đọc tùy chọn dòng lệnh
-w03-2.c0.p: argparse biến python organise.py ~/Downloads --dry-run thành các giá trị có tên, và tự viết --help cho bạn.
-w03-2.c1.h: pathlib xử lý đường dẫn
-w03-2.c1.p: Đối tượng Path nối bằng /, cho bạn .suffix và .name, và có thể duyệt một thư mục. Chúng chạy như nhau trên Windows, macOS và Linux.
-w03-2.c2.h: Di chuyển an toàn
-w03-2.c2.p: Thử trên một bản sao của thư mục. Hỗ trợ --dry-run chỉ in ra những gì sẽ xảy ra. shutil.move làm việc di chuyển thật.
-w03-2.q0.q: action="store_true" làm gì cho --dry-run?
-w03-2.q0.a0: Bắt phải có giá trị sau cờ
-w03-2.q0.a1: Đặt nó thành True khi có cờ đó
-w03-2.q0.a2: Làm cờ thành bắt buộc
-w03-2.q0.a3: Lưu chữ 'true'
-w03-2.q0.why: Nó là một công tắc bật/tắt đơn giản.
-w03-2.q1.q: Path("photo.JPG").suffix là…
-w03-2.q1.a0: "photo"
-w03-2.q1.a1: "JPG"
-w03-2.q1.a2: ".JPG"
-w03-2.q1.a3: "jpg"
-w03-2.q1.why: suffix gồm cả dấu chấm và giữ nguyên chữ hoa.
-w03-2.q2.q: Vì sao thêm tùy chọn --dry-run?
-w03-2.q2.a0: Nó nhanh hơn
-w03-2.q2.a1: Bạn thấy được thứ gì sẽ bị di chuyển trước khi có gì thay đổi
-w03-2.q2.a2: argparse cần nó
-w03-2.q2.a3: Nó xóa file trùng
-w03-2.q2.why: Nó bảo vệ file thật trong lúc bạn thử.
 w03-2.lab.intro: Một công cụ dòng lệnh thật. Thư mục luyện tập này là bản sao, nên di chuyển file thoải mái: "Start again" sẽ đặt lại như cũ.
 w03-2.lab.organise.title: Sắp xếp thư mục
 w03-2.lab.organise.goal: Một công cụ dòng lệnh dọn dẹp thư mục: mỗi file vào một thư mục con theo loại của nó. Với --dry-run nó chỉ nói sẽ làm gì.
@@ -360,137 +661,7 @@ w03-2.lab.organise.need0: Hướng dẫn argparse
 w03-2.lab.organise.need1: pathlib: Path.iterdir, suffix, mkdir
 w03-2.lab.organise.need2: shutil.move
 w03-2.lab.organise.need3: Generator (yield)
-w03-3.c0.h: Bảng băm biến một khóa thành một ô
-w03-3.c0.p: **Hàm băm** biến một khóa thành một con số, và bảng dùng số đó để chọn một trong m ô (thường là `hash(key) % m`). Tìm một khóa nghĩa là tính ô của nó rồi nhìn vào đó, không phải quét.\n\nSố khóa có thể có nhiều hơn số ô rất nhiều, nên đôi khi hai khóa rơi vào cùng một ô. Đó là **va chạm (collision)**, và bảng băm nào cũng cần cách xử lý nó.
-w03-3.c1.h: Va chạm và hệ số tải
-w03-3.c1.p: Một cách là **chaining**: mỗi ô giữ một list ngắn các khóa rơi vào đó. Khi tra cứu, băm ra ô, rồi kiểm tra list của ô đó.\n\n**Hệ số tải** α = n / m là độ dài trung bình của list. Một lần tra trung bình tốn O(1 + α). Bảng thật sẽ mở rộng, khoảng gấp đôi m, mỗi khi α quá cao, nên α luôn nhỏ và tra cứu là **O(1) ở mức trung bình**. Nếu mọi khóa đều rơi vào một ô, tra cứu sẽ là O(n): đó là trường hợp xấu nhất.
-w03-3.c1.cap: Các khóa va chạm dùng chung một chuỗi; hệ số tải là độ dài trung bình của chuỗi.
-w03-3.c2.h: Đầy đến mức nào là quá đầy
-w03-3.c2.p: `dict` của Python dùng **open addressing**: khi va chạm, nó dò các ô khác trong cùng mảng đến khi gặp ô trống. Với hệ số tải α, một lần tìm không thấy cần khoảng 1 / (1 − α) lần dò.\n\nĐầy một nửa thì là 2 lần dò. Đầy 90% thì là 10. Vì vậy `dict` mở rộng từ rất sớm, khi đầy khoảng hai phần ba.
-w03-3.c3.h: Two Sum trong một lượt
-w03-3.c3.p: Kiểm tra mọi cặp là O(n²). Thay vào đó, đi qua list một lần và giữ một dict từ **giá trị sang chỉ số** cho mọi thứ đã gặp. Với mỗi x, số cần ghép là `target - x`; nếu nó đã có trong dict, xong.\n\nMỗi lần tra là O(1) trung bình, nên cả bài là **thời gian O(n), bộ nhớ O(n)**. Bạn đổi bộ nhớ lấy tốc độ.
-w03-3.c4.h: Group Anagrams: chọn khóa
-w03-3.c4.p: Các anagram có cùng các chữ cái, nên cho mỗi từ một **khóa** giống nhau cho cả nhóm và dùng một dict chứa list.\n\n- Chữ cái đã sắp xếp: `tuple(sorted(w))` tốn O(k log k) cho mỗi từ dài k\n- Đếm chữ cái: một tuple 26 số tốn O(k) cho mỗi từ\n\nCả hai đều được. Khóa đếm nhanh hơn với từ dài; khóa sắp xếp dễ viết hơn.
-w03-3.c5.h: Khóa không được thay đổi
-w03-3.c5.p: Ô của một khóa được tính từ hash của nó lúc bạn thêm vào. Nếu khóa có thể đổi về sau, hash cũng đổi theo, và bảng sẽ tìm ở sai ô.\n\nVì vậy Python chỉ nhận khóa **hashable**: chuỗi, số và tuple chứa chúng. List không làm khóa được; hãy đổi nó thành tuple trước.
-w03-3.q0.q: Two Sum dùng dict chạy với…
-w03-3.q0.a0: thời gian O(n²)
-w03-3.q0.a1: thời gian O(n), bộ nhớ O(n)
-w03-3.q0.a2: thời gian O(log n)
-w03-3.q0.a3: thời gian O(n), bộ nhớ O(1)
-w03-3.q0.why: Một lượt với mỗi lần tra O(1) trung bình, và dict có thể chứa đến n phần tử.
-w03-3.q1.q: Với chaining, hệ số tải α = n / m là…
-w03-3.q1.a0: số ô
-w03-3.q1.a1: số khóa trung bình trong mỗi ô
-w03-3.q1.a2: hash của khóa
-w03-3.q1.a3: luôn bằng 1
-w03-3.q1.why: n khóa chia cho m ô: trung bình α khóa mỗi ô.
-w03-3.q2.q: Vì sao bảng băm mở rộng trước khi đầy?
-w03-3.q2.a0: Để tiết kiệm bộ nhớ
-w03-3.q2.a1: Vì tra cứu chậm dần khi hệ số tải tăng
-w03-3.q2.a2: Để sắp xếp các khóa
-w03-3.q2.a3: Python bắt buộc
-w03-3.q2.why: Open addressing cần khoảng 1 / (1 − α) lần dò, con số này tăng vọt khi gần đầy.
-w03-3.q3.q: Cái nào làm được khóa dict trong Python?
-w03-3.q3.a0: [1, 2]
-w03-3.q3.a1: {1, 2}
-w03-3.q3.a2: (1, 2)
-w03-3.q3.a3: {'a': 1}
-w03-3.q3.why: Tuple chứa giá trị hashable thì hashable; list, set và dict có thể thay đổi, nên không phải.
-w04-1.c0.h: Vector là một mũi tên, hay một list các số
-w04-1.c0.p: [3, 2] nghĩa là sang phải 3 và lên trên 2. Cộng vector là đặt các mũi tên nối đuôi nhau; nhân với một số (vô hướng) làm mũi tên dài ra hoặc ngắn lại.
-w04-1.c1.h: Tổ hợp tuyến tính và span
-w04-1.c1.p: a·v + b·w là một tổ hợp tuyến tính. Tất cả các điểm đến được theo cách đó gọi là span. Hai mũi tên không cùng hướng sẽ span cả mặt phẳng 2D.
-w04-1.c2.h: Ma trận biến đổi không gian
-w04-1.c2.p: Các cột của ma trận 2x2 cho biết hai mũi tên cơ sở [1, 0] và [0, 1] rơi vào đâu. Nhân một vector với ma trận sẽ di chuyển nó theo đúng cách đó. Các lớp của mạng neural làm chính xác điều này, trong nhiều chiều.
-w04-1.q0.q: [3, 2] + [1, -1] bằng gì?
-w04-1.q0.a0: [4, 1]
-w04-1.q0.a1: [3, -2]
-w04-1.q0.a2: [2, 3]
-w04-1.q0.a3: [4, 3]
-w04-1.q0.why: Cộng từng thành phần với nhau.
-w04-1.q1.q: Các cột của ma trận 2x2 cho bạn biết…
-w04-1.q1.a0: định thức của nó
-w04-1.q1.a1: hai vector cơ sở rơi vào đâu
-w04-1.q1.a2: ma trận nghịch đảo của nó
-w04-1.q1.a3: độ dài của vector
-w04-1.q1.why: Đó là hình ảnh trong tập 3 của 3Blue1Brown.
-w04-1.q2.q: Trong NumPy, toán tử nào nhân ma trận?
-w04-1.q2.a0: *
-w04-1.q2.a1: @
-w04-1.q2.a2: **
-w04-1.q2.a3: x
-w04-1.q2.why: * nhân từng phần tử; @ là tích ma trận.
-w04-2.c0.h: Vét cạn trước, rồi cắt bớt
-w04-2.c0.p: Một cách chắc chắn để bắt đầu bất kỳ bài nào:\n- Nói to lời giải **vét cạn (brute force)**, kể cả khi nó chậm\n- Nêu chi phí thời gian và bộ nhớ của nó\n- Tìm **B**ottleneck (nút thắt), việc **U**nnecessary (thừa) và việc **D**uplicated (lặp lại)\n\nBước cuối gọi là **BUD**. Lời giải vét cạn không phí: nó cho bạn một đáp án đúng để so sánh, và trong phỏng vấn nó cho thấy bạn luôn đưa ra được một lời giải chạy được.
-w04-2.c1.h: Biết mức tốt nhất bạn có thể mong đợi
-w04-2.c1.p: Hãy hỏi **thời gian chạy tốt nhất có thể tưởng tượng** là bao nhiêu. Cả hai bài tuần này đều phải nhìn mỗi số ít nhất một lần, nên không gì nhanh hơn O(n).\n\nKhi lời giải của bạn đã là O(n), đừng cố ép thời gian nữa. Thứ duy nhất còn cải thiện được là **bộ nhớ**: bạn có bỏ được dict hay list thừa để dùng O(1) không?
-w04-2.c2.h: Majority Element: ba lời giải
-w04-2.c2.p: Phần tử đa số xuất hiện nhiều hơn n/2 lần.\n- **Sắp xếp** rồi lấy phần tử ở giữa: O(n log n), vì phần tử đa số chắc chắn phủ vị trí giữa\n- **Đếm** bằng dict: thời gian O(n), bộ nhớ O(n)\n- **Bỏ phiếu Boyer–Moore**: giữ một ứng viên và một biến đếm. Gặp số trùng thì cộng 1, khác thì trừ 1, về 0 thì số tiếp theo thành ứng viên. Phần tử đa số không thể bị triệt tiêu hết. Thời gian O(n), **bộ nhớ O(1)**.
-w04-2.c2.cap: Số trùng thêm một phiếu, số khác bớt một phiếu; phần tử đa số vẫn đứng vững đến cuối.
-w04-2.c3.h: Missing Number: tổng hoặc XOR
-w04-2.c3.p: Các số 0..n cộng lại bằng n(n+1)/2. Trừ đi tổng thật, phần chênh lệch chính là số bị thiếu.\n\nMẹo thứ hai dùng **XOR** (`^`): x ^ x = 0 và x ^ 0 = x. XOR mọi chỉ số và mọi giá trị với nhau; mỗi số có mặt tự triệt tiêu, chỉ còn lại số bị thiếu. Cả hai đều thời gian O(n), bộ nhớ O(1). XOR không bao giờ tạo ra tổng lớn, điều này quan trọng ở các ngôn ngữ mà số nguyên có thể tràn.
-w04-2.c4.h: Kiểm tra các trường hợp biên, không chỉ ví dụ
-w04-2.c4.p: Ví dụ cho sẵn hầu như không bao giờ làm hỏng code của bạn. Các trường hợp biên mới làm. Trước khi nộp, chạy thử những đầu vào nhỏ nhất và lạ nhất:\n- chỉ một phần tử\n- đáp án nằm ở ngay đầu hoặc ngay cuối (thiếu 0, thiếu n)\n- mọi phần tử giống nhau\n\nViết chúng thành các dòng `assert` để chúng chạy mỗi lần bạn sửa code.
-w04-2.q0.q: Tổng của 0..n là…
-w04-2.q0.a0: n²
-w04-2.q0.a1: n(n+1)/2
-w04-2.q0.a2: 2n
-w04-2.q0.a3: n(n-1)
-w04-2.q0.why: Ghép hai đầu: 0 + n, 1 + (n−1), và cứ thế.
-w04-2.q1.q: Bỏ phiếu Boyer–Moore dùng thêm bao nhiêu bộ nhớ?
-w04-2.q1.a0: O(n)
-w04-2.q1.a1: O(1)
-w04-2.q1.a2: O(log n)
-w04-2.q1.a3: O(n²)
-w04-2.q1.why: Chỉ một ứng viên và một biến đếm.
-w04-2.q2.q: Lời giải Missing Number của bạn đã là thời gian O(n). Còn gì để cải thiện?
-w04-2.q2.a0: Thời gian, xuống O(log n)
-w04-2.q2.a1: Bộ nhớ, nếu nó dùng thêm một set hay list
-w04-2.q2.a2: Không đổi được gì
-w04-2.q2.a3: Sắp xếp trước
-w04-2.q2.why: Bạn phải đọc mọi số, nên O(n) là thời gian tốt nhất có thể. Chỉ bộ nhớ còn cải thiện được.
-w04-2.q3.q: 6 ^ 6 ^ 3 trong Python bằng gì?
-w04-2.q3.a0: 15
-w04-2.q3.a1: 0
-w04-2.q3.a2: 3
-w04-2.q3.a3: 6
-w04-2.q3.why: 6 ^ 6 bằng 0, và 0 ^ 3 bằng 3.
-w04-3.c0.h: Viết lại cho thấy lỗ hổng thật
-w04-3.c0.p: Viết lại từ một thư mục trống là một bài kiểm tra, không phải chép lại. Mỗi lần bị kẹt, bạn đã tìm ra một thứ mình tưởng là biết. Ghi nó lại: những ghi chú đó là danh sách ôn tập của bạn.
-w04-3.c1.h: So sánh, rồi cải thiện
-w04-3.c1.p: Khi mỗi script chạy được, đặt nó cạnh bản Tuần 1. Ngắn hơn không? Tên rõ hơn không? Xử lý lỗi tốt hơn không? Viết ra 3 điều bạn giờ làm tốt hơn và 3 điều bạn đã quên.
-w04-3.q0.q: Bạn bị kẹt khi viết lại bước lưu của danh sách việc cần làm. Nên làm gì tiếp?
-w04-3.q0.a0: Mở file Tuần 1 của bạn
-w04-3.q0.a1: Xem tài liệu Python về json, rồi ghi lại lỗ hổng
-w04-3.q0.a2: Nhờ AI viết
-w04-3.q0.a3: Bỏ qua bước lưu
-w04-3.q0.why: Được phép xem tài liệu; ghi chú biến lỗ hổng thành một mục ôn tập.
-w04-3.q1.q: Vì sao so sánh với bản Tuần 1?
-w04-3.q1.a0: Để chép các dòng còn thiếu
-w04-3.q1.a1: Để thấy bạn đã quên gì và giờ làm tốt hơn ở đâu
-w04-3.q1.a2: Git cần thế
-w04-3.q1.a3: Nó không có ích
-w04-3.q1.why: Nó đo tiến bộ của bạn một cách trung thực.
 w04-3.lab.intro: Viết lại ba chương trình Tuần 1 mà không nhìn bản gốc. Cùng brief, cùng test: so xem bạn đã quên gì.
-w05-1.c0.h: Thiết kế các hàm trước
-w05-1.c0.p: Một app theo dõi chi tiêu có thể cần: add_expense(), load(), save(), monthly_summary(). Mỗi hàm làm một việc. main() đọc lệnh và gọi đúng hàm. Phác thảo trên giấy trước khi code.
-w05-1.c1.h: Giữ dữ liệu đơn giản
-w05-1.c1.p: Lưu mỗi khoản chi là một dict có ngày, số tiền và hạng mục, trong một list được lưu ra JSON. Gom theo hạng mục bằng một dict. datetime.date.fromisoformat() biến "2026-12-20" thành một ngày.
-w05-1.c2.h: Tận dụng tốt phần review
-w05-1.c2.p: Dán code của bạn cho Claude kèm câu “Review my code for W5-L1”. Tự sửa 3 vấn đề lớn nhất, theo cách của bạn. Theo PEP 8 về cách đặt tên và trình bày để người khác đọc được.
-w05-1.q0.q: Vì sao nên lên kế hoạch các hàm trên giấy trước?
-w05-1.q0.a0: Python bắt buộc
-w05-1.q0.a1: Nó cho mỗi phần một việc rõ ràng trước khi code rối lên
-w05-1.q0.a2: Gõ nhanh hơn
-w05-1.q0.a3: Người review yêu cầu
-w05-1.q0.why: Có cấu trúc trước giúp chương trình 150 dòng vẫn dễ đọc.
-w05-1.q1.q: PEP 8 khuyên đặt tên hàm kiểu…
-w05-1.q1.a0: MonthlySummary
-w05-1.q1.a1: monthlySummary
-w05-1.q1.a2: monthly_summary
-w05-1.q1.a3: MONTHLY_SUMMARY
-w05-1.q1.why: Hàm và biến dùng chữ thường với dấu gạch dưới.
 w05-1.lab.intro: Chương trình lớn nhất của bạn từ trước đến giờ. Lần này không có test cố định: hãy tự viết brief trước.
 w05-1.lab.budget.title: Chương trình 150 dòng của bạn
 w05-1.lab.budget.goal: Một chương trình khoảng 150 dòng do bạn tự thiết kế, ví dụ app theo dõi chi tiêu lưu các khoản chi vào JSON và in tổng kết theo tháng.
@@ -504,27 +675,3 @@ w05-1.lab.budget.hint2: f"{cat:<12}{total:>8.2f}" căn tên và số tiền thà
 w05-1.lab.budget.need0: json
 w05-1.lab.budget.need1: datetime: ngày và tháng
 w05-1.lab.budget.need2: f-string: căn thành cột
-w05-2.c0.h: Ôn giãn cách hiệu quả hơn học dồn
-w05-2.c0.p: Quay lại một bài sau một khoảng nghỉ giúp nhớ lâu hơn nhiều so với giải nó hai lần liền. Những bài bạn làm sai trong tháng 12 chính là những bài đáng làm lại bây giờ.
-w05-2.c1.h: Editor trống, không ghi chú
-w05-2.c1.p: Làm lại từ đầu mỗi bài đã sai. Nói to pattern trước (hash map? two pointers?). Chỉ tính là xong khi nó pass ngay lần nộp đầu.
-w05-2.q0.q: Bài nào đáng làm lại nhất?
-w05-2.q0.a0: Những bài bạn giải nhanh
-w05-2.q0.a1: Những bài bạn làm sai hoặc phải xem lời giải
-w05-2.q0.a2: Bài mới ngẫu nhiên
-w05-2.q0.a3: Chỉ bài khó
-w05-2.q0.why: Bài làm sai chỉ ra lỗ hổng thật của bạn.
-w05-2.q1.q: Luyện tập giãn cách nghĩa là…
-w05-2.q1.a0: luyện thành những khối dài
-w05-2.q1.a1: quay lại nội dung sau những khoảng thời gian nghỉ
-w05-2.q1.a2: học và nghỉ mỗi 5 phút
-w05-2.q1.a3: bỏ qua ôn tập
-w05-2.q1.why: Khoảng nghỉ giữa các lần lặp lại giúp trí nhớ bền hơn.
-w05-3.c0.h: Chỉ tick khi nó đúng thật
-w05-3.c0.p: Checkpoint là một bài kiểm tra, không phải thủ tục. Làm từng phần thật sự, không xem ghi chú. Nếu một phần chưa đạt, ghi lỗ hổng vào ghi chú tuần này và xếp nó vào tuần đầu tháng 1.
-w05-3.q0.q: Bạn làm được 4 trong 5 phần của checkpoint. Bạn làm gì?
-w05-3.q0.a0: Cứ tick
-w05-3.q0.a1: Để mở, ghi lại lỗ hổng và sửa trong tháng 1
-w05-3.q0.a2: Bỏ qua tháng 1
-w05-3.q0.a3: Xóa checkpoint
-w05-3.q0.why: Một checkpoint trung thực giữ cho lỗ hổng nhỏ không lớn thêm.

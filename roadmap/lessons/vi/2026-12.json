@@ -2,123 +2,159 @@
  "w01-1": {
   "cards": {
    "0": {
-    "h": "Giá trị có kiểu dữ liệu",
-    "p": "Python làm việc với số (int và float), chuỗi (str) và list. Kiểu dữ liệu quyết định bạn làm được gì: cộng các số, nối chuỗi bằng +, và lấy phần tử của list bắt đầu từ chỉ số 0.\n\nPhép chia / luôn cho ra float. Dùng // khi bạn muốn số nguyên."
+    "h": "Giá trị nào cũng có kiểu",
+    "p": "Giả sử bạn ghi lại một ca làm: 7.5 giờ, tên bạn, và một list độ dài các ca. Python thấy ba kiểu giá trị ở đây: **float** (7.5), **str** (chữ nằm trong ngoặc kép) và **list**. Số nguyên thì là **int**.\n\nKiểu quyết định bạn làm được gì với giá trị đó. Bạn cộng được các số, nối chuỗi bằng `+`, và lấy phần tử của list theo vị trí, bắt đầu từ 0. `shifts[-1]` thì đếm từ cuối lên.\n\nCó một chỗ hay vấp: `/` luôn cho ra float. Muốn ra số nguyên thì dùng `//`.",
+    "check": {
+     "q": "`[8, 3, 9, 2][-2]` cho ra gì?",
+     "why": "-1 là phần tử cuối, nên -2 là phần tử ngay trước nó: 9."
+    }
    },
    "1": {
-    "h": "Quyết định bằng if, lặp bằng for",
-    "p": "if / elif / else chỉ chạy một khối lệnh khi điều kiện của nó đúng. for đi qua từng phần tử trong list (hoặc bất cứ thứ gì lặp qua được). range(n) cho từ 0 đến n - 1.\n\nThụt lề chính là cú pháp: các dòng thụt vào là một khối."
+    "h": "Quyết định bằng if, lặp lại bằng for",
+    "p": "Hầu hết chương trình chỉ xoay quanh hai việc: ra quyết định, và lặp lại một bước.\n\n`if` / `elif` / `else` chỉ chạy một khối khi điều kiện đúng. `for` đi qua từng phần tử trong list, lần lượt từng cái. `range(n)` cho bạn các số từ 0 đến n - 1, nên `range(3)` là 0, 1, 2.\n\nVậy Python biết dòng nào nằm trong khối bằng cách nào? Nhờ **thụt lề**. Các dòng thụt vào chính là khối, nên mấy khoảng trắng đó quan trọng thật đấy.",
+    "check": {
+     "q": "`for i in range(4): print(i)` in ra số cuối cùng là bao nhiêu?",
+     "why": "range(4) dừng trước 4, nên nó in 0, 1, 2 và 3."
+    }
    },
    "2": {
-    "h": "while lặp cho đến khi điều kiện sai",
-    "p": "Dùng while khi bạn không biết trước phải lặp bao nhiêu lần. break thoát vòng lặp sớm; continue bỏ qua phần còn lại để sang vòng tiếp theo. Nhớ để thứ gì đó bên trong làm thay đổi điều kiện, nếu không vòng lặp sẽ chạy mãi."
+    "h": "while lặp đến khi có gì đó thay đổi",
+    "p": "Có lúc bạn không biết trước cần bao nhiêu vòng. Ví dụ bạn cứ cộng thêm ca 6 tiếng cho đến khi vượt 20 tiếng. Đó là việc của **while**: nó lặp chừng nào điều kiện còn đúng.\n\n`break` thoát khỏi vòng lặp sớm, còn `continue` bỏ qua phần còn lại để sang vòng tiếp theo.\n\nCái bẫy kinh điển: nếu không có gì trong vòng lặp làm điều kiện thay đổi, nó sẽ chạy mãi. Đó là **vòng lặp vô hạn**.",
+    "check": {
+     "q": "`n = 1`, rồi `while n < 10: n = n * 2`. Sau vòng lặp n bằng bao nhiêu?",
+     "why": "n đi 1, 2, 4, 8, 16. Đến 16 thì n < 10 sai, nên vòng lặp dừng."
+    }
    },
    "3": {
-    "h": "Hàm đóng gói một bước bạn dùng lại",
-    "p": "def đặt tên cho một khối code. Tham số có thể có giá trị mặc định, và người gọi có thể truyền đối số theo tên. return trả một giá trị về; không có return thì hàm trả về None."
+    "h": "Hàm gói lại một bước bạn dùng nhiều lần",
+    "p": "Nếu bạn tính lương ở năm chỗ khác nhau, hãy viết nó một lần thành **hàm**. `def` đặt tên cho một khối code.\n\n**Tham số** là đầu vào của hàm. Tham số có thể có giá trị mặc định, như `rate=28.0`, nên người gọi có thể bỏ trống hoặc truyền giá trị khác theo tên.\n\n`return` gửi một giá trị về cho chỗ đã gọi hàm. Không có nó thì hàm lặng lẽ trả về **None**.",
+    "check": {
+     "q": "`def bonus(x): x * 2` không có `return`. `bonus(5)` là gì?",
+     "a": {
+      "0": "Báo lỗi"
+     },
+     "why": "Không có return thì hàm trả về None, kể cả khi nó có tính toán gì đó ở giữa."
+    }
+   },
+   "4": {
+    "h": "Viết nốt hàm này",
+    "p": "Hàm này cần gắn nhãn ca làm là dài hay ngắn, nhưng thiếu mất một từ. Hãy tự nghĩ xem chỗ trống là gì trước khi nhìn các đáp án.",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "return trả \"long\" về và kết thúc hàm. Nếu dùng print, nó sẽ hiện \"long\" rồi vẫn trả về \"short\"."
+    }
+   }
+  },
+  "explain": {
+   "q": "Một người bạn hỏi `print` và `return` trong hàm khác nhau chỗ nào. Bạn sẽ giải thích thế nào?",
+   "pts": {
+    "0": "`print` hiện một giá trị lên màn hình, và chỉ có vậy.",
+    "1": "`return` trả một giá trị về cho đoạn code đã gọi hàm, để nó lưu lại hoặc dùng tiếp.",
+    "2": "Hàm không có `return` sẽ trả về `None`."
    }
   },
   "quiz": {
    "0": {
-    "q": "17 // 5 trong Python cho ra gì?",
-    "a": {
-     "0": "3.4",
-     "1": "3",
-     "2": "2",
-     "3": "4"
-    },
-    "why": "// là phép chia lấy phần nguyên: nó bỏ phần thập phân."
+    "q": "Trong Python, `17 // 5` cho ra gì?",
+    "why": "// là phép chia lấy phần nguyên: nó bỏ phần sau dấu thập phân."
    },
    "1": {
-    "q": "Lặp qua range(3) sẽ được những số nào?",
-    "a": {
-     "0": "1, 2, 3",
-     "1": "0, 1, 2, 3",
-     "2": "0, 1, 2",
-     "3": "3, 2, 1"
-    },
+    "q": "Khi lặp qua `range(3)`, bạn nhận được những số nào?",
     "why": "range(n) bắt đầu từ 0 và dừng trước n."
    },
    "2": {
-    "q": "Một hàm không có lệnh return. Gọi nó sẽ nhận lại gì?",
+    "q": "Một hàm không có `return`. Gọi nó thì nhận lại gì?",
     "a": {
-     "0": "0",
-     "1": "Một lỗi",
-     "2": "None",
-     "3": "Một chuỗi rỗng"
+     "2": "Báo lỗi",
+     "3": "Chuỗi rỗng"
     },
-    "why": "Mọi hàm Python đều trả về None trừ khi nó return thứ khác."
+    "why": "Mọi hàm Python đều trả về None, trừ khi nó trả về thứ khác."
    },
    "3": {
-    "q": "Trong def pay(hours, rate=28.0), rate=28.0 là gì?",
+    "q": "Trong `def pay(hours, rate=28.0)`, `rate=28.0` là gì?",
     "a": {
      "0": "Một biến toàn cục",
-     "1": "Giá trị mặc định cho rate",
-     "2": "Một type hint",
-     "3": "Một đối số bắt buộc"
+     "1": "Một tham số bắt buộc",
+     "2": "Gợi ý kiểu cho rate",
+     "3": "Một giá trị mặc định"
     },
-    "why": "Nếu người gọi không truyền rate, nó bằng 28.0."
+    "why": "Nếu người gọi không truyền rate, nó là 28.0."
    }
   }
  },
  "w01-2": {
   "cards": {
    "0": {
-    "h": "List: có thứ tự và thay đổi được",
-    "p": "List giữ các phần tử theo thứ tự và bạn có thể thay đổi nó: append, insert, remove, sort. Dùng list khi thứ tự quan trọng hoặc phần tử có thể lặp lại."
+    "h": "List: có thứ tự và sửa được",
+    "p": "Nghĩ về điểm các môn trong học kỳ của bạn. Chúng có thứ tự, một điểm có thể xuất hiện hai lần, và bạn sẽ thêm điểm sau này. Đó là một **list**.\n\nList giữ các phần tử theo thứ tự và cho bạn sửa: `append` thêm vào cuối, `insert` chèn vào một vị trí, `remove` bỏ một phần tử ra, và `sort` sắp xếp chúng.",
+    "check": {
+     "q": "`a = [3, 1, 2]`, rồi `a.append(0)`, rồi `a.sort()`. `a` là gì?",
+     "why": "append thêm 0 vào cuối, rồi sort xếp cả bốn số theo thứ tự."
+    }
    },
    "1": {
-    "h": "Tuple: nhóm cố định",
-    "p": "Tuple giống một list không thay đổi được. Dùng nó cho một bản ghi nhỏ cố định, như (date, hours), hoặc để trả về hai giá trị từ một hàm. Tuple làm được khóa của dictionary; list thì không."
+    "h": "Tuple: bản ghi nhỏ, cố định",
+    "p": "**Tuple** giống một list không sửa được sau khi đã tạo. Dùng nó cho một bản ghi nhỏ đi cùng nhau, như (ngày, số giờ) của một ca, hoặc để trả về hai giá trị từ một hàm.\n\nBạn có thể **unpack** tuple thẳng vào các tên: `date, hours = shift`.\n\nVì tuple không bao giờ đổi, nó làm được key của dictionary. List thì không.",
+    "check": {
+     "q": "Với `t = (1, 2)`, việc nào bạn KHÔNG làm được?",
+     "a": {
+      "0": "đọc t[0]",
+      "1": "gán t[0] = 5"
+     },
+     "why": "Tuple không sửa được sau khi tạo, nên gán vào t[0] sẽ báo lỗi."
+    }
    },
    "2": {
-    "h": "Dict tra cứu theo khóa",
-    "p": "Dictionary ánh xạ khóa sang giá trị. Tra một khóa luôn nhanh dù dict lớn cỡ nào. get() trả về giá trị mặc định thay vì báo lỗi khi không có khóa đó."
+    "h": "Dict tra cứu theo key",
+    "p": "Giờ bạn muốn điểm môn COS20007. Dò từng phần tử trong list thì vừa chậm vừa vụng. **Dictionary** nối **key** với **value**: đưa key vào là nhận value ngay, dict to đến đâu cũng vậy.\n\n`d[key]` sẽ lỗi nếu không có key đó. `d.get(key, default)` thì trả về giá trị mặc định. `.items()` cho bạn lặp qua key và value cùng lúc.",
+    "check": {
+     "q": "`d = {\"a\": 1}`. `d.get(\"b\", 0)` cho ra gì?",
+     "why": "Không có key đó, nên get() trả về giá trị mặc định bạn truyền vào: 0."
+    }
    },
    "3": {
-    "h": "Set giữ phần tử không trùng; comprehension tạo tập hợp",
-    "p": "Set bỏ các phần tử trùng và kiểm tra \"có trong đó không\" rất nhanh. Comprehension tạo một list, dict hoặc set từ một vòng lặp chỉ trong một dòng."
+    "h": "Set giữ mỗi thứ một cái",
+    "p": "**Set** chỉ giữ các phần tử không trùng nhau. Bỏ \"Mon\" vào hai lần thì nó chỉ lưu một lần.\n\nKiểm tra một thứ có nằm trong set không rất nhanh, nên set hợp với kiểu câu hỏi \"mình gặp cái này chưa nhỉ?\".",
+    "check": {
+     "q": "`len(set([1, 1, 2, 2, 2]))` bằng bao nhiêu?",
+     "why": "Set giữ một số 1 và một số 2, nên độ dài là 2."
+    }
+   },
+   "4": {
+    "h": "Comprehension tạo một tập hợp chỉ trong một dòng",
+    "p": "**Comprehension** là một vòng lặp kèm bộ lọc gói gọn trong một dòng. Đọc `[h for h in hours if h > 5]` thế này: cho mình từng h trong hours, nhưng chỉ khi nó lớn hơn 5.\n\nCùng ý đó tạo được dict bằng `{key: value for ...}` và set bằng `{x for ...}`.",
+    "check": {
+     "q": "`[x * 10 for x in [1, 2, 3] if x != 2]` cho ra gì?",
+     "why": "Nó bỏ qua 2, rồi nhân các số còn lại với 10."
+    }
+   }
+  },
+  "explain": {
+   "q": "Khi nào bạn chọn dict thay vì list? Giải thích bằng một ví dụ của riêng bạn.",
+   "pts": {
+    "0": "List giữ các phần tử theo thứ tự, và bạn tìm theo vị trí.",
+    "1": "Dict tra cứu theo key, như mã môn để ra điểm của môn đó.",
+    "2": "Tra dict vẫn nhanh dù nó to đến đâu; dò list thì càng dài càng chậm."
    }
   },
   "quiz": {
    "0": {
-    "q": "Bạn cần tra điểm của một môn theo mã môn, thật nhanh. Kiểu nào hợp nhất?",
-    "a": {
-     "0": "list",
-     "1": "tuple",
-     "2": "dict",
-     "3": "set"
-    },
-    "why": "Dict ánh xạ một khóa (mã môn) sang một giá trị (điểm) và tra cứu nhanh."
+    "q": "Bạn cần tra điểm một môn theo mã môn, thật nhanh. Kiểu nào hợp nhất?",
+    "why": "Dict nối key (mã môn) với value (điểm) và tra cứu rất nhanh."
    },
    "1": {
-    "q": "len({\"Mon\", \"Tue\", \"Mon\"}) bằng bao nhiêu?",
+    "q": "`len({\"Mon\", \"Tue\", \"Mon\"})` bằng bao nhiêu?",
     "a": {
-     "0": "3",
-     "1": "2",
-     "2": "1",
-     "3": "Một lỗi"
+     "3": "Báo lỗi"
     },
     "why": "Set chỉ giữ phần tử không trùng, nên \"Mon\" chỉ được lưu một lần."
    },
    "2": {
-    "q": "Cái nào dưới đây làm được khóa của dictionary?",
-    "a": {
-     "0": "[1, 2]",
-     "1": "(1, 2)",
-     "2": "{1, 2}",
-     "3": "{\"a\": 1}"
-    },
-    "why": "Khóa phải bất biến (hashable). Tuple thì được; list, set và dict thì không."
+    "q": "Cái nào dưới đây làm được key của dictionary?",
+    "why": "Key không bao giờ được thay đổi. Tuple không đổi được; list, set và dict thì đổi được."
    },
    "3": {
-    "q": "[h for h in [4, 6, 8] if h > 5] cho ra gì?",
-    "a": {
-     "0": "[4]",
-     "1": "[6, 8]",
-     "2": "[True, True]",
-     "3": "[4, 6, 8]"
-    },
+    "q": "`[h for h in [4, 6, 8] if h > 5]` cho ra gì?",
     "why": "Comprehension chỉ giữ những phần tử thỏa điều kiện."
    }
   }
@@ -126,62 +162,101 @@
  "w01-3": {
   "cards": {
    "0": {
-    "h": "Module chia code thành nhiều file",
-    "p": "File .py nào cũng là một module bạn import được. Code nằm dưới if __name__ == \"__main__\": chỉ chạy khi bạn chạy trực tiếp file đó, không chạy khi file khác import nó."
+    "h": "Module chia code ra nhiều file",
+    "p": "Khi chương trình dài hơn một hai màn hình, bạn chia nó ra. Mỗi file `.py` là một **module**, và file khác có thể `import` nó.\n\nCó một chỗ hay vấp: import một file là chạy nó từ trên xuống dưới. Nên code nào bạn chỉ muốn chạy khi tự chạy file đó thì đặt dưới `if __name__ == \"__main__\":`. Khi bị import, khối đó được bỏ qua.",
+    "check": {
+     "q": "main.py viết `import money`. Code dưới `if __name__ == \"__main__\":` của money.py có chạy không?",
+     "a": {
+      "0": "Không, nó bị bỏ qua",
+      "1": "Chỉ lần đầu tiên",
+      "2": "Có, lần nào cũng chạy"
+     },
+     "why": "Khi import, __name__ là \"money\" chứ không phải \"__main__\", nên khối đó bị bỏ qua."
+    }
    },
    "1": {
-    "h": "f-string và file",
-    "p": "f-string chèn giá trị thẳng vào chuỗi, định dạng viết sau dấu hai chấm. Mở file trong khối with: nó tự đóng file cho bạn, kể cả khi có lỗi."
+    "h": "f-string đưa giá trị vào chữ",
+    "p": "Nối chữ bằng `+` rất nhanh rối. **f-string** cho bạn đặt giá trị thẳng vào chữ: thêm `f` trước dấu ngoặc kép và để mỗi giá trị trong `{}`.\n\nSau dấu hai chấm bạn nói cách định dạng. `:,.2f` nghĩa là có dấu phẩy ngăn hàng nghìn và 2 chữ số thập phân.",
+    "check": {
+     "q": "`f\"{3.14159:.2f}\"` cho ra gì?",
+     "why": ".2f làm tròn đến 2 chữ số thập phân."
+    }
    },
    "2": {
-    "h": "JSON lưu dữ liệu của bạn",
-    "p": "json.dump ghi dict và list của Python ra file dạng JSON; json.load đọc chúng lại. Đó là cách một app nhỏ nhớ dữ liệu giữa các lần chạy."
+    "h": "Mở file trong khối with",
+    "p": "Muốn đọc hay ghi file, hãy `open` nó trong khối **with**. Khi khối kết thúc, Python tự đóng file cho bạn, kể cả khi có lỗi giữa chừng.\n\nĐối số thứ hai là chế độ: `\"w\"` để ghi (và xóa sạch nội dung cũ), `\"a\"` để ghi thêm vào cuối, còn bỏ trống nghĩa là đọc.",
+    "check": {
+     "q": "Một file đang có 10 dòng. Bạn mở nó bằng `\"w\"` và ghi 1 dòng. Giờ file có bao nhiêu dòng?",
+     "why": "\"w\" làm file trống trước khi ghi. Muốn thêm vào cuối thì dùng \"a\"."
+    }
    },
    "3": {
+    "h": "JSON giữ dữ liệu giữa các lần chạy",
+    "p": "Tắt chương trình là các biến mất hết. Muốn nhớ gì thì phải lưu ra file. **JSON** là định dạng chữ trông gần y hệt dict và list của Python.\n\n`json.dump(data, f)` ghi nó ra và `json.load(f)` đọc lại. Một app to-do nhỏ giữ công việc của bạn theo cách đó.",
+    "check": {
+     "q": "App to-do của bạn quên sạch công việc mỗi khi tắt. Thiếu cái gì?",
+     "a": {
+      "0": "một f-string đẹp hơn",
+      "1": "một list dài hơn",
+      "2": "lưu bằng json.dump"
+     },
+     "why": "Không có gì được ghi xuống ổ đĩa, nên công việc biến mất cùng chương trình. Lưu bằng json.dump, đọc lại bằng json.load."
+    }
+   },
+   "4": {
     "h": "try / except giữ chương trình chạy tiếp",
-    "p": "Bọc phần code có thể lỗi. Bắt đúng loại lỗi bạn đoán trước, không bắt mọi lỗi. finally luôn chạy dù chuyện gì xảy ra."
+    "p": "Có những đoạn code có thể lỗi vì lý do ngoài tầm tay bạn: file không có, hoặc người dùng gõ chữ thay vì số. Bọc đoạn code đó trong **try**, và nói nên làm gì thay thế trong **except**.\n\nHãy bắt đúng **loại lỗi cụ thể** bạn đoán trước, như `FileNotFoundError`. Một `except:` trống trơn sẽ giấu luôn cả bug thật của bạn. `finally` thì chạy dù có chuyện gì xảy ra.",
+    "check": {
+     "q": "Vì sao `except FileNotFoundError:` tốt hơn một `except:` trống trơn?",
+     "a": {
+      "0": "Python cần cái tên đó",
+      "1": "Nó chạy nhanh hơn nhiều",
+      "2": "Bug khác vẫn hiện ra"
+     },
+     "why": "Một except trống nuốt mọi lỗi, kể cả lỗi do chính bạn viết sai, nên bạn không bao giờ thấy chúng."
+    }
+   }
+  },
+  "explain": {
+   "q": "Chương trình của bạn bị lỗi khi file lưu chưa tồn tại. Giải thích cách bạn sửa bằng try / except.",
+   "pts": {
+    "0": "Đặt đoạn code mở file vào trong `try`.",
+    "1": "Bắt `FileNotFoundError` trong `except`, và bắt đầu với dữ liệu trống.",
+    "2": "Chỉ bắt đúng lỗi đó, để các bug khác vẫn hiện ra."
    }
   },
   "quiz": {
    "0": {
-    "q": "Vì sao nên mở file bằng khối with?",
+    "q": "Vì sao nên mở file bằng khối `with`?",
     "a": {
-     "0": "Nó nhanh hơn",
-     "1": "Nó tự đóng file, kể cả sau khi có lỗi",
-     "2": "Đó là cách duy nhất để đọc chữ",
-     "3": "Nó làm file chỉ đọc được"
+     "0": "Nó đọc file nhanh hơn",
+     "1": "Nó làm file chỉ đọc được",
+     "2": "Nó tự đóng file cho bạn",
+     "3": "Đó là cách duy nhất để đọc"
     },
-    "why": "with gọi close() cho bạn khi khối lệnh kết thúc."
+    "why": "with tự gọi close() khi khối kết thúc, kể cả sau khi có lỗi."
    },
    "1": {
-    "q": "f\"{1234.5:,.2f}\" cho ra gì?",
-    "a": {
-     "0": "1234.5",
-     "1": "1,234.50",
-     "2": "1234.50",
-     "3": "1,234.5"
-    },
-    "why": ", thêm dấu phân cách hàng nghìn và .2f cho 2 chữ số thập phân."
+    "q": "`f\"{1234.5:,.2f}\"` cho ra gì?",
+    "why": "Dấu phẩy thêm phần ngăn hàng nghìn và .2f cho 2 chữ số thập phân."
    },
    "2": {
-    "q": "Code dưới if __name__ == \"__main__\": chạy khi…",
+    "q": "Code dưới `if __name__ == \"__main__\":` chạy khi…",
     "a": {
-     "0": "file được import",
-     "1": "file được chạy trực tiếp",
+     "0": "file được chạy trực tiếp",
+     "1": "file bị import",
      "2": "lúc nào cũng chạy",
-     "3": "không bao giờ"
+     "3": "không bao giờ, đó là comment"
     },
     "why": "Khi import, __name__ là tên module, nên khối đó bị bỏ qua."
    },
    "3": {
-    "q": "Cách nào tốt hơn?",
+    "q": "Cách nào là thói quen tốt hơn?",
     "a": {
-     "0": "except: (bắt mọi thứ)",
-     "1": "except FileNotFoundError:",
-     "2": "Không dùng try",
-     "3": "except Exception: pass"
+     "0": "except: (bắt hết)",
+     "3": "không dùng try gì cả"
     },
-    "why": "Bắt đúng lỗi bạn đoán trước để các bug thật vẫn lộ ra."
+    "why": "Bắt đúng lỗi bạn đoán trước, để bug thật vẫn hiện ra."
    }
   }
  },
@@ -189,47 +264,80 @@
   "cards": {
    "0": {
     "h": "Class là một bản thiết kế",
-    "p": "Class gói dữ liệu (thuộc tính) cùng với các hàm dùng dữ liệu đó (phương thức). Mỗi object tạo từ class có dữ liệu riêng. __init__ chạy khi bạn tạo object, và self chính là object đó."
+    "p": "Giả sử bạn theo dõi các ca làm. Mỗi ca có ngày, giờ bắt đầu và giờ kết thúc, và bạn cứ hỏi đi hỏi lại một câu: ca này mấy tiếng? **Class** gói dữ liệu đó cùng với các hàm dùng nó.\n\nDữ liệu là **attribute**, còn các hàm là **method**. `__init__` chạy khi bạn tạo một object và gán dữ liệu cho nó. `self` chính là object đó, nên `self.end` nghĩa là giờ kết thúc của ca này.",
+    "check": {
+     "q": "`s = Shift(\"Fri\", 10, 14)`. `s.hours()` bằng bao nhiêu?",
+     "why": "hours() trả về giờ kết thúc trừ giờ bắt đầu: 14 - 10 = 4."
+    }
    },
    "1": {
-    "h": "Object dùng rất hợp trong list",
-    "p": "Khi mỗi ca làm là một object, một list các ca rất dễ cộng tổng, sắp xếp hay lọc."
+    "h": "Nhiều object, một list",
+    "p": "Khi mỗi ca là một object, một tuần chỉ là một list các ca. Cộng tổng, sắp xếp hay lọc đều chỉ còn một dòng, vì mỗi object tự biết trả lời `hours()` của chính nó.",
+    "check": {
+     "q": "`week = [Shift(\"Mon\", 9, 12), Shift(\"Tue\", 13, 17)]`. `sum(s.hours() for s in week)` bằng bao nhiêu?",
+     "why": "3 tiếng cộng 4 tiếng là 7."
+    }
    },
    "2": {
-    "h": "Kế thừa dùng lại một class",
-    "p": "Class con nhận mọi thứ từ class cha và có thể thêm hoặc sửa phương thức. super() gọi phiên bản của class cha."
+    "h": "Kế thừa để dùng lại một class",
+    "p": "Ca đêm vẫn là một ca, chỉ là lương cao hơn. Thay vì chép lại cả class, hãy viết một **subclass**: `class NightShift(Shift)` nhận mọi attribute và method của `Shift`, và bạn chỉ thêm phần khác biệt.\n\nNếu subclass cần phiên bản method của lớp cha, `super()` sẽ gọi nó.",
+    "check": {
+     "q": "`NightShift` có cần method `hours()` riêng để trả lời `n.hours()` không?",
+     "a": {
+      "0": "Không, nó kế thừa",
+      "1": "Chỉ khi có super()",
+      "2": "Có, không thì lỗi"
+     },
+     "why": "Subclass nhận mọi method của lớp cha, nên hours() lấy từ Shift."
+    }
+   },
+   "3": {
+    "h": "Thêm một method",
+    "p": "Thêm method `is_long()` cho biết một ca có từ 6 tiếng trở lên không. Thiếu mất một từ. Từ nào?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Method nào cũng nhận object làm tham số đầu tiên, và theo quy ước nó tên là self."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích `self` là gì cho một người mới chỉ viết hàm bình thường.",
+   "pts": {
+    "0": "`self` là object mà method đang được gọi trên đó.",
+    "1": "Khi bạn viết `s.hours()`, Python truyền `s` vào làm `self`.",
+    "2": "Nhờ vậy một method dùng được dữ liệu riêng của từng object."
    }
   },
   "quiz": {
    "0": {
-    "q": "self bên trong một phương thức là gì?",
+    "q": "`self` trong một method là gì?",
     "a": {
      "0": "Chính class đó",
-     "1": "Object mà phương thức được gọi trên đó",
-     "2": "Từ khóa cho dữ liệu riêng tư",
-     "3": "Class cha"
+     "1": "Lớp cha",
+     "2": "Object đang gọi method",
+     "3": "Từ khóa cho dữ liệu riêng"
     },
-    "why": "Python truyền object làm đối số đầu tiên, theo quy ước đặt tên là self."
+    "why": "Python truyền object vào làm đối số đầu tiên, theo quy ước tên là self."
    },
    "1": {
-    "q": "__init__ chạy khi nào?",
+    "q": "`__init__` chạy khi nào?",
     "a": {
-     "0": "Khi class được định nghĩa",
-     "1": "Khi bạn tạo một object mới",
+     "0": "Khi bạn tạo một object",
+     "1": "Khi class được định nghĩa",
      "2": "Khi chương trình kết thúc",
-     "3": "Chỉ khi bạn gọi nó theo tên"
+     "3": "Chỉ khi gọi đích danh"
     },
     "why": "Shift(...) tạo một object và gọi __init__ để thiết lập nó."
    },
    "2": {
-    "q": "NightShift(Shift) nghĩa là NightShift…",
+    "q": "`NightShift(Shift)` nghĩa là NightShift…",
     "a": {
-     "0": "thay thế Shift",
-     "1": "kế thừa thuộc tính và phương thức của Shift",
-     "2": "không gọi được hours()",
-     "3": "là một list các ca"
+     "0": "không gọi được hours()",
+     "1": "là một list các ca",
+     "2": "thay thế hẳn Shift",
+     "3": "kế thừa method của Shift"
     },
-    "why": "Class con kế thừa từ class cha và có thể thêm thứ mới."
+    "why": "Subclass kế thừa từ lớp cha và có thể thêm vào."
    }
   }
  },
@@ -237,47 +345,50 @@
   "cards": {
    "0": {
     "h": "Lên kế hoạch trước khi gõ",
-    "p": "Với mỗi chương trình, viết bằng lời đơn giản: đầu vào là gì, nó làm gì, đầu ra là gì. Rồi liệt kê các hàm bạn cần. Hàm nhỏ thì dễ kiểm tra và sửa hơn.\n\nBộ đếm từ: đọc file, chuyển chữ thường, tách từ, đếm bằng dict, in top 10."
+    "p": "Trước khi viết code, hãy viết ba dòng cho mỗi chương trình bằng lời thường: cái gì đi vào, nó làm gì, cái gì đi ra. Rồi liệt kê các hàm bạn cần. Hàm nhỏ thì dễ test và dễ sửa hơn.\n\nVới chương trình đếm từ, có thể là: đọc file, chuyển sang chữ thường, tách thành các từ, đếm bằng một dict, in ra 10 từ nhiều nhất."
    },
    "1": {
-    "h": "Công cụ hữu ích cho bài này",
-    "p": "sorted() với key= sắp xếp các cặp trong dict theo số lần. random.randint(1, 100) chọn số bí mật. int(input()) đặt trong try/except ValueError giúp không bị crash khi ai đó gõ chữ."
+    "h": "Công cụ bạn sẽ cần cho bài này",
+    "p": "Ba thứ trong tài liệu giúp tuần này dễ thở hơn:\n- `sorted(..., key=...)` sắp xếp các cặp của dict theo số lần đếm\n- `random.randint(1, 100)` chọn số bí mật, và tính cả hai đầu\n- `int(input())` đặt trong `try` / `except ValueError` để không bị lỗi khi ai đó gõ chữ",
+    "check": {
+     "q": "Ai đó gõ `ten` khi `int(input())` hỏi một con số. Bạn bắt lỗi nào?",
+     "why": "int(\"ten\") không biến chữ đó thành số được, nên nó báo ValueError."
+    }
    },
    "2": {
     "h": "Đưa lên GitHub",
-    "p": "Tạo một repo, rồi commit từng chương trình với message rõ ràng và push. Một README ngắn nói mỗi script làm gì sẽ biến nó thành bằng chứng kỹ năng."
+    "p": "Tạo một repo, commit từng chương trình với message rõ ràng, rồi push. Thêm một README ngắn nói mỗi script làm gì: vậy là ba bài tập nhỏ trở thành bằng chứng bạn biết code."
    }
   },
   "quiz": {
    "0": {
-    "q": "Cách nào giúp int(input()) không crash khi người dùng gõ \"ten\"?",
+    "q": "Cái gì giữ cho `int(input())` không lỗi khi người dùng gõ \"ten\"?",
     "a": {
-     "0": "if/else",
-     "1": "try/except ValueError",
-     "2": "while True",
-     "3": "str()"
+     "0": "một phép kiểm tra if / else",
+     "1": "một vòng while True",
+     "3": "bọc nó trong str()"
     },
-    "why": "int(\"ten\") ném ra ValueError, và bạn bắt được lỗi đó."
+    "why": "int(\"ten\") báo ValueError, và bạn bắt được lỗi đó."
    },
    "1": {
-    "q": "random.randint(1, 100) có thể trả về…",
+    "q": "`random.randint(1, 100)` có thể trả về…",
     "a": {
      "0": "1 đến 99",
      "1": "0 đến 100",
-     "2": "1 đến 100, tính cả hai đầu",
-     "3": "một số float"
+     "2": "một số float bất kỳ",
+     "3": "1 đến 100"
     },
     "why": "randint tính cả hai đầu."
    },
    "2": {
-    "q": "Vì sao nên tự viết mấy chương trình này mà không dùng AI?",
+    "q": "Vì sao làm mấy bài này mà không dùng AI?",
     "a": {
      "0": "AI không viết được Python",
-     "1": "Nó cho thấy bạn thật sự biết gì và giúp bạn nhớ lâu",
-     "2": "GitHub chặn code do AI viết",
-     "3": "Nó nhanh hơn"
+     "1": "Nó cho thấy bạn biết gì",
+     "2": "GitHub chặn code AI",
+     "3": "Làm vậy nhanh hơn"
     },
-    "why": "Vật lộn một chút chính là điều làm kỹ năng bám lại."
+    "why": "Vật lộn một chút mới làm kỹ năng ở lại, và nó cho bạn thấy mình thật sự biết gì."
    }
   },
   "lab": {
@@ -334,58 +445,76 @@
  "w02-1": {
   "cards": {
    "0": {
-    "h": "Tên trỏ đến giá trị",
-    "p": "Phép gán không bao giờ sao chép. b = a làm b thành một tên khác của cùng một list, nên sửa nó qua b cũng sửa luôn cho a. List, dict và set thay đổi được (mutable); int, chuỗi và tuple thì không."
+    "h": "Tên trỏ vào giá trị",
+    "p": "Có một chuyện bất ngờ mà ai cũng dính. Bạn viết `b = a`, sửa b, và a cũng đổi theo. Tại sao vậy?\n\nVì phép gán không bao giờ sao chép. Một biến là một **cái tên** dán lên một giá trị, và `b = a` chỉ dán thêm một cái tên thứ hai lên cùng list đó.\n\nChuyện này chỉ gây rắc rối với giá trị **mutable**, tức là sửa tại chỗ được: list, dict và set. Int, string và tuple là **immutable**, nên dùng chung cũng chẳng sao.",
+    "check": {
+     "q": "`d = {}`, `e = d`, rồi `e[\"k\"] = 1`. Giờ `d` là gì?",
+     "a": {
+      "0": "Báo lỗi"
+     },
+     "why": "d và e là hai cái tên cho cùng một dict, nên thay đổi hiện ra ở cả hai."
+    }
    },
    "1": {
-    "h": "is so với ==, copy so với deepcopy",
-    "p": "== hỏi: cùng giá trị không? is hỏi: cùng một object không? copy() tạo list ngoài mới nhưng dùng chung các list bên trong; deepcopy() sao chép tất cả."
+    "h": "is với ==, copy với deepcopy",
+    "p": "`==` hỏi: hai thứ này có cùng giá trị không? `is` hỏi: đây có phải đúng một object không?\n\nKhi bạn thật sự muốn một bản sao, có hai loại. `copy.copy()` tạo một list ngoài mới, nhưng các list bên trong vẫn dùng chung. `copy.deepcopy()` sao chép mọi thứ, đến tận cùng.",
+    "check": {
+     "q": "`a = [1, 2]` và `b = [1, 2]`. `a == b` và `a is b` là gì?",
+     "a": {
+      "0": "False và False",
+      "1": "True và True",
+      "2": "True và False"
+     },
+     "why": "Cùng giá trị, nên == là True. Nhưng đó là hai list riêng, nên is là False."
+    }
    },
    "2": {
-    "h": "Có những thao tác chậm",
-    "p": "append là O(1), nhưng insert(0, x) phải dời mọi phần tử, nên là O(n). Kiểm tra x in một list là O(n); trong set hay dict thì trung bình O(1). Hãy đo bằng timeit trước khi đoán."
+    "h": "Có những thao tác list chậm",
+    "p": "Thêm vào cuối list bằng `append` rất nhanh: O(1). Nhưng `insert(0, x)` phải dời mọi phần tử sang một chỗ, nên nó là O(n).\n\nTìm kiếm cũng vậy. `x in my_list` kiểm tra từng phần tử một, O(n), còn `x in my_set` nhảy thẳng đến chỗ cần, trung bình O(1).\n\nĐừng đoán cái nào nhanh hơn: đo bằng `timeit`.",
+    "check": {
+     "q": "Bạn kiểm tra `if name in seen:` trong một vòng lặp qua 100,000 cái tên. `seen` nên là gì?",
+     "a": {
+      "0": "một set",
+      "1": "một tuple",
+      "2": "một list"
+     },
+     "why": "Kiểm tra trong set trung bình là O(1); trong list hay tuple thì lần nào cũng phải dò hết."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao sửa b lại làm a đổi theo sau khi viết `b = a`.",
+   "pts": {
+    "0": "Phép gán không sao chép: nó chỉ cho cùng một giá trị thêm một cái tên.",
+    "1": "a và b trỏ vào một list duy nhất, nên sửa qua tên nào cũng thấy ở cả hai.",
+    "2": "Muốn có list riêng thì sao chép nó: `a.copy()`, hoặc `copy.deepcopy(a)` cho list lồng nhau."
    }
   },
   "quiz": {
    "0": {
-    "q": "a = [1]; b = a; b.append(2). a bằng gì?",
+    "q": "`a = [1]; b = a; b.append(2)`. a là gì?",
     "a": {
-     "0": "[1]",
-     "1": "[1, 2]",
-     "2": "[2]",
-     "3": "Một lỗi"
+     "3": "Báo lỗi"
     },
     "why": "a và b là tên của cùng một list."
    },
    "1": {
-    "q": "Chi phí trung bình của x in some_set?",
-    "a": {
-     "0": "O(n)",
-     "1": "O(log n)",
-     "2": "O(1)",
-     "3": "O(n²)"
-    },
-    "why": "Set là bảng băm (hash table), nên kiểm tra phần tử có trong set mất thời gian hằng số ở mức trung bình."
+    "q": "Chi phí trung bình của `x in some_set` là bao nhiêu?",
+    "why": "Set là hash table, nên kiểm tra phần tử trung bình mất thời gian hằng số."
    },
    "2": {
     "q": "Lệnh nào là O(n) trên một list Python?",
-    "a": {
-     "0": "append(x)",
-     "1": "insert(0, x)",
-     "2": "len(l)",
-     "3": "l[-1]"
-    },
-    "why": "Chèn vào đầu phải dời mọi phần tử khác."
+    "why": "Chèn vào đầu phải dời mọi phần tử còn lại."
    },
    "3": {
-    "q": "Sau shallow = copy.copy(grid), sửa grid[0][0] thì…",
+    "q": "Sau `shallow = copy.copy(grid)`, sửa `grid[0][0]` thì…",
     "a": {
-     "0": "shallow cũng đổi theo",
-     "1": "không bao giờ ảnh hưởng shallow",
+     "0": "không bao giờ ảnh hưởng shallow",
+     "1": "shallow cũng đổi theo",
      "2": "báo lỗi",
-     "3": "xóa grid"
+     "3": "xóa luôn grid"
     },
-    "why": "Bản sao nông (shallow copy) dùng chung các list bên trong."
+    "why": "Bản sao nông dùng chung các list bên trong."
    }
   }
  },
@@ -393,59 +522,111 @@
   "cards": {
    "0": {
     "h": "Bắt đầu từ bên ngoài",
-    "p": "Đọc README trước: nó giải quyết vấn đề gì và mọi người dùng nó thế nào. Rồi tìm điểm vào, thường là __init__.py của package hoặc một hàm main, và các hàm public mà nó cung cấp."
+    "p": "Mở một codebase lạ rồi đọc từ file đầu, dòng đầu là cách nhanh nhất để lạc. Hãy bắt đầu từ bên ngoài.\n\nĐọc **README** trước: nó giải quyết vấn đề gì, và mọi người dùng nó ra sao? Rồi tìm **entry point**, thường là `__init__.py` của package hoặc một hàm main, và liệt kê các hàm public nó cung cấp.",
+    "check": {
+     "q": "Một repo có 40 file và một README. Bạn bắt đầu từ đâu?",
+     "a": {
+      "0": "README",
+      "1": "File đầu tiên theo A đến Z",
+      "2": "File to nhất"
+     },
+     "why": "README cho bạn biết code dùng để làm gì và dùng thế nào, đó là tấm bản đồ cho mọi thứ còn lại."
+    }
    },
    "1": {
     "h": "Chạy test trước khi đọc sâu",
-    "p": "Clone repo, cài vào một môi trường ảo (virtual environment) và chạy test của nó. Test pass chứng tỏ môi trường của bạn ổn, và mỗi test là một ví dụ nhỏ về cách code được thiết kế để dùng."
+    "p": "Clone về, cài vào một virtual environment, rồi chạy test. Nếu test pass, môi trường của bạn ổn. Hơn nữa mỗi test là một ví dụ nhỏ về cách code được dùng, rất quý khi bạn đang cố hiểu nó.",
+    "check": {
+     "q": "Vì sao test có ích khi bạn đọc code của người khác?",
+     "a": {
+      "0": "Chúng làm code chạy nhanh hơn",
+      "1": "Chúng cho thấy cách dùng code",
+      "2": "Chúng xóa code thừa"
+     },
+     "why": "Mỗi test gọi code đúng theo cách tác giả muốn nó được gọi, kèm kết quả mong đợi."
+    }
    },
    "2": {
-    "h": "Đi theo một lời gọi đến tận cùng",
-    "p": "Chọn một hàm public, như load_dotenv(), và lần theo nó: nó gọi gì, dữ liệu đi qua đâu, trả về ở đâu. Viết một đoạn cho mỗi module: nó làm gì, các hàm chính, một điều bạn chưa biết."
+    "h": "Lần theo một lời gọi đến tận cùng",
+    "p": "Chọn một hàm public, như `load_dotenv()`, và lần theo nó: nó gọi những gì, dữ liệu nào đi qua, nó trả về ở đâu?\n\nRồi viết một đoạn ngắn cho mỗi module: nó làm gì, các hàm chính, và một điều trước đây bạn chưa biết."
+   }
+  },
+  "explain": {
+   "q": "Giải thích kế hoạch của bạn để hiểu một thư viện bạn chưa từng thấy.",
+   "pts": {
+    "0": "Đọc README để biết nó làm gì và được dùng ra sao.",
+    "1": "Chạy test để chắc môi trường ổn và xem cách dùng thật.",
+    "2": "Lần theo một hàm public từ lúc gọi đến lúc trả về."
    }
   },
   "quiz": {
    "0": {
-    "q": "Trong một repo lạ, nên đọc gì trước?",
+    "q": "Trong một repo lạ, bạn nên đọc gì trước?",
     "a": {
      "0": "File dài nhất",
-     "1": "README",
-     "2": "Lịch sử git",
-     "3": "Giấy phép (licence)"
+     "1": "Lịch sử git",
+     "2": "Giấy phép",
+     "3": "README"
     },
     "why": "README cho bạn biết mục đích và API public."
    },
    "1": {
     "q": "Vì sao nên chạy test sớm?",
     "a": {
-     "0": "Để chúng nhanh hơn",
-     "1": "Chúng xác nhận môi trường của bạn ổn và cho thấy cách dùng đúng",
-     "2": "Test làm thay đổi code",
-     "3": "GitHub bắt buộc"
+     "0": "Chúng làm code nhanh hơn",
+     "1": "Chúng cho thấy cách dùng code",
+     "2": "Chúng viết lại code giùm bạn",
+     "3": "GitHub bắt chúng phải pass"
     },
-    "why": "Test là ví dụ chạy được về hành vi của code."
+    "why": "Test pass chứng tỏ môi trường ổn, và mỗi test là một ví dụ chạy được của code."
    },
    "2": {
     "q": "Một cách tốt để hiểu một thư viện là…",
     "a": {
-     "0": "đọc mọi file theo thứ tự chữ cái",
-     "1": "lần theo một hàm public từ lúc gọi đến lúc trả về",
-     "2": "viết lại nó trước",
+     "0": "đọc mọi file từ A đến Z",
+     "1": "lần theo một hàm từ đầu đến cuối",
+     "2": "viết lại nó từ đầu",
      "3": "chỉ đọc comment"
     },
-    "why": "Đi theo một đường thật cho bạn bản đồ của code."
+    "why": "Đi theo một đường thật cho bạn tấm bản đồ của code."
    }
   }
  },
  "w02-3": {
   "cards": {
    "0": {
-    "h": "Tự kiểm tra hiệu quả hơn đọc lại",
-    "p": "Tự lôi câu trả lời ra từ trí nhớ làm nó vững hơn nhiều so với đọc lại cùng một trang. Đó là luyện truy xuất (retrieval practice), một trong những cách học có nhiều bằng chứng nhất.\n\nVì vậy sau khi đọc một module, hãy đóng nó lại và trả lời câu hỏi về nó."
+    "h": "Tự kiểm tra hơn hẳn đọc lại",
+    "p": "Đọc lại có cảm giác hiệu quả vì trang giấy trông quen quen. Nhưng quen không có nghĩa là nhớ.\n\nTự lôi câu trả lời ra từ đầu mình mới làm nó nhớ lâu hơn nhiều. Đó là **retrieval practice**, một trong những cách học có bằng chứng vững nhất. Nên đọc xong một module thì gập lại và trả lời câu hỏi về nó.",
+    "check": {
+     "q": "Cách nào giúp bạn nhớ một module tốt hơn?",
+     "a": {
+      "0": "Tô sáng các dòng chính",
+      "1": "Đọc lại thêm hai lần",
+      "2": "Trả lời câu hỏi về nó"
+     },
+     "why": "Nhớ lại từ trí nhớ làm nó chắc hơn; đọc lại và tô sáng chủ yếu chỉ tạo cảm giác yên tâm."
+    }
    },
    "1": {
-    "h": "Cách làm bài quiz",
-    "p": "Dán một module vào cuộc trò chuyện với Claude và nói “Quiz me on W2-L3”. Yêu cầu hỏi từng câu một và không đưa đáp án cho đến khi bạn trả lời. Trả lời bằng trí nhớ, rồi đối chiếu với code. Chỉ đọc lại những phần bạn sai, rồi xin thêm 5 câu về các phần đó."
+    "h": "Cách tự quiz",
+    "p": "Dán một module vào chat với Claude và nói “Quiz me on W2-L3”. Yêu cầu hỏi từng câu một, và không đưa đáp án cho đến khi bạn trả lời.\n\nTrả lời từ trí nhớ, rồi đối chiếu với code. Chỉ đọc lại những phần bạn sai, rồi xin thêm 5 câu hỏi về đúng những phần đó.",
+    "check": {
+     "q": "Bạn sai 3 trên 8 câu. Tiếp theo làm gì?",
+     "a": {
+      "0": "Đọc lại cả module",
+      "1": "Đọc lại phần đó, rồi quiz lại",
+      "2": "Sang module tiếp theo"
+     },
+     "why": "Tập trung vào chỗ hổng: chỉ đọc lại những phần đó, rồi được quiz lại về chúng."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cho một người bạn vì sao tự quiz hơn hẳn đọc lại ghi chú.",
+   "pts": {
+    "0": "Đọc lại thấy dễ vì trang giấy trông quen, chứ không phải vì bạn nhớ.",
+    "1": "Lôi câu trả lời ra từ trí nhớ làm nó chắc hơn: đó là retrieval practice.",
+    "2": "Câu trả lời sai chỉ cho bạn đúng chỗ cần học tiếp."
    }
   },
   "quiz": {
@@ -453,155 +634,203 @@
     "q": "Cách học nào hiệu quả nhất để nhớ code?",
     "a": {
      "0": "Đọc lại file",
-     "1": "Tô đậm",
-     "2": "Trả lời câu hỏi bằng trí nhớ",
-     "3": "Chép lại"
+     "1": "Tô sáng code",
+     "2": "Chép tay lại",
+     "3": "Trả lời từ trí nhớ"
     },
-    "why": "Luyện truy xuất (tự kiểm tra) hiệu quả hơn ôn tập thụ động."
+    "why": "Retrieval practice (tự kiểm tra) hơn hẳn ôn thụ động."
    },
    "1": {
     "q": "Khi trả lời sai một câu, bạn nên…",
     "a": {
-     "0": "bỏ qua",
-     "1": "đọc lại phần đó, rồi được hỏi lại về nó",
-     "2": "học lại cả module từ đầu",
+     "0": "đọc lại phần đó, rồi kiểm tra lại",
+     "1": "bỏ qua và làm tiếp",
+     "2": "học lại cả module",
      "3": "tra đáp án rồi đi tiếp"
     },
-    "why": "Lặp lại tập trung vào điểm yếu là lúc việc học thật sự diễn ra."
+    "why": "Lặp lại có trọng tâm vào chỗ yếu chính là lúc việc học diễn ra."
    }
   }
  },
  "w02-4": {
   "cards": {
    "0": {
-    "h": "Big O: khối lượng việc tăng thế nào",
-    "p": "Big O mô tả thời gian chạy (hoặc bộ nhớ) **tăng** thế nào khi kích thước đầu vào n tăng. Nó bỏ qua hằng số và các số hạng nhỏ hơn vì khi n lớn, số hạng lớn nhất quyết định:\n- O(2n) là O(n)\n- O(n² + n) là O(n²)\n\nNói chặt chẽ, Big O là một **cận trên**: khối lượng việc tăng không nhanh hơn mức này. Khi người ta nói một vòng lặp \"là O(n)\", họ thường muốn nói nó tăng đúng theo n, mà sách giáo khoa viết là Θ(n)."
+    "h": "Big O: công việc tăng thế nào",
+    "p": "Giả sử code của bạn chạy mất 1 giây với 1,000 phần tử. Còn 2,000 thì sao? Một triệu? **Big O** trả lời câu đó: nó mô tả thời gian chạy (hoặc bộ nhớ) **tăng** thế nào khi kích thước đầu vào n tăng.\n\nNó bỏ qua hằng số và các số hạng nhỏ hơn, vì khi n đủ lớn thì số hạng lớn nhất thắng:\n- O(2n) chỉ là O(n)\n- O(n² + n) chỉ là O(n²)\n\nNói chặt chẽ thì Big O là một **cận trên**: công việc tăng không nhanh hơn mức này. Khi người ta nói một vòng lặp \"là O(n)\", ý họ thường là nó tăng đúng theo n, sách vở viết là Θ(n).",
+    "check": {
+     "q": "Rút gọn O(3n² + 5n + 2).",
+     "why": "Giữ số hạng lớn nhất và bỏ hằng số của nó: O(n²)."
+    }
    },
    "1": {
-    "h": "Tốc độ tăng thắng cả máy tính nhanh hơn",
-    "p": "Một so sánh kinh điển: máy A chạy 10 tỷ lệnh mỗi giây và dùng một thuật toán sắp xếp cần khoảng 2n² bước. Máy B chậm hơn 1.000 lần nhưng dùng thuật toán cần khoảng 50·n·log₂n bước.\n\nSắp xếp 10 triệu số. Máy A mất hơn 5 giờ. Máy B xong trong khoảng 20 phút. Một thuật toán tốt hơn đã thắng phần cứng mạnh gấp 1.000 lần, và khoảng cách càng lớn khi n tăng."
+    "h": "Tốc độ tăng thắng cả máy nhanh hơn",
+    "p": "Đây là một cuộc đua kinh điển. Máy A chạy 10 tỷ lệnh mỗi giây nhưng dùng thuật toán sắp xếp cần khoảng 2n² bước. Máy B chậm hơn 1,000 lần nhưng dùng thuật toán cần khoảng 50·n·log₂n bước.\n\nSắp xếp 10 triệu số. Ai thắng? A mất hơn 5 tiếng. B xong trong khoảng 20 phút. Thuật toán tốt hơn đã thắng phần cứng mạnh gấp 1,000 lần, và khoảng cách chỉ càng rộng khi n tăng.",
+    "check": {
+     "q": "n tăng 10 lần. Một thuật toán sắp xếp O(n²) phải làm nhiều hơn bao nhiêu?",
+     "a": {
+      "0": "100 lần",
+      "1": "20 lần",
+      "2": "10 lần"
+     },
+     "why": "Công việc tăng theo bình phương của n: 10² = 100."
+    }
    },
    "2": {
     "h": "Đếm vòng lặp: cộng hay nhân",
-    "p": "Đọc hình dạng của code:\n- Một vòng lặp qua n phần tử: **O(n)**\n- Hai vòng lặp **nối tiếp nhau**: cộng lại, O(n + m)\n- Một vòng lặp **bên trong** vòng lặp khác: nhân lại, O(n × m), hoặc O(n²) nếu cùng một list\n- Mỗi bước giảm một nửa phần còn lại: **O(log n)**\n\nBộ nhớ cũng tính như vậy. Một list mới có n phần tử tốn thêm O(n) bộ nhớ; vài biến thì O(1)."
+    "p": "Thường bạn đọc được chi phí ngay từ hình dáng của code:\n- Một vòng lặp qua n phần tử: **O(n)**\n- Hai vòng lặp **nối tiếp nhau**: cộng lại, O(n + m)\n- Một vòng lặp **bên trong** vòng lặp khác: nhân lên, O(n × m), hoặc O(n²) nếu cùng một list\n- Mỗi bước giảm một nửa phần còn lại: **O(log n)**\n\nBộ nhớ cũng tính như vậy. Một list mới n phần tử tốn thêm O(n); vài biến lẻ là O(1).",
+    "check": {
+     "q": "Một vòng lặp qua n cái tên, bên trong là vòng lặp qua 26 chữ cái. Chi phí là bao nhiêu?",
+     "why": "26 × n là một hằng số nhân n, nên vẫn là O(n). Chỉ những vòng lặp tăng theo đầu vào mới tính."
+    }
    },
    "3": {
-    "h": "Vì sao append là O(1) ở mức trung bình",
-    "p": "List của Python là một **mảng động**: một khối bộ nhớ có chừa chỗ trống. Khi đầy, Python cấp một khối lớn hơn và chép mọi thứ sang, tốn O(n) cho lần đó.\n\nVì khối tăng theo một hệ số cố định, những lần chép đó rất hiếm. Qua n lần append, tổng số lần chép vẫn dưới 2n, nên mỗi append tốn **O(1) khấu hao (amortized)**: tính trung bình trên cả chuỗi, không đảm bảo cho từng lần gọi.",
-    "cap": "Mỗi lần mở rộng chép lại mọi thứ, nhưng lần mở rộng sau xa gấp đôi, nên việc chép tính trung bình ra hằng số cho mỗi lần append."
+    "h": "Vì sao append trung bình là O(1)",
+    "p": "List của Python là một **dynamic array**: một khối bộ nhớ có chừa chỗ trống. Khi hết chỗ, Python lấy một khối to hơn và chép hết mọi thứ sang. Lần append đó tốn O(n).\n\nVậy sao người ta nói append là O(1)? Vì khối to lên theo một hệ số cố định, nên những lần chép như vậy rất hiếm. Qua n lần append, tổng số lần chép vẫn dưới 2n, nên tính trung bình cả quá trình, mỗi lần append là **O(1) amortized**. Đó là trung bình, không phải lời hứa cho từng lần gọi.",
+    "cap": "Mỗi lần mở rộng chép lại mọi thứ, nhưng lần mở rộng sau xa gấp đôi, nên tính trung bình mỗi lần append chỉ tốn hằng số.",
+    "check": {
+     "q": "Có phải lần gọi `append` nào cũng là O(1)?",
+     "a": {
+      "0": "Không, vài lần chép tất cả",
+      "1": "Không, tất cả là O(n)",
+      "2": "Đúng, luôn luôn"
+     },
+     "why": "Lần append làm đầy khối phải chép cả n phần tử. Chỉ có trung bình mới là O(1)."
+    }
    },
    "4": {
-    "h": "Move Zeroes với chỉ số ghi",
-    "p": "Giữ một **chỉ số ghi** w. Đọc từng phần tử; khi nó khác 0, ghi nó vào vị trí w và tăng w. Rồi điền 0 vào phần còn lại.\n\nVì sao đúng: trước mỗi bước, mọi thứ bên trái w chính là các phần tử khác 0 đã gặp, theo đúng thứ tự ban đầu. Câu đó là một **bất biến vòng lặp (loop invariant)**. Kiểm tra nó đúng lúc bắt đầu, vẫn đúng sau mỗi bước, và đến cuối nó chứng minh kết quả. Thời gian O(n), bộ nhớ thêm O(1)."
+    "h": "Move Zeroes với một chỉ số ghi",
+    "p": "Bài toán: dời mọi số 0 xuống cuối list, ngay tại chỗ, giữ nguyên thứ tự các số còn lại.\n\nGiữ một **chỉ số ghi** w. Đọc từng phần tử; khi nó khác 0, ghi nó vào vị trí w rồi tăng w. Xong thì điền số 0 vào phần còn lại.\n\nLàm sao biết nó đúng? Trước mỗi bước, mọi thứ bên trái w đúng là các số khác 0 đã gặp, theo thứ tự. Câu đó là một **loop invariant**: đúng lúc bắt đầu, vẫn đúng sau mỗi bước, và đến cuối thì nó chứng minh đáp án. Thời gian O(n), bộ nhớ thêm O(1)."
    },
    "5": {
-    "h": "Vòng lặp ẩn trong một dòng",
-    "p": "Có những dòng tự chạy một vòng lặp cho bạn, nên lời giải \"một vòng lặp\" có thể thật ra là O(n²):\n- `x in my_list` quét cả list: O(n). Cùng phép kiểm tra trên set là O(1).\n- `my_list.pop(0)` và `insert(0, x)` dời mọi phần tử: O(n). `pop()` ở cuối là O(1).\n- Cắt list `a[1:]` tạo bản sao: O(n) thời gian và bộ nhớ.\n\nKhi viết chú thích Big O, hãy nhìn vào bên trong từng dòng, không chỉ nhìn các vòng lặp.",
-    "tip": "Trước khi tối ưu, hãy hỏi thời gian chạy tốt nhất có thể là bao nhiêu. Nếu bắt buộc phải đọc mọi phần tử, bạn không thể nhanh hơn O(n)."
+    "h": "Remove Element với cùng ý tưởng",
+    "p": "Bài mới: xóa mọi bản sao của `val` khỏi `nums` ngay tại chỗ và trả về số phần tử còn lại. Vẫn là mẫu chỉ số ghi. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Giữ mọi phần tử khác val: ghi nó vào w rồi tăng w. Với [3, 2, 2, 3] thì giữ lại hai số 2."
+    }
+   },
+   "6": {
+    "h": "Vòng lặp giấu trong một dòng",
+    "p": "Có những dòng tự chạy một vòng lặp giùm bạn, nên lời giải \"một vòng lặp\" thật ra có thể là O(n²):\n- `x in my_list` dò cả list: O(n). Cùng phép thử đó trên set là O(1).\n- `my_list.pop(0)` và `insert(0, x)` dời mọi phần tử: O(n). `pop()` ở cuối là O(1).\n- Cắt list `a[1:]` là sao chép: O(n) cả thời gian lẫn bộ nhớ.\n\nKhi ghi chú Big O, hãy nhìn vào bên trong từng dòng, không chỉ nhìn các vòng lặp.",
+    "tip": "Trước khi tối ưu, hãy hỏi thời gian chạy tốt nhất có thể là bao nhiêu. Nếu phải đọc mọi phần tử, bạn không thể nhanh hơn O(n).",
+    "check": {
+     "q": "Trong một vòng lặp qua n phần tử, lần nào bạn cũng gọi `my_list.pop(0)`. Tổng chi phí là bao nhiêu?",
+     "why": "pop(0) dời mọi phần tử, O(n), và nó chạy n lần: O(n²)."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao append vào list Python được gọi là O(1) amortized.",
+   "pts": {
+    "0": "List là một khối có chừa chỗ trống, nên phần lớn lần append chỉ việc điền vào một ô trống.",
+    "1": "Khi đầy, Python chép mọi thứ sang một khối to khoảng gấp đôi: O(n), nhưng chỉ thỉnh thoảng.",
+    "2": "Những lần chép đó đủ hiếm để chi phí trung bình mỗi lần append vẫn là hằng số."
    }
   },
   "quiz": {
    "0": {
-    "q": "Một vòng lặp qua n phần tử, sau đó là một vòng lặp riêng qua cùng n phần tử, là…",
-    "a": {
-     "0": "O(n²)",
-     "1": "O(2n), tức là O(n)",
-     "2": "O(log n)",
-     "3": "O(n³)"
-    },
-    "why": "Các bước nối tiếp thì cộng: n + n = 2n, và Big O bỏ số 2."
+    "q": "Một vòng lặp qua n phần tử, theo sau là một vòng lặp riêng qua cùng n phần tử đó, là…",
+    "why": "Các bước nối tiếp nhau thì cộng lại: n + n = 2n, và Big O bỏ số 2."
    },
    "1": {
-    "q": "Nếu một thuật toán O(n²) mất 1 giây với n = 1.000, thì với n = 2.000 mất khoảng bao lâu?",
-    "a": {
-     "0": "1 giây",
-     "1": "2 giây",
-     "2": "4 giây",
-     "3": "8 giây"
-    },
-    "why": "n gấp đôi thì bình phương lên thành gấp 4 lần khối lượng việc."
+    "q": "Nếu một thuật toán O(n²) mất 1 s với n = 1,000, thì n = 2,000 mất khoảng bao lâu?",
+    "why": "n gấp đôi nghĩa là công việc gấp 2² = 4 lần."
    },
    "2": {
-    "q": "Append vào list Python là O(1) khấu hao vì…",
+    "q": "Append vào list Python là O(1) amortized vì…",
     "a": {
-     "0": "nó không bao giờ chép",
-     "1": "nó hiếm khi chép, vì khối bộ nhớ tăng theo một hệ số mỗi lần",
-     "2": "list là danh sách liên kết",
-     "3": "Python sắp xếp nó"
+     "0": "hiếm khi phải chép khi nó lớn lên",
+     "1": "nó không bao giờ chép gì",
+     "2": "list là linked list",
+     "3": "Python sắp xếp nó trước"
     },
-    "why": "Tổng số lần chép qua n lần append vẫn dưới 2n, nên trung bình mỗi append là hằng số."
+    "why": "Tổng số lần chép qua n lần append vẫn dưới 2n, nên trung bình mỗi lần là hằng số."
    },
    "3": {
-    "q": "Trong một vòng for duy nhất qua một list, mỗi lần bạn gọi `x in other_list`. Tổng cộng là…",
-    "a": {
-     "0": "O(n)",
-     "1": "O(1)",
-     "2": "O(n × m)",
-     "3": "O(log n)"
-    },
-    "why": "`in` trên list là một lần quét O(m) riêng, chạy n lần."
+    "q": "Trong một vòng for qua một list, lần nào bạn cũng gọi `x in other_list`. Tổng cộng là…",
+    "why": "`in` trên list là một lần dò O(m) riêng, chạy n lần."
    }
   }
  },
  "w03-1": {
   "cards": {
    "0": {
-    "h": "Decorator bọc một hàm",
-    "p": "Decorator nhận một hàm và trả về hàm mới có thêm hành vi trước hoặc sau nó. @timer đặt trên def là cách viết tắt của f = timer(f). @app.get của FastAPI là một decorator."
+    "h": "Decorator bọc lấy một hàm",
+    "p": "Giả sử bạn muốn đo thời gian của mười hàm khác nhau. Bạn có thể dán code đo giờ vào từng hàm, hoặc viết nó một lần thành **decorator**: một hàm nhận vào một hàm và trả về một hàm mới có thêm hành vi trước hoặc sau.\n\n`@timer` đặt trên `def f` chỉ là cách viết tắt của `f = timer(f)`. Bạn đã gặp một cái rồi đấy: `@app.get` của FastAPI là một decorator.",
+    "check": {
+     "q": "`@log` nằm trên `def greet():`. Thật ra Python làm gì?",
+     "why": "Decorator nhận hàm vào, và giá trị nó trả về sẽ thay thế hàm đó."
+    }
    },
    "1": {
     "h": "Generator tạo giá trị từng cái một",
-    "p": "Hàm có yield trả về một generator. Nó dừng ở mỗi yield và chạy tiếp ở lần yêu cầu sau, nên có thể đọc dần một file khổng lồ mà không phải nạp hết vào bộ nhớ."
+    "p": "Một hàm bình thường làm xong cả kết quả rồi mới trả về. Một hàm có **yield** thì trả về một **generator**: nó đưa ra một giá trị, tạm dừng, rồi chạy tiếp từ đúng chỗ đó khi bạn xin giá trị tiếp theo.\n\nNhờ vậy bạn đọc được một file log 5 GB từng dòng một mà không bao giờ phải nạp hết vào bộ nhớ.",
+    "check": {
+     "q": "`def evens(): yield 0; yield 2`. `list(evens())` là gì?",
+     "why": "list() cứ xin generator giá trị cho đến khi hết: 0, rồi 2."
+    }
    },
    "2": {
-    "h": "Context manager thiết lập và dọn dẹp",
-    "p": "with chạy code thiết lập, rồi khối lệnh của bạn, rồi dọn dẹp, kể cả sau khi có lỗi. contextlib.contextmanager biến một generator thành context manager."
+    "h": "Context manager chuẩn bị và dọn dẹp",
+    "p": "Bạn đã dùng `with open(...)` rồi. Đó là một **context manager**: nó chạy phần chuẩn bị, rồi khối của bạn, rồi phần dọn dẹp.\n\nBạn có thể tự viết một cái. `@contextmanager` biến một generator thành context manager: code trước `yield` là phần chuẩn bị, code sau nó là phần dọn dẹp. Đặt phần dọn dẹp trong `finally` để nó vẫn chạy nếu khối của bạn bị lỗi.",
+    "check": {
+     "q": "Trong một hàm `@contextmanager`, code sau `yield` chạy khi nào?",
+     "a": {
+      "0": "Trước khối with",
+      "1": "Sau khối with",
+      "2": "Chỉ sau khi có lỗi"
+     },
+     "why": "Code trước yield chạy lúc đi vào, code sau nó chạy lúc đi ra."
+    }
    },
    "3": {
     "h": "Type hint và async",
-    "p": "Type hint ghi rõ cái gì đi vào và đi ra; mypy kiểm tra chúng. async def cùng await cho một luồng xoay xở nhiều tác vụ đang chờ; asyncio.gather chạy chúng cùng lúc."
+    "p": "**Type hint** như `def job(n: int) -> int` ghi lại cái gì đi vào và cái gì đi ra. Python không ép kiểu khi đang chạy; một công cụ như mypy kiểm tra trước khi bạn chạy.\n\n`async def` và `await` cho một thread xoay xở nhiều tác vụ đang phải chờ, như gọi mạng. Trong lúc một tác vụ chờ, tác vụ khác chạy. `asyncio.gather` khởi động chúng cùng lúc, nên ba lần chờ 1 giây chỉ mất khoảng 1 giây, không phải 3.",
+    "check": {
+     "q": "Năm tác vụ, mỗi cái `await asyncio.sleep(2)`, chạy cùng nhau bằng `gather`. Mất khoảng bao lâu?",
+     "why": "Các lần chờ chồng lên nhau, nên chỉ mất cỡ lần chờ dài nhất: 2 s."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích decorator là gì cho người đã biết hàm nhưng chưa thấy decorator bao giờ.",
+   "pts": {
+    "0": "Decorator là một hàm nhận vào một hàm và trả về một hàm mới.",
+    "1": "Hàm mới thêm hành vi trước hoặc sau khi gọi hàm gốc.",
+    "2": "`@timer` đặt trên `def f` nghĩa là `f = timer(f)`."
    }
   },
   "quiz": {
    "0": {
-    "q": "@timer đặt trên def f(): tương đương với…",
-    "a": {
-     "0": "f = timer",
-     "1": "f = timer(f)",
-     "2": "timer = f(timer)",
-     "3": "f(timer)"
-    },
-    "why": "Decorator nhận hàm và trả về hàm thay thế."
+    "q": "`@timer` đặt trên `def f():` tương đương với…",
+    "why": "Decorator nhận hàm vào và trả về hàm thay thế."
    },
    "1": {
-    "q": "Vì sao dùng generator để đọc file log 5 GB?",
+    "q": "Vì sao dùng generator để đọc một file log 5 GB?",
     "a": {
-     "0": "Đó là cách duy nhất để mở file",
-     "1": "Nó trả về từng dòng một, nên bộ nhớ dùng rất ít",
-     "2": "Nó làm file nhỏ lại",
-     "3": "Nó chạy song song"
+     "0": "Nó làm file trên ổ nhỏ lại",
+     "1": "Nó đọc các dòng song song",
+     "2": "Nó chỉ giữ một dòng trong bộ nhớ",
+     "3": "Đó là cách duy nhất để đọc"
     },
-    "why": "Generator tạo giá trị theo kiểu lười (lazily), cần đến đâu tạo đến đó."
+    "why": "Generator tạo giá trị từng cái một, nên bộ nhớ luôn nhỏ."
    },
    "2": {
-    "q": "asyncio.gather với 3 tác vụ, mỗi tác vụ sleep 1 giây, mất khoảng…",
+    "q": "`asyncio.gather` với 3 tác vụ, mỗi cái ngủ 1 s, mất khoảng…",
     "a": {
-     "0": "3 giây",
-     "1": "1 giây",
-     "2": "0 giây",
      "3": "tùy số nhân CPU"
     },
-    "why": "Các khoảng chờ chồng lên nhau, vì await nhường quyền điều khiển cho tác vụ khác."
+    "why": "Các lần chờ chồng lên nhau, vì await nhường quyền cho các tác vụ khác."
    },
    "3": {
     "q": "Type hint của Python có chặn sai kiểu lúc chạy không?",
     "a": {
      "0": "Có, luôn luôn",
-     "1": "Không, công cụ như mypy kiểm tra trước khi chạy",
-     "2": "Chỉ trong class",
-     "3": "Chỉ với int"
+     "1": "Chỉ trong class",
+     "2": "Không, mypy kiểm tra chúng",
+     "3": "Chỉ với giá trị int"
     },
-    "why": "Trình thông dịch không bắt buộc tuân theo hint."
+    "why": "Trình thông dịch không ép hint; một công cụ kiểm tra như mypy làm việc đó, trước khi bạn chạy."
    }
   }
  },
@@ -609,47 +838,49 @@
   "cards": {
    "0": {
     "h": "argparse đọc tùy chọn dòng lệnh",
-    "p": "argparse biến python organise.py ~/Downloads --dry-run thành các giá trị có tên, và tự viết --help cho bạn."
+    "p": "Bạn muốn chạy `python organise.py ~/Downloads --dry-run`. **argparse** biến lệnh đó thành các giá trị có tên để bạn dùng, `args.folder` và `args.dry_run`, và tự viết luôn trang `--help` cho bạn.",
+    "check": {
+     "q": "Với cờ `--dry-run`, code của bạn đọc tên nào?",
+     "why": "argparse đổi dấu gạch ngang thành dấu gạch dưới, vì tên trong Python không chứa được dấu gạch ngang."
+    }
    },
    "1": {
     "h": "pathlib xử lý đường dẫn",
-    "p": "Đối tượng Path nối bằng /, cho bạn .suffix và .name, và có thể duyệt một thư mục. Chúng chạy như nhau trên Windows, macOS và Linux."
+    "p": "Object **Path** nối với nhau bằng `/`, cho bạn `.suffix` và `.name`, và lặp qua một thư mục bằng `.iterdir()`. Cùng một code chạy được trên Windows, macOS và Linux.",
+    "check": {
+     "q": "`Path(\"report.final.PDF\").suffix` là gì?",
+     "why": "suffix chỉ là phần cuối cùng sau dấu chấm, kèm dấu chấm, và giữ nguyên chữ hoa chữ thường."
+    }
    },
    "2": {
     "h": "Di chuyển an toàn",
-    "p": "Thử trên một bản sao của thư mục. Hỗ trợ --dry-run chỉ in ra những gì sẽ xảy ra. shutil.move làm việc di chuyển thật."
+    "p": "Di chuyển file thật khá đáng sợ, nên hãy làm sẵn lưới an toàn. Test trên bản sao của một thư mục, và thêm `--dry-run`, chỉ in ra những gì sẽ xảy ra. `shutil.move` làm việc di chuyển thật khi bạn đã yên tâm."
    }
   },
   "quiz": {
    "0": {
-    "q": "action=\"store_true\" làm gì cho --dry-run?",
+    "q": "`action=\"store_true\"` làm gì cho `--dry-run`?",
     "a": {
-     "0": "Bắt phải có giá trị sau cờ",
-     "1": "Đặt nó thành True khi có cờ đó",
-     "2": "Làm cờ thành bắt buộc",
-     "3": "Lưu chữ 'true'"
+     "0": "Cần một giá trị phía sau",
+     "1": "Bắt buộc phải có cờ",
+     "2": "Lưu chữ 'true'",
+     "3": "True nếu có cờ đó"
     },
     "why": "Nó là một công tắc bật/tắt đơn giản."
    },
    "1": {
-    "q": "Path(\"photo.JPG\").suffix là…",
-    "a": {
-     "0": "\"photo\"",
-     "1": "\"JPG\"",
-     "2": "\".JPG\"",
-     "3": "\"jpg\""
-    },
-    "why": "suffix gồm cả dấu chấm và giữ nguyên chữ hoa."
+    "q": "`Path(\"photo.JPG\").suffix` là…",
+    "why": "suffix gồm cả dấu chấm và giữ nguyên chữ hoa chữ thường."
    },
    "2": {
-    "q": "Vì sao thêm tùy chọn --dry-run?",
+    "q": "Vì sao thêm tùy chọn `--dry-run`?",
     "a": {
-     "0": "Nó nhanh hơn",
-     "1": "Bạn thấy được thứ gì sẽ bị di chuyển trước khi có gì thay đổi",
-     "2": "argparse cần nó",
+     "0": "Nó làm công cụ nhanh hơn",
+     "1": "argparse cần một cờ",
+     "2": "Bạn xem trước mọi lần di chuyển",
      "3": "Nó xóa file trùng"
     },
-    "why": "Nó bảo vệ file thật trong lúc bạn thử."
+    "why": "Nó bảo vệ file thật trong lúc bạn test."
    }
   },
   "lab": {
@@ -676,185 +907,257 @@
  "w03-3": {
   "cards": {
    "0": {
-    "h": "Bảng băm biến một khóa thành một ô",
-    "p": "**Hàm băm** biến một khóa thành một con số, và bảng dùng số đó để chọn một trong m ô (thường là `hash(key) % m`). Tìm một khóa nghĩa là tính ô của nó rồi nhìn vào đó, không phải quét.\n\nSố khóa có thể có nhiều hơn số ô rất nhiều, nên đôi khi hai khóa rơi vào cùng một ô. Đó là **va chạm (collision)**, và bảng băm nào cũng cần cách xử lý nó."
+    "h": "Hash table biến key thành một ô",
+    "p": "Dict tìm key của bạn mà không phải dò bằng cách nào? Một **hash function** biến key thành một con số, và bảng dùng số đó để chọn một trong m ô, thường là `hash(key) % m`. Tìm một key nghĩa là tính ra ô của nó rồi nhìn ngay vào đó.\n\nNhưng số key có thể có nhiều hơn số ô rất nhiều, nên thỉnh thoảng hai key rơi vào cùng một ô. Đó là **va chạm** (collision), và hash table nào cũng cần một cách xử lý nó.",
+    "check": {
+     "q": "Có 8 ô và ô = key % 8. Key nào va chạm với 3?",
+     "why": "11 % 8 bằng 3, cùng ô với 3."
+    }
    },
    "1": {
-    "h": "Va chạm và hệ số tải",
-    "p": "Một cách là **chaining**: mỗi ô giữ một list ngắn các khóa rơi vào đó. Khi tra cứu, băm ra ô, rồi kiểm tra list của ô đó.\n\n**Hệ số tải** α = n / m là độ dài trung bình của list. Một lần tra trung bình tốn O(1 + α). Bảng thật sẽ mở rộng, khoảng gấp đôi m, mỗi khi α quá cao, nên α luôn nhỏ và tra cứu là **O(1) ở mức trung bình**. Nếu mọi khóa đều rơi vào một ô, tra cứu sẽ là O(n): đó là trường hợp xấu nhất.",
-    "cap": "Các khóa va chạm dùng chung một chuỗi; hệ số tải là độ dài trung bình của chuỗi."
+    "h": "Va chạm và load factor",
+    "p": "Một cách là **chaining**: mỗi ô giữ một list ngắn các key rơi vào đó. Khi tra cứu, bảng đến đúng ô rồi kiểm tra list nhỏ đó.\n\n**Load factor** α = n / m là độ dài trung bình của các list, và một lần tra cứu trung bình tốn O(1 + α). Bảng thật sẽ mở rộng, khoảng gấp đôi m, mỗi khi α lên quá cao. Nhờ vậy α luôn nhỏ và tra cứu **trung bình O(1)**. Nếu mọi key đều rơi vào một ô, tra cứu sẽ là O(n): đó là trường hợp xấu nhất.",
+    "cap": "Các key va chạm dùng chung một chuỗi; load factor là độ dài trung bình của chuỗi.",
+    "check": {
+     "q": "12 key trong 4 ô, dùng chaining. Load factor là bao nhiêu?",
+     "why": "α = n / m = 12 / 4 = trung bình 3 key mỗi ô."
+    }
    },
    "2": {
     "h": "Đầy đến mức nào là quá đầy",
-    "p": "`dict` của Python dùng **open addressing**: khi va chạm, nó dò các ô khác trong cùng mảng đến khi gặp ô trống. Với hệ số tải α, một lần tìm không thấy cần khoảng 1 / (1 − α) lần dò.\n\nĐầy một nửa thì là 2 lần dò. Đầy 90% thì là 10. Vì vậy `dict` mở rộng từ rất sớm, khi đầy khoảng hai phần ba."
+    "p": "`dict` của Python dùng một cách khác, **open addressing**: khi va chạm, nó thử các ô khác trong cùng mảng cho đến khi gặp ô trống. Với load factor α, tìm một key không có mất khoảng 1 / (1 − α) lần thử.\n\nĐầy một nửa: 2 lần thử. Đầy 90%: 10 lần. Vì thế `dict` mở rộng từ rất sớm, khi đầy khoảng hai phần ba.",
+    "check": {
+     "q": "Khi bảng đầy 75%, tìm một key không có mất khoảng bao nhiêu lần thử?",
+     "why": "1 / (1 − 0.75) = 1 / 0.25 = 4."
+    }
    },
    "3": {
     "h": "Two Sum trong một lượt",
-    "p": "Kiểm tra mọi cặp là O(n²). Thay vào đó, đi qua list một lần và giữ một dict từ **giá trị sang chỉ số** cho mọi thứ đã gặp. Với mỗi x, số cần ghép là `target - x`; nếu nó đã có trong dict, xong.\n\nMỗi lần tra là O(1) trung bình, nên cả bài là **thời gian O(n), bộ nhớ O(n)**. Bạn đổi bộ nhớ lấy tốc độ."
+    "p": "Bài toán: tìm hai số cộng lại bằng target. Kiểm tra mọi cặp là O(n²).\n\nCách tốt hơn: đi qua list một lần và giữ một dict từ **giá trị sang chỉ số** cho mọi số đã gặp. Với mỗi x, số bạn cần là `target - x`. Nếu nó đã có trong dict thì xong.\n\nMỗi lần tra trung bình O(1), nên cả bài là **thời gian O(n), bộ nhớ O(n)**. Bạn đổi bộ nhớ lấy tốc độ."
    },
    "4": {
-    "h": "Group Anagrams: chọn khóa",
-    "p": "Các anagram có cùng các chữ cái, nên cho mỗi từ một **khóa** giống nhau cho cả nhóm và dùng một dict chứa list.\n\n- Chữ cái đã sắp xếp: `tuple(sorted(w))` tốn O(k log k) cho mỗi từ dài k\n- Đếm chữ cái: một tuple 26 số tốn O(k) cho mỗi từ\n\nCả hai đều được. Khóa đếm nhanh hơn với từ dài; khóa sắp xếp dễ viết hơn."
+    "h": "Contains Duplicate với một set",
+    "p": "Cùng mẹo đó, bài đơn giản hơn: trả về True nếu có số nào xuất hiện hai lần. Giữ một set các số đã gặp. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Nếu x đã có trong seen thì bạn gặp nó rồi. `x in nums` lúc nào cũng đúng, nên list nào nó cũng trả về True."
+    }
    },
    "5": {
-    "h": "Khóa không được thay đổi",
-    "p": "Ô của một khóa được tính từ hash của nó lúc bạn thêm vào. Nếu khóa có thể đổi về sau, hash cũng đổi theo, và bảng sẽ tìm ở sai ô.\n\nVì vậy Python chỉ nhận khóa **hashable**: chuỗi, số và tuple chứa chúng. List không làm khóa được; hãy đổi nó thành tuple trước."
+    "h": "Group Anagrams: chọn key",
+    "p": "Các anagram có cùng bộ chữ cái, nên hãy cho mỗi từ một **key** giống nhau cho cả nhóm, và dùng một dict chứa các list.\n\n- Chữ cái đã sắp xếp: `tuple(sorted(w))` tốn O(k log k) cho mỗi từ dài k\n- Đếm chữ cái: một tuple 26 số tốn O(k) cho mỗi từ\n\nCả hai đều được. Key đếm nhanh hơn với từ dài; key sắp xếp thì viết đơn giản hơn."
+   },
+   "6": {
+    "h": "Key không được thay đổi",
+    "p": "Ô của một key được tính từ hash của nó lúc bạn thêm vào. Nếu key có thể đổi về sau, hash của nó cũng đổi, và bảng sẽ tìm nhầm ô.\n\nVì thế Python chỉ nhận key **hashable**: string, số, và tuple chứa chúng. List không làm key được, nên hãy đổi nó thành tuple trước.",
+    "check": {
+     "q": "Bạn muốn dùng list `[2, 5]` làm key của dict. Sửa thế nào?",
+     "a": {
+      "0": "đổi thành tuple",
+      "1": "sắp xếp nó trước",
+      "2": "đổi thành set"
+     },
+     "why": "Tuple không đổi được, nên nó hashable. Set đổi được, nên không phải."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích dict tìm được một key mà không cần kiểm tra mọi phần tử bằng cách nào.",
+   "pts": {
+    "0": "Hash function biến key thành một con số để chọn ô.",
+    "1": "Dict nhìn thẳng vào ô đó, nên không phải dò.",
+    "2": "Va chạm được xử lý bằng chuỗi hoặc thử ô khác, và bảng mở rộng để giữ tra cứu trung bình O(1)."
    }
   },
   "quiz": {
    "0": {
-    "q": "Two Sum dùng dict chạy với…",
+    "q": "Two Sum dùng dict chạy trong…",
     "a": {
      "0": "thời gian O(n²)",
-     "1": "thời gian O(n), bộ nhớ O(n)",
-     "2": "thời gian O(log n)",
+     "1": "thời gian O(log n)",
+     "2": "thời gian O(n), bộ nhớ O(n)",
      "3": "thời gian O(n), bộ nhớ O(1)"
     },
-    "why": "Một lượt với mỗi lần tra O(1) trung bình, và dict có thể chứa đến n phần tử."
+    "why": "Một lượt với tra cứu trung bình O(1), và dict có thể chứa đến n phần tử."
    },
    "1": {
-    "q": "Với chaining, hệ số tải α = n / m là…",
+    "q": "Với chaining, load factor α = n / m là…",
     "a": {
-     "0": "số ô",
-     "1": "số khóa trung bình trong mỗi ô",
-     "2": "hash của khóa",
-     "3": "luôn bằng 1"
+     "0": "số key trung bình mỗi ô",
+     "1": "tổng số ô của bảng",
+     "2": "giá trị hash của key",
+     "3": "luôn đúng bằng 1"
     },
-    "why": "n khóa chia cho m ô: trung bình α khóa mỗi ô."
+    "why": "n key chia cho m ô: trung bình α key mỗi ô."
    },
    "2": {
-    "q": "Vì sao bảng băm mở rộng trước khi đầy?",
+    "q": "Vì sao hash table mở rộng trước khi đầy?",
     "a": {
      "0": "Để tiết kiệm bộ nhớ",
-     "1": "Vì tra cứu chậm dần khi hệ số tải tăng",
-     "2": "Để sắp xếp các khóa",
-     "3": "Python bắt buộc"
+     "1": "Để giữ key theo thứ tự",
+     "2": "Python bắt buộc vậy",
+     "3": "Càng đầy tra càng chậm"
     },
-    "why": "Open addressing cần khoảng 1 / (1 − α) lần dò, con số này tăng vọt khi gần đầy."
+    "why": "Open addressing cần khoảng 1 / (1 − α) lần thử, con số này tăng vọt khi gần đầy."
    },
    "3": {
-    "q": "Cái nào làm được khóa dict trong Python?",
-    "a": {
-     "0": "[1, 2]",
-     "1": "{1, 2}",
-     "2": "(1, 2)",
-     "3": "{'a': 1}"
-    },
-    "why": "Tuple chứa giá trị hashable thì hashable; list, set và dict có thể thay đổi, nên không phải."
+    "q": "Cái nào làm được key của dict trong Python?",
+    "why": "Tuple chứa giá trị hashable thì hashable; list, set và dict đổi được, nên không phải."
    }
   }
  },
  "w04-1": {
   "cards": {
    "0": {
-    "h": "Vector là một mũi tên, hay một list các số",
-    "p": "[3, 2] nghĩa là sang phải 3 và lên trên 2. Cộng vector là đặt các mũi tên nối đuôi nhau; nhân với một số (vô hướng) làm mũi tên dài ra hoặc ngắn lại."
+    "h": "Vector là một mũi tên, hoặc một list số",
+    "p": "`[3, 2]` nghĩa là: sang phải 3 và lên trên 2. Đó là một **vector**, và bạn có thể hình dung nó như một mũi tên.\n\nCộng vector là nối các mũi tên đầu nối đuôi. Nhân với một số bình thường, gọi là **scalar**, sẽ kéo dài hoặc thu ngắn mũi tên. Trong NumPy, cả hai đều chạy đúng như bạn mong đợi.",
+    "check": {
+     "q": "`3 * [1, -2]` là vector nào?",
+     "why": "Scalar nhân với từng thành phần: 3 × 1 = 3 và 3 × −2 = −6."
+    }
    },
    "1": {
     "h": "Tổ hợp tuyến tính và span",
-    "p": "a·v + b·w là một tổ hợp tuyến tính. Tất cả các điểm đến được theo cách đó gọi là span. Hai mũi tên không cùng hướng sẽ span cả mặt phẳng 2D."
+    "p": "Lấy hai mũi tên v và w. Kéo giãn mỗi cái một chút rồi cộng lại: a·v + b·w. Đó là một **tổ hợp tuyến tính**.\n\nMọi điểm bạn đến được theo cách đó là **span**. Hai mũi tên không nằm trên cùng một đường thẳng đến được mọi điểm trên mặt phẳng 2D. Hai mũi tên cùng một đường thẳng thì chỉ đến được đường thẳng đó thôi.",
+    "check": {
+     "q": "v = [1, 2] và w = [2, 4]. Span của chúng là gì?",
+     "a": {
+      "0": "Cả mặt phẳng",
+      "1": "Chỉ một đường thẳng",
+      "2": "Chỉ một điểm"
+     },
+     "why": "w chỉ là 2 × v, nên chúng nằm trên cùng một đường thẳng và chỉ đến được đường đó."
+    }
    },
    "2": {
-    "h": "Ma trận biến đổi không gian",
-    "p": "Các cột của ma trận 2x2 cho biết hai mũi tên cơ sở [1, 0] và [0, 1] rơi vào đâu. Nhân một vector với ma trận sẽ di chuyển nó theo đúng cách đó. Các lớp của mạng neural làm chính xác điều này, trong nhiều chiều."
+    "h": "Ma trận di chuyển cả không gian",
+    "p": "Một **ma trận** 2x2 là công thức để di chuyển mọi điểm trên mặt phẳng. Các cột của nó cho biết hai mũi tên cơ bản, [1, 0] và [0, 1], sẽ đến đâu, và mọi vector khác đi theo.\n\nNhân một vector với ma trận (`@` trong NumPy) sẽ di chuyển nó theo cách đó. Một layer của neural network làm đúng việc này, chỉ là với nhiều chiều hơn.",
+    "check": {
+     "q": "Một ma trận có các cột [2, 0] và [0, 2]. Nó làm gì với mọi vector?",
+     "a": {
+      "0": "Xoay nó 90°",
+      "1": "Nhân đôi độ dài",
+      "2": "Lật nó lại"
+     },
+     "why": "Cả hai mũi tên cơ bản dài gấp đôi, nên mọi vector cũng vậy."
+    }
+   },
+   "3": {
+    "h": "Đọc ma trận",
+    "p": "Ma trận này cần lật mặt phẳng từ trái sang phải, nên [1, 0] đến [-1, 0] còn [0, 1] giữ nguyên. Nhớ nhé: cột đầu tiên là chỗ [1, 0] đến. Chỗ trống là số nào?",
+    "check": {
+     "q": "Chỗ trống điền số nào?",
+     "why": "Cột đầu tiên phải là [-1, 0], nên số ở góc trên bên trái là -1."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích ma trận 2x2 làm gì với một vector, dựa vào các cột của nó.",
+   "pts": {
+    "0": "Cột đầu tiên là chỗ [1, 0] đến; cột thứ hai là chỗ [0, 1] đến.",
+    "1": "Vector [x, y] bất kỳ đến chỗ x lần cột đầu cộng y lần cột thứ hai.",
+    "2": "Vậy ma trận di chuyển cả mặt phẳng, và `A @ v` cho biết v đến đâu."
    }
   },
   "quiz": {
    "0": {
-    "q": "[3, 2] + [1, -1] bằng gì?",
-    "a": {
-     "0": "[4, 1]",
-     "1": "[3, -2]",
-     "2": "[2, 3]",
-     "3": "[4, 3]"
-    },
-    "why": "Cộng từng thành phần với nhau."
+    "q": "[3, 2] + [1, -1] bằng bao nhiêu?",
+    "why": "Cộng từng thành phần: 3 + 1 và 2 + (−1)."
    },
    "1": {
-    "q": "Các cột của ma trận 2x2 cho bạn biết…",
+    "q": "Các cột của một ma trận 2x2 cho bạn biết…",
     "a": {
-     "0": "định thức của nó",
-     "1": "hai vector cơ sở rơi vào đâu",
-     "2": "ma trận nghịch đảo của nó",
-     "3": "độ dài của vector"
+     "0": "kích thước của ma trận",
+     "1": "độ dài của một vector",
+     "2": "[1, 0] và [0, 1] đi đến đâu",
+     "3": "ma trận nghịch đảo của nó"
     },
     "why": "Đó là hình ảnh trong tập 3 của 3Blue1Brown."
    },
    "2": {
     "q": "Trong NumPy, toán tử nào nhân ma trận?",
-    "a": {
-     "0": "*",
-     "1": "@",
-     "2": "**",
-     "3": "x"
-    },
-    "why": "* nhân từng phần tử; @ là tích ma trận."
+    "why": "* nhân từng thành phần; @ là phép nhân ma trận."
    }
   }
  },
  "w04-2": {
   "cards": {
    "0": {
-    "h": "Vét cạn trước, rồi cắt bớt",
-    "p": "Một cách chắc chắn để bắt đầu bất kỳ bài nào:\n- Nói to lời giải **vét cạn (brute force)**, kể cả khi nó chậm\n- Nêu chi phí thời gian và bộ nhớ của nó\n- Tìm **B**ottleneck (nút thắt), việc **U**nnecessary (thừa) và việc **D**uplicated (lặp lại)\n\nBước cuối gọi là **BUD**. Lời giải vét cạn không phí: nó cho bạn một đáp án đúng để so sánh, và trong phỏng vấn nó cho thấy bạn luôn đưa ra được một lời giải chạy được."
+    "h": "Brute force trước, rồi gọt dần",
+    "p": "Bí một bài? Đây là cách vào bài lúc nào cũng dùng được:\n- Nói to lời giải **brute-force**, dù nó chậm\n- Nêu chi phí thời gian và bộ nhớ của nó\n- Tìm **B**ottleneck (nút thắt), **U**nnecessary work (việc thừa) và **D**uplicated work (việc lặp lại)\n\nBước cuối gọi là **BUD**. Brute force không phí công đâu: nó cho bạn một đáp án đúng để so sánh, và trong phỏng vấn nó cho thấy bạn luôn đưa ra được một lời giải chạy được.",
+    "check": {
+     "q": "Lời giải brute force của bạn sắp xếp lại cùng một list ở mỗi vòng lặp. Đó là chữ nào trong BUD?",
+     "why": "Đó là cùng một việc làm đi làm lại: sắp xếp một lần, trước vòng lặp."
+    }
    },
    "1": {
-    "h": "Biết mức tốt nhất bạn có thể mong đợi",
-    "p": "Hãy hỏi **thời gian chạy tốt nhất có thể tưởng tượng** là bao nhiêu. Cả hai bài tuần này đều phải nhìn mỗi số ít nhất một lần, nên không gì nhanh hơn O(n).\n\nKhi lời giải của bạn đã là O(n), đừng cố ép thời gian nữa. Thứ duy nhất còn cải thiện được là **bộ nhớ**: bạn có bỏ được dict hay list thừa để dùng O(1) không?"
+    "h": "Biết mức tốt nhất có thể",
+    "p": "Hãy hỏi **thời gian chạy tốt nhất có thể** là bao nhiêu. Cả hai bài tuần này đều phải nhìn mỗi số ít nhất một lần, nên không gì nhanh hơn O(n) được.\n\nKhi lời giải đã là O(n), thôi đừng vắt thêm thời gian. Thứ duy nhất còn cải thiện được là **bộ nhớ**: bạn có bỏ được dict hay list phụ để dùng O(1) không?",
+    "check": {
+     "q": "Lời giải \"tìm số lớn nhất\" của bạn là O(n). Có thuật toán nào nhanh hơn không?",
+     "a": {
+      "0": "Không, phải đọc hết",
+      "1": "Có, sắp xếp trước",
+      "2": "Có, binary search"
+     },
+     "why": "Số nào bạn bỏ qua cũng có thể là số lớn nhất, nên phải đọc mọi phần tử: O(n) là mức sàn."
+    }
    },
    "2": {
     "h": "Majority Element: ba lời giải",
-    "p": "Phần tử đa số xuất hiện nhiều hơn n/2 lần.\n- **Sắp xếp** rồi lấy phần tử ở giữa: O(n log n), vì phần tử đa số chắc chắn phủ vị trí giữa\n- **Đếm** bằng dict: thời gian O(n), bộ nhớ O(n)\n- **Bỏ phiếu Boyer–Moore**: giữ một ứng viên và một biến đếm. Gặp số trùng thì cộng 1, khác thì trừ 1, về 0 thì số tiếp theo thành ứng viên. Phần tử đa số không thể bị triệt tiêu hết. Thời gian O(n), **bộ nhớ O(1)**.",
-    "cap": "Số trùng thêm một phiếu, số khác bớt một phiếu; phần tử đa số vẫn đứng vững đến cuối."
+    "p": "Phần tử đa số xuất hiện hơn n/2 lần. Ba cách tìm nó:\n- **Sắp xếp** rồi lấy phần tử ở giữa: O(n log n), vì phần tử đa số chắc chắn phủ qua giữa\n- **Đếm** bằng dict: thời gian O(n), bộ nhớ O(n)\n- **Boyer–Moore voting**: giữ một ứng viên và một bộ đếm. Trùng thì cộng 1, khác thì trừ 1, và khi về 0 thì phần tử tiếp theo thành ứng viên. Phần tử đa số không thể bị triệt tiêu hết. Thời gian O(n), **bộ nhớ O(1)**.",
+    "cap": "Trùng thì thêm một phiếu, khác thì bớt một; cuối cùng phần tử đa số vẫn đứng vững."
    },
    "3": {
-    "h": "Missing Number: tổng hoặc XOR",
-    "p": "Các số 0..n cộng lại bằng n(n+1)/2. Trừ đi tổng thật, phần chênh lệch chính là số bị thiếu.\n\nMẹo thứ hai dùng **XOR** (`^`): x ^ x = 0 và x ^ 0 = x. XOR mọi chỉ số và mọi giá trị với nhau; mỗi số có mặt tự triệt tiêu, chỉ còn lại số bị thiếu. Cả hai đều thời gian O(n), bộ nhớ O(1). XOR không bao giờ tạo ra tổng lớn, điều này quan trọng ở các ngôn ngữ mà số nguyên có thể tràn."
+    "h": "Missing Number: dùng tổng hoặc XOR",
+    "p": "Các số từ 0..n cộng lại bằng n(n+1)/2. Trừ đi tổng thật, phần chênh lệch chính là số bị thiếu.\n\nMẹo thứ hai dùng **XOR** (`^`): x ^ x = 0 và x ^ 0 = x. XOR mọi chỉ số và mọi giá trị với nhau; số nào có mặt sẽ tự triệt tiêu, chỉ còn lại số bị thiếu. Cả hai đều là thời gian O(n), bộ nhớ O(1). XOR không bao giờ tạo ra một tổng lớn, điều này quan trọng ở những ngôn ngữ mà số nguyên có thể bị tràn."
    },
    "4": {
-    "h": "Kiểm tra các trường hợp biên, không chỉ ví dụ",
-    "p": "Ví dụ cho sẵn hầu như không bao giờ làm hỏng code của bạn. Các trường hợp biên mới làm. Trước khi nộp, chạy thử những đầu vào nhỏ nhất và lạ nhất:\n- chỉ một phần tử\n- đáp án nằm ở ngay đầu hoặc ngay cuối (thiếu 0, thiếu n)\n- mọi phần tử giống nhau\n\nViết chúng thành các dòng `assert` để chúng chạy mỗi lần bạn sửa code."
+    "h": "Single Number với XOR",
+    "p": "Mọi số đều xuất hiện hai lần trừ một số. Tìm nó với thời gian O(n) và bộ nhớ O(1). Mẹo XOR làm được trong vài dòng. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Các cặp triệt tiêu nhau vì x ^ x = 0, nên XOR hết mọi thứ thì chỉ còn lại số lẻ loi."
+    }
+   },
+   "5": {
+    "h": "Test các trường hợp biên, không chỉ ví dụ",
+    "p": "Ví dụ trong đề gần như không bao giờ làm code bạn sai. Các trường hợp biên mới làm. Trước khi nộp, hãy chạy những đầu vào nhỏ nhất và lạ nhất:\n- chỉ một phần tử\n- đáp án nằm ngay đầu hoặc ngay cuối (thiếu 0, thiếu n)\n- mọi phần tử giống nhau\n\nViết chúng thành các dòng `assert` để chúng chạy mỗi lần bạn sửa code.",
+    "check": {
+     "q": "Đầu vào nào dễ bắt lỗi nhất trong một lời giải Missing Number?",
+     "why": "[0] là đầu vào nhỏ nhất và đáp án của nó, 1, nằm ngay cuối, đúng chỗ lỗi lệch một hay xảy ra."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích Boyer–Moore voting tìm phần tử đa số với bộ nhớ O(1) như thế nào.",
+   "pts": {
+    "0": "Giữ một ứng viên và một bộ đếm: trùng thì cộng 1, khác thì trừ 1.",
+    "1": "Khi bộ đếm về 0, phần tử tiếp theo thành ứng viên.",
+    "2": "Phần tử đa số xuất hiện hơn n/2 lần, nên không thể bị triệt tiêu hết và là ứng viên còn lại ở cuối."
    }
   },
   "quiz": {
    "0": {
-    "q": "Tổng của 0..n là…",
-    "a": {
-     "0": "n²",
-     "1": "n(n+1)/2",
-     "2": "2n",
-     "3": "n(n-1)"
-    },
+    "q": "Tổng 0..n bằng…",
     "why": "Ghép hai đầu: 0 + n, 1 + (n−1), và cứ thế."
    },
    "1": {
-    "q": "Bỏ phiếu Boyer–Moore dùng thêm bao nhiêu bộ nhớ?",
-    "a": {
-     "0": "O(n)",
-     "1": "O(1)",
-     "2": "O(log n)",
-     "3": "O(n²)"
-    },
-    "why": "Chỉ một ứng viên và một biến đếm."
+    "q": "Boyer–Moore voting dùng bao nhiêu bộ nhớ thêm?",
+    "why": "Chỉ một ứng viên và một bộ đếm."
    },
    "2": {
-    "q": "Lời giải Missing Number của bạn đã là thời gian O(n). Còn gì để cải thiện?",
+    "q": "Lời giải Missing Number của bạn là O(n). Còn gì để cải thiện?",
     "a": {
      "0": "Thời gian, xuống O(log n)",
-     "1": "Bộ nhớ, nếu nó dùng thêm một set hay list",
-     "2": "Không đổi được gì",
-     "3": "Sắp xếp trước"
+     "1": "Không còn gì cả",
+     "2": "Bộ nhớ, nếu nó dùng set",
+     "3": "Sắp xếp đầu vào trước"
     },
-    "why": "Bạn phải đọc mọi số, nên O(n) là thời gian tốt nhất có thể. Chỉ bộ nhớ còn cải thiện được."
+    "why": "Bạn phải đọc mọi số, nên O(n) là thời gian tốt nhất. Chỉ còn bộ nhớ là cải thiện được."
    },
    "3": {
-    "q": "6 ^ 6 ^ 3 trong Python bằng gì?",
-    "a": {
-     "0": "15",
-     "1": "0",
-     "2": "3",
-     "3": "6"
-    },
+    "q": "Trong Python, `6 ^ 6 ^ 3` bằng bao nhiêu?",
     "why": "6 ^ 6 bằng 0, và 0 ^ 3 bằng 3."
    }
   }
@@ -862,34 +1165,43 @@
  "w04-3": {
   "cards": {
    "0": {
-    "h": "Viết lại cho thấy lỗ hổng thật",
-    "p": "Viết lại từ một thư mục trống là một bài kiểm tra, không phải chép lại. Mỗi lần bị kẹt, bạn đã tìm ra một thứ mình tưởng là biết. Ghi nó lại: những ghi chú đó là danh sách ôn tập của bạn."
+    "h": "Viết lại mới lộ ra lỗ hổng thật",
+    "p": "Viết lại từ một thư mục trống là một bài kiểm tra, không phải chép bài. Mỗi lần bạn bí, bạn vừa tìm ra một thứ mình tưởng là biết. Ghi nó lại: danh sách đó là kế hoạch ôn tập của bạn.",
+    "check": {
+     "q": "Bạn không nhớ cách lưu ra JSON. Nên làm gì?",
+     "a": {
+      "0": "Mở code Tuần 1 ra xem",
+      "1": "Đọc tài liệu, ghi lại",
+      "2": "Bỏ phần lưu đi"
+     },
+     "why": "Được phép xem tài liệu, và việc ghi lại biến lỗ hổng thành một mục cần ôn."
+    }
    },
    "1": {
     "h": "So sánh, rồi cải thiện",
-    "p": "Khi mỗi script chạy được, đặt nó cạnh bản Tuần 1. Ngắn hơn không? Tên rõ hơn không? Xử lý lỗi tốt hơn không? Viết ra 3 điều bạn giờ làm tốt hơn và 3 điều bạn đã quên."
+    "p": "Khi từng script chạy được, đặt nó cạnh bản Tuần 1. Nó ngắn hơn không? Tên rõ hơn không? Xử lý lỗi tốt hơn không? Ghi ra 3 thứ giờ bạn làm tốt hơn và 3 thứ bạn đã quên."
    }
   },
   "quiz": {
    "0": {
-    "q": "Bạn bị kẹt khi viết lại bước lưu của danh sách việc cần làm. Nên làm gì tiếp?",
+    "q": "Điều gì làm bài viết lại này thành một bài tập có ích?",
     "a": {
-     "0": "Mở file Tuần 1 của bạn",
-     "1": "Xem tài liệu Python về json, rồi ghi lại lỗ hổng",
-     "2": "Nhờ AI viết",
-     "3": "Bỏ qua bước lưu"
+     "0": "Nó nhanh hơn làm bài mới",
+     "1": "Bí ở đâu là lộ lỗ hổng ở đó",
+     "2": "Nó làm GitHub đầy hơn",
+     "3": "Các test đều mới hết"
     },
-    "why": "Được phép xem tài liệu; ghi chú biến lỗ hổng thành một mục ôn tập."
+    "why": "Mỗi chỗ bạn bí là một thứ bạn tưởng là mình biết."
    },
    "1": {
     "q": "Vì sao so sánh với bản Tuần 1?",
     "a": {
      "0": "Để chép các dòng còn thiếu",
-     "1": "Để thấy bạn đã quên gì và giờ làm tốt hơn ở đâu",
-     "2": "Git cần thế",
-     "3": "Nó không có ích"
+     "1": "Git cần cả hai bản",
+     "2": "Để thấy mình đã quên gì",
+     "3": "Việc đó chẳng có ích"
     },
-    "why": "Nó đo tiến bộ của bạn một cách trung thực."
+    "why": "Nó đo tiến bộ của bạn một cách thật thà: bạn đã quên gì và giờ làm tốt hơn ở đâu."
    }
   },
   "lab": {
@@ -946,37 +1258,47 @@
   "cards": {
    "0": {
     "h": "Thiết kế các hàm trước",
-    "p": "Một app theo dõi chi tiêu có thể cần: add_expense(), load(), save(), monthly_summary(). Mỗi hàm làm một việc. main() đọc lệnh và gọi đúng hàm. Phác thảo trên giấy trước khi code."
+    "p": "150 dòng nghe nhiều, nhưng thật ra chỉ là sáu bảy hàm nhỏ. Phác chúng ra giấy trước. Một app theo dõi chi tiêu có thể cần `load()`, `save()`, `add_expense()` và `monthly_summary()`, mỗi hàm làm một việc, còn `main()` đọc lệnh và gọi đúng hàm.",
+    "check": {
+     "q": "`add_expense()` của bạn còn in luôn bản tổng kết tháng. Vậy có vấn đề gì?",
+     "a": {
+      "0": "Không sao, đỡ mất công",
+      "1": "Nó làm hai việc",
+      "2": "Nó cần một class"
+     },
+     "why": "Một hàm, một việc: in bản tổng kết là việc của monthly_summary()."
+    }
    },
    "1": {
     "h": "Giữ dữ liệu đơn giản",
-    "p": "Lưu mỗi khoản chi là một dict có ngày, số tiền và hạng mục, trong một list được lưu ra JSON. Gom theo hạng mục bằng một dict. datetime.date.fromisoformat() biến \"2026-12-20\" thành một ngày."
+    "p": "Lưu mỗi khoản chi là một dict có ngày, số tiền và hạng mục, để chúng trong một list, và lưu list đó ra JSON. Muốn cộng theo hạng mục thì dùng một dict. `date.fromisoformat(\"2026-12-20\")` biến chữ thành một ngày thật để bạn so sánh được.",
+    "check": {
+     "q": "Trong `totals` chưa có rent. `totals.get(\"rent\", 0) + 500` cho ra gì?",
+     "a": {
+      "0": "một KeyError"
+     },
+     "why": "get() trả về giá trị mặc định 0 cho key không có, và 0 + 500 là 500."
+    }
    },
    "2": {
-    "h": "Tận dụng tốt phần review",
-    "p": "Dán code của bạn cho Claude kèm câu “Review my code for W5-L1”. Tự sửa 3 vấn đề lớn nhất, theo cách của bạn. Theo PEP 8 về cách đặt tên và trình bày để người khác đọc được."
+    "h": "Tận dụng phần review",
+    "p": "Khi chương trình chạy được, dán nó cho Claude kèm “Review my code for W5-L1”. Rồi tự sửa 3 vấn đề lớn nhất, bằng cách của bạn. Theo PEP 8 khi đặt tên và trình bày, để người khác đọc dễ."
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao nên lên kế hoạch các hàm trên giấy trước?",
     "a": {
-     "0": "Python bắt buộc",
-     "1": "Nó cho mỗi phần một việc rõ ràng trước khi code rối lên",
-     "2": "Gõ nhanh hơn",
+     "0": "Python bắt buộc vậy",
+     "1": "Gõ nhanh hơn",
+     "2": "Mỗi phần có một việc rõ ràng",
      "3": "Người review yêu cầu"
     },
-    "why": "Có cấu trúc trước giúp chương trình 150 dòng vẫn dễ đọc."
+    "why": "Có cấu trúc trước thì chương trình 150 dòng vẫn dễ đọc."
    },
    "1": {
     "q": "PEP 8 khuyên đặt tên hàm kiểu…",
-    "a": {
-     "0": "MonthlySummary",
-     "1": "monthlySummary",
-     "2": "monthly_summary",
-     "3": "MONTHLY_SUMMARY"
-    },
-    "why": "Hàm và biến dùng chữ thường với dấu gạch dưới."
+    "why": "Hàm và biến dùng chữ thường nối bằng dấu gạch dưới."
    }
   },
   "lab": {
@@ -1002,34 +1324,43 @@
  "w05-2": {
   "cards": {
    "0": {
-    "h": "Ôn giãn cách hiệu quả hơn học dồn",
-    "p": "Quay lại một bài sau một khoảng nghỉ giúp nhớ lâu hơn nhiều so với giải nó hai lần liền. Những bài bạn làm sai trong tháng 12 chính là những bài đáng làm lại bây giờ."
+    "h": "Lặp lại giãn cách hơn hẳn nhồi nhét",
+    "p": "Giải một bài hai lần liền nhau thấy rất sướng, nhưng lần thứ hai chủ yếu là nhờ trí nhớ ngắn hạn. Quay lại sau vài ngày mới làm nó nhớ lâu. Đó là **spaced practice** (luyện tập giãn cách).\n\nNhững bài bạn làm sai trong tháng 12 chính là những bài đáng làm lại bây giờ.",
+    "check": {
+     "q": "Kế hoạch nào giúp một bài khó nhớ lâu nhất?",
+     "a": {
+      "0": "Giải 3 lần trong hôm nay",
+      "1": "Hôm nay, rồi tuần sau",
+      "2": "Đọc đáp án 3 lần"
+     },
+     "why": "Khoảng cách buộc bạn phải lục lại trí nhớ, và chính điều đó tạo trí nhớ dài hạn."
+    }
    },
    "1": {
     "h": "Editor trống, không ghi chú",
-    "p": "Làm lại từ đầu mỗi bài đã sai. Nói to pattern trước (hash map? two pointers?). Chỉ tính là xong khi nó pass ngay lần nộp đầu."
+    "p": "Làm lại từng bài đã sai từ đầu. Nói to pattern trước: hash map? two pointers? Chỉ tính là xong khi nó pass ngay lần nộp đầu tiên."
    }
   },
   "quiz": {
    "0": {
-    "q": "Bài nào đáng làm lại nhất?",
+    "q": "Những bài nào đáng làm lại nhất?",
     "a": {
-     "0": "Những bài bạn giải nhanh",
-     "1": "Những bài bạn làm sai hoặc phải xem lời giải",
-     "2": "Bài mới ngẫu nhiên",
-     "3": "Chỉ bài khó"
+     "0": "Bài bạn giải nhanh",
+     "1": "Bài mới ngẫu nhiên",
+     "2": "Chỉ bài khó",
+     "3": "Bài bạn từng làm sai"
     },
-    "why": "Bài làm sai chỉ ra lỗ hổng thật của bạn."
+    "why": "Bài làm sai đánh dấu đúng lỗ hổng thật của bạn."
    },
    "1": {
-    "q": "Luyện tập giãn cách nghĩa là…",
+    "q": "Spaced practice nghĩa là…",
     "a": {
-     "0": "luyện thành những khối dài",
-     "1": "quay lại nội dung sau những khoảng thời gian nghỉ",
-     "2": "học và nghỉ mỗi 5 phút",
-     "3": "bỏ qua ôn tập"
+     "0": "luyện tập thành khối dài",
+     "1": "quay lại sau những khoảng nghỉ",
+     "2": "nghỉ mỗi 5 phút",
+     "3": "bỏ qua phần ôn tập"
     },
-    "why": "Khoảng nghỉ giữa các lần lặp lại giúp trí nhớ bền hơn."
+    "why": "Khoảng nghỉ giữa các lần lặp lại làm trí nhớ chắc hơn."
    }
   }
  },
@@ -1037,16 +1368,16 @@
   "cards": {
    "0": {
     "h": "Chỉ tick khi nó đúng thật",
-    "p": "Checkpoint là một bài kiểm tra, không phải thủ tục. Làm từng phần thật sự, không xem ghi chú. Nếu một phần chưa đạt, ghi lỗ hổng vào ghi chú tuần này và xếp nó vào tuần đầu tháng 1."
+    "p": "Checkpoint là một bài kiểm tra, không phải ô để tick cho xong. Làm từng phần thật sự, không xem ghi chú. Nếu một phần chưa đạt, đó là điều có ích: ghi lỗ hổng vào ghi chú tuần này và xếp nó vào tuần đầu tiên của tháng 1."
    }
   },
   "quiz": {
    "0": {
     "q": "Bạn làm được 4 trong 5 phần của checkpoint. Bạn làm gì?",
     "a": {
-     "0": "Cứ tick",
-     "1": "Để mở, ghi lại lỗ hổng và sửa trong tháng 1",
-     "2": "Bỏ qua tháng 1",
+     "0": "Tick luôn, 4 là gần đủ",
+     "1": "Để mở, lên kế hoạch sửa",
+     "2": "Nhảy sang tháng 1",
      "3": "Xóa checkpoint"
     },
     "why": "Một checkpoint trung thực giữ cho lỗ hổng nhỏ không lớn thêm."

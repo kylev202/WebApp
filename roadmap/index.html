@@ -302,6 +302,21 @@ dl.spec dd{margin:2px 0 0}
 .ls-kicker.k-example{color:var(--g-ink)}
 .ls-kicker.k-mistake{color:var(--danger)}
 .ls-kicker.k-real{color:var(--b-ink)}
+.ls-kicker.k-try,.ls-kicker.k-check{color:var(--g-ink)}
+.ls-kicker.k-warm,.ls-kicker.k-explain{color:var(--b-ink)}
+/* /teach: explain it back (write first, then compare with the key points and rate yourself) */
+.ex-l{display:block;font-size:var(--t-small);color:var(--ink-muted);margin-bottom:var(--s2)}
+.ex-ta{width:100%;min-height:128px;padding:var(--s3);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);font-size:var(--t-body);line-height:1.42;resize:vertical}
+.ex-ta[readonly]{color:var(--ink-muted)}
+.ex-key{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-ctl);background:var(--ok-bg);border:2px solid var(--g)}
+.ex-key h3{font-size:var(--t-small);color:var(--ok-ink)}
+.ex-key .ls-list{margin-top:var(--s1)}
+.ex-q{margin-top:var(--s4);font-weight:700}
+.ex-rate{margin-top:var(--s2)}
+.ex-fb{margin-top:var(--s3);font-size:var(--t-small)}
+.ls-ask{color:var(--ink-muted)}
+.note details{margin-top:var(--s2)}
+.note summary{cursor:pointer;font-weight:700;color:var(--b-ink)}
 .ls-fig{margin:var(--s4) 0 0;padding:var(--s3) var(--s3) var(--s2);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--bg)}
 .ls-fig svg{display:block;width:100%;height:auto;font-family:var(--font);overflow:visible}
 .ls-fig figcaption{margin-top:var(--s2);text-wrap:pretty}
@@ -1017,7 +1032,9 @@ function viOverlay(L, V) { // the Vietnamese strings over the English lesson; an
   if (!V) return L;
   const pick = (v, e) => v || e, o = {...L};
   o.cards = (L.cards || []).map((c, i) => { const v = V.cards?.[i]; if (!v) return c;
-    return {...c, h: pick(v.h, c.h), p: pick(v.p, c.p), tip: pick(v.tip, c.tip), ...(c.fig && v.cap ? {fig: {...c.fig, cap: v.cap}} : {})}; });
+    return {...c, h: pick(v.h, c.h), p: pick(v.p, c.p), tip: pick(v.tip, c.tip), ...(c.fig && v.cap ? {fig: {...c.fig, cap: v.cap}} : {}),
+      ...(c.check && v.check ? {check: {...c.check, q: pick(v.check.q, c.check.q), why: pick(v.check.why, c.check.why), a: c.check.a.map((a, j) => pick(v.check.a?.[j], a))}} : {})}; });
+  if (L.explain && V.explain) o.explain = {...L.explain, q: pick(V.explain.q, L.explain.q), pts: L.explain.pts.map((x, j) => pick(V.explain.pts?.[j], x))};
   o.quiz = (L.quiz || []).map((q, i) => { const v = V.quiz?.[i]; if (!v) return q;
     return {...q, q: pick(v.q, q.q), why: pick(v.why, q.why), a: q.a.map((a, j) => pick(v.a?.[j], a))}; });
   if (L.lab && V.lab) o.lab = {...L.lab, intro: pick(V.lab.intro, L.lab.intro), outro: pick(V.lab.outro, L.lab.outro), projects: L.lab.projects.map(p => {
@@ -1038,7 +1055,51 @@ function setLang(lang) {
   announce(lang === 'vi' ? 'Tiếng Việt' : 'English');
 }
 document.addEventListener('click', e => { const b = e.target.closest('#lesson [data-lang]'); if (b) setLang(b.dataset.lang); });
-let LS = null; // {t, L, Len, Vi, steps, i, picked, checked, firstTry, retried}
+document.addEventListener('input', e => {
+  if (e.target.id === 'ex-lab' && LAB) { LAB.ex = e.target.value; return; }
+  if (e.target.id !== 'ex-ta' || !LS) return; LS.ex.text = e.target.value;
+  const b = $('#lesson [data-ls="reveal"]'); if (b) b.disabled = LS.ex.text.trim().length < 20;
+});
+/* ---------- the /teach lesson flow ----------
+   A lesson runs: warm-up (up to 3 questions from earlier lessons) -> each card, then its quick check -> explain it back -> quiz -> end.
+   Cards of kind "try" are partly finished examples (Your turn). A question missed the first time goes into a review list in this
+   browser and comes back in later warm-ups after 1 day; each right answer pushes it out (3, 7, 21 days) until it drops off.
+   Warm-ups take review questions that are due first, then spaced picks: one question each from the lesson before, 4 back and 12 back. */
+const REV_KEY = 'rm-review-v1', REV_DAYS = [1, 3, 7, 21];
+const revLoad = () => { try { return JSON.parse(localStorage.getItem(REV_KEY) || '{}') || {}; } catch { return {}; } };
+const revSave = r => { try { localStorage.setItem(REV_KEY, JSON.stringify(r)); } catch { /* private mode: no review list */ } };
+function revMark(key, right) {
+  const r = revLoad();
+  if (!right) r[key] = {box: 0, due: addDays(today(), REV_DAYS[0])};
+  else if (r[key]) { const box = r[key].box + 1; if (box >= REV_DAYS.length) delete r[key]; else r[key] = {box, due: addDays(today(), REV_DAYS[box])}; }
+  else return;
+  revSave(r);
+}
+const isQ = st => st.kind === 'warm' || st.kind === 'check' || st.kind === 'quiz';
+const qKey = (id, st) => `${id}|${st.kind === 'check' ? 'c' : 'q'}${st.k}`;
+async function warmFor(t) {
+  const order = allInOrder().map(x => x.id), i = order.indexOf(t.id); if (i <= 0) return [];
+  const before = new Set(order.slice(0, i)), now = today();
+  const keys = Object.entries(revLoad()).filter(([k, v]) => v.due <= now && before.has(k.split('|')[0]))
+    .sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([k]) => k).slice(0, 3);
+  for (const back of [1, 4, 12]) {
+    const id = order[i - back]; if (keys.length >= 3 || !id) continue;
+    const n = (await lessonFor({id, ...S.tasks[id]}))?.quiz?.length; if (!n) continue;
+    const k = `${id}|q${+hash(t.id + id) % n}`; if (!keys.includes(k)) keys.push(k);
+  }
+  const items = await Promise.all(keys.map(async key => {
+    const [id, ref] = key.split('|'), task = S.tasks[id]; if (!task) return null;
+    const [en, vi] = await Promise.all([lessonFor({id, ...task}), lessonVi({id, ...task})]); if (!en) return null;
+    const pickQ = L => ref[0] === 'c' ? L?.cards?.[+ref.slice(1)]?.check : L?.quiz?.[+ref.slice(1)];
+    const q = pickQ(en); if (!q) return null;
+    return {key, from: lessonCode({id, ...task}), en: q, vi: vi ? pickQ(viOverlay(en, vi)) : null};
+  }));
+  return items.filter(Boolean);
+}
+const qOf = st => st.kind === 'warm' ? (LLANG === 'vi' && LS.warm[st.k].vi) || LS.warm[st.k].en : st.kind === 'check' ? LS.L.cards[st.k].check : LS.L.quiz[st.k];
+const RATE = [['all', 'Got it all', 'Good: that’s the idea in your own words.'], ['some', 'Got some', 'Read the point you missed, then say the whole thing once more, out loud.'],
+  ['miss', 'Missed it', 'That’s useful to know. Go back through the cards, then try this again tomorrow.']];
+let LS = null; // {t, L, Len, Vi, steps, warm, i, picked, checked, ex, ...}
 async function openLesson(id) {
   const t = S.tasks[id]; if (!t) return;
   const [Len, Vi] = await Promise.all([lessonFor({id, ...t}), lessonVi({id, ...t})]);
@@ -1052,9 +1113,12 @@ async function openLesson(id) {
     ideOpen(el, LS.t, L.lab);
     return el.querySelector(labWide.matches ? '#lab-ed' : '#ide-h')?.focus({preventScroll: true});
   }
-  const steps = [...(L.cards || []).map((c, k) => ({kind: 'card', k})), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
-  LS = {t: {id, ...t}, L, Len, Vi, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement,
-    streak: 0, best: 0, t0: performance.now(), anim: 'next', hist: []};
+  const warm = await warmFor({id, ...t});
+  const steps = [...warm.map((w, k) => ({kind: 'warm', k})),
+    ...(L.cards || []).flatMap((c, k) => [{kind: 'card', k}, ...(c.check ? [{kind: 'check', k}] : [])]),
+    ...(L.explain ? [{kind: 'explain'}] : []), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
+  LS = {t: {id, ...t}, L, Len, Vi, steps, warm, i: 0, picked: null, checked: false, right: 0, total: steps.filter(isQ).length, missed: new Set(), opener: document.activeElement,
+    streak: 0, best: 0, t0: performance.now(), anim: 'next', hist: [], ex: {text: '', shown: false, rate: null}};
   const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
   document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
@@ -1078,7 +1142,7 @@ function rich(text) {
 /* Lesson figures: simple SVG diagrams shipped in the lesson JSON. Parts marked s1-s4 appear in turn, so the picture builds with the idea. */
 const safeSvg = x => typeof x === 'string' && /^<svg[\s>]/.test(x) && !/<script|<foreignObject|\son\w+\s*=|javascript:|href\s*=/i.test(x) ? x : '';
 const figure = f => f && safeSvg(f.svg) ? `<figure class="ls-fig"><div role="img" aria-label="${esc(f.alt || f.cap || 'Diagram')}">${f.svg}</div>${f.cap ? `<figcaption class="meta">${inline(f.cap)}</figcaption>` : ''}</figure>` : '';
-const KIND = {example: 'Worked example', mistake: 'Common mistake', real: 'In real AI work'};
+const KIND = {example: 'Worked example', try: 'Your turn', mistake: 'Common mistake', real: 'In real AI work'};
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Sounds: original tones made with Web Audio. Every control taps; ticks, sheets, saves and the lesson have their own sound. */
 /* Your own sound files: list them in sounds/sounds.json, e.g. {"right": "correct.mp3", "wrong": "wrong.mp3"}. A sound with no file uses the tone below. */
@@ -1183,25 +1247,37 @@ function drawLesson() {
     const c = L.cards[st.k], kind = KIND[c.k];
     body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
     foot = nav(`<button class="btn wide" data-ls="next">Continue</button>`);
-  } else if (st.kind === 'quiz') {
-    const q = L.quiz[st.k], chk = LS.checked;
-    body = `<p class="ls-kicker">Question</p><h2 tabindex="-1">${esc(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
+  } else if (isQ(st)) {
+    const q = qOf(st), chk = LS.checked;
+    const kick = st.kind === 'warm' ? `<p class="ls-kicker k-warm">Warm-up ∙ from ${esc(LS.warm[st.k].from)}</p>` : st.kind === 'check' ? '<p class="ls-kicker k-check">Quick check</p>' : '<p class="ls-kicker">Question</p>';
+    body = `${kick}<h2 tabindex="-1">${inline(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
       const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : (anim === 'pick' && n === LS.picked ? ' pop' : '');
-      return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${esc(a)}</button>`; }).join('')}</div>${chk ? '' : `<p class="kbd-hint">Keys: 1 to ${q.a.length} picks an answer, Enter checks it.</p>`}`;
+      return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${inline(a)}</button>`; }).join('')}</div>${chk ? '' : `<p class="kbd-hint">Keys: 1 to ${q.a.length} picks an answer, Enter checks it.</p>`}`;
     if (!chk) foot = nav(`<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`);
     else { const ok = LS.picked === q.ok; cls = ok ? 'ok' : 'no';
-      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div>${nav('<button class="btn wide" data-ls="next">Continue</button>')}`; }
+      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${inline(q.a[q.ok])}. `}${inline(q.why || '')}${!ok && st.kind !== 'warm' && !st.again ? ' You’ll get this one again before the end.' : ''}</p></div>${nav('<button class="btn wide" data-ls="next">Continue</button>')}`; }
+  } else if (st.kind === 'explain') { // explain it back: write it in your own words first, then compare and rate yourself
+    const E = L.explain, x = LS.ex;
+    body = `<p class="ls-kicker k-explain">Explain it back</p><h2 tabindex="-1">${esc(E.q)}</h2>
+      <label class="ex-l" for="ex-ta">Write it in your own words, as if you were telling a friend. Rough is fine: pulling it out of your head is what makes it stick.</label>
+      <textarea id="ex-ta" class="ex-ta" rows="5" ${x.shown ? 'readonly' : ''}>${esc(x.text)}</textarea>
+      ${x.shown ? `<section class="ex-key" aria-labelledby="ex-kh"><h3 id="ex-kh">Key points</h3><ul class="ls-list">${E.pts.map(pt => `<li>${inline(pt)}</li>`).join('')}</ul></section>
+      <p class="ex-q">How close was yours?</p><div class="opts ex-rate" role="radiogroup" aria-label="How close was your explanation?">${RATE.map(([k, n]) => `<button class="opt" role="radio" aria-checked="${x.rate === k}" data-ls="rate" data-r="${k}">${n}</button>`).join('')}</div>
+      ${x.rate ? `<p class="ex-fb" role="status">${esc(RATE.find(r => r[0] === x.rate)[2])}</p>` : ''}` : ''}`;
+    foot = nav(x.shown ? `<button class="btn wide" data-ls="next" ${x.rate ? '' : 'disabled'}>Continue</button>` : `<button class="btn wide" data-ls="reveal" ${x.text.trim().length < 20 ? 'disabled' : ''}>Compare with the key points</button>`);
   } else {
     const isDone = S.tasks[t.id]?.status === 'done';
-    const srcs = (L.src || []).filter(s => safeUrl(s.url));
+    const all = (L.src || []).filter(s => safeUrl(s.url)), first = all.includes((L.src || [])[L.read || 0]) ? L.src[L.read || 0] : all[0], srcs = all.filter(s => s !== first);
     const acc = LS.total ? Math.round(LS.right / LS.total * 100) : 100, ms = performance.now() - LS.t0;
     body = `<div class="ls-end"><div class="burst" aria-hidden="true">${Array.from({length: 12}, (_, n) => `<i style="--a:${n * 30}deg"></i>`).join('')}<span class="disc">${TROPHY}</span></div><h2 tabindex="-1">Lesson complete!</h2>
       <ul class="stats" aria-label="Lesson results">
         <li class="st-acc"><span class="st-h">Accuracy</span><b data-count="${acc}" data-fmt="pct">${acc}%</b></li>
         <li class="st-time"><span class="st-h">Time</span><b data-count="${Math.round(ms)}" data-fmt="time">${fmtTime(ms)}</b></li>
         <li class="st-row"><span class="st-h">Best streak</span><b data-count="${LS.best}">${LS.best}</b></li></ul>
-      ${LS.total ? `<p class="small muted">${LS.right} of ${LS.total} right first time. Next, do the steps in this lesson’s details: that’s where the real practice is.</p>` : ''}
-      ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">Learn more from the sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
+      ${LS.total ? `<p class="small muted">${LS.right} of ${LS.total} right first time. ${acc < 80 ? 'That’s under 80%, so run this lesson again before you tick it off. The ones you missed will also come back in your next warm-ups.' : 'Next, do the steps in this lesson’s details: that’s where the real practice is.'}</p>` : ''}
+      ${first ? `<section class="sec ls-read" style="width:100%;text-align:left"><h3 class="head">Read this first</h3><p><a href="${esc(safeUrl(first.url))}" target="_blank" rel="noopener">${esc(first.label)}</a></p></section>` : ''}
+      <p class="small ls-ask" style="text-align:left;width:100%">Still fuzzy on something? Ask Claude. Start with “${esc(lessonCode(t))}: ${esc(label(t))}” so it knows which lesson you mean.</p>
+      ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">More sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
     foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}${nav(`<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`)}`;
   }
   const pct = Math.round(i / done * 100), bar = el.querySelector('.ls-bar');
@@ -1214,7 +1290,8 @@ function drawLesson() {
   ft.className = `ls-foot ${cls}`; ft.firstElementChild.innerHTML = foot;
   if (st.kind === 'end') { if (anim === 'back') bd.querySelectorAll('[data-count]').forEach(x => { x.removeAttribute('data-count'); }); else countUp(bd); if (anim === 'next') sfx('end'); }
   const cont = el.querySelector('.ls-foot [data-ls="next"]');
-  (st.kind === 'quiz' && LS.checked && cont ? cont : el.querySelector('h2')).focus({preventScroll: true});
+  if (anim === 'keep') return;
+  (isQ(st) && LS.checked && cont ? cont : el.querySelector('h2')).focus({preventScroll: true});
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-ls]'); if (!b || !LS || b.disabled) return;
@@ -1222,13 +1299,17 @@ document.addEventListener('click', async e => {
   if (a === 'close') return closeLesson();
   if (a === 'pick') { LS.picked = +b.dataset.n; LS.anim = 'pick'; return drawLesson(); }
   if (a === 'check') {
-    const q = LS.L.quiz[st.k]; LS.checked = true;
-    if (LS.picked === q.ok) { if (!LS.missed.has(st.k)) LS.right++; LS.streak++; LS.best = Math.max(LS.best, LS.streak); LS.anim = 'right'; }
+    const q = qOf(st), ok = LS.picked === q.ok, id = st.kind + st.k, first = !LS.missed.has(id); LS.checked = true;
+    if (ok) { if (first) LS.right++; LS.streak++; LS.best = Math.max(LS.best, LS.streak); LS.anim = 'right'; }
     else { LS.streak = 0; LS.anim = 'wrong'; }
-    if (LS.picked !== q.ok && !LS.missed.has(st.k)) { LS.missed.add(st.k); LS.steps.splice(LS.steps.length - 1, 0, {kind: 'quiz', k: st.k}); } // ask it again before the end
-    announce(LS.picked === q.ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`); sfx(LS.picked === q.ok ? 'right' : 'wrong');
+    if (st.kind === 'warm') revMark(LS.warm[st.k].key, ok); // warm-ups move a question along the review list (or back to the start)
+    else if (first) revMark(qKey(LS.t.id, st), ok);
+    if (!ok && first) { LS.missed.add(id); if (st.kind !== 'warm') LS.steps.splice(LS.steps.length - 1, 0, {kind: st.kind, k: st.k, again: true}); } // ask it again before the end
+    announce(ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`); sfx(ok ? 'right' : 'wrong');
     return drawLesson();
   }
+  if (a === 'reveal') { LS.ex.text = $('#ex-ta')?.value ?? LS.ex.text; LS.ex.shown = true; sfx('open'); drawLesson(); return $('#ex-kh')?.scrollIntoView({block: 'nearest'}); }
+  if (a === 'rate') { LS.ex.rate = b.dataset.r; LS.anim = 'keep'; drawLesson(); return $('#lesson .ls-foot [data-ls="next"]')?.focus({preventScroll: true}); }
   if (a === 'next') return goStep(LS.i + 1, 'next');
   if (a === 'back') return goStep(LS.i - 1, 'back');
   if (a === 'done') {
@@ -1386,6 +1467,7 @@ function ideTabKeys(e) { // arrow keys move between tabs, as tab lists do
 function ideClicks(e) {
   const h = e.target.closest('[data-hint]'); if (h) { pst().hints = Math.min(proj().hints.length, pst().hints + 1); renderBrief(); labSave(); lab$('.hint:last-of-type')?.focus?.(); return; }
   const go = e.target.closest('[data-go]'); if (go) { ideTab(go.dataset.go); if (go.dataset.go === 'tests' && go.dataset.run) labTest(); return; }
+  const cc = e.target.closest('[data-cc]'); if (cc) { const [i, n] = cc.dataset.cc.split(':').map(Number); if (LAB.cq[i] == null) { LAB.cq[i] = n; sfx(n === LAB.L.cards[i].check.ok ? 'right' : 'wrong'); renderNotes(); } return; }
   const q = e.target.closest('[data-qc]'); if (q) { const [k, n] = q.dataset.qc.split(':').map(Number); if (LAB.quiz[k] == null) { LAB.quiz[k] = n; sfx(n === LAB.L.quiz[k].ok ? 'right' : 'wrong'); renderNotes(); } return; }
   if (!e.target.closest('#file-menu,#file-menu-btn')) fileMenu(false);
 }
@@ -1440,10 +1522,16 @@ function testsStale() {
 /* notes: the lesson's cards as one page to scroll while you code, then a quick check */
 function renderNotes() {
   const L = LAB.L, t = LAB.t, srcs = (L.src || []).filter(s => safeUrl(s.url));
-  lab$('#pane-notes').innerHTML = `${(L.cards || []).map(c => `<article class="note"><h3>${esc(c.h)}</h3><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}</article>`).join('')}
-    ${(L.quiz || []).length ? `<section class="qc" aria-labelledby="qc-h"><h3 id="qc-h">Quick check</h3>${L.quiz.map((q, k) => { const a = LAB.quiz[k];
-      return `<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-qc="${k}:${n}" ${a == null ? '' : 'disabled'}>${esc(x)}</button>`).join('')}</div>
-        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${esc(q.a[q.ok])}.`}</strong> ${esc(q.why || '')}</p>`}</div>`; }).join('')}</section>` : ''}
+  LAB.cq = LAB.cq || {}; LAB.ex = LAB.ex ?? '';
+  const mini = (q, a, i) => `<div class="q"><p>${inline(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-cc="${i}:${n}" ${a == null ? '' : 'disabled'}>${inline(x)}</button>`).join('')}</div>
+        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${inline(q.a[q.ok])}.`}</strong> ${inline(q.why || '')}</p>`}</div>`;
+  lab$('#pane-notes').innerHTML = `${(L.cards || []).map((c, i) => `<article class="note">${KIND[c.k] ? `<p class="ls-kicker k-${c.k}">${esc(KIND[c.k])}</p>` : ''}<h3>${esc(c.h)}</h3><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}
+      ${c.check ? `<div class="qc"><p class="ls-kicker k-check">Quick check</p>${mini(c.check, LAB.cq[i], i)}</div>` : ''}</article>`).join('')}
+    ${L.explain ? `<section class="qc"><h3>Explain it back</h3><p style="margin-top:var(--s2)">${esc(L.explain.q)}</p><label class="ex-l" for="ex-lab" style="margin-top:var(--s2)">Your own words first, then compare.</label><textarea id="ex-lab" class="ex-ta" rows="4">${esc(LAB.ex)}</textarea>
+      <details><summary>Compare with the key points</summary><ul class="ls-list">${L.explain.pts.map(pt => `<li>${inline(pt)}</li>`).join('')}</ul></details></section>` : ''}
+    ${(L.quiz || []).length ? `<section class="qc" aria-labelledby="qc-h"><h3 id="qc-h">Questions</h3>${L.quiz.map((q, k) => { const a = LAB.quiz[k];
+      return `<div class="q"><p>${inline(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-qc="${k}:${n}" ${a == null ? '' : 'disabled'}>${inline(x)}</button>`).join('')}</div>
+        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${inline(q.a[q.ok])}.`}</strong> ${inline(q.why || '')}</p>`}</div>`; }).join('')}</section>` : ''}
     ${srcs.length ? `<section class="qc"><h3>Sources</h3><ul class="links-d" style="margin-top:var(--s2)">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}`;
 }
 /* files */
@@ -1958,7 +2046,7 @@ document.addEventListener('keydown', e => {
     const typing = e.target.closest && e.target.closest('textarea,input,select'), st = LS.steps[LS.i];
     if (!typing && !e.ctrlKey && !e.metaKey && !LS.ide) {
       if (e.key === 'ArrowLeft' && LS.i > 0 && !e.target.closest('[role=radiogroup]')) { e.preventDefault(); return goStep(LS.i - 1, 'back'); }
-      const opt = /^[1-9]$/.test(e.key) && st.kind === 'quiz' && !LS.checked && $(`#lesson .opt[data-n="${+e.key - 1}"]`);
+      const opt = /^[1-9]$/.test(e.key) && isQ(st) && !LS.checked && $(`#lesson .opt[data-n="${+e.key - 1}"]`);
       if (opt) { e.preventDefault(); return opt.click(); }
       const go = e.key === 'Enter' && !e.target.closest('button,a') && $('#lesson .ls-foot .btn:not(.back):not(:disabled)');
       if (go) { e.preventDefault(); return go.click(); }

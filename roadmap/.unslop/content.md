@@ -88,3 +88,15 @@ Week · Roadmap · Skills · Projects · Profile · Reports
 - Budget: 4-6 cards, 40-110 words of `p` per card, one idea per card. Pattern: idea(s) -> worked example -> common mistake -> real AI use.
 - Done so far: January 2027 (12 lessons, 200-370 words each, 20 executed outputs).
 - Round 5: optional `fig: {svg, alt, cap}` on a card. `svg` = a simple inline diagram (viewBox width 340) drawn with the app's colour tokens, built by seed/lessons-src/figs*.py. Parts with class s1-s4 appear in turn. `alt` = what the picture shows, for screen readers; `cap` = one sentence on what to notice. Use a figure only where it carries the card's idea faster than text; 1-3 per lesson. Every number in a figure comes from the card's own example.
+
+## Round 6: the /teach lesson flow (Dec 2026 first)
+Each lesson follows the /teach skill's moves (Rosenshine's lesson flow, retrieval and spaced practice, worked example then faded example, explain it back).
+- Player order: **warm-up** (up to 3 questions from earlier lessons: review questions that are due, then one each from the lesson 1, 4 and 12 back) -> each card, then its **quick check** -> **explain it back** -> quiz -> end. Missed checks and quiz questions are asked again before the end.
+- Review list (localStorage `rm-review-v1`): a question missed the first time is due 1 day later; each right answer in a warm-up pushes it to 3, 7, then 21 days, then it drops off. Wrong again: back to 1 day.
+- Card `check: {q, a, ok, why}`: one question that uses the card's idea in a new case, not a definition to recite. 3 options, about the same length. merge.py rotates the options by a stable amount so the right one moves around.
+- Card kind `try` ("Your turn"): a partly finished example with a `____` blank, right after a worked example; its check asks what fills the blank. Quiz and IDE are the "on your own" step.
+- Lesson `explain: {q, pts}`: a prompt to explain the idea to a friend; you write first (20+ characters), then see 2-4 key points and rate yourself (Got it all / Got some / Missed it). Lesson `read`: the index of the one source to read first (end screen). The end screen also says to ask Claude with the lesson code, and to run the lesson again under 80%.
+- Quiz answers: about the same length; the right one in different slots across a lesson.
+- Lesson voice (informal teaching voice, not the app's UI voice): a friendly tutor talking to you. Second person, contractions, short paragraphs. Start from a concrete case (a shift, a mark, a file), then name the idea in **bold**: plain words first, the term second. Questions to the reader are fine when the next line or the check answers them. No slang, joke spellings, emoji, hype words or em dashes. Code, outputs and answers stay exact.
+- Vietnamese: the same voice with "bạn" (and "mình" where natural), tech terms in English, no chat shorthand. Options that are pure code or numbers aren't translated (they fall back to English).
+- Stubs (admin and practice lessons) keep 1-2 cards; checks and explain only where there's an idea to use.
