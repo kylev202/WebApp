@@ -8,4 +8,4 @@ merge.py rewrites the cards, so always run mergefig.py after it. Format: roadmap
 Content draws on CLRS (Introduction to Algorithms), Russell & Norvig (AI: A Modern Approach), Kleppmann (Designing Data-Intensive Applications), Richards & Ford (Fundamentals of Software Architecture) and McDowell (Cracking the Coding Interview), written in our own words, no citations shown.
 
 ## Code lab (Dec 2026 build lessons)
-A lesson can carry `lab: {files: {name: starter text}, open, args?}` in lessons/<month>.json. On a desktop screen it opens a Python editor beside the lesson (py-worker.js runs it with Pyodide). merge.py leaves `lab` alone. Test: `node test/lab.js <pyodide npm package dir>`.
+`python3 -I labs_2026_12.py` writes `lab: {intro, outro?, projects: [...]}` into lessons/2026-12.json: per project a brief (goal, specs, example run, doc links, hints), starter files and behaviour tests. Build lessons with a lab open as an IDE (py-worker.js runs Python with Pyodide and the tests). merge.py leaves `lab` alone. Test: `node test/lab.js <pyodide npm package dir>`.

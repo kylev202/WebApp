@@ -342,42 +342,138 @@ dl.spec dd{margin:2px 0 0}
 .stats b{display:block;padding:var(--s3) var(--s1);font-size:var(--t-head);font-weight:800;color:var(--ci)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
-/* Code lab: build lessons on a desktop screen get a Python editor beside the lesson (lesson left, code right).
-   Phones and narrow windows keep the one-column lesson; the lab is hidden there. */
-.lab{display:none}
+/* IDE: build lessons open as a workbench (.unslop/ide-direction.md).
+   Laptop: project strip on top, Brief / Tests / Notes on the left, code over the console on the right.
+   Phone and narrow windows: the same five panes as tabs. Run is always in the code bar. */
 .kbd-hint{display:none}
-@media (min-width:1024px){
-  .kbd-hint{display:block;margin-top:var(--s5);font-size:var(--t-meta);color:var(--ink-muted)}
-  .lesson.has-lab{grid-template-columns:clamp(400px,36vw,560px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
-  .lesson.has-lab>.ls-top,.lesson.has-lab>.ls-body,.lesson.has-lab>.ls-foot{grid-column:1;max-width:none}
-  .lesson.has-lab .ls-foot>div{max-width:none}
-  .lab{display:grid;grid-column:2;grid-row:1/-1;grid-template-rows:auto minmax(0,1fr) minmax(170px,38%);min-height:0;border-left:2px solid var(--border);background:var(--surface)}
+.lesson.ide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top" "tabs" "main"}
+.ide-top{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:max(var(--s2),env(safe-area-inset-top)) var(--s3) var(--s2) max(var(--s2),env(safe-area-inset-left));border-bottom:2px solid var(--border)}
+.ide-top .x{border:0}
+.ide-title{flex:1;display:grid;min-width:0;line-height:1.25}
+.ide-title .meta{font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.ide-title h2{font-size:var(--t-body);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ide-saved{font-size:var(--t-meta);color:var(--ink-muted);white-space:nowrap}
+.ide-saved.bad{color:var(--danger);font-weight:700}
+@media (max-width:599.98px){.ide-saved:not(.bad){display:none}}
+@media (max-width:1023.98px){.side{padding-inline:max(var(--s4),calc((100% - 680px) / 2))}}
+.ide-top .done-top{display:none}
+.ide-projects{order:3;flex-basis:100%;display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.ide-projects::-webkit-scrollbar{display:none}
+.ide-projects button{flex:none;display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-full);border:2px solid var(--border);background:var(--bg);font-weight:700;font-size:var(--t-small);color:var(--ink)}
+.ide-projects button:hover{border-color:var(--border-strong)}
+.ide-projects button[aria-selected=true]{background:var(--sel-bg);border-color:var(--sel-line);color:var(--sel-ink)}
+.ide-projects button:disabled{opacity:.55;cursor:default}
+.pnum{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);font-size:var(--t-meta);font-weight:800}
+[aria-selected=true]>.pnum{background:var(--b);color:#fff}
+.pnum.all{background:var(--gold);color:var(--ink)}
+.pnum svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tally{font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+[aria-selected=true]>.tally{color:var(--sel-ink)}
+.ide-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:2px solid var(--border);background:var(--bg)}
+.ide-tabs button{min-height:var(--hit);padding:0 var(--s1);border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;font-weight:700;font-size:var(--t-small);color:var(--ink-muted);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ide-tabs button[aria-selected=true]{color:var(--sel-ink);border-bottom-color:var(--b)}
+.ide-tabs .dot{min-width:20px;height:20px;padding:0 5px;border-radius:var(--r-full);background:var(--surface-2);color:var(--ink);font-size:.75rem;line-height:20px}
+.ide-tabs .dot.all{background:var(--gold)}.ide-tabs .dot.bad{background:var(--no-bg);color:var(--no-ink)}
+.pane{min-height:0;display:none}
+@media (max-width:1023.98px){
+  .lesson.ide[data-tab=brief] [data-pane=brief],.lesson.ide[data-tab=tests] [data-pane=tests],.lesson.ide[data-tab=notes] [data-pane=notes]{grid-area:main;display:block}
+  .lesson.ide[data-tab=code] [data-pane=code],.lesson.ide[data-tab=output] [data-pane=output]{grid-area:main;display:grid}
 }
-.lab-bar{display:flex;align-items:center;gap:var(--s3);padding:max(var(--s3),env(safe-area-inset-top)) var(--s4) var(--s3);border-bottom:2px solid var(--border);background:var(--bg)}
-.lab-bar h2{font-size:var(--t-body);font-weight:800}
-.lab-bar .meta{color:var(--ink-muted);font-size:var(--t-meta)}
-.lab-bar .grow{flex:1;display:grid;gap:2px}
-.lab .btn[hidden]{display:none}
-.lab .btn{min-height:40px;padding:0 var(--s4);font-size:var(--t-small)}
-.lab .btn svg{width:14px;height:14px;fill:currentColor}
-.lab-args{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
-.lab-args input{width:180px;min-height:40px;padding:0 var(--s3);border:2px solid var(--border);border-radius:var(--r-ctl);background:var(--bg);font:500 0.875rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
-.lab-main{display:grid;grid-template-columns:172px minmax(0,1fr);min-height:0}
-.lab-files{display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s2);overflow:auto;border-right:2px solid var(--border);background:var(--surface)}
-.lab-files .fh{padding:0 var(--s2) var(--s1);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
-.lab-files button.f{display:block;width:100%;text-align:left;padding:6px var(--s2);border:2px solid transparent;border-radius:10px;background:none;font:500 0.8125rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.lab-files button.f:hover{background:var(--surface-2)}
-.lab-files button.f[aria-current=true]{background:var(--sel-bg);border-color:var(--sel-line);color:var(--sel-ink);font-weight:700}
-.lab-files button.f .dir{color:var(--ink-muted);font-weight:400}
-.lab-files .add{margin-top:var(--s2);text-align:left;padding:6px var(--s2);border:2px dashed var(--border-strong);border-radius:10px;background:none;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
-.lab-files .new{width:100%;min-height:34px;padding:0 var(--s2);border:2px solid var(--sel-line);border-radius:10px;font:500 0.8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg)}
-.lab-files .lab-tools{margin-top:auto;padding-top:var(--s3);display:grid;gap:2px}
-.lab-files .lab-tools button{text-align:left;padding:6px var(--s2);border:0;border-radius:10px;background:none;font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
-.lab-files .lab-tools button:hover{background:var(--surface-2);color:var(--ink)}
+@media (min-width:1024px){
+  .lesson.ide{grid-template-columns:clamp(340px,30vw,440px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) minmax(150px,34%);grid-template-areas:"top top" "tabs code" "side code" "side out"}
+  .ide-top{flex-wrap:nowrap;padding-right:var(--s4)}
+  .ide-title{flex:0 1 auto;max-width:320px;margin-right:var(--s3)}
+  .ide-projects{order:0;flex:1 1 auto;flex-basis:auto;padding:0}
+  .ide-top .done-top{display:inline-flex}
+  .ide-tabs{grid-template-columns:repeat(3,minmax(0,1fr));border-right:2px solid var(--border)}
+  .ide-tabs [data-tab=code],.ide-tabs [data-tab=output],.pane-done{display:none}
+  .lesson.ide [data-pane=code]{grid-area:code;display:grid}
+  .lesson.ide [data-pane=output]{grid-area:out;display:grid}
+  .lesson.ide[data-side=brief] [data-pane=brief],.lesson.ide[data-side=tests] [data-pane=tests],.lesson.ide[data-side=notes] [data-pane=notes]{grid-area:side;display:block;border-right:2px solid var(--border)}
+  .kbd-hint{display:block;margin-top:var(--s4);font-size:var(--t-meta);color:var(--ink-muted)}
+}
+.ide .btn{min-height:40px;padding:0 var(--s4);font-size:var(--t-small)}
+.ide .btn[hidden]{display:none}
+.ide .btn svg{width:13px;height:13px;fill:currentColor}
+.ide .btn.blue{--btn-bg:var(--b);--btn-edge:var(--b-e)}
+/* side panes: the brief, the tests and the lesson notes */
+.side{overflow:auto;padding:var(--s4) var(--s4) var(--s7)}
+.side h3{font-size:var(--t-head);line-height:1.2}
+.side h4{margin:var(--s5) 0 var(--s2);font-size:var(--t-small);font-weight:800;color:var(--ink)}
+.side p,.side li{font-size:var(--t-small);line-height:1.5}
+.side .lead{margin-top:var(--s2);font-size:var(--t-body);line-height:1.45}
+.side .intro{font-size:var(--t-meta);color:var(--ink-muted);margin-bottom:var(--s3)}
+.side ul.plain{margin:0;padding-left:1.15em}
+.side ul.plain li+li{margin-top:var(--s2)}
+.side ul.plain li::marker{color:var(--border-strong)}
+.must{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.must li{display:grid;grid-template-columns:22px 1fr;gap:var(--s2);align-items:start}
+.tick{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--idle-e);background:var(--bg)}
+.tick svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tick.ok{background:var(--g);border-color:var(--g-e)}
+.tick.no{background:var(--no-fill);border-color:var(--no-edge)}
+.tick.run{border-color:var(--b);border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.side .ls-code{margin-top:0;font-size:.8125rem}
+.links-d{display:grid;gap:var(--s1);margin:0;padding:0;list-style:none}
+.links-d a{font-size:var(--t-small);font-weight:500;color:var(--b-ink)}
+.hint{margin-top:var(--s2);padding:var(--s3);border-radius:var(--r-ctl);background:var(--sel-bg);border:2px solid var(--sel-line)}
+.hint b{color:var(--sel-ink);margin-right:var(--s1)}
+.side .more{margin-top:var(--s2);border:0;background:none;padding:var(--s2) 0;font-weight:700;font-size:var(--t-small);color:var(--b-ink)}
+.done-when{margin-top:var(--s5);padding-top:var(--s4);border-top:2px solid var(--border)}
+.pane-done{margin-top:var(--s5)}
+.t-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+.t-head p{font-weight:700}
+.t-sum{color:var(--ink-muted);font-size:var(--t-small)}
+.t-sum.all{color:var(--ink)}
+.t-stale{margin:0 0 var(--s3);font-size:var(--t-meta);color:var(--ink-muted)}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.tests>li{display:grid;grid-template-columns:22px 1fr;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--r-ctl);border:2px solid transparent}
+.tests>li.no{margin:var(--s1) 0;padding:var(--s3);border-color:var(--no-bg);background:color-mix(in srgb,var(--no-bg) 45%,var(--bg))}
+.tests .tn{padding-top:1px}
+.tests .tn{font-weight:700;font-size:var(--t-small)}
+.tests .why{margin-top:var(--s1);color:var(--no-ink);font-size:var(--t-small)}
+.tests .st{display:block;margin-top:2px;font-size:var(--t-meta);color:var(--ink-muted)}
+.tests details{margin-top:var(--s2)}
+.tests summary{cursor:pointer;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.tests pre{margin:var(--s2) 0 0;padding:var(--s2) var(--s3);border-radius:10px;background:var(--bg);border:2px solid var(--border);overflow:auto;max-height:220px;font:500 .78rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.empty-note{padding:var(--s4);border-radius:var(--r-ctl);background:var(--surface);font-size:var(--t-small)}
+.note+.note{margin-top:var(--s6)}
+.note h3{font-size:var(--t-body);margin-bottom:var(--s2)}
+.note .ls-kicker{margin-bottom:var(--s1)}
+.qc{margin-top:var(--s6);padding-top:var(--s5);border-top:2px solid var(--border)}
+.qc .q+.q{margin-top:var(--s5)}
+.qc .q>p{font-weight:700;margin-bottom:var(--s2)}
+.qc .opts{gap:var(--s2)}
+.qc .opt{min-height:44px;font-size:var(--t-small)}
+.qc .why{margin-top:var(--s2);font-size:var(--t-small)}
+/* code pane: file tabs and actions, the editor, and on phones a row of keys */
+.pane-code{grid-template-rows:auto minmax(0,1fr) auto;min-height:0;background:var(--bg)}
+.code-bar{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:2px solid var(--border);background:var(--surface);position:relative}
+.ftabs{flex:1;display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;padding-left:var(--s2)}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:none;min-height:36px;padding:0 var(--s3);border:2px solid transparent;border-radius:10px;background:none;font:600 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-muted)}
+.ftabs button:hover{color:var(--ink);background:var(--surface-2)}
+.ftabs button[aria-current=true]{background:var(--bg);border-color:var(--border);color:var(--ink)}
+.ftabs .dir{font-weight:400;opacity:.8}
+.ftabs .new{min-height:36px;width:150px;padding:0 var(--s2);border:2px solid var(--sel-line);border-radius:10px;font:500 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg)}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:none;display:grid;place-items:center;color:var(--ink-muted)}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.icon-btn svg{width:18px;height:18px;fill:currentColor}
+.menu{position:absolute;z-index:3;top:calc(100% - 4px);right:var(--s3);min-width:220px;padding:var(--s2);border-radius:var(--r-ctl);background:var(--bg);border:2px solid var(--border);box-shadow:0 8px 24px rgb(0 0 0 / .12);display:grid}
+.menu[hidden]{display:none}
+.menu button{text-align:left;min-height:40px;padding:0 var(--s3);border:0;border-radius:10px;background:none;font-weight:600;font-size:var(--t-small)}
+.menu button:hover,.menu button:focus-visible{background:var(--surface)}
+.menu button.danger{color:var(--danger)}
+.keys{display:flex;gap:var(--s1);overflow-x:auto;padding:var(--s2);border-top:2px solid var(--border);background:var(--surface);scrollbar-width:none}
+.keys button{flex:none;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s2);border-radius:10px;border:2px solid var(--border);background:var(--bg);box-shadow:0 2px 0 var(--border);font:600 1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+@media (min-width:1024px){.keys{display:none}}
+@media (max-width:1023.98px){#lab-test-top{display:none}}
 /* Editor: a textarea over a highlighted copy of the same text, with line numbers. Same font and padding in all three. */
-.ed{position:relative;min-height:0;overflow:hidden;background:var(--bg);--ed-font:500 0.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ed-pad:var(--s3);--gut:46px}
+.ed{position:relative;min-height:0;overflow:hidden;background:var(--bg);--ed-font:500 16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ed-pad:var(--s3);--gut:38px}
+@media (min-width:1024px){.ed{--ed-font:500 0.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:46px}}
 .ed-gut,.ed-hl,.ed textarea{margin:0;font:var(--ed-font);letter-spacing:0;tab-size:4;white-space:pre;overflow-wrap:normal}
-.ed-gut{position:absolute;inset:0 auto 0 0;width:var(--gut);padding:var(--ed-pad) var(--s2) 0 0;text-align:right;color:var(--idle-ic);background:var(--surface);border-right:2px solid var(--border);overflow:hidden;user-select:none}
+.ed-gut{position:absolute;inset:0 auto 0 0;width:var(--gut);padding:var(--ed-pad) var(--s2) 0 0;text-align:right;color:var(--ink-muted);background:var(--surface);overflow:hidden;user-select:none}
 .ed-hl,.ed textarea{position:absolute;inset:0 0 0 var(--gut);padding:var(--ed-pad) var(--ed-pad) var(--s7) var(--ed-pad);border:0;border-radius:0}
 .ed-hl{overflow:hidden;color:var(--ink);pointer-events:none}
 .ed textarea{resize:none;overflow:auto;background:transparent;color:transparent;caret-color:var(--ink);outline:0}
@@ -390,22 +486,36 @@ dl.spec dd{margin:2px 0 0}
 .ed-hl .nu{color:#a35200}
 .ed-hl .bi,.ed-hl .fn{font-weight:700}
 /* Console: what the program prints, errors in red, your typed answers in blue */
-.lab-con{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-top:2px solid var(--border)}
-.con-top{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);background:var(--surface)}
+.pane-output{grid-template-rows:auto auto minmax(0,1fr);min-height:0;border-top:2px solid var(--border);background:var(--bg)}
+@media (max-width:1023.98px){.pane-output{border-top:0}.con-top h3{display:none}}
+.con-top .run-again{min-height:36px;margin:0}
+@media (min-width:1024px){.con-top .run-again{display:none}}
+.con-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3) var(--s2) var(--s4);background:var(--surface);border-bottom:2px solid var(--border)}
 .con-top h3{font-size:var(--t-small);font-weight:800}
-.con-top .meta{flex:1;color:var(--ink-muted);font-size:var(--t-meta)}
+.con-top .meta{flex:1;min-width:10ch;color:var(--ink-muted);font-size:var(--t-meta)}
 .con-top .meta.run{color:var(--g-ink);font-weight:700}
 .con-top .meta.bad{color:var(--danger);font-weight:700}
-.con-top button{border:0;background:none;padding:4px var(--s2);border-radius:8px;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
-.con-top button:hover{background:var(--surface-2)}
-.con-stdin{display:grid;gap:4px;padding:0 var(--s4) var(--s2);background:var(--surface);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
-.con-stdin textarea{min-height:56px;max-height:120px;resize:vertical;padding:var(--s2);border:2px solid var(--border);border-radius:10px;background:var(--bg);font:500 0.8125rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
-.con-out{margin:0;padding:var(--s3) var(--s4) var(--s4);overflow:auto;background:var(--bg);font:500 0.8125rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.con-top .txt-btn{border:0;background:none;min-height:36px;padding:0 var(--s2);border-radius:8px;font-size:var(--t-meta);font-weight:700;color:var(--b-ink)}
+.con-top .txt-btn:hover{background:var(--surface-2)}
+.lab-args{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+.lab-args code{font:600 .8125rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.lab-args input{width:190px;min-height:36px;padding:0 var(--s2);border:2px solid var(--border);border-radius:10px;background:var(--bg);font:500 16px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+@media (min-width:1024px){.lab-args input{font-size:.8125rem}}
+.con-stdin{display:grid;gap:4px;padding:var(--s2) var(--s4);background:var(--surface);font-size:var(--t-meta);font-weight:700;color:var(--ink-muted)}
+.con-stdin textarea{min-height:52px;max-height:110px;resize:vertical;padding:var(--s2);border:2px solid var(--border);border-radius:10px;background:var(--bg);font:500 16px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.con-out{margin:0;padding:var(--s3) var(--s4) var(--s5);overflow:auto;background:var(--bg);font:500 0.875rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .con-out .e{color:var(--danger)}
 .con-out .u{color:var(--b-ink);font-weight:700}
 .con-out .sys{color:var(--ink-muted)}
 .con-out .empty{color:var(--ink-muted);font-family:var(--font);white-space:normal}
-.con-in{display:inline-block;min-width:12ch;width:calc(100% - 2ch);max-width:48ch;padding:0 4px;border:0;border-bottom:2px solid var(--b);background:var(--sel-bg);font:inherit;color:var(--b-ink);font-weight:700;outline:0}
+.con-in{display:inline-block;min-width:12ch;width:calc(100% - 2ch);max-width:48ch;padding:0 4px;border:0;border-bottom:2px solid var(--b);background:var(--sel-bg);font:inherit;font-size:max(1em,16px);color:var(--b-ink);font-weight:700;outline:0}
+@media (min-width:1024px){.con-in{font-size:inherit}}
+/* lesson player: Back sits beside Continue */
+.ls-nav{display:flex;gap:var(--s3)}
+.ls-nav .btn.wide{flex:1}
+.ls-nav .back{flex:none;padding:0 var(--s4)}
+.ls-body.slide-back{animation:slide-back .26s var(--ease)}
+@keyframes slide-back{from{opacity:0;transform:translateX(-28px)}}
 
 /* Report slip */
 .slip{margin-top:var(--s5);padding:var(--s4);background:var(--surface);border:2px solid var(--border);border-radius:var(--r-sheet);white-space:pre-wrap;font-size:var(--t-small);line-height:1.5}
@@ -890,14 +1000,21 @@ async function openLesson(id) {
   const t = S.tasks[id]; if (!t) return;
   const L = await lessonFor({id, ...t});
   if (!L) return toast('This lesson isn’t written yet. Use the links in its details for now.');
+  if (L.lab?.projects?.length) { // build lessons open straight into the IDE
+    LS = {t: {id, ...t}, L, ide: true, steps: [], i: 0, opener: document.activeElement};
+    const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
+    document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
+    ideOpen(el, LS.t, L.lab);
+    return el.querySelector(labWide.matches ? '#lab-ed' : '#ide-h')?.focus({preventScroll: true});
+  }
   const steps = [...(L.cards || []).map((c, k) => ({kind: 'card', k})), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
   LS = {t: {id, ...t}, L, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement,
-    streak: 0, best: 0, t0: performance.now(), anim: 'next'};
+    streak: 0, best: 0, t0: performance.now(), anim: 'next', hist: []};
   const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
   document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
   drawLesson();
-  if (L.lab) labMount(el, LS.t, L.lab);
 }
 function closeLesson(sound = 'close') {
   const el = $('#lesson'); if (!el) return; labUnmount(); el.remove(); document.body.style.overflow = ''; sfx(sound);
@@ -1003,6 +1120,15 @@ function countUp(root) {
     show(0); requestAnimationFrame(tick);
   });
 }
+/* Back: every step remembers its answer, so going back shows a checked question as it was */
+const nav = primary => `<div class="ls-nav">${LS.i > 0 ? '<button class="btn sec2 back" data-ls="back">Back</button>' : ''}${primary}</div>`;
+function goStep(n, anim) {
+  if (n < 0 || n >= LS.steps.length) return;
+  LS.hist[LS.i] = {picked: LS.picked, checked: LS.checked};
+  LS.i = n; const h = LS.hist[n] || {};
+  LS.picked = h.picked ?? null; LS.checked = !!h.checked; LS.anim = anim;
+  drawLesson();
+}
 function drawLesson() {
   const el = $('#lesson'); if (!el || !LS) return;
   const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1, anim = LS.anim; LS.anim = '';
@@ -1012,15 +1138,15 @@ function drawLesson() {
   if (st.kind === 'card') {
     const c = L.cards[st.k], kind = KIND[c.k];
     body = `<p class="ls-kicker${kind ? ` k-${c.k}` : ''}">${kind ? `${esc(kind)} ∙ ${esc(lessonCode(t))}` : `${esc(lessonCode(t))} ∙ ${esc(label(t))}`}</p><h2 tabindex="-1">${esc(c.h)}</h2><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}`;
-    foot = `<button class="btn wide" data-ls="next">Continue</button>`;
+    foot = nav(`<button class="btn wide" data-ls="next">Continue</button>`);
   } else if (st.kind === 'quiz') {
     const q = L.quiz[st.k], chk = LS.checked;
     body = `<p class="ls-kicker">Question</p><h2 tabindex="-1">${esc(q.q)}</h2><div class="opts" role="radiogroup" aria-label="Answers">${q.a.map((a, n) => {
       const c = chk ? (n === q.ok ? ' right' : n === LS.picked ? ' wrong' : '') : (anim === 'pick' && n === LS.picked ? ' pop' : '');
       return `<button class="opt${c}" role="radio" aria-checked="${LS.picked === n}" data-ls="pick" data-n="${n}" ${chk ? 'disabled' : ''}>${esc(a)}</button>`; }).join('')}</div>${chk ? '' : `<p class="kbd-hint">Keys: 1 to ${q.a.length} picks an answer, Enter checks it.</p>`}`;
-    if (!chk) foot = `<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`;
+    if (!chk) foot = nav(`<button class="btn wide" data-ls="check" ${LS.picked == null ? 'disabled' : ''}>Check</button>`);
     else { const ok = LS.picked === q.ok; cls = ok ? 'ok' : 'no';
-      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div><button class="btn wide" data-ls="next">Continue</button>`; }
+      foot = `<div class="ls-fb" role="status"><h3>${ok ? (LS.streak >= 2 ? `${LS.streak} in a row!` : 'Nice!') : 'Not quite'}</h3><p>${ok ? '' : `Answer: ${esc(q.a[q.ok])}. `}${esc(q.why || '')}</p></div>${nav('<button class="btn wide" data-ls="next">Continue</button>')}`; }
   } else {
     const isDone = S.tasks[t.id]?.status === 'done';
     const srcs = (L.src || []).filter(s => safeUrl(s.url));
@@ -1032,7 +1158,7 @@ function drawLesson() {
         <li class="st-row"><span class="st-h">Best streak</span><b data-count="${LS.best}">${LS.best}</b></li></ul>
       ${LS.total ? `<p class="small muted">${LS.right} of ${LS.total} right first time. Next, do the steps in this lesson’s details: that’s where the real practice is.</p>` : ''}
       ${srcs.length ? `<section class="sec" style="width:100%;text-align:left"><h3 class="head">Learn more from the sources</h3><ul class="links">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}</div>`;
-    foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`;
+    foot = `${isDone ? '' : `<button class="btn wide" data-ls="done" ${S.canWrite ? '' : 'disabled'}>Mark lesson done</button>`}${nav(`<button class="btn wide sec2" data-ls="close">${isDone ? 'Finish' : 'Not yet, close'}</button>`)}`;
   }
   const pct = Math.round(i / done * 100), bar = el.querySelector('.ls-bar');
   bar.setAttribute('aria-valuenow', pct); bar.querySelector('b').style.width = `${pct}%`;
@@ -1040,10 +1166,11 @@ function drawLesson() {
   sk.textContent = showStreak ? `${LS.streak} in a row` : ''; sk.classList.toggle('on', showStreak); bar.classList.toggle('hot', showStreak);
   if (anim === 'right' && showStreak) { sk.classList.remove('pop'); void sk.offsetWidth; sk.classList.add('pop'); }
   const bd = el.querySelector('.ls-body'), ft = el.querySelector('.ls-foot');
-  bd.innerHTML = body; bd.classList.toggle('slide', anim === 'next'); if (anim === 'next') bd.scrollTop = 0;
+  bd.innerHTML = body; bd.classList.toggle('slide', anim === 'next'); bd.classList.toggle('slide-back', anim === 'back'); if (anim === 'next' || anim === 'back') bd.scrollTop = 0;
   ft.className = `ls-foot ${cls}`; ft.firstElementChild.innerHTML = foot;
-  if (st.kind === 'end') { countUp(bd); if (anim === 'next') sfx('end'); }
-  (el.querySelector('.ls-foot .btn:not(:disabled)') && st.kind !== 'card' && LS.checked ? el.querySelector('.ls-foot .btn') : el.querySelector('h2')).focus({preventScroll: true});
+  if (st.kind === 'end') { if (anim === 'back') bd.querySelectorAll('[data-count]').forEach(x => { x.removeAttribute('data-count'); }); else countUp(bd); if (anim === 'next') sfx('end'); }
+  const cont = el.querySelector('.ls-foot [data-ls="next"]');
+  (st.kind === 'quiz' && LS.checked && cont ? cont : el.querySelector('h2')).focus({preventScroll: true});
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-ls]'); if (!b || !LS || b.disabled) return;
@@ -1058,123 +1185,276 @@ document.addEventListener('click', async e => {
     announce(LS.picked === q.ok ? 'Correct' : `Not quite. The answer is ${q.a[q.ok]}`); sfx(LS.picked === q.ok ? 'right' : 'wrong');
     return drawLesson();
   }
-  if (a === 'next') { LS.i++; LS.picked = null; LS.checked = false; LS.anim = 'next'; return drawLesson(); }
+  if (a === 'next') return goStep(LS.i + 1, 'next');
+  if (a === 'back') return goStep(LS.i - 1, 'back');
   if (a === 'done') {
     const t = LS.t; b.setAttribute('aria-busy', 'true');
     if (await write(`tasks/${t.id}`, {status: 'done', doneAt: today()}, `Ticked: ${label(t)}`)) { closeLesson('save'); toast(`${lessonCode(t)} done`); }
     else b.removeAttribute('aria-busy');
   }
 });
-/* ---------- code lab: a Python editor beside build lessons on a desktop screen ----------
-   A lesson opts in with "lab" in lessons/<month>.json: {files: {name: starter text}, open, args?}.
-   Python runs in the browser (py-worker.js, Pyodide). Your files are saved per lesson in this browser's localStorage. */
-const LAB_KEY = 'roadmap-lab-v1', labWide = matchMedia('(min-width: 1024px)');
-const canAsk = typeof WebAssembly === 'object' && typeof WebAssembly.Suspending === 'function'; // input() can pause for typing
+/* ---------- IDE: build lessons open as a workbench with a brief, tests and the Python editor ----------
+   A lesson opts in with "lab": {intro, outro?, projects: [{id, title, main, files, goal, specs, example, need, hints, tests, args?}]}
+   in lessons/<month>.json (written by seed/lessons-src/labs_2026_12.py). Python runs in the browser (py-worker.js, Pyodide).
+   Your files, hints and test results are saved per lesson in this browser's localStorage. */
+const LAB_KEY = 'roadmap-lab-v2', LAB_OLD = 'roadmap-lab-v1', labWide = matchMedia('(min-width: 1024px)');
+// input() can pause for typing where JS Promise Integration exists, except on WebKit, where Pyodide runs in a mode that can't pause
+const canAsk = typeof WebAssembly === 'object' && typeof WebAssembly.Suspending === 'function' && !(/Safari\//.test(navigator.userAgent) && !/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent));
 const RUNICON = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z"/></svg>';
-let LAB = null; // {id, def, files, open, lastPy, args, stdin, worker, ready, state, t0, hadErr, buf, waiting}
-const labStore = () => { try { return JSON.parse(localStorage.getItem(LAB_KEY) || '{}') || {}; } catch { return {}; } };
+const DOTS = '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="4" cy="9" r="1.8"/><circle cx="9" cy="9" r="1.8"/><circle cx="14" cy="9" r="1.8"/></svg>';
+const TICKOK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.3 2.2L9.5 3.5"/></svg>', TICKNO = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg>';
+const TEST_MS = 6000; // a test still running after this is stopped: usually a loop that never ends
+let LAB = null;
+const labStore = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } };
 const isPy = n => /\.py$/i.test(n);
-const labOrder = names => [...names].sort((a, b) => (a.includes('/') - b.includes('/')) || (LAB.order.indexOf(a) + 1 || 1e4) - (LAB.order.indexOf(b) + 1 || 1e4) || a.localeCompare(b));
 const lab$ = s => LAB?.el.querySelector(s);
+const proj = () => LAB.def.projects.find(p => p.id === LAB.pid) || LAB.def.projects[0];
+const pst = (p = proj()) => LAB.p[p.id];
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return String(h >>> 0); };
+const codeHash = p => hash(JSON.stringify(Object.entries(pst(p).files).filter(([n]) => isPy(n)).sort()));
+const hasCode = p => (pst(p).files[p.main] || '').split('\n').some(l => l.trim() && !l.trim().startsWith('#'));
+const fileOrder = (p, names) => [...names].sort((a, b) => (a.includes('/') - b.includes('/')) || ((Object.keys(p.files).indexOf(a) + 1 || 1e4) - (Object.keys(p.files).indexOf(b) + 1 || 1e4)) || a.localeCompare(b));
 let labSaveTimer;
 function labSave(now) {
   if (!LAB) return;
   clearTimeout(labSaveTimer);
   const go = () => {
     if (!LAB) return;
-    const all = labStore(); all[LAB.id] = {files: LAB.files, open: LAB.open, lastPy: LAB.lastPy, args: LAB.args, stdin: LAB.stdin, at: new Date().toISOString()};
+    const all = labStore(LAB_KEY); all[LAB.id] = {pid: LAB.pid, side: LAB.side, p: LAB.p, at: new Date().toISOString()};
     const st = lab$('#lab-saved');
-    try { localStorage.setItem(LAB_KEY, JSON.stringify(all)); if (st) st.textContent = 'Saved on this device'; }
-    catch { if (st) st.textContent = 'Couldn’t save: this browser’s storage is full'; }
+    try { localStorage.setItem(LAB_KEY, JSON.stringify(all)); if (st) { st.textContent = 'Saved on this device'; st.classList.remove('bad'); } }
+    catch { if (st) { st.textContent = 'Couldn’t save: storage is full'; st.classList.add('bad'); } }
   };
   if (now) go(); else { const st = lab$('#lab-saved'); if (st) st.textContent = 'Saving…'; labSaveTimer = setTimeout(go, 500); }
 }
-function labMount(el, t, def) {
-  labUnmount();
-  const saved = labStore()[t.id], starter = def.files || {};
-  const files = saved?.files && Object.keys(saved.files).length ? saved.files : {...starter};
-  const names = Object.keys(files), firstPy = names.find(isPy) || null;
-  LAB = {id: t.id, el, def, files, order: Object.keys(starter), open: files[saved?.open] != null ? saved.open : (files[def.open] != null ? def.open : names[0]),
-    lastPy: null, args: saved?.args ?? def.args ?? '', stdin: saved?.stdin || '', worker: null, ready: false, state: 'idle', buf: [], waiting: null};
-  LAB.lastPy = isPy(LAB.open) ? LAB.open : (files[saved?.lastPy] != null ? saved.lastPy : firstPy);
-  el.classList.add('has-lab');
-  const box = document.createElement('section'); box.className = 'lab'; box.setAttribute('aria-labelledby', 'lab-h');
-  box.innerHTML = `<div class="lab-bar"><div class="grow"><h2 id="lab-h">Your code</h2><span class="meta" id="lab-saved">Saved on this device</span></div>
-      ${def.args != null ? `<label class="lab-args">Arguments<input id="lab-args" spellcheck="false" autocomplete="off" value="${esc(LAB.args)}" aria-describedby="lab-args-hint"><span class="sr" id="lab-args-hint">Passed to your program as sys.argv, like typing them after python file.py</span></label>` : ''}
-      <button class="btn sec2" id="lab-stop" hidden>Stop</button><button class="btn" id="lab-run" aria-keyshortcuts="Control+Enter" title="Run (Ctrl + Enter)"></button></div>
-    <div class="lab-main"><nav class="lab-files" aria-label="Files"></nav>
-      <div class="ed"><div class="ed-gut" aria-hidden="true"></div><pre class="ed-hl" aria-hidden="true"></pre><textarea id="lab-ed" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="lab-ed-hint"></textarea><span class="sr" id="lab-ed-hint">Tab indents. Press Escape, then Tab, to leave the editor. Ctrl + Enter runs the file.</span></div></div>
-    <div class="lab-con"><div class="con-top"><h3>Console</h3><span class="meta" id="lab-status" role="status"></span><button id="lab-clear">Clear</button></div>
-      ${canAsk ? '<div></div>' : `<label class="con-stdin" for="lab-stdin">Input: one line for each input() call. This browser can’t pause to let you type, so write the answers before you press Run.<textarea id="lab-stdin" spellcheck="false">${esc(LAB.stdin)}</textarea></label>`}
-      <pre class="con-out" id="lab-out" role="log" tabindex="0" aria-label="Console output"><span class="empty">Press Run (Ctrl + Enter) to run the file you’re editing. What it prints shows up here.</span></pre></div>`;
-  el.appendChild(box);
+function labLoad(id, def) {
+  const saved = labStore(LAB_KEY)[id], old = labStore(LAB_OLD)[id]?.files, p = {};
+  for (const pr of def.projects) {
+    const s = saved?.p?.[pr.id], files = s?.files && Object.keys(s.files).length ? s.files : {...pr.files};
+    if (!s && old) for (const n of Object.keys(pr.files)) if (old[n] != null) files[n] = old[n]; // carry over code from the first version of the editor
+    p[pr.id] = {files, open: files[s?.open] != null ? s.open : pr.main, args: s?.args ?? pr.args ?? '', stdin: s?.stdin || '', hints: s?.hints || 0, results: s?.results || null};
+  }
+  return {p, pid: def.projects.some(x => x.id === saved?.pid) ? saved.pid : def.projects[0].id, side: saved?.side || 'brief'};
+}
+function ideOpen(el, t, def) {
+  const st = labLoad(t.id, def);
+  LAB = {id: t.id, t, el, def, L: LS.L, ...st, tab: 'code', worker: null, ready: false, state: 'idle', buf: [], waiting: null, quiz: {}};
+  if (!labWide.matches) LAB.tab = 'brief';
+  el.classList.add('ide');
+  el.innerHTML = `<header class="ide-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button>
+      <div class="ide-title"><span class="meta">${esc(lessonCode(t))}</span><h2 id="ide-h" tabindex="-1">${esc(label(t))}</h2></div>
+      <div class="ide-projects" role="tablist" aria-label="Projects"></div>
+      <span class="ide-saved" id="lab-saved">Saved on this device</span>
+      <button class="btn sec2 done-top" data-ls="done"></button></header>
+    <div class="ide-tabs" role="tablist" aria-label="Panels">${[['brief', 'Brief'], ['code', 'Code'], ['output', 'Output'], ['tests', 'Tests'], ['notes', 'Notes']].map(([k, n]) =>
+      `<button role="tab" data-tab="${k}" id="tab-${k}" aria-controls="pane-${k}">${n}${k === 'tests' ? '<span class="dot" id="tests-dot" hidden></span>' : ''}</button>`).join('')}</div>
+    <section class="pane side pane-brief" data-pane="brief" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief"></section>
+    <section class="pane side pane-tests" data-pane="tests" id="pane-tests" role="tabpanel" aria-labelledby="tab-tests"></section>
+    <section class="pane side pane-notes" data-pane="notes" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes"></section>
+    <section class="pane pane-code" data-pane="code" id="pane-code" aria-label="Code">
+      <div class="code-bar"><div class="ftabs" role="group" aria-label="Files"></div>
+        <button class="icon-btn" id="file-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="File options">${DOTS}</button>
+        <div class="menu" id="file-menu" hidden><button data-m="new">New file</button><button data-m="del" class="danger" id="m-del"></button><button data-m="reset" class="danger" id="m-reset"></button></div>
+        <button class="btn sec2" id="lab-test-top" title="Run the tests (Ctrl + Shift + Enter)">Run tests</button>
+        <button class="btn sec2" id="lab-stop" hidden>Stop</button>
+        <button class="btn" id="lab-run" aria-keyshortcuts="Control+Enter" title="Run (Ctrl + Enter)"></button></div>
+      <div class="ed"><div class="ed-gut" aria-hidden="true"></div><pre class="ed-hl" aria-hidden="true"></pre><textarea id="lab-ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-describedby="lab-ed-hint"></textarea><span class="sr" id="lab-ed-hint">Tab indents. Press Escape, then Tab, to leave the editor. Ctrl + Enter runs the program.</span></div>
+      <div class="keys" aria-label="Code keys">${[['⇥', '\t', 'Indent'], ['⇤', '\b', 'Outdent'], [':'], ['('], [')'], ['['], [']'], ['"'], ["'"], ['='], ['#'], ['_'], ['{'], ['}']].map(([k, v, n]) => `<button type="button" data-key="${esc(v ?? k)}" aria-label="${esc(n || k)}">${esc(k)}</button>`).join('')}</div></section>
+    <section class="pane pane-output" data-pane="output" id="pane-output" aria-label="Output">
+      <div class="con-top"><h3>Output</h3><span class="meta" id="lab-status" role="status"></span><span id="args-slot"></span><button class="txt-btn" id="lab-clear">Clear</button><button class="btn run-again" id="lab-run2">${RUNICON}Run again</button></div>
+      ${canAsk ? '<div></div>' : `<label class="con-stdin" for="lab-stdin">Answers for input(), one per line. This browser can’t pause to let you type, so write them before you press Run.<textarea id="lab-stdin" spellcheck="false"></textarea></label>`}
+      <pre class="con-out" id="lab-out" role="log" tabindex="0" aria-label="Program output"></pre></section>`;
   const ta = lab$('#lab-ed');
-  ta.addEventListener('input', () => { LAB.files[LAB.open] = ta.value; edPaint(); labSave(); });
+  ta.addEventListener('input', () => { pst().files[pst().open] = ta.value; edPaint(); labSave(); testsStale(); });
   ta.addEventListener('scroll', edScroll);
   ta.addEventListener('keydown', edKey);
-  lab$('#lab-run').addEventListener('click', labRun);
+  lab$('#lab-run').addEventListener('click', labRun); lab$('#lab-run2').addEventListener('click', labRun);
+  lab$('#lab-test-top').addEventListener('click', () => labTest());
   lab$('#lab-stop').addEventListener('click', labStop);
-  lab$('#lab-clear').addEventListener('click', () => { conClear(); conStatus(''); });
-  lab$('#lab-args')?.addEventListener('input', e => { LAB.args = e.target.value; labSave(); });
-  lab$('#lab-stdin')?.addEventListener('input', e => { LAB.stdin = e.target.value; labSave(); });
+  lab$('#lab-clear').addEventListener('click', () => { conClear(); conStatus(''); conEmpty(); });
+  lab$('#lab-stdin')?.addEventListener('input', e => { pst().stdin = e.target.value; labSave(); });
   lab$('#lab-out').addEventListener('click', () => { if (LAB.waiting && !getSelection().toString()) LAB.waiting.focus(); });
-  box.querySelector('.lab-files').addEventListener('click', labFilesClick);
-  labFiles(); labShow(LAB.open); labButtons();
+  lab$('.ide-projects').addEventListener('click', e => { const b = e.target.closest('[data-pid]'); if (b && !b.disabled) ideProject(b.dataset.pid); });
+  lab$('.ide-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) ideTab(b.dataset.tab); });
+  lab$('.ide-tabs').addEventListener('keydown', ideTabKeys); lab$('.ide-projects').addEventListener('keydown', ideTabKeys);
+  lab$('.ftabs').addEventListener('click', e => { const f = e.target.closest('[data-f]'); if (f) { labShow(f.dataset.f); labSave(); } });
+  lab$('#file-menu-btn').addEventListener('click', () => fileMenu());
+  lab$('#file-menu').addEventListener('click', fileMenuPick);
+  lab$('.keys').addEventListener('pointerdown', e => { if (e.target.closest('[data-key]')) e.preventDefault(); }); // keep the keyboard up
+  lab$('.keys').addEventListener('click', e => { const k = e.target.closest('[data-key]'); if (k) edQuickKey(k.dataset.key); });
+  el.addEventListener('click', ideClicks);
+  renderNotes(); ideProject(LAB.pid, true); ideTab(LAB.tab, true);
   if (labWide.matches) labWorker(); // load Python in the background, so the first Run is quick
 }
 function labUnmount() {
   if (!LAB) return;
-  labSave(true); LAB.worker?.terminate(); LAB = null;
+  labSave(true); LAB.worker?.terminate(); clearTimeout(LAB.timer); LAB = null;
 }
-labWide.addEventListener('change', () => { if (labWide.matches && LAB && !LAB.worker) labWorker(); });
+labWide.addEventListener('change', () => { if (!LAB) return; if (labWide.matches && !LAB.worker) labWorker(); ideTab(LAB.tab, true); });
+/* projects and panels */
+function ideProject(pid, first) {
+  LAB.pid = pid; const p = proj(), s = pst();
+  if (!first) labSave();
+  renderProjects(); renderBrief(); renderTests(); renderFiles(); labShow(s.open);
+  const slot = lab$('#args-slot');
+  slot.innerHTML = p.args != null ? `<label class="lab-args"><code>python ${esc(p.main)}</code><input id="lab-args" spellcheck="false" autocomplete="off" autocapitalize="off" value="${esc(s.args)}" aria-label="Arguments after python ${esc(p.main)}"></label>` : '';
+  lab$('#lab-args')?.addEventListener('input', e => { pst().args = e.target.value; labSave(); });
+  const si = lab$('#lab-stdin'); if (si) si.value = s.stdin;
+  if (LAB.state === 'idle') { conClear(); conStatus(LAB.ready ? 'Python is ready' : ''); conEmpty(); }
+  labButtons();
+  if (!first) { lab$('.side')?.scrollTo?.(0, 0); ['brief', 'tests'].forEach(k => { const pn = lab$(`#pane-${k}`); if (pn) pn.scrollTop = 0; }); }
+}
+function renderProjects() {
+  const busy = LAB.state !== 'idle';
+  lab$('.ide-projects').innerHTML = LAB.def.projects.map((p, n) => {
+    const r = tally(p), all = r.total && r.pass === r.total;
+    return `<button role="tab" data-pid="${esc(p.id)}" aria-selected="${p.id === LAB.pid}" tabindex="${p.id === LAB.pid ? 0 : -1}" ${busy && p.id !== LAB.pid ? 'disabled' : ''}>
+      <span class="pnum${all ? ' all' : ''}" aria-hidden="true">${all ? TICKOK : n + 1}</span>${esc(p.title)}${r.ran ? `<span class="tally">${r.pass}/${r.total}<span class="sr"> tests passing</span></span>` : ''}</button>`;
+  }).join('');
+  const done = S.tasks[LAB.id]?.status === 'done';
+  LAB.el.querySelectorAll('[data-ls="done"]').forEach(b => { b.textContent = done ? 'Lesson done' : 'Mark lesson done'; b.disabled = done || !S.canWrite; });
+  const r = tally(proj()), dot = lab$('#tests-dot');
+  dot.hidden = !r.ran; dot.textContent = r.ran ? `${r.pass}/${r.total}` : ''; dot.className = `dot${r.ran && r.pass === r.total ? ' all' : r.ran && r.pass < r.total ? ' bad' : ''}`;
+}
+function tally(p) {
+  const list = LAB.p[p.id].results?.list || [];
+  return {total: p.tests.length, pass: list.filter(x => x?.ok).length, ran: list.length > 0 && p.tests.length > 0};
+}
+function ideTab(tab, quiet) {
+  const side = ['brief', 'tests', 'notes'];
+  if (labWide.matches) { if (side.includes(tab)) LAB.side = tab; LAB.tab = tab; }
+  else LAB.tab = tab;
+  LAB.el.dataset.tab = LAB.tab; LAB.el.dataset.side = LAB.side;
+  const sel = labWide.matches ? LAB.side : LAB.tab;
+  LAB.el.querySelectorAll('.ide-tabs [data-tab]').forEach(b => { const on = b.dataset.tab === sel; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  if (!quiet) labSave();
+}
+function ideTabKeys(e) { // arrow keys move between tabs, as tab lists do
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+  const tabs = [...e.currentTarget.querySelectorAll('[role=tab]')].filter(b => b.getClientRects().length && !b.disabled), i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[n].focus(); tabs[n].click();
+}
+function ideClicks(e) {
+  const h = e.target.closest('[data-hint]'); if (h) { pst().hints = Math.min(proj().hints.length, pst().hints + 1); renderBrief(); labSave(); lab$('.hint:last-of-type')?.focus?.(); return; }
+  const go = e.target.closest('[data-go]'); if (go) { ideTab(go.dataset.go); if (go.dataset.go === 'tests' && go.dataset.run) labTest(); return; }
+  const q = e.target.closest('[data-qc]'); if (q) { const [k, n] = q.dataset.qc.split(':').map(Number); if (LAB.quiz[k] == null) { LAB.quiz[k] = n; sfx(n === LAB.L.quiz[k].ok ? 'right' : 'wrong'); renderNotes(); } return; }
+  if (!e.target.closest('#file-menu,#file-menu-btn')) fileMenu(false);
+}
+/* the brief: what to build, what it must do (the tests), details, an example run, docs, hints */
+function renderBrief() {
+  const p = proj(), s = pst(), list = s.results?.list || [], d = LAB.def, idx = d.projects.indexOf(p), last = idx === d.projects.length - 1;
+  const tk = i => { const r = list[i]; return r ? `<span class="tick ${r.ok ? 'ok' : 'no'}" aria-hidden="true">${r.ok ? TICKOK : TICKNO}</span><span class="sr">${r.ok ? 'Passing: ' : 'Failing: '}</span>` : '<span class="tick" aria-hidden="true"></span>'; };
+  lab$('#pane-brief').innerHTML = `${idx === 0 && d.intro ? `<p class="intro">${inline(d.intro)}</p>` : ''}
+    <h3>${d.projects.length > 1 ? `${idx + 1}. ` : ''}${esc(p.title)}</h3><p class="lead">${inline(p.goal)}</p>
+    ${p.tests.length ? `<h4>What it must do</h4><ol class="must">${p.tests.map((t, i) => `<li>${tk(i)}<span>${esc(t.name)}</span></li>`).join('')}</ol>
+      <button class="more" data-go="tests" data-run="1">Run the tests</button>` : ''}
+    <h4>Details</h4><ul class="plain">${p.specs.map(x => `<li>${inline(x)}</li>`).join('')}</ul>
+    <h4>Example run</h4><pre class="ls-code"><code>${esc(p.example)}</code></pre>
+    <h4>You’ll need</h4><ul class="links-d">${p.need.filter(l => safeUrl(l.url)).map(l => `<li><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>
+    ${p.hints.length ? `<h4>Stuck?</h4>${p.hints.slice(0, s.hints).map((x, i) => `<p class="hint" tabindex="-1"><b>Hint ${i + 1}</b>${inline(x)}</p>`).join('')}
+      ${s.hints < p.hints.length ? `<button class="more" data-hint>${s.hints ? 'Show another hint' : 'Show a hint'} (${s.hints + 1} of ${p.hints.length})</button>` : ''}` : ''}
+    <div class="done-when"><p><strong>Done when</strong> ${p.tests.length ? 'every test passes' : 'it does everything on your list'} and you can explain each line out loud.${last && d.outro ? ` ${inline(d.outro)}` : ''}</p>
+      ${!last ? `<button class="more" data-pid-next="1">Next: ${esc(d.projects[idx + 1].title)}</button>` : ''}
+      <div class="pane-done"><button class="btn wide" data-ls="done"></button></div></div>`;
+  lab$('[data-pid-next]')?.addEventListener('click', () => { ideProject(d.projects[idx + 1].id); lab$('#pane-brief').focus?.(); });
+  renderProjects();
+}
+/* tests: one row per requirement, with the reason and the program's output when it fails */
+function renderTests() {
+  const p = proj(), s = pst(), list = s.results?.list || [], r = tally(p), busy = LAB.state !== 'idle';
+  const box = lab$('#pane-tests');
+  if (!p.tests.length) { box.innerHTML = `<h3>Tests</h3><p class="empty-note" style="margin-top:var(--s3)">No fixed tests for this one: the design is yours. Write your own list of what it must do first, then check each point by running it.</p>`; return renderProjects(); }
+  const stale = r.ran && s.results.hash !== codeHash(p);
+  box.innerHTML = `<div class="t-head"><div><h3>Tests</h3><p class="t-sum${r.ran && r.pass === r.total && !busy ? ' all' : ''}" id="t-sum" tabindex="-1">${LAB.state === 'testing' && LAB.runPid === p.id ? 'Running the tests…' : r.ran ? `${r.pass} of ${r.total} passing` : `${r.total} tests, not run yet`}</p></div>
+      <button class="btn blue" id="lab-test" ${busy ? 'disabled' : ''}>${r.ran ? 'Run again' : 'Run tests'}</button></div>
+    ${stale ? '<p class="t-stale" id="t-stale">You’ve changed the code since these results.</p>' : ''}
+    <ol class="tests">${p.tests.map((t, i) => testRow(t, list[i], i)).join('')}</ol>
+    <p class="kbd-hint">Ctrl + Shift + Enter runs the tests from anywhere.</p>`;
+  lab$('#lab-test').addEventListener('click', () => labTest());
+  renderProjects();
+}
+function testRow(t, r, i) {
+  const state = r?.state || (r ? (r.ok ? 'ok' : 'no') : 'idle');
+  const icon = state === 'ok' ? `<span class="tick ok" aria-hidden="true">${TICKOK}</span>` : state === 'no' || state === 'nocode' || state === 'slow' ? `<span class="tick no" aria-hidden="true">${TICKNO}</span>` : state === 'run' ? '<span class="tick run" aria-hidden="true"></span>' : '<span class="tick" aria-hidden="true"></span>';
+  const word = {ok: 'Passed', no: 'Failed', nocode: 'Not run', slow: 'Stopped', run: 'Running…', idle: 'Not run yet', skip: 'Not run'}[state];
+  const shown = ['run', 'idle', 'skip'].includes(state); // a tick or a reason already says pass or fail
+  return `<li class="${['no', 'slow', 'nocode'].includes(state) ? 'no' : state}" id="test-${i}">${icon}<div><p class="tn">${esc(t.name)}<span class="sr">: ${word}</span></p>${shown ? `<span class="st" aria-hidden="true">${word}</span>` : ''}
+    ${r && !r.ok && r.msg ? `<p class="why">${esc(r.msg)}</p>` : ''}
+    ${r?.shown && !r.ok ? `<details><summary>What your program printed</summary><pre>${esc(r.shown)}</pre></details>` : ''}</div></li>`;
+}
+function testsStale() {
+  const p = proj(), s = pst(); if (!s.results?.list?.length || LAB.state !== 'idle') return;
+  const stale = s.results.hash !== codeHash(p), el = lab$('#t-stale');
+  if (stale && !el) lab$('#pane-tests .tests')?.insertAdjacentHTML('beforebegin', '<p class="t-stale" id="t-stale">You’ve changed the code since these results.</p>');
+  if (!stale && el) el.remove();
+}
+/* notes: the lesson's cards as one page to scroll while you code, then a quick check */
+function renderNotes() {
+  const L = LAB.L, t = LAB.t, srcs = (L.src || []).filter(s => safeUrl(s.url));
+  lab$('#pane-notes').innerHTML = `${(L.cards || []).map(c => `<article class="note"><h3>${esc(c.h)}</h3><div class="ls-text">${rich(c.p)}</div>${figure(c.fig)}${c.code ? `<pre class="ls-code"><code>${esc(c.code)}</code></pre>` : ''}${c.out ? `<div class="ls-out"><span class="meta">Output</span><pre><code>${esc(c.out)}</code></pre></div>` : ''}${c.tip ? `<p class="ls-tip"><strong>Tip</strong> ${inline(c.tip)}</p>` : ''}${srcLine(L, c.src)}</article>`).join('')}
+    ${(L.quiz || []).length ? `<section class="qc" aria-labelledby="qc-h"><h3 id="qc-h">Quick check</h3>${L.quiz.map((q, k) => { const a = LAB.quiz[k];
+      return `<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.a.map((x, n) => `<button class="opt${a == null ? '' : n === q.ok ? ' right' : n === a ? ' wrong' : ''}" data-qc="${k}:${n}" ${a == null ? '' : 'disabled'}>${esc(x)}</button>`).join('')}</div>
+        ${a == null ? '' : `<p class="why" role="status"><strong>${a === q.ok ? 'Right.' : `Not quite: ${esc(q.a[q.ok])}.`}</strong> ${esc(q.why || '')}</p>`}</div>`; }).join('')}</section>` : ''}
+    ${srcs.length ? `<section class="qc"><h3>Sources</h3><ul class="links-d" style="margin-top:var(--s2)">${srcs.map(s => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></section>` : ''}`;
+}
 /* files */
-function labFiles() {
-  const nav = lab$('.lab-files'), names = labOrder(Object.keys(LAB.files));
-  nav.innerHTML = `<p class="fh">Files</p>${names.map(n => { const i = n.lastIndexOf('/') + 1;
-    return `<button class="f" data-f="${esc(n)}" aria-current="${n === LAB.open}">${i ? `<span class="dir">${esc(n.slice(0, i))}</span>` : ''}${esc(n.slice(i))}</button>`; }).join('')}
-    <button class="add" data-lab="new">+ New file</button>
-    <div class="lab-tools"><button data-lab="del">Delete this file</button><button data-lab="reset">Start again</button></div>`;
+function renderFiles() {
+  const p = proj(), s = pst(), names = fileOrder(p, Object.keys(s.files));
+  lab$('.ftabs').innerHTML = names.map(n => { const i = n.lastIndexOf('/') + 1;
+    return `<button data-f="${esc(n)}" aria-current="${n === s.open}">${i ? `<span class="dir">${esc(n.slice(0, i))}</span>` : ''}${esc(n.slice(i))}</button>`; }).join('');
 }
 function labShow(name) {
-  if (LAB.files[name] == null) name = labOrder(Object.keys(LAB.files))[0];
-  LAB.open = name; if (isPy(name)) LAB.lastPy = name;
+  const p = proj(), s = pst();
+  if (s.files[name] == null) name = s.files[p.main] != null ? p.main : fileOrder(p, Object.keys(s.files))[0];
+  s.open = name;
   const ta = lab$('#lab-ed');
-  ta.value = name == null ? '' : LAB.files[name]; ta.disabled = name == null;
+  ta.value = name == null ? '' : s.files[name]; ta.disabled = name == null;
   ta.setAttribute('aria-label', name == null ? 'No file open' : `Editing ${name}`);
   lab$('.ed').classList.toggle('plain', !isPy(name || ''));
-  lab$('.lab-files').querySelectorAll('.f').forEach(b => b.setAttribute('aria-current', b.dataset.f === name));
-  ta.scrollTop = 0; ta.scrollLeft = 0; edPaint(); edScroll(); labButtons();
+  lab$('.ftabs').querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-current', b.dataset.f === name));
+  lab$(`.ftabs [aria-current=true]`)?.scrollIntoView?.({block: 'nearest', inline: 'nearest'});
+  ta.scrollTop = 0; ta.scrollLeft = 0; edPaint(); edScroll();
+  lab$('#m-del').textContent = `Delete ${name || 'file'}`; lab$('#m-del').disabled = name == null || name === p.main;
+  lab$('#m-reset').textContent = `Start ${p.title.toLowerCase()} again`;
 }
-function labFilesClick(e) {
-  const f = e.target.closest('[data-f]'), a = e.target.closest('[data-lab]')?.dataset.lab;
-  if (f) { labShow(f.dataset.f); labSave(); return lab$('#lab-ed').focus(); }
+function fileMenu(open) {
+  const m = lab$('#file-menu'), b = lab$('#file-menu-btn'); if (!m) return;
+  const on = open ?? m.hidden; m.hidden = !on; b.setAttribute('aria-expanded', on);
+  if (on) m.querySelector('button:not(:disabled)')?.focus();
+}
+function fileMenuPick(e) {
+  const a = e.target.closest('[data-m]')?.dataset.m; if (!a) return;
+  fileMenu(false);
+  const p = proj(), s = pst();
   if (a === 'new') {
-    const btn = e.target.closest('.add'), inp = document.createElement('input');
-    inp.className = 'new'; inp.placeholder = 'name.py'; inp.setAttribute('aria-label', 'New file name, then Enter'); inp.spellcheck = false;
-    btn.replaceWith(inp); inp.focus();
+    const inp = document.createElement('input');
+    inp.className = 'new'; inp.placeholder = 'name.py'; inp.setAttribute('aria-label', 'New file name, then Enter'); inp.spellcheck = false; inp.autocapitalize = 'off';
+    lab$('.ftabs').appendChild(inp); inp.focus();
     let done = false;
     const finish = ok => {
       if (done) return; done = true;
       const n = inp.value.trim().replace(/^\.\/+/, '');
       if (ok && n) {
-        if (!/^[\w.\- ]+(\/[\w.\- ]+)*$/.test(n) || n.split('/').some(p => p === '.' || p === '..')) { done = false; inp.setAttribute('aria-invalid', 'true'); sfx('error'); return conStatus('Use letters, numbers, dots, dashes and / for folders in file names.', 'bad'); }
-        if (LAB.files[n] == null) LAB.files[n] = '';
-        labFiles(); labShow(n); labSave(); lab$('#lab-ed').focus(); conStatus('');
-      } else labFiles();
+        if (!/^[\w.\- ]+(\/[\w.\- ]+)*$/.test(n) || n.split('/').some(x => x === '.' || x === '..')) { done = false; inp.setAttribute('aria-invalid', 'true'); sfx('error'); return conStatus('File names: letters, numbers, dots, dashes, and / for folders.', 'bad'); }
+        if (s.files[n] == null) s.files[n] = '';
+        renderFiles(); labShow(n); labSave(); lab$('#lab-ed').focus(); conStatus('');
+      } else { inp.remove(); lab$('#file-menu-btn').focus(); }
     };
-    inp.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); finish(true); } if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); finish(false); lab$('.lab-files .add')?.focus(); } });
+    inp.addEventListener('keydown', k => { if (k.key === 'Enter') { k.preventDefault(); finish(true); } if (k.key === 'Escape') { k.preventDefault(); k.stopPropagation(); finish(false); } });
     inp.addEventListener('blur', () => setTimeout(() => finish(!!inp.value.trim()), 0));
   }
   if (a === 'del') {
-    const n = LAB.open; if (n == null) return;
-    if (Object.keys(LAB.files).length < 2) return conStatus('Keep at least one file.', 'bad');
+    const n = s.open; if (n == null || n === p.main) return;
     if (!confirm(`Delete ${n}? This can’t be undone.`)) return;
-    delete LAB.files[n]; labFiles(); labShow(null); labSave(true);
+    delete s.files[n]; renderFiles(); labShow(p.main); labSave(true);
   }
   if (a === 'reset') {
-    if (!confirm('Put back the starter files? Everything you wrote in this lesson’s editor will be replaced.')) return;
-    LAB.files = {...(LAB.def.files || {})}; LAB.args = LAB.def.args ?? ''; const ai = lab$('#lab-args'); if (ai) ai.value = LAB.args;
-    labFiles(); labShow(LAB.def.open); labSave(true); conClear(); conStatus('Starter files are back.');
+    if (!confirm(`Put back the starter files for ${p.title}? Everything you wrote for it will be replaced.`)) return;
+    s.files = {...p.files}; s.args = p.args ?? ''; s.results = null; const ai = lab$('#lab-args'); if (ai) ai.value = s.args;
+    renderFiles(); labShow(p.main); renderTests(); renderBrief(); labSave(true); conClear(); conStatus('Starter files are back.');
   }
 }
 /* editor: highlighting, line numbers, indentation */
@@ -1193,7 +1473,7 @@ function pyHl(src) {
 }
 function edPaint() {
   const ta = lab$('#lab-ed'), v = ta.value, n = v.split('\n').length;
-  lab$('.ed-hl').innerHTML = (isPy(LAB.open || '') ? pyHl(v) : esc(v)) + '\n';
+  lab$('.ed-hl').innerHTML = (isPy(pst().open || '') ? pyHl(v) : esc(v)) + '\n';
   const gut = lab$('.ed-gut'); if (gut.childElementCount !== n) gut.innerHTML = Array.from({length: n}, (_, i) => `<div>${i + 1}</div>`).join('');
 }
 function edScroll() { const ta = lab$('#lab-ed'), hl = lab$('.ed-hl'); hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; lab$('.ed-gut').scrollTop = ta.scrollTop; }
@@ -1201,21 +1481,21 @@ function edInsert(ta, text, from, to) { // keeps the browser's undo history wher
   ta.setSelectionRange(from, to);
   if (!(text ? document.execCommand('insertText', false, text) : document.execCommand('delete'))) { ta.setRangeText(text, from, to, 'end'); ta.dispatchEvent(new Event('input')); }
 }
+function edIndent(ta, out) {
+  const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf('\n', a - 1) + 1;
+  if (a === b && !out) return edInsert(ta, ' '.repeat(4 - (a - ls) % 4), a, b);
+  const le = v.indexOf('\n', b - (b > a && v[b - 1] === '\n' ? 1 : 0)), end = le < 0 ? v.length : le;
+  const block = v.slice(ls, end).split('\n').map(l => out ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
+  edInsert(ta, block, ls, end);
+  if (a !== b) ta.setSelectionRange(ls, ls + block.length);
+}
 function edKey(e) {
   const ta = e.target, v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, mod = e.ctrlKey || e.metaKey;
-  if (mod && e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return labRun(); }
+  if (mod && e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return e.shiftKey ? labTest() : labRun(); }
   if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); return labSave(true); }
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return lab$('#lab-run').focus(); }
   const ls = v.lastIndexOf('\n', a - 1) + 1; // start of the caret's line
-  if (e.key === 'Tab') {
-    e.preventDefault(); e.stopPropagation();
-    if (a === b && !e.shiftKey) return edInsert(ta, ' '.repeat(4 - (a - ls) % 4), a, b);
-    const le = v.indexOf('\n', b - (b > a && v[b - 1] === '\n' ? 1 : 0)), end = le < 0 ? v.length : le;
-    const block = v.slice(ls, end).split('\n').map(l => e.shiftKey ? l.replace(/^ {1,4}/, '') : '    ' + l).join('\n');
-    edInsert(ta, block, ls, end);
-    if (a !== b) ta.setSelectionRange(ls, ls + block.length);
-    return;
-  }
+  if (e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); return edIndent(ta, e.shiftKey); }
   if (e.key === 'Enter' && !e.shiftKey && !e.altKey && !mod) {
     e.preventDefault();
     const line = v.slice(ls, a), ind = line.match(/^ */)[0] + (/:\s*(#.*)?$/.test(line) ? '    ' : '');
@@ -1225,15 +1505,25 @@ function edKey(e) {
     e.preventDefault(); return edInsert(ta, '', a - ((a - ls) % 4 || 4), a);
   }
 }
+function edQuickKey(k) { // the phone key row
+  const ta = lab$('#lab-ed'); if (ta.disabled) return;
+  if (document.activeElement !== ta) ta.focus({preventScroll: true});
+  if (k === '\t' || k === '\b') return edIndent(ta, k === '\b');
+  edInsert(ta, k, ta.selectionStart, ta.selectionEnd);
+}
 /* running */
 function labButtons() {
   if (!LAB) return;
-  const run = lab$('#lab-run'), stop = lab$('#lab-stop'), busy = LAB.state === 'running', f = LAB.lastPy && LAB.files[LAB.lastPy] != null ? LAB.lastPy : null;
-  run.innerHTML = `${RUNICON}${f ? `Run ${esc(f)}` : 'Run'}`; run.disabled = busy || !f; run.setAttribute('aria-busy', String(busy));
+  const run = lab$('#lab-run'), stop = lab$('#lab-stop'), busy = LAB.state !== 'idle', p = proj();
+  run.innerHTML = `${RUNICON}Run<span class="sr"> ${esc(p.main)}</span>`; run.title = `Run ${p.main} (Ctrl + Enter)`; run.disabled = busy; run.setAttribute('aria-busy', String(LAB.state === 'running')); lab$('#lab-run2').disabled = busy;
   stop.hidden = !busy;
+  const tt = lab$('#lab-test-top'); tt.hidden = !p.tests.length || busy; tt.disabled = busy;
+  const t2 = lab$('#lab-test'); if (t2) t2.disabled = busy;
+  renderProjects();
 }
 function conStatus(msg, cls = '') { const s = lab$('#lab-status'); if (s) { s.textContent = msg; s.className = `meta ${cls}`; } }
 function conClear() { const o = lab$('#lab-out'); if (o) o.textContent = ''; if (LAB) LAB.buf = []; }
+function conEmpty() { const o = lab$('#lab-out'); if (o && !o.textContent) o.innerHTML = `<span class="empty">Press Run to run ${esc(proj().main)}${labWide.matches ? ' (Ctrl + Enter)' : ''}. What it prints shows up here, and when it asks for input you type the answer here.</span>`; }
 function conAppend(text, cls = '') {
   if (!LAB || !text) return;
   if (!LAB.buf.length) requestAnimationFrame(conFlush);
@@ -1245,7 +1535,7 @@ function conFlush() { // many prints in a row land as a few nodes, and the conso
   const stick = o.scrollHeight - o.scrollTop - o.clientHeight < 40;
   let last = o.lastChild;
   for (const [text, cls] of LAB.buf) {
-    if (last && last.nodeType === 1 && last.tagName === 'SPAN' && (last.className || '') === cls && !last.classList.contains('con-in')) last.textContent += text;
+    if (last && last.nodeType === 1 && last.tagName === 'SPAN' && (last.className || '') === cls) last.textContent += text;
     else { last = document.createElement('span'); if (cls) last.className = cls; last.textContent = text; o.appendChild(last); }
   }
   LAB.buf = [];
@@ -1263,28 +1553,35 @@ function labWorker() {
   w.postMessage({type: 'warm', url: window.__pyodideURL});
   return w;
 }
+const loadingMsg = 'Loading Python… the first time downloads about 10 MB';
 function labMsg(m) {
   if (m.type === 'status') {
     LAB.ready = m.state === 'ready';
-    if (LAB.state === 'running') conStatus(LAB.ready ? 'Running…' : 'Loading Python… the first run downloads about 10 MB', 'run');
+    if (LAB.state === 'running') conStatus(LAB.ready ? 'Running…' : loadingMsg, 'run');
+    else if (LAB.state === 'testing') conStatus(LAB.ready ? 'Running the tests…' : loadingMsg, 'run');
     else if (!LAB.ready) conStatus('Loading Python…');
-    else if (/^Loading Python/.test(lab$('#lab-status').textContent)) conStatus('Python is ready');
+    else if (/^Loading Python/.test(lab$('#lab-status').textContent) || !lab$('#lab-status').textContent) conStatus('Python is ready');
   }
-  else if (m.type === 'out') { conAppend(m.text, m.err ? 'e' : ''); if (m.err) LAB.hadErr = true; }
+  else if (m.type === 'out') { if (LAB.state === 'testing') return; conAppend(m.text, m.err ? 'e' : ''); if (m.err) LAB.hadErr = true; }
   else if (m.type === 'input') conAsk();
   else if (m.type === 'done') labDone(m.files);
+  else if (m.type === 'test-start') testStart(m.i);
+  else if (m.type === 'test-result') testResult(m);
+  else if (m.type === 'tests-done') testsDone();
   else if (m.type === 'fail') {
-    LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false;
-    if (LAB.state === 'running') { LAB.state = 'idle'; conAppend(m.message + '\n', 'e'); }
-    conStatus('Python didn’t load. Check your connection, then press Run.', 'bad'); labButtons();
+    LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false; clearTimeout(LAB.timer);
+    if (LAB.state === 'running') conAppend(m.message + '\n', 'e');
+    if (LAB.state === 'testing') { const s = LAB.p[LAB.runPid]; s.results = null; renderTests(); }
+    LAB.state = 'idle'; conStatus('Python didn’t load. Check your connection, then try again.', 'bad'); labButtons();
   }
 }
-function conAsk() { // the program called input(): type the answer at the end of the console
+function conAsk() { // the program called input(): type the answer at the end of the output
   conFlush();
+  if (!labWide.matches) ideTab('output');
   const o = lab$('#lab-out'), inp = document.createElement('input');
-  inp.className = 'con-in'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Your answer to the program, then Enter');
+  inp.className = 'con-in'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.setAttribute('aria-label', 'Your answer to the program, then Enter');
   o.appendChild(inp); LAB.waiting = inp; inp.focus({preventScroll: true}); o.scrollTop = o.scrollHeight;
-  conStatus('Waiting for you to type an answer', 'run');
+  conStatus('Waiting for your answer', 'run');
   inp.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.stopPropagation(); return; }
     if (e.key !== 'Enter') return;
@@ -1295,27 +1592,26 @@ function conAsk() { // the program called input(): type the answer at the end of
   });
 }
 function labRun() {
-  if (!LAB || LAB.state === 'running') return;
-  const file = LAB.lastPy && LAB.files[LAB.lastPy] != null ? LAB.lastPy : null;
-  if (!file) return conStatus('Open a .py file to run it.', 'bad');
-  const argv = (LAB.args.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(x => x.replace(/^(["'])(.*)\1$/, '$2'));
-  labSave(true); conClear();
-  conAppend(`$ python ${file}${argv.length ? ' ' + LAB.args.trim() : ''}\n`, 'sys');
+  if (!LAB || LAB.state !== 'idle') return;
+  const p = proj(), s = pst();
+  const argv = (s.args.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(x => x.replace(/^(["'])(.*)\1$/, '$2'));
+  labSave(true); conClear(); fileMenu(false);
+  conAppend(`$ python ${p.main}${argv.length ? ' ' + s.args.trim() : ''}\n`, 'sys');
   const w = labWorker(); if (!w) return;
-  LAB.state = 'running'; LAB.hadErr = false; LAB.t0 = performance.now(); labButtons();
-  conStatus(LAB.ready ? 'Running…' : 'Loading Python… the first run downloads about 10 MB', 'run');
-  w.postMessage({type: 'run', url: window.__pyodideURL, file, files: LAB.files, argv, stdin: LAB.stdin});
+  LAB.state = 'running'; LAB.runPid = p.id; LAB.hadErr = false; LAB.t0 = performance.now(); labButtons();
+  if (!labWide.matches) ideTab('output');
+  conStatus(LAB.ready ? 'Running…' : loadingMsg, 'run');
+  w.postMessage({type: 'run', url: window.__pyodideURL, file: p.main, files: s.files, argv, stdin: s.stdin});
 }
 function labDone(files) {
-  const secs = ((performance.now() - LAB.t0) / 1000).toFixed(1);
+  const secs = ((performance.now() - LAB.t0) / 1000).toFixed(1), s = LAB.p[LAB.runPid];
   LAB.state = 'idle'; LAB.waiting = null; conFlush();
   if (files) { // what the program left in its folder becomes your files (your top-level .py files are never dropped)
     const next = {...files};
-    for (const [n, v] of Object.entries(LAB.files)) if (isPy(n) && !n.includes('/') && next[n] == null) next[n] = v;
-    const changed = JSON.stringify(Object.keys(next).sort()) !== JSON.stringify(Object.keys(LAB.files).sort()), openChanged = next[LAB.open] !== LAB.files[LAB.open];
-    LAB.files = next;
-    if (changed) labFiles();
-    if (openChanged || changed) labShow(LAB.open);
+    for (const [n, v] of Object.entries(s.files)) if (isPy(n) && !n.includes('/') && next[n] == null) next[n] = v;
+    const changed = JSON.stringify(Object.keys(next).sort()) !== JSON.stringify(Object.keys(s.files).sort()), openChanged = next[s.open] !== s.files[s.open];
+    s.files = next;
+    if (LAB.runPid === LAB.pid) { if (changed) renderFiles(); if (openChanged || changed) labShow(s.open); }
     labSave(true);
   }
   conStatus(LAB.hadErr ? `Finished with an error after ${secs} s` : `Finished in ${secs} s`, LAB.hadErr ? 'bad' : '');
@@ -1323,11 +1619,58 @@ function labDone(files) {
   labButtons();
 }
 function labStop() {
-  if (!LAB || LAB.state !== 'running') return;
-  LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false; LAB.state = 'idle'; LAB.waiting = null;
-  conFlush(); lab$('#lab-out .con-in')?.remove();
-  conAppend('\nStopped.\n', 'sys'); conStatus('Stopped'); labButtons(); lab$('#lab-run').focus();
+  if (!LAB || LAB.state === 'idle') return;
+  const was = LAB.state;
+  LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false; LAB.state = 'idle'; LAB.waiting = null; clearTimeout(LAB.timer);
+  if (was === 'running') { conFlush(); lab$('#lab-out .con-in')?.remove(); conAppend('\nStopped.\n', 'sys'); conStatus('Stopped'); }
+  else { const s = LAB.p[LAB.runPid]; (s.results?.list || []).forEach((r, i) => { if (r?.state === 'run' || !r) s.results.list[i] = {ok: false, state: 'skip', msg: ''}; }); renderTests(); renderBrief(); conStatus('Tests stopped'); }
+  labButtons(); lab$('#lab-run').focus();
   labWorker(); // get a fresh Python ready for the next run
+}
+/* tests */
+function labTest() {
+  if (!LAB || LAB.state !== 'idle') return;
+  const p = proj(), s = pst(); if (!p.tests.length) return;
+  ideTab('tests');
+  labSave(true);
+  if (!hasCode(p)) { // an empty program "copes" with everything, so don't run it
+    s.results = {hash: codeHash(p), at: new Date().toISOString(), list: p.tests.map(() => ({ok: false, state: 'nocode', msg: `Write some code in ${p.main} first: it only has comments so far.`}))};
+    renderTests(); renderBrief(); sfx('error'); return;
+  }
+  const w = labWorker(); if (!w) return;
+  LAB.state = 'testing'; LAB.runPid = p.id;
+  s.results = {hash: codeHash(p), at: new Date().toISOString(), list: p.tests.map(() => null)};
+  renderTests(); labButtons();
+  conStatus(LAB.ready ? 'Running the tests…' : loadingMsg, 'run');
+  LAB.timer = setTimeout(() => testTimeout(0), TEST_MS + (LAB.ready ? 0 : 60000)); // the first run also waits for Python to load
+  w.postMessage({type: 'test', url: window.__pyodideURL, file: p.main, files: s.files, tests: p.tests});
+}
+function testStart(i) {
+  const s = LAB.p[LAB.runPid]; s.results.list[i] = {state: 'run', ok: false};
+  clearTimeout(LAB.timer); LAB.timer = setTimeout(() => testTimeout(i), TEST_MS);
+  if (LAB.runPid === LAB.pid) { const li = lab$(`#test-${i}`); if (li) li.outerHTML = testRow(proj().tests[i], s.results.list[i], i); }
+}
+function testResult(m) {
+  const s = LAB.p[LAB.runPid]; s.results.list[m.i] = {ok: m.ok, msg: m.msg, shown: m.shown};
+  if (LAB.runPid === LAB.pid) { const li = lab$(`#test-${m.i}`); if (li) li.outerHTML = testRow(proj().tests[m.i], s.results.list[m.i], m.i); }
+}
+function testTimeout(i) {
+  if (!LAB || LAB.state !== 'testing') return;
+  const s = LAB.p[LAB.runPid];
+  s.results.list = s.results.list.map((r, k) => k === i ? {ok: false, state: 'slow', msg: `Still running after ${TEST_MS / 1000} seconds, so it was stopped. Is there a loop that never ends, or one that never reaches quit?`} : (r && r.state !== 'run' ? r : {ok: false, state: 'skip', msg: ''}));
+  LAB.worker?.terminate(); LAB.worker = null; LAB.ready = false;
+  testsDone(); labWorker();
+}
+function testsDone() {
+  clearTimeout(LAB.timer);
+  const p = LAB.def.projects.find(x => x.id === LAB.runPid), s = LAB.p[LAB.runPid];
+  s.results.list = s.results.list.map(r => r || {ok: false, state: 'skip', msg: ''});
+  LAB.state = 'idle'; labSave(true);
+  const pass = s.results.list.filter(r => r.ok).length, all = pass === p.tests.length;
+  conStatus(LAB.ready ? 'Python is ready' : '');
+  renderTests(); renderBrief(); labButtons();
+  announce(`${pass} of ${p.tests.length} tests passing`); sfx(all ? 'end' : 'wrong');
+  if (all) lab$('#t-sum')?.focus?.();
 }
 function monthSheet(id) {
   const m = {id, ...S.months[id]};
@@ -1553,14 +1896,19 @@ async function act(el) {
 }
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) { e.preventDefault(); act(el); } });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && $('#lesson')) { const f = e.target.closest && e.target.closest('.lab input,.lab textarea'); if (f) return f.blur(); return closeLesson(); }
-  if ($('#lesson') && LS && !e.altKey) { // desktop keys: Ctrl/Cmd+Enter runs the code, 1-9 picks an answer, Enter checks or continues
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && LAB) { e.preventDefault(); return labRun(); }
+  if (e.key === 'Escape' && $('#lesson')) {
+    const f = e.target.closest && e.target.closest('.ide input,.ide textarea'); if (f) return f.blur();
+    if (LAB && !lab$('#file-menu').hidden) { fileMenu(false); return lab$('#file-menu-btn').focus(); }
+    return closeLesson();
+  }
+  if ($('#lesson') && LS && !e.altKey) { // keys: Ctrl/Cmd+Enter runs the code (+Shift: the tests), 1-9 picks an answer, Enter checks or continues, Left goes back
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && LAB) { e.preventDefault(); return e.shiftKey ? labTest() : labRun(); }
     const typing = e.target.closest && e.target.closest('textarea,input,select'), st = LS.steps[LS.i];
-    if (!typing && !e.ctrlKey && !e.metaKey) {
+    if (!typing && !e.ctrlKey && !e.metaKey && !LS.ide) {
+      if (e.key === 'ArrowLeft' && LS.i > 0 && !e.target.closest('[role=radiogroup]')) { e.preventDefault(); return goStep(LS.i - 1, 'back'); }
       const opt = /^[1-9]$/.test(e.key) && st.kind === 'quiz' && !LS.checked && $(`#lesson .opt[data-n="${+e.key - 1}"]`);
       if (opt) { e.preventDefault(); return opt.click(); }
-      const go = e.key === 'Enter' && !e.target.closest('button,a') && $('#lesson .ls-foot .btn:not(:disabled)');
+      const go = e.key === 'Enter' && !e.target.closest('button,a') && $('#lesson .ls-foot .btn:not(.back):not(:disabled)');
       if (go) { e.preventDefault(); return go.click(); }
     }
   }

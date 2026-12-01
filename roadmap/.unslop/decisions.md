@@ -71,3 +71,8 @@
 ## Round 5 (2026-11-29): diagrams in lessons
 - Kyle asked for diagrams and images that illustrate the lessons and set their pace; internet images or generated ones allowed (personal use). Chosen: hand-built SVG diagrams from each card's own numbers, in the app's colours and font, offline, with a staged reveal. Generated images were not used because they get numbers, labels and arrows wrong; no internet images were needed.
 - 21 figures across January's 12 lessons (1-3 each). Sources in seed/lessons-src/. Critique 4: 38/48, ship.
+
+## IDE redesign (Dec 2026, size M, solo roles)
+Mode: redesign of the code lab. Direction 2 "Workbench" chosen over "evolve" (lesson still outranks code) and "dark terminal" (breaks Kyle's light-only brand).
+Files: ide-critique-0/1/2.md, ide-brief.md, ide-direction.md (contract), ide-build-notes.md. Score 28 → 36 → 39/48.
+Lessons: score the tests pane at a failing state, not only the happy path; phone code bars hold one action, not two.

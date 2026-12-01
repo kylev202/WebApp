@@ -428,13 +428,353 @@
    }
   ],
   "lab": {
-   "files": {
-    "word_counter.py": "# Word counter\n# Read words.txt and print the 10 most common words, with how many times each one appears.\n#\n# Plan it first: open the file, make everything lowercase, split it into words,\n# count them with a dict, sort by count, print the top 10.\n\n",
-    "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n",
-    "todo.py": "# To-do list\n# Add tasks, list them and mark them done.\n# Save them in todo.json, so they're still there the next time you run it.\n# Tip: if todo.json doesn't exist yet, start with an empty list.\n\n",
-    "guess.py": "# Guessing game\n# Pick a random number from 1 to 100. After each guess say \"too high\" or \"too low\",\n# until they get it. Then say how many guesses it took.\n# Don't crash if someone types a word instead of a number.\n\n"
-   },
-   "open": "word_counter.py"
+   "intro": "Three small programs, written with only the Python docs, no AI. Each has its own brief and tests: get every test passing, then put all three on GitHub.",
+   "outro": "When all three pass, put them in a GitHub repository with a short README (steps in this lesson’s details).",
+   "projects": [
+    {
+     "id": "words",
+     "title": "Word counter",
+     "main": "word_counter.py",
+     "files": {
+      "word_counter.py": "# Word counter\n# Read words.txt and print the 10 most common words, each with its count.\n# The brief lists what it must do, and Tests checks each point.\n\n",
+      "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n"
+     },
+     "goal": "Read a text file and print its 10 most common words, most common first, each with how many times it appears.",
+     "example": "$ python word_counter.py\nthe 16\nis 6\nand 5\nplan 4\ncode 4\n…\n(10 lines in total)",
+     "specs": [
+      "The file is always called words.txt, in the same folder as your program.",
+      "Print one word per line with its count on the same line. The layout is up to you: \"the 16\", \"the: 16\" and \"16  the\" all pass.",
+      "Treat Plan, plan and PLAN as the same word. Strip punctuation from the ends of words (. , ! ? ; : \" ' ( )), so \"plan.\" counts as \"plan\".",
+      "When two words have the same count, either order is fine."
+     ],
+     "need": [
+      {
+       "label": "Reading a file: open() and read()",
+       "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+      },
+      {
+       "label": "str.lower, str.split and str.strip",
+       "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+      },
+      {
+       "label": "Counting with a dict",
+       "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+      },
+      {
+       "label": "sorted() with key= and reverse=True",
+       "url": "https://docs.python.org/3/howto/sorting.html"
+      }
+     ],
+     "hints": [
+      "Break it into three steps you can print and check one at a time: get a list of clean lowercase words, build a dict of word → count, then sort and print.",
+      "counts.get(word, 0) + 1 adds one to a count without a KeyError the first time you see a word.",
+      "sorted(counts.items(), key=lambda pair: pair[1], reverse=True) gives (word, count) pairs, biggest count first. Slice it with [:10]."
+     ],
+     "tests": [
+      {
+       "name": "Prints each word with its count",
+       "files": {
+        "words.txt": "apple banana apple cherry banana apple"
+       },
+       "check": "for w, n in [('apple', 3), ('banana', 2), ('cherry', 1)]:\n    l = line_with(w)\n    expect(l, f'No line shows the word {w!r}.')\n    expect(n in nums(l), f'The {w!r} line should show {n}. It shows: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Puts the most common word first",
+       "files": {
+        "words.txt": "apple banana apple cherry banana apple"
+       },
+       "check": "no_crash()\nexpect(-1 < pos('apple') < pos('banana') < pos('cherry'), 'Expected apple (3), then banana (2), then cherry (1).')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Prints no more than 10 words",
+       "files": {
+        "words.txt": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo charlie charlie charlie charlie charlie charlie charlie charlie charlie charlie delta delta delta delta delta delta delta delta delta echo echo echo echo echo echo echo echo foxtrot foxtrot foxtrot foxtrot foxtrot foxtrot foxtrot golf golf golf golf golf golf hotel hotel hotel hotel hotel india india india india juliet juliet juliet kilo kilo lima"
+       },
+       "check": "no_crash()\nexpect(shows('juliet'), 'The 10th most common word (juliet) is missing.')\nfor w in ['kilo', 'lima']:\n    expect(not shows(w), f'{w!r} is the 11th or 12th most common word, so it should not be printed.')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Counts Plan, plan and PLAN as the same word",
+       "files": {
+        "words.txt": "Python python PYTHON java"
+       },
+       "check": "l = line_with('python')\nexpect(l, 'No line shows python.')\nexpect(3 in nums(l), f'python appears 3 times (in any case). Your line: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Strips punctuation from the ends of words",
+       "files": {
+        "words.txt": "Run it. Run it again, run!"
+       },
+       "check": "l = line_with('run')\nexpect(l, 'No line shows run.')\nexpect(3 in nums(l), f'\"Run\", \"Run\" and \"run!\" are 3 of the same word. Your line: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Copes with an empty file",
+       "files": {
+        "words.txt": ""
+       },
+       "check": "no_crash()",
+       "runs": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "id": "todo",
+     "title": "To-do list",
+     "main": "todo.py",
+     "files": {
+      "todo.py": "# To-do list\n# Commands: add <task>, list, done <number>, quit. Save the tasks in todo.json.\n\n"
+     },
+     "goal": "A to-do list you control by typing commands. It saves your tasks in todo.json, so they are still there the next time you run it.",
+     "example": "$ python todo.py\n> add Read chapter 9\nAdded: Read chapter 9\n> add Push programs to GitHub\nAdded: Push programs to GitHub\n> done 1\n> list\n1. [x] Read chapter 9\n2. [ ] Push programs to GitHub\n> quit",
+     "specs": [
+      "Keep asking for a command with input() until the user types quit.",
+      "add <task> adds a task. list prints every task as \"1. [ ] task\", with [x] for done ones. done <number> marks that task done (numbers start at 1).",
+      "Save to todo.json after every change, and load it when the program starts. If todo.json is not there yet, start with no tasks.",
+      "Anything you print besides the list (like \"Added: …\" or the \"> \" prompt) is up to you."
+     ],
+     "need": [
+      {
+       "label": "input() and while loops",
+       "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      },
+      {
+       "label": "json.load and json.dump",
+       "url": "https://docs.python.org/3/library/json.html"
+      },
+      {
+       "label": "Catching errors with try/except",
+       "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      },
+      {
+       "label": "enumerate(tasks, start=1)",
+       "url": "https://docs.python.org/3/library/functions.html#enumerate"
+      }
+     ],
+     "hints": [
+      "Store each task as a dict like {\"text\": \"Read chapter 9\", \"done\": False}, in a list. json.dump can save that list as it is.",
+      "Split a command once: command, _, rest = line.partition(\" \") gives \"add\" and \"Read chapter 9\".",
+      "Loading: wrap the json.load in try/except FileNotFoundError and fall back to an empty list. For done, int(rest) can raise ValueError and tasks[i] can raise IndexError: catch both and print a short message."
+     ],
+     "tests": [
+      {
+       "name": "add puts a task on the list",
+       "runs": [
+        {
+         "stdin": [
+          "add Read chapter 9",
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nl = last_line_with('Read chapter 9')\nexpect(l, 'After add and list, the task text is not printed.')\nexpect('[ ]' in l, f'A task that is not done should show [ ]. Your line: {l.strip()!r}')"
+      },
+      {
+       "name": "done <number> marks that task [x]",
+       "runs": [
+        {
+         "stdin": [
+          "add Read chapter 9",
+          "add Push to GitHub",
+          "done 1",
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\na, b = last_line_with('Read chapter 9'), last_line_with('Push to GitHub')\nexpect(a and b, 'list should show both tasks.')\nexpect('[x]' in a, f'Task 1 should show [x] after done 1. Your line: {a.strip()!r}')\nexpect('[ ]' in b, f'Task 2 is not done, so it should show [ ]. Your line: {b.strip()!r}')"
+      },
+      {
+       "name": "Saves the tasks in todo.json",
+       "runs": [
+        {
+         "stdin": [
+          "add Buy a notebook",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('todo.json' in files, 'No todo.json was written.')\ntry:\n    json.loads(files['todo.json'])\nexcept ValueError:\n    expect(False, 'todo.json is not valid JSON. Use json.dump to write it.')\nexpect('Buy a notebook' in files['todo.json'], 'todo.json does not contain the task you added.')"
+      },
+      {
+       "name": "Remembers tasks from last time",
+       "runs": [
+        {
+         "stdin": [
+          "add Buy a notebook",
+          "quit"
+         ]
+        },
+        {
+         "stdin": [
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(shows('Buy a notebook'), 'The second run did not list the task saved in the first run. Load todo.json when the program starts.')"
+      },
+      {
+       "name": "Starts empty when todo.json does not exist",
+       "runs": [
+        {
+         "stdin": [
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 2, 'It should read commands with input() until quit. It read ' + str(asked) + ' of: list, quit.')"
+      },
+      {
+       "name": "Copes with bad commands",
+       "runs": [
+        {
+         "stdin": [
+          "done 5",
+          "done two",
+          "hello",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 4, 'It should keep asking after a bad command, until quit. It read ' + str(asked) + ' of the 4 commands.')"
+      }
+     ]
+    },
+    {
+     "id": "guess",
+     "title": "Guessing game",
+     "main": "guess.py",
+     "files": {
+      "guess.py": "# Guessing game\n# Pick a number from 1 to 100 and let the player guess it.\n\n"
+     },
+     "goal": "The computer picks a secret number from 1 to 100. The player guesses until they get it, with \"too high\" or \"too low\" after each guess.",
+     "example": "$ python guess.py\nGuess a number from 1 to 100: 50\nToo high\nGuess a number from 1 to 100: ten\nType a whole number, like 25.\nGuess a number from 1 to 100: 25\nToo low\nGuess a number from 1 to 100: 37\nGot it in 3 guesses!",
+     "specs": [
+      "Pick the number with random.randint(1, 100), once, at the start.",
+      "After a wrong guess print \"too high\" or \"too low\" (any capitals). Stop when the guess is right and say how many guesses it took.",
+      "If the player types something that is not a whole number, say so and ask again. It does not count as a guess, and it must not crash.",
+      "The tests fix the secret number, so they know which answers are too high or too low."
+     ],
+     "need": [
+      {
+       "label": "random.randint",
+       "url": "https://docs.python.org/3/library/random.html#random.randint"
+      },
+      {
+       "label": "int() and ValueError",
+       "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      },
+      {
+       "label": "while loops and break",
+       "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops"
+      }
+     ],
+     "hints": [
+      "A while True loop that breaks when the guess is right is the simplest shape.",
+      "Put only the int(input(...)) line inside try. In except ValueError, print a message and use continue to ask again.",
+      "Keep a counter that you add 1 to only after a guess turned into a number."
+     ],
+     "tests": [
+      {
+       "name": "Picks the number with random.randint(1, 100)",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect((1, 100) in _calls, 'random.randint(1, 100) was never called.' if not _calls else f'randint was called with {_calls[0]}, not (1, 100).')"
+      },
+      {
+       "name": "Says too low when the guess is below the number",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "10",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too low' in out.lower(), 'The secret was 42 and the guess was 10: expected \"too low\".')"
+      },
+      {
+       "name": "Says too high when the guess is above the number",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "90",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too high' in out.lower(), 'The secret was 42 and the guess was 90: expected \"too high\".')"
+      },
+      {
+       "name": "Stops on the right guess and says how many guesses it took",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "10",
+          "90",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nlast = [l for l in out.splitlines() if l.strip()][-1:] or ['']\nexpect(3 in nums(last[0]), f'3 guesses (10, 90, 42). The last line printed was: {last[0].strip()!r}')"
+      },
+      {
+       "name": "Asks again when you type a word, without crashing",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "ten",
+          "50",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too high' in out.lower(), 'After \"ten\" it should keep going: 50 should get \"too high\".')"
+      },
+      {
+       "name": "A word does not count as a guess",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "ten",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 2, 'It should ask again after \"ten\" and stop after 42.')\nlast = [l for l in out.splitlines() if l.strip()][-1:] or ['']\nexpect(1 in nums(last[0]) and 2 not in nums(last[0]), f'Only 42 was a guess, so it took 1. The last line printed was: {last[0].strip()!r}')"
+      }
+     ]
+    }
+   ]
   }
  },
  "w02-1": {
@@ -928,18 +1268,156 @@
    }
   ],
   "lab": {
-   "files": {
-    "organise.py": "# Folder organiser: sort the files in a folder into subfolders by type (pdf/, images/, music/ ...).\n#\n# - argparse for the options: the folder, and --dry-run to only print what would move\n# - a generator that yields the files in the folder\n# - a decorator that logs each move\n# - type hints on every function\n#\n# The Arguments box above is what you'd type after `python organise.py`.\n# This practice folder is a copy, so it's safe to move things. \"Start again\" puts it back.\n\n",
-    "downloads/cv.pdf": "",
-    "downloads/lecture-notes.pdf": "",
-    "downloads/beach.jpg": "",
-    "downloads/screenshot.png": "",
-    "downloads/song.mp3": "",
-    "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
-    "downloads/notes.txt": "Buy a notebook for semester 1.\n"
-   },
-   "open": "organise.py",
-   "args": "downloads --dry-run"
+   "intro": "A real command-line tool. This practice folder is a copy, so it is safe to move things: \"Start again\" puts it back.",
+   "projects": [
+    {
+     "id": "organise",
+     "title": "Folder organiser",
+     "main": "organise.py",
+     "args": "downloads --dry-run",
+     "files": {
+      "organise.py": "# Folder organiser: python organise.py FOLDER [--dry-run]\n# Sort the files in FOLDER into subfolders by type. The brief lists the folders.\n\n",
+      "downloads/cv.pdf": "",
+      "downloads/lecture-notes.pdf": "",
+      "downloads/beach.jpg": "",
+      "downloads/screenshot.png": "",
+      "downloads/song.mp3": "",
+      "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
+      "downloads/notes.txt": "Buy a notebook for semester 1.\n"
+     },
+     "goal": "A command-line tool that tidies a folder: every file goes into a subfolder for its type. With --dry-run it only says what it would do.",
+     "example": "$ python organise.py downloads --dry-run\ncv.pdf -> pdf/\nbeach.jpg -> images/\nsong.mp3 -> music/\n…\n(dry run: nothing moved)",
+     "specs": [
+      "Run it as: python organise.py FOLDER [--dry-run]. Type those after \"python organise.py\" in the Arguments box.",
+      "Folders by extension: .pdf → pdf, .jpg .jpeg .png .gif → images, .mp3 .wav → music, .csv .xlsx → data, .txt .md → text, anything else → other.",
+      "Print one line for each file, naming the file. With --dry-run, print the same lines and move nothing.",
+      "Use argparse, a generator that yields the files, a decorator that logs each move, and type hints (the lesson’s practice list). The tests check what it does, not how."
+     ],
+     "need": [
+      {
+       "label": "argparse tutorial",
+       "url": "https://docs.python.org/3/howto/argparse.html"
+      },
+      {
+       "label": "pathlib: Path.iterdir, suffix, mkdir",
+       "url": "https://docs.python.org/3/library/pathlib.html"
+      },
+      {
+       "label": "shutil.move",
+       "url": "https://docs.python.org/3/library/shutil.html#shutil.move"
+      },
+      {
+       "label": "Generators (yield)",
+       "url": "https://docs.python.org/3/tutorial/classes.html#generators"
+      }
+     ],
+     "hints": [
+      "Keep a dict from extension to folder name: {\".pdf\": \"pdf\", \".jpg\": \"images\", …}. TYPES.get(path.suffix.lower(), \"other\") picks the folder.",
+      "Only move files, not folders: check path.is_file() in your generator. Make a list of the files first, then move them, so you are not changing the folder while you loop over it.",
+      "parser.add_argument(\"folder\") and parser.add_argument(\"--dry-run\", action=\"store_true\") give you args.folder and args.dry_run."
+     ],
+     "tests": [
+      {
+       "name": "Moves each file into the folder for its type",
+       "files": {
+        "downloads/cv.pdf": "",
+        "downloads/lecture-notes.pdf": "",
+        "downloads/beach.jpg": "",
+        "downloads/screenshot.png": "",
+        "downloads/song.mp3": "",
+        "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
+        "downloads/notes.txt": "Buy a notebook for semester 1.\n"
+       },
+       "runs": [
+        {
+         "argv": [
+          "downloads"
+         ]
+        }
+       ],
+       "check": "no_crash()\nfor f in ['pdf/cv.pdf', 'images/beach.jpg', 'images/screenshot.png', 'music/song.mp3', 'data/marks.csv', 'text/notes.txt']:\n    expect('downloads/' + f in files, f'Expected downloads/{f} after the run.')\nexpect('downloads/cv.pdf' not in files, 'cv.pdf is still in downloads/: it should have moved.')"
+      },
+      {
+       "name": "Puts unknown types in other/",
+       "files": {
+        "downloads/setup.exe": ""
+       },
+       "runs": [
+        {
+         "argv": [
+          "downloads"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('downloads/other/setup.exe' in files, 'setup.exe should end up in downloads/other/.')"
+      },
+      {
+       "name": "Prints a line for each file",
+       "files": {
+        "downloads/cv.pdf": "",
+        "downloads/lecture-notes.pdf": "",
+        "downloads/beach.jpg": "",
+        "downloads/screenshot.png": "",
+        "downloads/song.mp3": "",
+        "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
+        "downloads/notes.txt": "Buy a notebook for semester 1.\n"
+       },
+       "runs": [
+        {
+         "argv": [
+          "downloads"
+         ]
+        }
+       ],
+       "check": "no_crash()\nfor f in ['cv.pdf', 'beach.jpg', 'song.mp3', 'marks.csv']:\n    expect(f in out, f'Nothing printed about {f}.')"
+      },
+      {
+       "name": "--dry-run moves nothing",
+       "files": {
+        "downloads/cv.pdf": "",
+        "downloads/lecture-notes.pdf": "",
+        "downloads/beach.jpg": "",
+        "downloads/screenshot.png": "",
+        "downloads/song.mp3": "",
+        "downloads/marks.csv": "unit,mark\nCOS10009,78\nMAT10001,71\n",
+        "downloads/notes.txt": "Buy a notebook for semester 1.\n"
+       },
+       "runs": [
+        {
+         "argv": [
+          "downloads",
+          "--dry-run"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('downloads/cv.pdf' in files and not any(k.startswith('downloads/pdf/') for k in files), 'With --dry-run the files must stay where they are.')\nexpect('cv.pdf' in out, 'A dry run should still print what it would move.')"
+      },
+      {
+       "name": "Shows a usage message when the folder is missing",
+       "runs": [
+        {
+         "argv": []
+        }
+       ],
+       "check": "expect('usage' in (err + out).lower(), 'With no folder given, argparse should print a usage message. Did you use argparse with a positional folder argument?')"
+      },
+      {
+       "name": "Copes with an empty folder",
+       "files": {
+        "empty/.keep": ""
+       },
+       "runs": [
+        {
+         "argv": [
+          "empty"
+         ]
+        }
+       ],
+       "check": "no_crash()"
+      }
+     ]
+    }
+   ]
   }
  },
  "w03-3": {
@@ -1284,13 +1762,352 @@
    }
   ],
   "lab": {
-   "files": {
-    "word_counter.py": "# Word counter, from memory. Don't open your Week 1 version.\n\n",
-    "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n",
-    "todo.py": "# To-do list with todo.json, from memory.\n\n",
-    "guess.py": "# Guessing game, from memory.\n\n"
-   },
-   "open": "word_counter.py"
+   "intro": "Rewrite the three Week 1 programs without looking at the originals. Same briefs, same tests: compare what you forgot.",
+   "projects": [
+    {
+     "id": "words",
+     "title": "Word counter",
+     "main": "word_counter.py",
+     "files": {
+      "word_counter.py": "# Word counter: from memory. Don't open your Week 1 version.\n\n",
+      "words.txt": "The plan for the summer is simple. Study Python every morning before work, and write the code by hand.\nWork shifts are on Wednesday, Friday, Saturday morning and Sunday. On work days the plan is short: read one page,\nwrite one small program, and push the code to GitHub. On study days the plan is longer.\n\nPython is the language for the whole year. Data, machine learning and both projects are built in Python,\nso the code has to come from memory, not from AI. When the code breaks, read the error, find the line,\nand fix it. Then run the program again. A program that runs is better than a perfect plan that never runs.\n\nBy the end of the month the goal is a 150-line program, written with no AI, that you can explain line by line.\n"
+     },
+     "goal": "Read a text file and print its 10 most common words, most common first, each with how many times it appears.",
+     "example": "$ python word_counter.py\nthe 16\nis 6\nand 5\nplan 4\ncode 4\n…\n(10 lines in total)",
+     "specs": [
+      "The file is always called words.txt, in the same folder as your program.",
+      "Print one word per line with its count on the same line. The layout is up to you: \"the 16\", \"the: 16\" and \"16  the\" all pass.",
+      "Treat Plan, plan and PLAN as the same word. Strip punctuation from the ends of words (. , ! ? ; : \" ' ( )), so \"plan.\" counts as \"plan\".",
+      "When two words have the same count, either order is fine."
+     ],
+     "need": [
+      {
+       "label": "Reading a file: open() and read()",
+       "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+      },
+      {
+       "label": "str.lower, str.split and str.strip",
+       "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+      },
+      {
+       "label": "Counting with a dict",
+       "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+      },
+      {
+       "label": "sorted() with key= and reverse=True",
+       "url": "https://docs.python.org/3/howto/sorting.html"
+      }
+     ],
+     "hints": [
+      "Break it into three steps you can print and check one at a time: get a list of clean lowercase words, build a dict of word → count, then sort and print.",
+      "counts.get(word, 0) + 1 adds one to a count without a KeyError the first time you see a word.",
+      "sorted(counts.items(), key=lambda pair: pair[1], reverse=True) gives (word, count) pairs, biggest count first. Slice it with [:10]."
+     ],
+     "tests": [
+      {
+       "name": "Prints each word with its count",
+       "files": {
+        "words.txt": "apple banana apple cherry banana apple"
+       },
+       "check": "for w, n in [('apple', 3), ('banana', 2), ('cherry', 1)]:\n    l = line_with(w)\n    expect(l, f'No line shows the word {w!r}.')\n    expect(n in nums(l), f'The {w!r} line should show {n}. It shows: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Puts the most common word first",
+       "files": {
+        "words.txt": "apple banana apple cherry banana apple"
+       },
+       "check": "no_crash()\nexpect(-1 < pos('apple') < pos('banana') < pos('cherry'), 'Expected apple (3), then banana (2), then cherry (1).')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Prints no more than 10 words",
+       "files": {
+        "words.txt": "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo bravo charlie charlie charlie charlie charlie charlie charlie charlie charlie charlie delta delta delta delta delta delta delta delta delta echo echo echo echo echo echo echo echo foxtrot foxtrot foxtrot foxtrot foxtrot foxtrot foxtrot golf golf golf golf golf golf hotel hotel hotel hotel hotel india india india india juliet juliet juliet kilo kilo lima"
+       },
+       "check": "no_crash()\nexpect(shows('juliet'), 'The 10th most common word (juliet) is missing.')\nfor w in ['kilo', 'lima']:\n    expect(not shows(w), f'{w!r} is the 11th or 12th most common word, so it should not be printed.')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Counts Plan, plan and PLAN as the same word",
+       "files": {
+        "words.txt": "Python python PYTHON java"
+       },
+       "check": "l = line_with('python')\nexpect(l, 'No line shows python.')\nexpect(3 in nums(l), f'python appears 3 times (in any case). Your line: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Strips punctuation from the ends of words",
+       "files": {
+        "words.txt": "Run it. Run it again, run!"
+       },
+       "check": "l = line_with('run')\nexpect(l, 'No line shows run.')\nexpect(3 in nums(l), f'\"Run\", \"Run\" and \"run!\" are 3 of the same word. Your line: {l.strip()!r}')",
+       "runs": [
+        {}
+       ]
+      },
+      {
+       "name": "Copes with an empty file",
+       "files": {
+        "words.txt": ""
+       },
+       "check": "no_crash()",
+       "runs": [
+        {}
+       ]
+      }
+     ]
+    },
+    {
+     "id": "todo",
+     "title": "To-do list",
+     "main": "todo.py",
+     "files": {
+      "todo.py": "# To-do list with todo.json: from memory.\n\n"
+     },
+     "goal": "A to-do list you control by typing commands. It saves your tasks in todo.json, so they are still there the next time you run it.",
+     "example": "$ python todo.py\n> add Read chapter 9\nAdded: Read chapter 9\n> add Push programs to GitHub\nAdded: Push programs to GitHub\n> done 1\n> list\n1. [x] Read chapter 9\n2. [ ] Push programs to GitHub\n> quit",
+     "specs": [
+      "Keep asking for a command with input() until the user types quit.",
+      "add <task> adds a task. list prints every task as \"1. [ ] task\", with [x] for done ones. done <number> marks that task done (numbers start at 1).",
+      "Save to todo.json after every change, and load it when the program starts. If todo.json is not there yet, start with no tasks.",
+      "Anything you print besides the list (like \"Added: …\" or the \"> \" prompt) is up to you."
+     ],
+     "need": [
+      {
+       "label": "input() and while loops",
+       "url": "https://docs.python.org/3/tutorial/controlflow.html"
+      },
+      {
+       "label": "json.load and json.dump",
+       "url": "https://docs.python.org/3/library/json.html"
+      },
+      {
+       "label": "Catching errors with try/except",
+       "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      },
+      {
+       "label": "enumerate(tasks, start=1)",
+       "url": "https://docs.python.org/3/library/functions.html#enumerate"
+      }
+     ],
+     "hints": [
+      "Store each task as a dict like {\"text\": \"Read chapter 9\", \"done\": False}, in a list. json.dump can save that list as it is.",
+      "Split a command once: command, _, rest = line.partition(\" \") gives \"add\" and \"Read chapter 9\".",
+      "Loading: wrap the json.load in try/except FileNotFoundError and fall back to an empty list. For done, int(rest) can raise ValueError and tasks[i] can raise IndexError: catch both and print a short message."
+     ],
+     "tests": [
+      {
+       "name": "add puts a task on the list",
+       "runs": [
+        {
+         "stdin": [
+          "add Read chapter 9",
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nl = last_line_with('Read chapter 9')\nexpect(l, 'After add and list, the task text is not printed.')\nexpect('[ ]' in l, f'A task that is not done should show [ ]. Your line: {l.strip()!r}')"
+      },
+      {
+       "name": "done <number> marks that task [x]",
+       "runs": [
+        {
+         "stdin": [
+          "add Read chapter 9",
+          "add Push to GitHub",
+          "done 1",
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\na, b = last_line_with('Read chapter 9'), last_line_with('Push to GitHub')\nexpect(a and b, 'list should show both tasks.')\nexpect('[x]' in a, f'Task 1 should show [x] after done 1. Your line: {a.strip()!r}')\nexpect('[ ]' in b, f'Task 2 is not done, so it should show [ ]. Your line: {b.strip()!r}')"
+      },
+      {
+       "name": "Saves the tasks in todo.json",
+       "runs": [
+        {
+         "stdin": [
+          "add Buy a notebook",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('todo.json' in files, 'No todo.json was written.')\ntry:\n    json.loads(files['todo.json'])\nexcept ValueError:\n    expect(False, 'todo.json is not valid JSON. Use json.dump to write it.')\nexpect('Buy a notebook' in files['todo.json'], 'todo.json does not contain the task you added.')"
+      },
+      {
+       "name": "Remembers tasks from last time",
+       "runs": [
+        {
+         "stdin": [
+          "add Buy a notebook",
+          "quit"
+         ]
+        },
+        {
+         "stdin": [
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(shows('Buy a notebook'), 'The second run did not list the task saved in the first run. Load todo.json when the program starts.')"
+      },
+      {
+       "name": "Starts empty when todo.json does not exist",
+       "runs": [
+        {
+         "stdin": [
+          "list",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 2, 'It should read commands with input() until quit. It read ' + str(asked) + ' of: list, quit.')"
+      },
+      {
+       "name": "Copes with bad commands",
+       "runs": [
+        {
+         "stdin": [
+          "done 5",
+          "done two",
+          "hello",
+          "quit"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 4, 'It should keep asking after a bad command, until quit. It read ' + str(asked) + ' of the 4 commands.')"
+      }
+     ]
+    },
+    {
+     "id": "guess",
+     "title": "Guessing game",
+     "main": "guess.py",
+     "files": {
+      "guess.py": "# Guessing game: from memory.\n\n"
+     },
+     "goal": "The computer picks a secret number from 1 to 100. The player guesses until they get it, with \"too high\" or \"too low\" after each guess.",
+     "example": "$ python guess.py\nGuess a number from 1 to 100: 50\nToo high\nGuess a number from 1 to 100: ten\nType a whole number, like 25.\nGuess a number from 1 to 100: 25\nToo low\nGuess a number from 1 to 100: 37\nGot it in 3 guesses!",
+     "specs": [
+      "Pick the number with random.randint(1, 100), once, at the start.",
+      "After a wrong guess print \"too high\" or \"too low\" (any capitals). Stop when the guess is right and say how many guesses it took.",
+      "If the player types something that is not a whole number, say so and ask again. It does not count as a guess, and it must not crash.",
+      "The tests fix the secret number, so they know which answers are too high or too low."
+     ],
+     "need": [
+      {
+       "label": "random.randint",
+       "url": "https://docs.python.org/3/library/random.html#random.randint"
+      },
+      {
+       "label": "int() and ValueError",
+       "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+      },
+      {
+       "label": "while loops and break",
+       "url": "https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops"
+      }
+     ],
+     "hints": [
+      "A while True loop that breaks when the guess is right is the simplest shape.",
+      "Put only the int(input(...)) line inside try. In except ValueError, print a message and use continue to ask again.",
+      "Keep a counter that you add 1 to only after a guess turned into a number."
+     ],
+     "tests": [
+      {
+       "name": "Picks the number with random.randint(1, 100)",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect((1, 100) in _calls, 'random.randint(1, 100) was never called.' if not _calls else f'randint was called with {_calls[0]}, not (1, 100).')"
+      },
+      {
+       "name": "Says too low when the guess is below the number",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "10",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too low' in out.lower(), 'The secret was 42 and the guess was 10: expected \"too low\".')"
+      },
+      {
+       "name": "Says too high when the guess is above the number",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "90",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too high' in out.lower(), 'The secret was 42 and the guess was 90: expected \"too high\".')"
+      },
+      {
+       "name": "Stops on the right guess and says how many guesses it took",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "10",
+          "90",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nlast = [l for l in out.splitlines() if l.strip()][-1:] or ['']\nexpect(3 in nums(last[0]), f'3 guesses (10, 90, 42). The last line printed was: {last[0].strip()!r}')"
+      },
+      {
+       "name": "Asks again when you type a word, without crashing",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "ten",
+          "50",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect('too high' in out.lower(), 'After \"ten\" it should keep going: 50 should get \"too high\".')"
+      },
+      {
+       "name": "A word does not count as a guess",
+       "setup": "import random\n_calls = []\ndef _rigged(a, b):\n    _calls.append((a, b))\n    return 42\nrandom.randint = _rigged",
+       "runs": [
+        {
+         "stdin": [
+          "ten",
+          "42"
+         ]
+        }
+       ],
+       "check": "no_crash()\nexpect(asked == 2, 'It should ask again after \"ten\" and stop after 42.')\nlast = [l for l in out.splitlines() if l.strip()][-1:] or ['']\nexpect(1 in nums(last[0]) and 2 not in nums(last[0]), f'Only 42 was a guess, so it took 1. The last line printed was: {last[0].strip()!r}')"
+      }
+     ]
+    }
+   ]
   }
  },
  "w05-1": {
@@ -1351,10 +2168,45 @@
    }
   ],
   "lab": {
-   "files": {
-    "budget.py": "# Your 150-line program, for example a budget tracker:\n# add expenses with a category, save them to expenses.json, print a monthly summary.\n#\n# Plan the functions on paper first. Only the Python docs, no AI.\n\n"
-   },
-   "open": "budget.py"
+   "intro": "Your biggest program so far. No fixed tests this time: write your own brief first.",
+   "projects": [
+    {
+     "id": "budget",
+     "title": "Your 150-line program",
+     "main": "budget.py",
+     "files": {
+      "budget.py": "# Your 150-line program, for example a budget tracker.\n# Plan the functions on paper first. Only the Python docs, no AI.\n\n"
+     },
+     "goal": "A program of about 150 lines that you design yourself, for example a budget tracker that saves expenses to JSON and prints a monthly summary.",
+     "example": "$ python budget.py\n> add 2026-12-03 food 14.50 lunch\n> add 2026-12-04 transport 5.20 myki\n> summary 2026-12\nfood        14.50\ntransport    5.20\ntotal       19.70\n> quit",
+     "specs": [
+      "There are no fixed tests: the design is yours. Write down what it must do before you start (5 to 8 points, like the other briefs).",
+      "Split it into small functions: load, save, add, summary, and a main loop. Each should fit on one screen.",
+      "Save to a JSON file and load it at the start, like the to-do list.",
+      "Then get a code review (a friend, or AI only for the review) and fix the top 3 issues yourself."
+     ],
+     "need": [
+      {
+       "label": "json",
+       "url": "https://docs.python.org/3/library/json.html"
+      },
+      {
+       "label": "datetime: dates and months",
+       "url": "https://docs.python.org/3/library/datetime.html"
+      },
+      {
+       "label": "f-strings: lining up columns",
+       "url": "https://docs.python.org/3/library/string.html#format-specification-mini-language"
+      }
+     ],
+     "hints": [
+      "Store each expense as a dict with date, category, amount and note. Keep money as a float rounded to 2 places, or in cents as an int.",
+      "For the summary, a dict from category to total, filled with totals.get(cat, 0) + amount.",
+      "f\"{cat:<12}{total:>8.2f}\" lines up a name and an amount in columns."
+     ],
+     "tests": []
+    }
+   ]
   }
  },
  "w05-2": {
