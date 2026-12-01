@@ -1,117 +1,182 @@
 w28-1.c0.h: Chỉ thi thôi
-w28-1.c0.p: Ngủ, ăn và theo thời khóa biểu ôn tập. Giấc ngủ là lúc trí nhớ được củng cố, nên thức trắng đêm mất nhiều hơn được. Kế hoạch sẽ chờ.
+w28-1.c0.p: Tuần này chỉ có một việc. Ngủ, ăn và theo thời khóa biểu ôn tập. Giấc ngủ là lúc trí nhớ được củng cố, nên thức trắng đêm mất nhiều hơn được. Kế hoạch sẽ chờ.
 w28-1.q0.q: Đêm trước kỳ thi, lựa chọn tốt hơn thường là…
-w28-1.q0.a0: thức trắng đêm
-w28-1.q0.a1: ôn ngắn và ngủ đủ giấc
-w28-1.q0.a2: bắt đầu một chủ đề mới
-w28-1.q0.a3: một buổi LeetCode
 w28-1.q0.why: Giấc ngủ giúp bạn nhớ lại những gì đã học.
+w28-1.q0.a0: một buổi LeetCode
+w28-1.q0.a1: thức trắng đêm
+w28-1.q0.a3: bắt đầu một chủ đề mới
 w29-1.c0.h: Nghỉ ngơi là một phần của kế hoạch
-w29-1.c0.p: Hai ba ngày nghỉ hẳn sau kỳ thi giúp tránh kiệt sức giữa năm. Đến ngày thứ 3, dành 15 phút xem việc tiếp theo, rồi bắt đầu lại với tinh thần mới.
+w29-1.c0.p: Thi xong rồi. Trước mọi thứ khác: nghỉ ngơi. Hai ba ngày nghỉ hẳn sau kỳ thi giúp tránh kiệt sức giữa năm. Đến ngày thứ 3, dành 15 phút xem việc tiếp theo, rồi bắt đầu lại với tinh thần mới.
 w29-1.q0.q: Vì sao lên lịch nghỉ sau kỳ thi?
-w29-1.q0.a0: Vì lười
-w29-1.q0.a1: Nó tránh kiệt sức để nửa sau của năm suôn sẻ
-w29-1.q0.a2: Trường bắt buộc
-w29-1.q0.a3: Không có lý do
 w29-1.q0.why: Một kế hoạch cả năm cần thời gian hồi phục.
+w29-1.q0.a2: Trường bắt buộc
 w29-2.c0.h: Ngày duy nhất bạn không được bỏ lỡ
-w29-2.c0.p: Email profplacements@swinburne.edu.au kèm mã số sinh viên, khóa học và mốc bắt đầu 2028 bạn muốn. Hỏi hạn đăng ký và mọi bước sau đó, rồi đưa hạn chót vào lịch với lời nhắc trước 2 tuần và 2 ngày.
+w29-2.c0.p: Resume xịn đến mấy cũng vô ích nếu bạn lỡ hạn đăng ký. Email profplacements@swinburne.edu.au kèm mã số sinh viên, khóa học và mốc bắt đầu 2028 bạn muốn. Hỏi hạn đăng ký và mọi bước sau đó, rồi đưa hạn chót vào lịch với lời nhắc trước 2 tuần và 2 ngày.
 w29-2.q0.q: Email gửi nhóm placement nên có ba thông tin nào?
-w29-2.q0.a0: CV, bảng điểm và ảnh
-w29-2.q0.a1: Mã số sinh viên, khóa học và mốc bắt đầu mong muốn
-w29-2.q0.a2: Số visa, địa chỉ và số điện thoại
-w29-2.q0.a3: Không cần gì, cứ hỏi
 w29-2.q0.why: Đó là những gì họ cần để tìm hồ sơ của bạn và trả lời.
+w29-2.q0.a0: Số visa, địa chỉ và số điện thoại
+w29-2.q0.a1: Không cần gì, cứ hỏi
+w29-2.q0.a2: CV, bảng điểm và ảnh
+w29-2.q0.a3: Mã số sinh viên, khóa học và mốc bắt đầu mong muốn
 w30-1.c0.h: Hai cách gợi ý
-w30-1.c0.p: Theo nội dung: gợi ý những thứ giống cái bạn đã thích (thể loại, diễn viên). Lọc cộng tác (collaborative filtering): gợi ý những gì người có đánh giá giống bạn đã thích, mà không cần biết gì về chính các món đó.
+w30-1.c0.p: Netflix, Spotify và YouTube đều trả lời một câu hỏi: bạn sẽ thích gì tiếp theo? Theo nội dung: gợi ý những thứ giống cái bạn đã thích (thể loại, diễn viên). Lọc cộng tác (collaborative filtering): gợi ý những gì người có đánh giá giống bạn đã thích, mà không cần biết gì về chính các món đó.
 w30-1.c1.h: Lọc cộng tác học các vector
 w30-1.c1.p: Cho mỗi người dùng và mỗi bộ phim một vector nhỏ. Điểm đánh giá được dự đoán bằng tích vô hướng của chúng. Huấn luyện điều chỉnh các vector để dự đoán khớp với các đánh giá đã biết, cùng ý tưởng gradient descent như trước.
 w30-1.c2.h: Bài toán khởi đầu lạnh
 w30-1.c2.p: Một bộ phim hoàn toàn mới chưa có đánh giá nào, nên lọc cộng tác không xếp được nó vào đâu. Đặc trưng nội dung lấp khoảng trống đó; hệ thống thật trộn cả hai.
 w30-1.q0.q: Lọc cộng tác gợi ý dựa trên…
-w30-1.q0.a0: chỉ mô tả của món
-w30-1.q0.a1: các pattern trong những gì người dùng tương tự đã đánh giá
-w30-1.q0.a2: giá
-w30-1.q0.a3: ngày phát hành
 w30-1.q0.why: Nó dùng ma trận đánh giá, không dùng nội dung của món.
+w30-1.q0.a3: chỉ mô tả của món
 w30-1.q1.q: Một bộ phim mới chưa có đánh giá nào khó với lọc cộng tác vì…
-w30-1.q1.a0: overfitting
-w30-1.q1.a1: bài toán khởi đầu lạnh
-w30-1.q1.a2: scale đặc trưng
-w30-1.q1.a3: softmax
 w30-1.q1.why: Không có đánh giá, không có vector đã học.
+w30-1.q1.a0: softmax
+w30-1.q1.a1: overfitting
+w30-1.q1.a2: bài toán khởi đầu lạnh
+w30-1.q1.a3: scale đặc trưng
 w30-2.c0.h: Quy tắc của cây tìm kiếm
-w30-2.c0.p: Trong một **cây tìm kiếm nhị phân**, mọi giá trị trong cây con trái của một nút nhỏ hơn nút đó, và mọi giá trị trong cây con phải lớn hơn. Không chỉ các con: **cả** cây con.\n\nQuy tắc đó làm cho tìm kiếm, chèn và tìm giá trị nhỏ nhất đều là O(h), với h là chiều cao. Bạn đi xuống một đường, rẽ trái hoặc phải ở mỗi nút bằng cách so sánh giá trị.
+w30-2.c0.p: Sáu bài về cây tuần này, tất cả dựa trên một quy tắc. Trong một **cây tìm kiếm nhị phân**, mọi giá trị trong cây con trái của một nút nhỏ hơn nút đó, và mọi giá trị trong cây con phải lớn hơn. Không chỉ các con: **cả** cây con.\n\nQuy tắc đó làm cho tìm kiếm, chèn và tìm giá trị nhỏ nhất đều là O(h), với h là chiều cao. Bạn đi xuống một đường, rẽ trái hoặc phải ở mỗi nút bằng cách so sánh giá trị.
 w30-2.c1.h: Kiểm tra BST bằng giới hạn
 w30-2.c1.p: Chỉ kiểm tra cha và con sẽ bỏ sót những cây như 5 → trái 4 → phải 6: 6 hợp lệ cạnh 4 nhưng nằm trong cây con trái của 5, nơi mọi thứ phải dưới 5.\n\nTruyền xuống một khoảng cho phép (low, high). Đi sang trái, giá trị của nút thành high mới; đi sang phải, thành low mới. Mỗi nút ghé một lần: O(n).
 w30-2.c2.h: LCA trong BST: đi theo giá trị
-w30-2.c2.p: **Tổ tiên chung thấp nhất** của p và q là nút sâu nhất có cả hai bên dưới nó. Trong BST bạn không cần tìm cả hai phía:\n- cả hai giá trị nhỏ hơn nút: đi sang trái\n- cả hai lớn hơn: đi sang phải\n- ngược lại chúng tách ra ở đây (hoặc một trong hai **chính là** nút này), nên đây là đáp án\n\nMột đường đi xuống: O(h), không cần đệ quy.
 w30-2.c2.cap: Đi theo giá trị xuống một đường; đáp án là nơi p và q rẽ hai hướng khác nhau.
+w30-2.c2.p: **Tổ tiên chung thấp nhất** của p và q là nút sâu nhất có cả hai bên dưới nó. Trong BST bạn không cần tìm cả hai phía:\n- cả hai giá trị nhỏ hơn nút: đi sang trái\n- cả hai lớn hơn: đi sang phải\n- ngược lại chúng tách ra ở đây (hoặc một trong hai **chính là** nút này), nên đây là đáp án\n\nMột đường đi xuống: O(h), không cần đệ quy.
 w30-2.c3.h: Xóa là thao tác khó nhất
 w30-2.c3.p: Xóa một nút khỏi BST có ba trường hợp:\n- **không có con**: chỉ cần bỏ nó\n- **một con**: để con thế chỗ nó\n- **hai con**: thay giá trị của nó bằng **phần tử kế tiếp (successor)**, giá trị nhỏ nhất trong cây con phải của nó, rồi xóa phần tử kế tiếp đó, vốn có nhiều nhất một con\n\nPhần tử kế tiếp hợp lệ vì nó lớn hơn mọi thứ bên trái và nhỏ hơn mọi thứ còn lại bên phải. Người phỏng vấn thích bài này vì nó kiểm tra bạn có thật sự hiểu quy tắc không.
 w30-2.c4.h: Sáu bài, mỗi bài một pattern
-w30-2.c4.p: Làm sáu bài về cây trong một tuần chỉ có ích nếu bạn nhận ra mỗi bài dạy gì. Sau mỗi bài, viết một dòng: "truyền giới hạn xuống", "trả chiều cao lên", "in-order cho thứ tự đã sắp xếp", "từng tầng một với queue".\n\nĐến cuối bạn nên có bốn năm dòng bao quát gần như mọi bài về cây bạn sẽ gặp. Danh sách đó giá trị hơn sáu lời giải.
 w30-2.c4.tip: Làm lại bài chậm nhất trong sáu bài sau 3 ngày, từ editor trống.
+w30-2.c4.p: Làm sáu bài về cây trong một tuần chỉ có ích nếu bạn nhận ra mỗi bài dạy gì. Sau mỗi bài, viết một dòng: "truyền giới hạn xuống", "trả chiều cao lên", "in-order cho thứ tự đã sắp xếp", "từng tầng một với queue".\n\nĐến cuối bạn nên có bốn năm dòng bao quát gần như mọi bài về cây bạn sẽ gặp. Danh sách đó giá trị hơn sáu lời giải.
 w30-2.q0.q: Vì sao chỉ kiểm tra cha và con không xác nhận được một BST?
-w30-2.q0.a0: Nó quá chậm
-w30-2.q0.a1: Một nút phải tuân theo mọi tổ tiên, không chỉ cha nó
-w30-2.q0.a2: Nó cần một queue
-w30-2.q0.a3: Nó không sai
 w30-2.q0.why: Quy tắc áp dụng cho cả cây con.
+w30-2.q0.a0: Nó không sai
+w30-2.q0.a3: Nó cần một queue
 w30-2.q1.q: Trong BST ở trên, lca(3, 5) là…
-w30-2.q1.a0: 6
-w30-2.q1.a1: 2
-w30-2.q1.a2: 4
-w30-2.q1.a3: 3
 w30-2.q1.why: 3 và 5 tách nhau ở 4.
+w30-2.q1.a0: 4
+w30-2.q1.a1: 3
+w30-2.q1.a2: 6
+w30-2.q1.a3: 2
 w30-2.q2.q: Xóa một nút có hai con thì thay nó bằng…
-w30-2.q2.a0: cha của nó
-w30-2.q2.a1: phần tử kế tiếp, giá trị nhỏ nhất trong cây con phải của nó
-w30-2.q2.a2: gốc
-w30-2.q2.a3: luôn là con trái của nó
 w30-2.q2.why: Phần tử kế tiếp giữ nguyên quy tắc BST.
+w30-2.q2.a1: gốc
+w30-2.q2.a3: cha của nó
 w31-1.c0.h: Mở đầu bằng bằng chứng tốt nhất
-w31-1.c0.p: Đặt Project 1 lên đầu với ba gạch đầu dòng: nó làm gì, kết quả (độ chính xác, người test, ngôn ngữ) và công nghệ dùng. Thêm link bản chạy thật và link GitHub.
+w31-1.c0.p: Đến lúc biến Project 1 thành phần đầu resume của bạn. Đặt Project 1 lên đầu với ba gạch đầu dòng: nó làm gì, kết quả (độ chính xác, người test, ngôn ngữ) và công nghệ dùng. Thêm link bản chạy thật và link GitHub.
 w31-1.c1.h: Những kỹ năng bạn chứng minh được
 w31-1.c1.p: Chỉ liệt kê công cụ bạn đã dùng trong dự án: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. Người phỏng vấn có thể hỏi về bất kỳ cái nào.
 w31-1.q0.q: Kỹ năng nào nên có trong CV của bạn?
-w31-1.q0.a0: Mọi thứ bạn từng nghe nói
-w31-1.q0.a1: Công cụ bạn thật sự đã dùng trong dự án
-w31-1.q0.a2: Chỉ ngôn ngữ lập trình
-w31-1.q0.a3: Không cái nào, để dự án tự nói
 w31-1.q0.why: Bạn phải nói được về từng cái.
+w31-1.q0.a0: Mọi thứ bạn từng nghe nói
+w31-1.q0.a3: Không cái nào, để dự án tự nói
 w31-2.c0.h: Một đôi mắt thứ hai
-w31-2.c0.p: Đặt lịch kiểm tra CV với Swinburne Careers, gửi trước file PDF và nói nó dành cho các vị trí placement AI. Sửa theo góp ý của họ ngay trong tuần khi lời khuyên còn mới.
+w31-2.c0.p: Bạn không tự thấy được lỗ hổng trong resume của mình. Đặt lịch kiểm tra CV với Swinburne Careers, gửi trước file PDF và nói nó dành cho các vị trí placement AI. Sửa theo góp ý của họ ngay trong tuần khi lời khuyên còn mới.
 w31-2.q0.q: Khi đặt lịch review, hãy nói với họ…
-w31-2.q0.a0: không cần nói gì
-w31-2.q0.a1: loại vị trí CV hướng tới (placement AI)
-w31-2.q0.a2: điểm số của bạn
-w31-2.q0.a3: loại visa của bạn
 w31-2.q0.why: Lời khuyên phụ thuộc vào vị trí mục tiêu.
+w31-2.q0.a0: loại visa của bạn
+w31-2.q0.a3: điểm số của bạn
 w31-3.c0.h: Trộn chủ đề khó hơn, và đó chính là mục đích
-w31-3.c0.p: Luyện từng chủ đề một cảm thấy trôi chảy vì bạn đã biết dùng công cụ nào. Trong phỏng vấn không ai nói cho bạn chủ đề. **Học xen kẽ (interleaving)**, trộn các dạng bài trong một buổi, rèn đúng bước quan trọng nhất: nhận ra pattern.\n\nNó cảm thấy chậm hơn và điểm trong buổi sẽ thấp hơn. Các nghiên cứu về việc học liên tục cho thấy bạn nhớ được nhiều hơn về sau.
+w31-3.c0.p: Phỏng vấn thật không nói trước cho bạn chủ đề. Luyện từng chủ đề một cảm thấy trôi chảy vì bạn đã biết dùng công cụ nào. Trong phỏng vấn không ai nói cho bạn chủ đề. **Học xen kẽ (interleaving)**, trộn các dạng bài trong một buổi, rèn đúng bước quan trọng nhất: nhận ra pattern.\n\nNó cảm thấy chậm hơn và điểm trong buổi sẽ thấp hơn. Các nghiên cứu về việc học liên tục cho thấy bạn nhớ được nhiều hơn về sau.
 w31-3.c1.h: Một quy trình cho mọi bài
 w31-3.c1.p: Dùng cùng các bước mỗi lần, nhất là khi bị kẹt:\n- nói lại đề bài, và hỏi về kích thước đầu vào và các trường hợp biên\n- tự làm một ví dụ nhỏ bằng tay, kể cả một ví dụ khó chịu\n- nói lời giải vét cạn và Big O của nó\n- tìm nút thắt: việc gì bị lặp lại hoặc thừa?\n- chọn một pattern hay cấu trúc dữ liệu loại bỏ nó\n- code, rồi lần ví dụ của bạn qua code\n- nêu thời gian và bộ nhớ cuối cùng\n\nKhi bị trống đầu, lùi lại một bước.
 w31-3.c2.h: Từ vét cạn đến O(n), nói thành tiếng
 w31-3.c2.p: "Tìm độ dài chuỗi con dài nhất không có ký tự lặp."\n\nVét cạn kiểm tra mọi chuỗi con: O(n³). Việc bị lặp lại là quét lại các ký tự đã kiểm tra. Một **sliding window** giữ chuỗi con hiện tại; khi một ký tự lặp đến, nhảy cạnh trái qua vị trí cuối của nó. Mỗi ký tự vào và ra một lần: O(n).
 w31-3.c3.h: Đo bằng số bài đã thấy
-w31-3.c3.p: Đếm số bài bạn đã xem phóng đại khả năng của bạn. Thước đo trung thực là số bài bạn giải được **một mình, sau một khoảng nghỉ**.\n\nGiữ một ghi chú ngắn cho mỗi bài: pattern, vét cạn, ý chính, thời gian và bộ nhớ, và lỗi bạn đã mắc. Làm lại bài nào bạn cần trợ giúp sau 2 đến 7 ngày, và bài khó làm lại lần nữa sau vài tuần.
 w31-3.c3.tip: Bấm giờ 30 phút, độ dài của một câu hỏi phỏng vấn thật.
+w31-3.c3.p: Đếm số bài bạn đã xem phóng đại khả năng của bạn. Thước đo trung thực là số bài bạn giải được **một mình, sau một khoảng nghỉ**.\n\nGiữ một ghi chú ngắn cho mỗi bài: pattern, vét cạn, ý chính, thời gian và bộ nhớ, và lỗi bạn đã mắc. Làm lại bài nào bạn cần trợ giúp sau 2 đến 7 ngày, và bài khó làm lại lần nữa sau vài tuần.
 w31-3.q0.q: Vì sao trộn các dạng bài trong một buổi?
-w31-3.q0.a0: Nó nhanh hơn
-w31-3.q0.a1: Nó rèn khả năng nhận ra pattern, thứ phỏng vấn đòi hỏi
-w31-3.q0.a2: Nó dễ hơn
-w31-3.q0.a3: Để làm xong nhiều bài hơn
 w31-3.q0.why: Phỏng vấn không nói cho bạn chủ đề.
 w31-3.q1.q: Chuỗi con dài nhất không lặp ký tự dùng sliding window chạy trong…
-w31-3.q1.a0: O(n³)
-w31-3.q1.a1: O(n²)
-w31-3.q1.a2: O(n)
-w31-3.q1.a3: O(log n)
 w31-3.q1.why: Mỗi ký tự vào và ra khỏi cửa sổ một lần.
+w31-3.q1.a0: O(log n)
+w31-3.q1.a1: O(n³)
+w31-3.q1.a2: O(n²)
+w31-3.q1.a3: O(n)
 w31-3.q2.q: Thước đo tiến bộ trung thực là…
-w31-3.q2.a0: số bài đã đọc
-w31-3.q2.a1: số bài giải được một mình sau một khoảng nghỉ
-w31-3.q2.a2: số giờ đã bỏ ra
-w31-3.q2.a3: số video đã xem
 w31-3.q2.why: Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra.
+w31-3.q2.a0: số video đã xem
+w31-3.q2.a1: số bài đã đọc
+w31-3.q2.a3: số giờ đã bỏ ra
+w28-1.c0.cq: Mai thi lúc 9 giờ. Tối nay kế hoạch nào tốt hơn?
+w28-1.c0.ca0: Ôn nhanh, rồi đi ngủ
+w28-1.c0.ca1: Học chủ đề mới
+w28-1.c0.ca2: Học đến 4 giờ sáng
+w28-1.c0.cwhy: Giấc ngủ là lúc trí nhớ được củng cố, nên mất ngủ thiệt hơn mấy giờ học thêm.
+w28-1.q0.a2: ôn nhanh rồi đi ngủ
+w29-1.q0.a0: Vì lười
+w29-1.q0.a1: Nó ngăn kiệt sức
+w29-1.q0.a3: Chẳng có lý do gì
+w29-2.c0.cq: Bạn hỏi bộ phận placement điều gì?
+w29-2.c0.ca0: Kết quả thi của bạn
+w29-2.c0.ca1: Hạn chót và mọi bước sau đó
+w29-2.c0.ca2: Một suất placement chắc chắn
+w29-2.c0.cwhy: Hạn đăng ký là mốc mà mọi thứ khác dựa vào, nên hãy có nó bằng văn bản.
+w30-1.c0.cq: "Người thích những gì bạn thích cũng đã xem…" Đó là kiểu nào?
+w30-1.c0.ca0: Chọn ngẫu nhiên
+w30-1.c0.cwhy: Nó dùng đánh giá của người dùng khác, không phải mô tả của món đồ.
+w30-1.c1.cq: Vector người dùng [1, 2], vector phim [3, 1]. Điểm dự đoán là bao nhiêu?
+w30-1.c1.cwhy: Tích vô hướng: 1×3 + 2×1 = 5.
+w30-1.c2.cq: Một phim ra hôm nay chưa có đánh giá nào. Cái gì vẫn gợi ý được nó?
+w30-1.c2.ca0: Không gì cả
+w30-1.c2.ca2: Đặc trưng nội dung như thể loại
+w30-1.c2.cwhy: Không có đánh giá thì chỉ còn đặc trưng của chính bộ phim.
+w30-1.ex.q: Giải thích collaborative filtering và vấn đề cold-start của nó.
+w30-1.ex.p0: Mỗi người dùng và mỗi món đồ có một vector nhỏ; điểm được dự đoán bằng tích vô hướng của chúng.
+w30-1.ex.p1: Việc train điều chỉnh các vector để dự đoán khớp với điểm mọi người thật sự đã cho.
+w30-1.ex.p2: Một món mới toanh chưa có đánh giá, nên chưa học được vector của nó: đặc trưng nội dung lấp chỗ trống đó.
+w30-1.q0.a0: những gì người giống bạn chấm điểm
+w30-1.q0.a1: giá của từng món
+w30-1.q0.a2: ngày phát hành
+w30-2.c0.cq: Giá trị nào được nằm trong cây con phải của một node chứa 10?
+w30-2.c0.cwhy: Mọi thứ trong cây con phải phải lớn hơn 10.
+w30-2.c2.cq: BST gốc 8, p = 3, q = 12. Tổ tiên chung thấp nhất của chúng là gì?
+w30-2.c2.cwhy: 3 nhỏ hơn và 12 lớn hơn, nên chúng tách nhau ngay ở gốc: 8.
+w30-2.c3.cq: Bạn xóa một node lá. Còn gì thay đổi nữa?
+w30-2.c3.ca0: Cha nó bị xóa
+w30-2.c3.ca1: Gốc thay đổi
+w30-2.c3.ca2: Không gì khác
+w30-2.c3.cwhy: Một node không có con thì chỉ việc xóa đi.
+w30-2.ex.q: Giải thích cách bạn tìm tổ tiên chung thấp nhất của hai giá trị trong một BST.
+w30-2.ex.p0: Bắt đầu từ gốc và so cả hai giá trị với node.
+w30-2.ex.p1: Cả hai nhỏ hơn: đi trái. Cả hai lớn hơn: đi phải.
+w30-2.ex.p2: Node đầu tiên nơi chúng tách ra (hoặc bằng một trong hai) là tổ tiên chung thấp nhất.
+w30-2.q0.a1: Nó chậm quá
+w30-2.q0.a2: Mọi tổ tiên đều quan trọng
+w30-2.q2.a0: node kế tiếp theo in-order
+w30-2.q2.a2: luôn là con trái
+w31-1.c0.cq: Gạch đầu dòng của Project 1 gồm gì?
+w31-1.c0.ca0: Mọi bug bạn đã sửa
+w31-1.c0.ca1: Vì sao bạn yêu AI
+w31-1.c0.ca2: Nó làm gì, kết quả, công nghệ
+w31-1.c0.cwhy: Nó làm gì, kết quả đo được và công cụ: đó là bằng chứng nhà tuyển dụng lướt tìm.
+w31-1.c1.cq: Bạn mới làm theo một tutorial Kubernetes. Có ghi vào dòng kỹ năng không?
+w31-1.c1.ca0: Không, chưa được
+w31-1.c1.ca1: Chỉ khi in đậm
+w31-1.c1.ca2: Có, ghi vào
+w31-1.c1.cwhy: Ghi những gì bạn đã dùng trong dự án; còn lại chỉ rước những câu hỏi bạn không trả lời được.
+w31-1.q0.a1: Công cụ dùng trong dự án
+w31-1.q0.a2: Chỉ ngôn ngữ lập trình
+w31-2.q0.a1: không nói gì
+w31-2.q0.a2: vị trí bạn nhắm tới
+w31-3.c0.cq: Buổi luyện nào gần với phỏng vấn hơn?
+w31-3.c0.ca0: Năm bài trộn lẫn
+w31-3.c0.ca1: Đọc lại ghi chú
+w31-3.c0.ca2: Năm bài two pointers
+w31-3.c0.cwhy: Bài trộn lẫn bắt bạn tự chọn pattern, đúng thứ phỏng vấn yêu cầu.
+w31-3.c1.cq: Bạn bí. Bước đầu tiên của quy trình là gì?
+w31-3.c1.ca0: Nhắc lại đề và đặt câu hỏi
+w31-3.c1.ca1: Tra đáp án
+w31-3.c1.ca2: Cứ code đại
+w31-3.c1.cwhy: Nhắc lại đề và kiểm tra kích thước đầu vào cùng các trường hợp biên trước mọi thứ.
+w31-3.c3.cq: Cái nào tính là tiến bộ thật?
+w31-3.c3.ca0: Bài tự giải được về sau
+w31-3.c3.ca1: Số giờ bạn đã bỏ ra
+w31-3.c3.ca2: Số bài bạn đã đọc
+w31-3.c3.cwhy: Tự giải được sau một khoảng thời gian chứng tỏ pattern đã ở lại.
+w31-3.ex.q: Giải thích vì sao luyện trộn lẫn hơn luyện từng chủ đề một.
+w31-3.ex.p0: Luyện từng chủ đề thấy trơn tru vì bạn đã biết dùng công cụ nào.
+w31-3.ex.p1: Bài trộn lẫn bắt bạn nhận ra pattern trước, đó là phần khó trong phỏng vấn.
+w31-3.ex.p2: Nó khó hơn, và chính cái khó đó tạo ra kỹ năng.
+w31-3.q0.a0: Nó dễ hơn cho bạn
+w31-3.q0.a1: Bạn làm được nhiều bài hơn
+w31-3.q0.a2: Làm vậy nhanh hơn
+w31-3.q0.a3: Nó luyện khả năng nhận ra pattern
+w31-3.q2.a2: tự giải được, về sau

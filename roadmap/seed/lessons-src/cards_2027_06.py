@@ -38,3 +38,47 @@ Q['w31-3'] = [
  dict(q="Longest substring without repeats with a sliding window runs in…", a=["O(n³)", "O(n²)", "O(n)", "O(log n)"], ok=2, why="Each character enters and leaves the window once."),
  dict(q="The honest measure of progress is…", a=["problems read", "problems solved alone after a gap", "hours spent", "videos watched"], ok=1, why="Recall after a gap is what an interview tests."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+adopt('w28-1', 'w29-1', 'w29-2', 'w30-1', 'w31-1', 'w31-2')
+lead('w28-1', 'Exams only', "This week has one job.")
+check('w28-1', 'Exams only', "Exam tomorrow at 9. What's the better plan tonight?", ["Study until 4 am", "Short review, then sleep", "Start a new topic"], 1, "Sleep is when memories settle in, so losing it costs more than the extra hours give.")
+qfix('w28-1', 0, ['an all-nighter', 'a short review and sleep', 'starting a new topic', 'a LeetCode session'])
+lead('w29-1', 'Rest is part of the plan', "Exams are done. Before anything else: rest.")
+qfix('w29-1', 0, ["It's being lazy", 'It prevents burnout', 'Uni requires it', 'There is no reason'])
+lead('w29-2', "The one date you can't miss", "A great resume doesn't help if you miss the registration date.")
+check('w29-2', "The one date you can't miss", "What do you ask the placement team for?", ["The deadline and every step after", "A guaranteed placement", "Your exam results"], 0, "The registration deadline is the date everything else hangs on, so get it in writing.")
+lead('w30-1', 'Two ways to recommend', "Netflix, Spotify and YouTube all answer one question: what will you like next?")
+check('w30-1', 'Two ways to recommend', "\"People who liked what you liked also watched…\" Which kind is that?", ["Content-based", "Collaborative filtering", "Random picks"], 1, "It uses other users' ratings, not the item's description.")
+check('w30-1', 'Collaborative filtering learns vectors', "User vector [1, 2], movie vector [3, 1]. What's the predicted rating?", ["5", "4", "6"], 0, "The dot product: 1×3 + 2×1 = 5.")
+check('w30-1', 'The cold-start problem', "A movie came out today with no ratings. What can still recommend it?", ["Collaborative filtering", "Content features like genre", "Nothing at all"], 1, "Without ratings, the movie's own features are all you have.")
+qfix('w30-1', 0, ['item descriptions only', 'what similar users rated', 'the price of each item', 'the release date'])
+qfix('w30-1', 1, ['overfitting', 'the cold-start problem', 'feature scaling', 'softmax'])
+E['w30-1'] = dict(read=2, q="Explain collaborative filtering and its cold-start problem.",
+ pts=["Each user and each item gets a small vector; a rating is predicted by their dot product.", "Training adjusts the vectors so predictions match the ratings people actually gave.", "A brand-new item has no ratings, so its vector can't be learned yet: content features fill that gap."])
+
+lead('w30-2', 'The search tree rule', "Six tree problems this week, all built on one rule.")
+check('w30-2', 'The search tree rule', "Which value can go in the right subtree of a node holding 10?", ["7", "10", "15"], 2, "Everything in the right subtree must be bigger than 10.")
+check('w30-2', 'LCA in a BST: follow the values', "BST root 8, p = 3, q = 12. What's their lowest common ancestor?", ["8", "3", "12"], 0, "3 is smaller and 12 is bigger, so they split at the root: 8.")
+check('w30-2', 'Deleting is the tricky operation', "You delete a leaf node. What else changes?", ["Nothing else", "Its parent is removed", "The root changes"], 0, "A node with no children is simply removed.")
+qfix('w30-2', 0, ["It's far too slow", 'Every ancestor matters', 'It needs a queue', "It doesn't fail"])
+qfix('w30-2', 2, ['its parent', 'its in-order successor', 'the root', 'always its left child'])
+E['w30-2'] = dict(read=1, q="Explain how you find the lowest common ancestor of two values in a BST.",
+ pts=["Start at the root and compare both values with the node.", "Both smaller: go left. Both bigger: go right.", "The first node where they split (or that equals one of them) is the lowest common ancestor."])
+
+lead('w31-1', 'Lead with your best evidence', "Time to turn Project 1 into the top of your resume.")
+check('w31-1', 'Lead with your best evidence', "What goes in the Project 1 bullets?", ["What it does, results, stack", "Every bug you fixed", "Why you love AI"], 0, "What it does, the measured results and the tools: that's the evidence recruiters scan for.")
+check('w31-1', 'Skills you can prove', "You followed one Kubernetes tutorial. Does it go on the skills line?", ["Yes, list it", "No, not yet", "Only in bold"], 1, "List what you've used in a project; anything else invites questions you can't answer.")
+qfix('w31-1', 0, ["Everything you've heard of", "Tools used in your projects", 'Only the languages', 'None, let projects speak'])
+lead('w31-2', 'A second pair of eyes', "You can't see your own resume's gaps.")
+qfix('w31-2', 0, ['nothing at all', 'the role it targets', 'your marks', 'your visa type'])
+
+lead('w31-3', 'Mixing topics is harder, and that’s the point', "Real interviews don't tell you the topic first.")
+check('w31-3', 'Mixing topics is harder, and that’s the point', "Which practice session is closer to an interview?", ["Five two-pointer problems", "Five mixed problems", "Rereading notes"], 1, "Mixed problems make you pick the pattern yourself, which is what an interview asks.")
+check('w31-3', 'A routine for every problem', "You're stuck. What's the first step of the routine?", ["Start coding anyway", "Restate it and ask questions", "Look up the answer"], 1, "Restate the problem and check input size and edge cases before anything else.")
+check('w31-3', 'Measuring by problems seen', "Which counts as real progress?", ["Problems you've read", "Problems solved alone later", "Hours you've spent"], 1, "Solving it alone after a gap shows the pattern stuck.")
+qfix('w31-3', 0, ["It's faster that way", 'It trains spotting patterns', "It's easier for you", 'You finish more problems'])
+qfix('w31-3', 2, ['problems read', 'solved alone, later', 'hours spent', 'videos watched'])
+E['w31-3'] = dict(read=1, q="Explain why mixed practice beats doing one topic at a time.",
+ pts=["One topic at a time feels smooth because you already know which tool to use.", "Mixed problems make you identify the pattern first, which is the hard part in an interview.", "It feels harder, and that difficulty is what builds the skill."])

@@ -3,19 +3,28 @@
   "cards": {
    "0": {
     "h": "Chỉ thi thôi",
-    "p": "Ngủ, ăn và theo thời khóa biểu ôn tập. Giấc ngủ là lúc trí nhớ được củng cố, nên thức trắng đêm mất nhiều hơn được. Kế hoạch sẽ chờ."
+    "p": "Tuần này chỉ có một việc. Ngủ, ăn và theo thời khóa biểu ôn tập. Giấc ngủ là lúc trí nhớ được củng cố, nên thức trắng đêm mất nhiều hơn được. Kế hoạch sẽ chờ.",
+    "check": {
+     "q": "Mai thi lúc 9 giờ. Tối nay kế hoạch nào tốt hơn?",
+     "a": {
+      "0": "Ôn nhanh, rồi đi ngủ",
+      "1": "Học chủ đề mới",
+      "2": "Học đến 4 giờ sáng"
+     },
+     "why": "Giấc ngủ là lúc trí nhớ được củng cố, nên mất ngủ thiệt hơn mấy giờ học thêm."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Đêm trước kỳ thi, lựa chọn tốt hơn thường là…",
+    "why": "Giấc ngủ giúp bạn nhớ lại những gì đã học.",
     "a": {
-     "0": "thức trắng đêm",
-     "1": "ôn ngắn và ngủ đủ giấc",
-     "2": "bắt đầu một chủ đề mới",
-     "3": "một buổi LeetCode"
-    },
-    "why": "Giấc ngủ giúp bạn nhớ lại những gì đã học."
+     "0": "một buổi LeetCode",
+     "1": "thức trắng đêm",
+     "3": "bắt đầu một chủ đề mới",
+     "2": "ôn nhanh rồi đi ngủ"
+    }
    }
   }
  },
@@ -23,19 +32,19 @@
   "cards": {
    "0": {
     "h": "Nghỉ ngơi là một phần của kế hoạch",
-    "p": "Hai ba ngày nghỉ hẳn sau kỳ thi giúp tránh kiệt sức giữa năm. Đến ngày thứ 3, dành 15 phút xem việc tiếp theo, rồi bắt đầu lại với tinh thần mới."
+    "p": "Thi xong rồi. Trước mọi thứ khác: nghỉ ngơi. Hai ba ngày nghỉ hẳn sau kỳ thi giúp tránh kiệt sức giữa năm. Đến ngày thứ 3, dành 15 phút xem việc tiếp theo, rồi bắt đầu lại với tinh thần mới."
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao lên lịch nghỉ sau kỳ thi?",
+    "why": "Một kế hoạch cả năm cần thời gian hồi phục.",
     "a": {
-     "0": "Vì lười",
-     "1": "Nó tránh kiệt sức để nửa sau của năm suôn sẻ",
      "2": "Trường bắt buộc",
-     "3": "Không có lý do"
-    },
-    "why": "Một kế hoạch cả năm cần thời gian hồi phục."
+     "0": "Vì lười",
+     "1": "Nó ngăn kiệt sức",
+     "3": "Chẳng có lý do gì"
+    }
    }
   }
  },
@@ -43,19 +52,28 @@
   "cards": {
    "0": {
     "h": "Ngày duy nhất bạn không được bỏ lỡ",
-    "p": "Email profplacements@swinburne.edu.au kèm mã số sinh viên, khóa học và mốc bắt đầu 2028 bạn muốn. Hỏi hạn đăng ký và mọi bước sau đó, rồi đưa hạn chót vào lịch với lời nhắc trước 2 tuần và 2 ngày."
+    "p": "Resume xịn đến mấy cũng vô ích nếu bạn lỡ hạn đăng ký. Email profplacements@swinburne.edu.au kèm mã số sinh viên, khóa học và mốc bắt đầu 2028 bạn muốn. Hỏi hạn đăng ký và mọi bước sau đó, rồi đưa hạn chót vào lịch với lời nhắc trước 2 tuần và 2 ngày.",
+    "check": {
+     "q": "Bạn hỏi bộ phận placement điều gì?",
+     "a": {
+      "0": "Kết quả thi của bạn",
+      "1": "Hạn chót và mọi bước sau đó",
+      "2": "Một suất placement chắc chắn"
+     },
+     "why": "Hạn đăng ký là mốc mà mọi thứ khác dựa vào, nên hãy có nó bằng văn bản."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Email gửi nhóm placement nên có ba thông tin nào?",
+    "why": "Đó là những gì họ cần để tìm hồ sơ của bạn và trả lời.",
     "a": {
-     "0": "CV, bảng điểm và ảnh",
-     "1": "Mã số sinh viên, khóa học và mốc bắt đầu mong muốn",
-     "2": "Số visa, địa chỉ và số điện thoại",
-     "3": "Không cần gì, cứ hỏi"
-    },
-    "why": "Đó là những gì họ cần để tìm hồ sơ của bạn và trả lời."
+     "0": "Số visa, địa chỉ và số điện thoại",
+     "1": "Không cần gì, cứ hỏi",
+     "2": "CV, bảng điểm và ảnh",
+     "3": "Mã số sinh viên, khóa học và mốc bắt đầu mong muốn"
+    }
    }
   }
  },
@@ -63,37 +81,68 @@
   "cards": {
    "0": {
     "h": "Hai cách gợi ý",
-    "p": "Theo nội dung: gợi ý những thứ giống cái bạn đã thích (thể loại, diễn viên). Lọc cộng tác (collaborative filtering): gợi ý những gì người có đánh giá giống bạn đã thích, mà không cần biết gì về chính các món đó."
+    "p": "Netflix, Spotify và YouTube đều trả lời một câu hỏi: bạn sẽ thích gì tiếp theo? Theo nội dung: gợi ý những thứ giống cái bạn đã thích (thể loại, diễn viên). Lọc cộng tác (collaborative filtering): gợi ý những gì người có đánh giá giống bạn đã thích, mà không cần biết gì về chính các món đó.",
+    "check": {
+     "q": "\"Người thích những gì bạn thích cũng đã xem…\" Đó là kiểu nào?",
+     "a": {
+      "0": "Chọn ngẫu nhiên"
+     },
+     "why": "Nó dùng đánh giá của người dùng khác, không phải mô tả của món đồ."
+    }
    },
    "1": {
     "h": "Lọc cộng tác học các vector",
-    "p": "Cho mỗi người dùng và mỗi bộ phim một vector nhỏ. Điểm đánh giá được dự đoán bằng tích vô hướng của chúng. Huấn luyện điều chỉnh các vector để dự đoán khớp với các đánh giá đã biết, cùng ý tưởng gradient descent như trước."
+    "p": "Cho mỗi người dùng và mỗi bộ phim một vector nhỏ. Điểm đánh giá được dự đoán bằng tích vô hướng của chúng. Huấn luyện điều chỉnh các vector để dự đoán khớp với các đánh giá đã biết, cùng ý tưởng gradient descent như trước.",
+    "check": {
+     "q": "Vector người dùng [1, 2], vector phim [3, 1]. Điểm dự đoán là bao nhiêu?",
+     "why": "Tích vô hướng: 1×3 + 2×1 = 5.",
+     "a": {
+      "0": "6",
+      "2": "4"
+     }
+    }
    },
    "2": {
     "h": "Bài toán khởi đầu lạnh",
-    "p": "Một bộ phim hoàn toàn mới chưa có đánh giá nào, nên lọc cộng tác không xếp được nó vào đâu. Đặc trưng nội dung lấp khoảng trống đó; hệ thống thật trộn cả hai."
+    "p": "Một bộ phim hoàn toàn mới chưa có đánh giá nào, nên lọc cộng tác không xếp được nó vào đâu. Đặc trưng nội dung lấp khoảng trống đó; hệ thống thật trộn cả hai.",
+    "check": {
+     "q": "Một phim ra hôm nay chưa có đánh giá nào. Cái gì vẫn gợi ý được nó?",
+     "a": {
+      "0": "Không gì cả",
+      "2": "Đặc trưng nội dung như thể loại"
+     },
+     "why": "Không có đánh giá thì chỉ còn đặc trưng của chính bộ phim."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Lọc cộng tác gợi ý dựa trên…",
+    "why": "Nó dùng ma trận đánh giá, không dùng nội dung của món.",
     "a": {
-     "0": "chỉ mô tả của món",
-     "1": "các pattern trong những gì người dùng tương tự đã đánh giá",
-     "2": "giá",
-     "3": "ngày phát hành"
-    },
-    "why": "Nó dùng ma trận đánh giá, không dùng nội dung của món."
+     "3": "chỉ mô tả của món",
+     "0": "những gì người giống bạn chấm điểm",
+     "1": "giá của từng món",
+     "2": "ngày phát hành"
+    }
    },
    "1": {
     "q": "Một bộ phim mới chưa có đánh giá nào khó với lọc cộng tác vì…",
+    "why": "Không có đánh giá, không có vector đã học.",
     "a": {
-     "0": "overfitting",
-     "1": "bài toán khởi đầu lạnh",
-     "2": "scale đặc trưng",
-     "3": "softmax"
-    },
-    "why": "Không có đánh giá, không có vector đã học."
+     "0": "softmax",
+     "1": "overfitting",
+     "2": "bài toán khởi đầu lạnh",
+     "3": "scale đặc trưng"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích collaborative filtering và vấn đề cold-start của nó.",
+   "pts": {
+    "0": "Mỗi người dùng và mỗi món đồ có một vector nhỏ; điểm được dự đoán bằng tích vô hướng của chúng.",
+    "1": "Việc train điều chỉnh các vector để dự đoán khớp với điểm mọi người thật sự đã cho.",
+    "2": "Một món mới toanh chưa có đánh giá, nên chưa học được vector của nó: đặc trưng nội dung lấp chỗ trống đó."
    }
   }
  },
@@ -101,7 +150,11 @@
   "cards": {
    "0": {
     "h": "Quy tắc của cây tìm kiếm",
-    "p": "Trong một **cây tìm kiếm nhị phân**, mọi giá trị trong cây con trái của một nút nhỏ hơn nút đó, và mọi giá trị trong cây con phải lớn hơn. Không chỉ các con: **cả** cây con.\n\nQuy tắc đó làm cho tìm kiếm, chèn và tìm giá trị nhỏ nhất đều là O(h), với h là chiều cao. Bạn đi xuống một đường, rẽ trái hoặc phải ở mỗi nút bằng cách so sánh giá trị."
+    "p": "Sáu bài về cây tuần này, tất cả dựa trên một quy tắc. Trong một **cây tìm kiếm nhị phân**, mọi giá trị trong cây con trái của một nút nhỏ hơn nút đó, và mọi giá trị trong cây con phải lớn hơn. Không chỉ các con: **cả** cây con.\n\nQuy tắc đó làm cho tìm kiếm, chèn và tìm giá trị nhỏ nhất đều là O(h), với h là chiều cao. Bạn đi xuống một đường, rẽ trái hoặc phải ở mỗi nút bằng cách so sánh giá trị.",
+    "check": {
+     "q": "Giá trị nào được nằm trong cây con phải của một node chứa 10?",
+     "why": "Mọi thứ trong cây con phải phải lớn hơn 10."
+    }
    },
    "1": {
     "h": "Kiểm tra BST bằng giới hạn",
@@ -109,49 +162,73 @@
    },
    "2": {
     "h": "LCA trong BST: đi theo giá trị",
+    "cap": "Đi theo giá trị xuống một đường; đáp án là nơi p và q rẽ hai hướng khác nhau.",
     "p": "**Tổ tiên chung thấp nhất** của p và q là nút sâu nhất có cả hai bên dưới nó. Trong BST bạn không cần tìm cả hai phía:\n- cả hai giá trị nhỏ hơn nút: đi sang trái\n- cả hai lớn hơn: đi sang phải\n- ngược lại chúng tách ra ở đây (hoặc một trong hai **chính là** nút này), nên đây là đáp án\n\nMột đường đi xuống: O(h), không cần đệ quy.",
-    "cap": "Đi theo giá trị xuống một đường; đáp án là nơi p và q rẽ hai hướng khác nhau."
+    "check": {
+     "q": "BST gốc 8, p = 3, q = 12. Tổ tiên chung thấp nhất của chúng là gì?",
+     "why": "3 nhỏ hơn và 12 lớn hơn, nên chúng tách nhau ngay ở gốc: 8.",
+     "a": {
+      "2": "3"
+     }
+    }
    },
    "3": {
     "h": "Xóa là thao tác khó nhất",
-    "p": "Xóa một nút khỏi BST có ba trường hợp:\n- **không có con**: chỉ cần bỏ nó\n- **một con**: để con thế chỗ nó\n- **hai con**: thay giá trị của nó bằng **phần tử kế tiếp (successor)**, giá trị nhỏ nhất trong cây con phải của nó, rồi xóa phần tử kế tiếp đó, vốn có nhiều nhất một con\n\nPhần tử kế tiếp hợp lệ vì nó lớn hơn mọi thứ bên trái và nhỏ hơn mọi thứ còn lại bên phải. Người phỏng vấn thích bài này vì nó kiểm tra bạn có thật sự hiểu quy tắc không."
+    "p": "Xóa một nút khỏi BST có ba trường hợp:\n- **không có con**: chỉ cần bỏ nó\n- **một con**: để con thế chỗ nó\n- **hai con**: thay giá trị của nó bằng **phần tử kế tiếp (successor)**, giá trị nhỏ nhất trong cây con phải của nó, rồi xóa phần tử kế tiếp đó, vốn có nhiều nhất một con\n\nPhần tử kế tiếp hợp lệ vì nó lớn hơn mọi thứ bên trái và nhỏ hơn mọi thứ còn lại bên phải. Người phỏng vấn thích bài này vì nó kiểm tra bạn có thật sự hiểu quy tắc không.",
+    "check": {
+     "q": "Bạn xóa một node lá. Còn gì thay đổi nữa?",
+     "a": {
+      "0": "Cha nó bị xóa",
+      "1": "Gốc thay đổi",
+      "2": "Không gì khác"
+     },
+     "why": "Một node không có con thì chỉ việc xóa đi."
+    }
    },
    "4": {
     "h": "Sáu bài, mỗi bài một pattern",
-    "p": "Làm sáu bài về cây trong một tuần chỉ có ích nếu bạn nhận ra mỗi bài dạy gì. Sau mỗi bài, viết một dòng: \"truyền giới hạn xuống\", \"trả chiều cao lên\", \"in-order cho thứ tự đã sắp xếp\", \"từng tầng một với queue\".\n\nĐến cuối bạn nên có bốn năm dòng bao quát gần như mọi bài về cây bạn sẽ gặp. Danh sách đó giá trị hơn sáu lời giải.",
-    "tip": "Làm lại bài chậm nhất trong sáu bài sau 3 ngày, từ editor trống."
+    "tip": "Làm lại bài chậm nhất trong sáu bài sau 3 ngày, từ editor trống.",
+    "p": "Làm sáu bài về cây trong một tuần chỉ có ích nếu bạn nhận ra mỗi bài dạy gì. Sau mỗi bài, viết một dòng: \"truyền giới hạn xuống\", \"trả chiều cao lên\", \"in-order cho thứ tự đã sắp xếp\", \"từng tầng một với queue\".\n\nĐến cuối bạn nên có bốn năm dòng bao quát gần như mọi bài về cây bạn sẽ gặp. Danh sách đó giá trị hơn sáu lời giải."
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao chỉ kiểm tra cha và con không xác nhận được một BST?",
+    "why": "Quy tắc áp dụng cho cả cây con.",
     "a": {
-     "0": "Nó quá chậm",
-     "1": "Một nút phải tuân theo mọi tổ tiên, không chỉ cha nó",
-     "2": "Nó cần một queue",
-     "3": "Nó không sai"
-    },
-    "why": "Quy tắc áp dụng cho cả cây con."
+     "0": "Nó không sai",
+     "3": "Nó cần một queue",
+     "1": "Nó chậm quá",
+     "2": "Mọi tổ tiên đều quan trọng"
+    }
    },
    "1": {
     "q": "Trong BST ở trên, lca(3, 5) là…",
+    "why": "3 và 5 tách nhau ở 4.",
     "a": {
-     "0": "6",
-     "1": "2",
-     "2": "4",
-     "3": "3"
-    },
-    "why": "3 và 5 tách nhau ở 4."
+     "0": "4",
+     "1": "3",
+     "2": "6",
+     "3": "2"
+    }
    },
    "2": {
     "q": "Xóa một nút có hai con thì thay nó bằng…",
+    "why": "Phần tử kế tiếp giữ nguyên quy tắc BST.",
     "a": {
-     "0": "cha của nó",
-     "1": "phần tử kế tiếp, giá trị nhỏ nhất trong cây con phải của nó",
-     "2": "gốc",
-     "3": "luôn là con trái của nó"
-    },
-    "why": "Phần tử kế tiếp giữ nguyên quy tắc BST."
+     "1": "gốc",
+     "3": "cha của nó",
+     "0": "node kế tiếp theo in-order",
+     "2": "luôn là con trái"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách bạn tìm tổ tiên chung thấp nhất của hai giá trị trong một BST.",
+   "pts": {
+    "0": "Bắt đầu từ gốc và so cả hai giá trị với node.",
+    "1": "Cả hai nhỏ hơn: đi trái. Cả hai lớn hơn: đi phải.",
+    "2": "Node đầu tiên nơi chúng tách ra (hoặc bằng một trong hai) là tổ tiên chung thấp nhất."
    }
   }
  },
@@ -159,23 +236,41 @@
   "cards": {
    "0": {
     "h": "Mở đầu bằng bằng chứng tốt nhất",
-    "p": "Đặt Project 1 lên đầu với ba gạch đầu dòng: nó làm gì, kết quả (độ chính xác, người test, ngôn ngữ) và công nghệ dùng. Thêm link bản chạy thật và link GitHub."
+    "p": "Đến lúc biến Project 1 thành phần đầu resume của bạn. Đặt Project 1 lên đầu với ba gạch đầu dòng: nó làm gì, kết quả (độ chính xác, người test, ngôn ngữ) và công nghệ dùng. Thêm link bản chạy thật và link GitHub.",
+    "check": {
+     "q": "Gạch đầu dòng của Project 1 gồm gì?",
+     "a": {
+      "0": "Mọi bug bạn đã sửa",
+      "1": "Vì sao bạn yêu AI",
+      "2": "Nó làm gì, kết quả, công nghệ"
+     },
+     "why": "Nó làm gì, kết quả đo được và công cụ: đó là bằng chứng nhà tuyển dụng lướt tìm."
+    }
    },
    "1": {
     "h": "Những kỹ năng bạn chứng minh được",
-    "p": "Chỉ liệt kê công cụ bạn đã dùng trong dự án: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. Người phỏng vấn có thể hỏi về bất kỳ cái nào."
+    "p": "Chỉ liệt kê công cụ bạn đã dùng trong dự án: Python, FastAPI, RAG, Chroma, SQL, Docker, AWS. Người phỏng vấn có thể hỏi về bất kỳ cái nào.",
+    "check": {
+     "q": "Bạn mới làm theo một tutorial Kubernetes. Có ghi vào dòng kỹ năng không?",
+     "a": {
+      "0": "Không, chưa được",
+      "1": "Chỉ khi in đậm",
+      "2": "Có, ghi vào"
+     },
+     "why": "Ghi những gì bạn đã dùng trong dự án; còn lại chỉ rước những câu hỏi bạn không trả lời được."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Kỹ năng nào nên có trong CV của bạn?",
+    "why": "Bạn phải nói được về từng cái.",
     "a": {
      "0": "Mọi thứ bạn từng nghe nói",
-     "1": "Công cụ bạn thật sự đã dùng trong dự án",
-     "2": "Chỉ ngôn ngữ lập trình",
-     "3": "Không cái nào, để dự án tự nói"
-    },
-    "why": "Bạn phải nói được về từng cái."
+     "3": "Không cái nào, để dự án tự nói",
+     "1": "Công cụ dùng trong dự án",
+     "2": "Chỉ ngôn ngữ lập trình"
+    }
    }
   }
  },
@@ -183,19 +278,19 @@
   "cards": {
    "0": {
     "h": "Một đôi mắt thứ hai",
-    "p": "Đặt lịch kiểm tra CV với Swinburne Careers, gửi trước file PDF và nói nó dành cho các vị trí placement AI. Sửa theo góp ý của họ ngay trong tuần khi lời khuyên còn mới."
+    "p": "Bạn không tự thấy được lỗ hổng trong resume của mình. Đặt lịch kiểm tra CV với Swinburne Careers, gửi trước file PDF và nói nó dành cho các vị trí placement AI. Sửa theo góp ý của họ ngay trong tuần khi lời khuyên còn mới."
    }
   },
   "quiz": {
    "0": {
     "q": "Khi đặt lịch review, hãy nói với họ…",
+    "why": "Lời khuyên phụ thuộc vào vị trí mục tiêu.",
     "a": {
-     "0": "không cần nói gì",
-     "1": "loại vị trí CV hướng tới (placement AI)",
-     "2": "điểm số của bạn",
-     "3": "loại visa của bạn"
-    },
-    "why": "Lời khuyên phụ thuộc vào vị trí mục tiêu."
+     "0": "loại visa của bạn",
+     "3": "điểm số của bạn",
+     "1": "không nói gì",
+     "2": "vị trí bạn nhắm tới"
+    }
    }
   }
  },
@@ -203,11 +298,29 @@
   "cards": {
    "0": {
     "h": "Trộn chủ đề khó hơn, và đó chính là mục đích",
-    "p": "Luyện từng chủ đề một cảm thấy trôi chảy vì bạn đã biết dùng công cụ nào. Trong phỏng vấn không ai nói cho bạn chủ đề. **Học xen kẽ (interleaving)**, trộn các dạng bài trong một buổi, rèn đúng bước quan trọng nhất: nhận ra pattern.\n\nNó cảm thấy chậm hơn và điểm trong buổi sẽ thấp hơn. Các nghiên cứu về việc học liên tục cho thấy bạn nhớ được nhiều hơn về sau."
+    "p": "Phỏng vấn thật không nói trước cho bạn chủ đề. Luyện từng chủ đề một cảm thấy trôi chảy vì bạn đã biết dùng công cụ nào. Trong phỏng vấn không ai nói cho bạn chủ đề. **Học xen kẽ (interleaving)**, trộn các dạng bài trong một buổi, rèn đúng bước quan trọng nhất: nhận ra pattern.\n\nNó cảm thấy chậm hơn và điểm trong buổi sẽ thấp hơn. Các nghiên cứu về việc học liên tục cho thấy bạn nhớ được nhiều hơn về sau.",
+    "check": {
+     "q": "Buổi luyện nào gần với phỏng vấn hơn?",
+     "a": {
+      "0": "Năm bài trộn lẫn",
+      "1": "Đọc lại ghi chú",
+      "2": "Năm bài two pointers"
+     },
+     "why": "Bài trộn lẫn bắt bạn tự chọn pattern, đúng thứ phỏng vấn yêu cầu."
+    }
    },
    "1": {
     "h": "Một quy trình cho mọi bài",
-    "p": "Dùng cùng các bước mỗi lần, nhất là khi bị kẹt:\n- nói lại đề bài, và hỏi về kích thước đầu vào và các trường hợp biên\n- tự làm một ví dụ nhỏ bằng tay, kể cả một ví dụ khó chịu\n- nói lời giải vét cạn và Big O của nó\n- tìm nút thắt: việc gì bị lặp lại hoặc thừa?\n- chọn một pattern hay cấu trúc dữ liệu loại bỏ nó\n- code, rồi lần ví dụ của bạn qua code\n- nêu thời gian và bộ nhớ cuối cùng\n\nKhi bị trống đầu, lùi lại một bước."
+    "p": "Dùng cùng các bước mỗi lần, nhất là khi bị kẹt:\n- nói lại đề bài, và hỏi về kích thước đầu vào và các trường hợp biên\n- tự làm một ví dụ nhỏ bằng tay, kể cả một ví dụ khó chịu\n- nói lời giải vét cạn và Big O của nó\n- tìm nút thắt: việc gì bị lặp lại hoặc thừa?\n- chọn một pattern hay cấu trúc dữ liệu loại bỏ nó\n- code, rồi lần ví dụ của bạn qua code\n- nêu thời gian và bộ nhớ cuối cùng\n\nKhi bị trống đầu, lùi lại một bước.",
+    "check": {
+     "q": "Bạn bí. Bước đầu tiên của quy trình là gì?",
+     "a": {
+      "0": "Nhắc lại đề và đặt câu hỏi",
+      "1": "Tra đáp án",
+      "2": "Cứ code đại"
+     },
+     "why": "Nhắc lại đề và kiểm tra kích thước đầu vào cùng các trường hợp biên trước mọi thứ."
+    }
    },
    "2": {
     "h": "Từ vét cạn đến O(n), nói thành tiếng",
@@ -215,40 +328,57 @@
    },
    "3": {
     "h": "Đo bằng số bài đã thấy",
+    "tip": "Bấm giờ 30 phút, độ dài của một câu hỏi phỏng vấn thật.",
     "p": "Đếm số bài bạn đã xem phóng đại khả năng của bạn. Thước đo trung thực là số bài bạn giải được **một mình, sau một khoảng nghỉ**.\n\nGiữ một ghi chú ngắn cho mỗi bài: pattern, vét cạn, ý chính, thời gian và bộ nhớ, và lỗi bạn đã mắc. Làm lại bài nào bạn cần trợ giúp sau 2 đến 7 ngày, và bài khó làm lại lần nữa sau vài tuần.",
-    "tip": "Bấm giờ 30 phút, độ dài của một câu hỏi phỏng vấn thật."
+    "check": {
+     "q": "Cái nào tính là tiến bộ thật?",
+     "a": {
+      "0": "Bài tự giải được về sau",
+      "1": "Số giờ bạn đã bỏ ra",
+      "2": "Số bài bạn đã đọc"
+     },
+     "why": "Tự giải được sau một khoảng thời gian chứng tỏ pattern đã ở lại."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao trộn các dạng bài trong một buổi?",
+    "why": "Phỏng vấn không nói cho bạn chủ đề.",
     "a": {
-     "0": "Nó nhanh hơn",
-     "1": "Nó rèn khả năng nhận ra pattern, thứ phỏng vấn đòi hỏi",
-     "2": "Nó dễ hơn",
-     "3": "Để làm xong nhiều bài hơn"
-    },
-    "why": "Phỏng vấn không nói cho bạn chủ đề."
+     "0": "Nó dễ hơn cho bạn",
+     "1": "Bạn làm được nhiều bài hơn",
+     "2": "Làm vậy nhanh hơn",
+     "3": "Nó luyện khả năng nhận ra pattern"
+    }
    },
    "1": {
     "q": "Chuỗi con dài nhất không lặp ký tự dùng sliding window chạy trong…",
+    "why": "Mỗi ký tự vào và ra khỏi cửa sổ một lần.",
     "a": {
-     "0": "O(n³)",
-     "1": "O(n²)",
-     "2": "O(n)",
-     "3": "O(log n)"
-    },
-    "why": "Mỗi ký tự vào và ra khỏi cửa sổ một lần."
+     "0": "O(log n)",
+     "1": "O(n³)",
+     "2": "O(n²)",
+     "3": "O(n)"
+    }
    },
    "2": {
     "q": "Thước đo tiến bộ trung thực là…",
+    "why": "Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra.",
     "a": {
-     "0": "số bài đã đọc",
-     "1": "số bài giải được một mình sau một khoảng nghỉ",
-     "2": "số giờ đã bỏ ra",
-     "3": "số video đã xem"
-    },
-    "why": "Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra."
+     "0": "số video đã xem",
+     "1": "số bài đã đọc",
+     "3": "số giờ đã bỏ ra",
+     "2": "tự giải được, về sau"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao luyện trộn lẫn hơn luyện từng chủ đề một.",
+   "pts": {
+    "0": "Luyện từng chủ đề thấy trơn tru vì bạn đã biết dùng công cụ nào.",
+    "1": "Bài trộn lẫn bắt bạn nhận ra pattern trước, đó là phần khó trong phỏng vấn.",
+    "2": "Nó khó hơn, và chính cái khó đó tạo ra kỹ năng."
    }
   }
  }
