@@ -1,0 +1,20 @@
+m2027-12-1.c0.h: Chọn một mục tiêu vượt mức
+m2027-12-1.c0.p: Đến đầu tháng 12 chọn một: một kỳ thực tập AI ngắn (LinkedIn, trang việc làm của Swinburne), các việc freelance nhỏ về dữ liệu hay tự động hóa, hoặc một Project 3 mở rộng một trong các dự án của bạn. Bạn được làm không giới hạn giờ trong kỳ nghỉ.
+m2027-12-1.c1.h: Tiếp tục học từ các khóa học thật
+m2027-12-1.c1.p: Danh sách cs-video-courses tổng hợp các bài giảng đại học miễn phí (Stanford, MIT, CMU và nhiều nơi khác). Chọn một khóa hợp với công việc của nhóm placement của bạn.
+m2027-12-1.q0.q: Trong kỳ nghỉ chính thức, giờ làm của visa du học là…
+m2027-12-1.q0.a0: 48 giờ mỗi hai tuần
+m2027-12-1.q0.a1: không giới hạn
+m2027-12-1.q0.a2: 20 giờ mỗi tuần
+m2027-12-1.q0.a3: bằng 0
+m2027-12-1.q0.why: Giới hạn chỉ áp dụng khi khóa học đang diễn ra.
+m2027-12-2.c0.h: Hỏi, rồi học hai thứ quan trọng nhất
+m2027-12-2.c0.p: Một tuần sau khi kỳ nghỉ bắt đầu, email quản lý placement hỏi nhóm dùng ngôn ngữ, công cụ và hệ thống nào. Dành 3–4 giờ mỗi tuần cho hai thứ quan trọng nhất trước khi bắt đầu.
+m2027-12-2.c1.h: Lộ trình theo vai trò
+m2027-12-2.c1.p: Data road map by roles liệt kê những gì kỹ sư dữ liệu, chuyên viên phân tích và kỹ sư ML dùng hằng ngày. Dùng nó để lấp các lỗ hổng khi bạn đã biết bộ công cụ của nhóm.
+m2027-12-2.q0.q: Cách tốt nhất để biết nên học gì trước khi placement bắt đầu?
+m2027-12-2.q0.a0: Đoán
+m2027-12-2.q0.a1: Hỏi quản lý placement xem nhóm dùng những công cụ nào
+m2027-12-2.q0.a2: Học tất cả mọi thứ
+m2027-12-2.q0.a3: Chờ đến ngày đầu tiên
+m2027-12-2.q0.why: Chuẩn bị có mục tiêu tạo ấn tượng đầu tiên mạnh nhất.

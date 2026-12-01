@@ -1,0 +1,62 @@
+{
+ "m2027-11-1": {
+  "cards": {
+   "0": {
+    "h": "Thi cử là trước hết",
+    "p": "Tạm dừng mọi thứ trừ phỏng vấn và email về offer cho đến khi thi xong. Kết quả học tập vẫn được tính, và có offer không thay đổi điều đó."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong kỳ thi, những mục nào trong kế hoạch vẫn tiếp tục?",
+    "a": {
+     "0": "Mọi thứ",
+     "1": "Chỉ phỏng vấn và email về offer",
+     "2": "Chỉ DSA",
+     "3": "Hoàn toàn không gì cả"
+    },
+    "why": "Những việc đó không chờ được; phần còn lại thì được."
+   }
+  }
+ },
+ "m2027-11-2": {
+  "cards": {
+   "0": {
+    "h": "Chấp nhận bằng văn bản, đúng hạn",
+    "p": "Trả lời chấp nhận trước hạn chót của offer. Rồi email nhóm placement để xin mẫu đơn chuyển sang Computer Science (Professional), hạn chót của nó và mọi điều kiện kèm theo. Giữ mọi email trả lời."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Sau khi chấp nhận offer, bước tiếp theo là…",
+    "a": {
+     "0": "chờ đến ngày bắt đầu",
+     "1": "hỏi nhóm placement về mẫu đơn chuyển ngành và hạn chót",
+     "2": "từ chối các offer khác một cách thô lỗ",
+     "3": "không gì cả"
+    },
+    "why": "Việc chuyển ngành biến placement thành một phần của bằng cấp."
+   }
+  }
+ },
+ "m2027-11-3": {
+  "cards": {
+   "0": {
+    "h": "Hỏi chuyên gia, lấy câu trả lời bằng văn bản",
+    "p": "Thêm một năm có thể ảnh hưởng đến CoE, ngày hết hạn visa và học phí của bạn. Đặt lịch với các cố vấn sinh viên quốc tế của Swinburne, mang theo CoE, thông tin visa và offer, và lấy câu trả lời bằng văn bản."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Bạn nên hỏi ai về việc gia hạn CoE và visa?",
+    "a": {
+     "0": "Một người bạn",
+     "1": "Các cố vấn sinh viên quốc tế của Swinburne (và các trang chính thức của Home Affairs)",
+     "2": "Một diễn đàn",
+     "3": "Chủ lao động của bạn"
+    },
+    "why": "Lời khuyên chính thức, bằng văn bản bảo vệ visa của bạn."
+   }
+  }
+ }
+}

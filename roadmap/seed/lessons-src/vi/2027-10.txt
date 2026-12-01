@@ -1,0 +1,69 @@
+m2027-10-1.c0.h: Sẵn sàng khi được báo gấp
+m2027-10-1.c0.p: Lịch phỏng vấn có thể đến chỉ trước vài ngày. Giữ hai khung cố định 40 phút mỗi tuần: một cho làm bài, một cho giải thích dự án thành tiếng. Luyện tập nhỏ và đều giữ kỹ năng luôn ấm mà không lấn át học kỳ.
+m2027-10-1.c1.h: Làm lại, đừng chỉ làm
+m2027-10-1.c1.p: Mỗi tuần dành ít nhất một bài để **làm lại**: một bài bạn cần trợ giúp cách đây 2 đến 7 ngày, giải từ editor trống. Dùng các buổi còn lại cho bài mới ở chủ đề yếu nhất.\n\nGiữ ghi chú một dòng cho mỗi bài (pattern, ý chính, lỗi đã mắc). Trước buổi phỏng vấn, đọc 20 dòng đó làm mới trí nhớ nhiều hơn giải 2 bài mới.
+m2027-10-1.c2.h: Một lần giải thích dự án, có ghi âm
+m2027-10-1.c2.p: Luân phiên các dự án mỗi tuần. Ghi âm một lần giải thích 2 phút trên điện thoại, rồi xem lại một lần và ghi một điều cần đổi:\n- bạn có nêu vấn đề trong một câu không?\n- bạn có đưa ra một con số không?\n- bạn có nói **bạn** đã quyết định gì, và vì sao không?\n\nNăm phút mỗi tuần như vậy giữ phần giới thiệu sắc bén rất lâu sau khi các dự án đã xong.
+m2027-10-1.c3.h: Dừng lại khi đã nộp đơn
+m2027-10-1.c3.p: Rất dễ muốn ngừng luyện trong lúc chờ phản hồi. Kỹ năng phai đi trong vài tuần, và lời mời phỏng vấn đầu tiên thường đến rất gấp.\n\nHai khung giờ là mức tối thiểu. Nếu đã có lịch phỏng vấn, thêm khung thứ ba trong tuần đó cho các dạng câu hỏi khả dĩ của công ty.
+m2027-10-1.c3.tip: Giữ một danh sách 10 bài bạn hiểu rõ nhất để ôn lại vào đêm trước mọi buổi phỏng vấn.
+m2027-10-1.q0.q: Vì sao làm lại bài cũ thay vì chỉ làm bài mới?
+m2027-10-1.q0.a0: Chúng dễ hơn
+m2027-10-1.q0.a1: Giải từ editor trống sau một khoảng nghỉ xây dựng khả năng nhớ lại
+m2027-10-1.q0.a2: Bài mới bị cấm
+m2027-10-1.q0.a3: Để xong nhanh hơn
+m2027-10-1.q0.why: Nhớ lại sau một khoảng nghỉ là thứ phỏng vấn kiểm tra.
+m2027-10-1.q1.q: Một lần giải thích dự án có ghi âm luôn phải có gì?
+m2027-10-1.q1.a0: Mọi thư viện
+m2027-10-1.q1.a1: Vấn đề, một con số, và các quyết định của bạn
+m2027-10-1.q1.a2: Chuyện cười
+m2027-10-1.q1.a3: Điểm số của bạn
+m2027-10-1.q1.why: Đó là những gì người phỏng vấn lắng nghe.
+m2027-10-2.c0.h: Tìm hiểu công ty
+m2027-10-2.c0.p: Đọc website, sản phẩm, tin tức gần đây và tin tuyển dụng của họ. Rồi trả lời ba câu hỏi bằng văn bản:\n- công ty bán gì, và bán cho ai?\n- AI sẽ hợp với chỗ nào, hoặc đã có ở đâu?\n- dự án nào của bạn gần nhất với công việc của họ, và vì sao?\n\nCâu trả lời thứ ba giúp bạn nối mọi câu chuyện bạn kể với thứ họ cần.
+m2027-10-2.c1.h: Chuẩn bị câu hỏi cho thấy sự suy nghĩ
+m2027-10-2.c1.p: Mang theo ba câu hỏi bạn thật sự muốn biết câu trả lời:\n- sinh viên placement sẽ làm gì trong tháng đầu?\n- nhóm đo chất lượng model thế nào?\n- một sinh viên placement xuất sắc làm gì khác biệt?\n\nTránh những câu website đã trả lời. Câu hỏi hay cho thấy óc phán đoán và giúp bạn quyết định mình có muốn công việc đó không.
+m2027-10-2.c2.h: Đêm hôm trước
+m2027-10-2.c2.p: - đọc lại README của cả hai dự án, nhất là bảng kết quả\n- nói to mỗi câu chuyện STAR một lần\n- lướt ghi chú các bài đã làm: pattern và lỗi, không phải toàn bộ lời giải\n- kiểm tra giờ, địa điểm hoặc link video, và thử camera và micro\n- ngủ\n\nKhông học chủ đề mới vào đêm hôm trước. Ôn lại những gì bạn đã biết.
+m2027-10-2.c3.h: Đối xử với mọi buổi phỏng vấn như nhau
+m2027-10-2.c3.p: Một phòng nghiên cứu sẽ đào sâu kiến thức ML; một công ty tư vấn sẽ đào sâu giao tiếp và làm việc với khách hàng; một startup sẽ hỏi bạn xây được gì thật nhanh. Điều chỉnh tỷ trọng luyện tập cho hợp: nhiều toán hơn cho phòng nghiên cứu, nhiều phần giới thiệu và STAR hơn cho công ty tư vấn, nhiều phần trình bày dự án hơn cho startup.
+m2027-10-2.c3.tip: Nếu tin tuyển dụng có công cụ bạn chưa dùng, chuẩn bị một câu trung thực về cách bạn sẽ học nó.
+m2027-10-2.q0.q: Câu nào là câu hỏi tốt nhất để hỏi người phỏng vấn?
+m2027-10-2.q0.a0: Công ty anh/chị làm gì?
+m2027-10-2.q0.a1: Sinh viên placement sẽ làm gì trong tháng đầu?
+m2027-10-2.q0.a2: Tôi được nghỉ phép bao nhiêu ngày?
+m2027-10-2.q0.a3: Tôi có đậu không?
+m2027-10-2.q0.why: Nó cho thấy sự quan tâm và giúp bạn đánh giá vị trí.
+m2027-10-2.q1.q: Đêm trước buổi phỏng vấn bạn nên…
+m2027-10-2.q1.a0: học một chủ đề mới
+m2027-10-2.q1.a1: ôn những gì đã biết và đi ngủ
+m2027-10-2.q1.a2: làm 10 bài khó
+m2027-10-2.q1.a3: viết lại CV
+m2027-10-2.q1.why: Nhớ lại và nghỉ ngơi hiệu quả hơn học dồn.
+m2027-10-3.c0.h: Cảm ơn, rồi nhìn lại
+m2027-10-3.c0.p: Trong vòng 24 giờ, gửi lời cảm ơn hai ba dòng: một điều cụ thể bạn thích khi trao đổi, và rằng bạn rất hứng thú với vị trí. Nó lịch sự và giúp họ nhớ đến bạn.\n\nNgay trong ngày, ghi lại mọi câu hỏi bạn được hỏi và bạn đã trả lời thế nào, khi bạn còn nhớ.
+m2027-10-3.c1.h: Sửa câu trả lời yếu nhất trước
+m2027-10-3.c1.p: Từ ghi chú, chọn câu trả lời bạn ít hài lòng nhất và luyện nó trước buổi phỏng vấn tiếp theo: viết lại câu chuyện, giải lại bài, hoặc tra những gì bạn chưa biết.\n\nCâu hỏi lặp lại giữa các công ty. Mỗi buổi phỏng vấn bạn học được gì đó làm buổi sau dễ hơn, dù kết quả thế nào.
+m2027-10-3.c2.h: Bị từ chối và nhận offer
+m2027-10-3.c2.p: Bị từ chối là chuyện bình thường và thường nói lên sự phù hợp hay thời điểm nhiều hơn năng lực. Nếu họ cho góp ý, hãy nhận, cảm ơn họ, và thêm vào danh sách cần sửa.\n\nKhi có offer, cân nhắc nhiều hơn mức lương: công việc bạn sẽ thật sự làm, bạn sẽ học từ ai, và nó hợp với kế hoạch chuyển ngành năm 2028 thế nào. Xin vài ngày để quyết định là bình thường, và đặt câu hỏi trước khi chấp nhận cũng vậy.
+m2027-10-3.c3.h: Ghi chú quá mơ hồ
+m2027-10-3.c3.p: "Buổi phỏng vấn cũng ổn" thì không luyện được. Viết nguyên câu hỏi, bạn đã nói gì, và một câu trả lời tốt hơn sẽ gồm những gì. Ghi chú cụ thể biến thành luyện tập cụ thể.\n\nGiữ tất cả trong một tài liệu; đến cuối mùa tuyển dụng nó là danh sách câu hỏi khả dĩ của riêng bạn.
+m2027-10-3.c3.tip: Ghi lại tên người phỏng vấn để gửi email cảm ơn trước khi rời cuộc gọi.
+m2027-10-3.q0.q: Khi nào nên gửi lời cảm ơn?
+m2027-10-3.q0.a0: Trong vòng 24 giờ
+m2027-10-3.q0.a1: Sau một tuần
+m2027-10-3.q0.a2: Chỉ khi nhận được offer
+m2027-10-3.q0.a3: Không bao giờ
+m2027-10-3.q0.why: Sớm, ngắn và cụ thể.
+m2027-10-3.q1.q: Sau khi bị từ chối, bước hữu ích nhất là…
+m2027-10-3.q1.a0: ngừng nộp đơn
+m2027-10-3.q1.a1: xin góp ý và thêm vào danh sách cần sửa
+m2027-10-3.q1.a2: tranh cãi quyết định
+m2027-10-3.q1.a3: đổi nghề
+m2027-10-3.q1.why: Mỗi buổi phỏng vấn làm buổi sau tốt hơn.
+m2027-10-3.q2.q: Khi cân nhắc một offer, điều gì quan trọng ngoài lương?
+m2027-10-3.q2.a0: Không gì cả
+m2027-10-3.q2.a1: Công việc, bạn sẽ học từ ai, và sự phù hợp với kế hoạch của bạn
+m2027-10-3.q2.a2: Cách trang trí văn phòng
+m2027-10-3.q2.a3: Logo công ty
+m2027-10-3.q2.why: Placement là về việc học và định hướng.

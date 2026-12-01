@@ -1,0 +1,50 @@
+{
+ "m2027-12-1": {
+  "cards": {
+   "0": {
+    "h": "Chọn một mục tiêu vượt mức",
+    "p": "Đến đầu tháng 12 chọn một: một kỳ thực tập AI ngắn (LinkedIn, trang việc làm của Swinburne), các việc freelance nhỏ về dữ liệu hay tự động hóa, hoặc một Project 3 mở rộng một trong các dự án của bạn. Bạn được làm không giới hạn giờ trong kỳ nghỉ."
+   },
+   "1": {
+    "h": "Tiếp tục học từ các khóa học thật",
+    "p": "Danh sách cs-video-courses tổng hợp các bài giảng đại học miễn phí (Stanford, MIT, CMU và nhiều nơi khác). Chọn một khóa hợp với công việc của nhóm placement của bạn."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong kỳ nghỉ chính thức, giờ làm của visa du học là…",
+    "a": {
+     "0": "48 giờ mỗi hai tuần",
+     "1": "không giới hạn",
+     "2": "20 giờ mỗi tuần",
+     "3": "bằng 0"
+    },
+    "why": "Giới hạn chỉ áp dụng khi khóa học đang diễn ra."
+   }
+  }
+ },
+ "m2027-12-2": {
+  "cards": {
+   "0": {
+    "h": "Hỏi, rồi học hai thứ quan trọng nhất",
+    "p": "Một tuần sau khi kỳ nghỉ bắt đầu, email quản lý placement hỏi nhóm dùng ngôn ngữ, công cụ và hệ thống nào. Dành 3–4 giờ mỗi tuần cho hai thứ quan trọng nhất trước khi bắt đầu."
+   },
+   "1": {
+    "h": "Lộ trình theo vai trò",
+    "p": "Data road map by roles liệt kê những gì kỹ sư dữ liệu, chuyên viên phân tích và kỹ sư ML dùng hằng ngày. Dùng nó để lấp các lỗ hổng khi bạn đã biết bộ công cụ của nhóm."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Cách tốt nhất để biết nên học gì trước khi placement bắt đầu?",
+    "a": {
+     "0": "Đoán",
+     "1": "Hỏi quản lý placement xem nhóm dùng những công cụ nào",
+     "2": "Học tất cả mọi thứ",
+     "3": "Chờ đến ngày đầu tiên"
+    },
+    "why": "Chuẩn bị có mục tiêu tạo ấn tượng đầu tiên mạnh nhất."
+   }
+  }
+ }
+}

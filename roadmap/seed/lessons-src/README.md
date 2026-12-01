@@ -9,3 +9,6 @@ Content draws on CLRS (Introduction to Algorithms), Russell & Norvig (AI: A Mode
 
 ## Code lab (Dec 2026 build lessons)
 `python3 -I labs_2026_12.py` writes `lab: {intro, outro?, projects: [...]}` into lessons/2026-12.json: per project a brief (goal, specs, example run, doc links, hints), starter files and behaviour tests. Build lessons with a lab open as an IDE (py-worker.js runs Python with Pyodide and the tests). merge.py leaves `lab` alone. Test: `node test/lab.js <pyodide npm package dir>`.
+
+## Vietnamese (EN | VI toggle)
+Lesson slides, quizzes and build-lesson briefs have Vietnamese text in `vi/<YYYY-MM>.txt` ("key: text", newlines as `\n`). `python3 -I vi_tool.py export <month>` lists the English strings to translate; `python3 -I vi_tool.py build` writes `lessons/vi/<month>.json` and checks that inline code, bold and list markup survived. Code, outputs, figures, IDE tests and the app's buttons stay in English. A missing key falls back to English.
