@@ -1,0 +1,440 @@
+{
+ "w23-1": {
+  "cards": {
+   "0": {
+    "h": "Đặt cảnh báo chi phí trước",
+    "p": "Trước khi chạy bất cứ thứ gì, tạo một **ngân sách không chi tiêu** trong AWS Budgets kèm cảnh báo qua email. Giới hạn free tier rất dễ vô tình vượt: một instance thứ hai quên tắt, một loại instance lớn hơn, dữ liệu đi ra khỏi AWS.\n\nCảnh báo không tốn gì và biến một hóa đơn bất ngờ thành một email ngay ngày đầu. Bật thêm đăng nhập nhiều lớp cho tài khoản root, và làm việc hằng ngày bằng một user riêng ít quyền hơn."
+   },
+   "1": {
+    "h": "Một máy chủ bạn thuê theo giờ",
+    "p": "Một **EC2 instance** là một máy ảo trong trung tâm dữ liệu của Amazon. Bạn chọn kích cỡ và hệ điều hành, kết nối bằng SSH, cài Docker, và chạy container y như trên laptop.\n\nContainer nhận API key từ một file môi trường trên máy chủ, không bao giờ từ image. Thêm `--restart unless-stopped` để nó tự chạy lại sau khi crash hoặc khởi động lại máy."
+   },
+   "2": {
+    "h": "Chỉ mở những gì cần",
+    "p": "Một **security group** là tường lửa bao quanh instance. Cho phép đúng:\n- cổng 80 (hoặc 443 cho HTTPS) từ mọi nơi, cho app\n- cổng 22 (SSH) **chỉ từ IP của bạn**\n\nKhông gì khác. Bot quét cả internet tìm cổng mở chỉ vài phút sau khi một máy chủ xuất hiện. Một cổng database bỏ ngỏ cho cả thế giới là cách dữ liệu bị lộ.",
+    "cap": "Mở cổng của app cho cả thế giới và SSH cho riêng bạn; chặn phần còn lại."
+   },
+   "3": {
+    "h": "Một máy chủ là một điểm hỏng duy nhất",
+    "p": "Với một instance, bất kỳ lỗi nào cũng làm sập cả dịch vụ: hỏng phần cứng, đầy ổ đĩa, một lần deploy lỗi, hay tiến trình hết bộ nhớ. Lỗi phần cứng hiếm trên từng máy, nhưng chắc chắn xảy ra trên nhiều máy qua nhiều tháng.\n\nVới dự án sinh viên, một máy chủ là ổn, miễn là bạn biết nó là **điểm hỏng duy nhất** và bạn dựng lại được nhanh. Giữ các bước cài đặt trong một script trong repo, để một máy chủ chết chỉ tốn 10 phút, không phải cả cuối tuần."
+   },
+   "4": {
+    "h": "Biết nó đang chạy mà không phải tự kiểm tra",
+    "p": "Phần mềm dễ vận hành là phần mềm bạn **nhìn thấy** được. Thêm ba thứ nhỏ:\n- một endpoint `GET /health` trả về 200 khi app và database của nó hoạt động\n- log với mỗi request một dòng: thời gian, path, status code, thời lượng\n- một công cụ kiểm tra uptime miễn phí gọi `/health` vài phút một lần và email cho bạn khi nó lỗi\n\nKhi đó bạn biết trang bị sập trước cả người test của bạn.",
+    "tip": "Ghi lại mọi lệnh bạn chạy trên máy chủ. Danh sách đó sẽ thành script cài đặt của bạn."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Bạn thiết lập gì trước khi chạy bất cứ thứ gì trên AWS?",
+    "a": {
+     "0": "Một tên miền",
+     "1": "Một ngân sách không chi tiêu kèm cảnh báo email",
+     "2": "Một load balancer",
+     "3": "Không gì cả"
+    },
+    "why": "Nó bắt được chi phí bất ngờ từ sớm."
+   },
+   "1": {
+    "q": "Cổng 22 (SSH) nên mở cho…",
+    "a": {
+     "0": "mọi người",
+     "1": "chỉ IP của bạn",
+     "2": "cổng 80",
+     "3": "không ai, không bao giờ"
+    },
+    "why": "Bot thử đăng nhập SSH trên mọi máy chủ công khai."
+   },
+   "2": {
+    "q": "Vì sao thêm --restart unless-stopped?",
+    "a": {
+     "0": "Build nhanh hơn",
+     "1": "Container tự chạy lại sau khi crash hoặc khởi động lại",
+     "2": "Nó giấu API key",
+     "3": "Nó mở cổng"
+    },
+    "why": "Nó phục hồi khỏi các lỗi phổ biến nhất mà không cần bạn."
+   },
+   "3": {
+    "q": "App của bạn chạy trên một EC2 instance. Instance đó là…",
+    "a": {
+     "0": "có độ sẵn sàng cao",
+     "1": "một điểm hỏng duy nhất",
+     "2": "một load balancer",
+     "3": "miễn phí mãi mãi"
+    },
+    "why": "Nếu nó chết, cả dịch vụ dừng."
+   }
+  }
+ },
+ "w23-2": {
+  "cards": {
+   "0": {
+    "h": "Truyền thông tin xuống dưới",
+    "p": "Có những bài về cây cần biết về đường đi **phía trên** một nút, không phải các cây con bên dưới. Truyền thông tin đó xuống bằng một tham số.\n\nCount Good Nodes: một nút là tốt nếu không nút nào trên đường từ gốc đến nó có giá trị lớn hơn. Mang giá trị lớn nhất đã gặp xuống theo đệ quy. Nút là tốt nếu giá trị của nó ít nhất bằng giá trị lớn nhất đó; rồi đệ quy với giá trị lớn nhất đã cập nhật."
+   },
+   "1": {
+    "h": "Subtree of Another Tree",
+    "p": "`sub` có phải bản sao chính xác của một cây con nào đó của `root` không? Ở mỗi nút của `root`, hỏi câu hỏi Same Tree; nếu không khớp, thử con trái và con phải.\n\nTrường hợp xấu nhất là so khoảng m nút ở mỗi vị trí trong n vị trí: **O(n · m)**. Đủ tốt cho phỏng vấn. Một mẹo nhanh hơn chuyển cả hai cây thành chuỗi, có ký hiệu cho con rỗng, rồi tìm chuỗi này bên trong chuỗi kia."
+   },
+   "2": {
+    "h": "Kiểm tra BST bằng giới hạn",
+    "p": "Mỗi nút phải lớn hơn **mọi** tổ tiên mà nó nằm bên phải và nhỏ hơn mọi tổ tiên nó nằm bên trái, không chỉ cha của nó. Trong cây thứ hai bên dưới, 6 hợp lệ khi là con phải của 4, nhưng nó nằm trong cây con trái của 5, nơi mọi thứ phải dưới 5.\n\nTruyền xuống một khoảng cho phép (low, high). Đi sang trái, giá trị của nút thành high mới; đi sang phải, nó thành low mới."
+   },
+   "3": {
+    "h": "Xuống hay lên: quyết định trước",
+    "p": "Trước khi viết một hàm về cây, quyết định thông tin chảy theo hướng nào:\n- **xuống** (tham số): sự thật về đường đi như giá trị lớn nhất đến giờ, độ sâu, hay giới hạn giá trị cho phép\n- **lên** (giá trị trả về): sự thật về cây con như chiều cao, kích thước hay tổng\n\nNhiều đáp án sai cố tính một sự thật về đường đi từ giá trị trả về, hoặc ngược lại. Validate BST, ở trên, là trường hợp kinh điển: nó chỉ chạy được khi giới hạn được truyền **xuống**."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong Count Good Nodes, đệ quy truyền xuống…",
+    "a": {
+     "0": "chiều cao",
+     "1": "giá trị lớn nhất trên đường đi đến giờ",
+     "2": "số nút",
+     "3": "tổng cây con"
+    },
+    "why": "Một nút có tốt hay không phụ thuộc đường đi phía trên nó."
+   },
+   "1": {
+    "q": "Subtree of Another Tree với cách đơn giản là…",
+    "a": {
+     "0": "O(n)",
+     "1": "O(n · m)",
+     "2": "O(log n)",
+     "3": "O(1)"
+    },
+    "why": "Một lần kiểm tra Same Tree (tối đa m nút) ở mỗi nút trong n nút."
+   },
+   "2": {
+    "q": "Chiều cao nên được tính bằng cách…",
+    "a": {
+     "0": "truyền nó xuống",
+     "1": "trả nó lên từ các con",
+     "2": "một list toàn cục",
+     "3": "sắp xếp"
+    },
+    "why": "Đó là sự thật về cây con bên dưới."
+   }
+  }
+ },
+ "w24-1": {
+  "cards": {
+   "0": {
+    "h": "Màn hình đầu tiên làm nhiệm vụ thuyết phục",
+    "p": "Nhà tuyển dụng có thể chỉ đọc phần đầu README. Mở đầu bằng vấn đề trong một câu, rồi một GIF demo, rồi bảng kết quả. Chi tiết để xuống dưới."
+   },
+   "1": {
+    "h": "Sơ đồ GitHub tự vẽ cho bạn",
+    "p": "Một khối code mermaid sẽ thành sơ đồ trên GitHub."
+   },
+   "2": {
+    "h": "Viết cho người đọc bận rộn",
+    "p": "Câu ngắn, các bước đánh số cho phần cách hoạt động, một bảng cho kết quả. Khóa học viết tài liệu kỹ thuật miễn phí của Google dạy đúng điều này."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Thứ gì nên ở trên cùng README của một dự án?",
+    "a": {
+     "0": "Các bước cài đặt",
+     "1": "Vấn đề nó giải quyết và một demo nhanh",
+     "2": "Giấy phép",
+     "3": "Danh sách mọi file"
+    },
+    "why": "Giữ chân người đọc trong vài giây."
+   },
+   "1": {
+    "q": "Làm sao để có sơ đồ được GitHub hiển thị?",
+    "a": {
+     "0": "Tải lên một file PDF",
+     "1": "Một khối code ```mermaid",
+     "2": "Chỉ dùng hình vẽ ASCII",
+     "3": "Không thể"
+    },
+    "why": "GitHub hiển thị Mermaid sẵn."
+   }
+  }
+ },
+ "w24-2": {
+  "cards": {
+   "0": {
+    "h": "Viết kịch bản cho 2 phút",
+    "p": "Vấn đề (15 giây), một câu hỏi bằng tiếng Anh (30 giây), một câu bằng tiếng Việt (30 giây), chỉ vào các nguồn (15 giây), cho thấy một lần từ chối (20 giây), kết. Kịch bản giúp bạn không nói lan man."
+   },
+   "1": {
+    "h": "Người dùng thật tìm ra vấn đề thật",
+    "p": "Chỉ một nhóm nhỏ người test cũng làm lộ ra phần lớn vấn đề về trải nghiệm. Hỏi 3 câu ngắn: Nó có trả lời được bạn không? Bạn có tin nó không? Còn thiếu gì? Rồi sửa 3 vấn đề lớn nhất."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Vì sao đưa một lần từ chối vào demo?",
+    "a": {
+     "0": "Để lấp thời gian",
+     "1": "Nó cho thấy hệ thống biết giới hạn của mình, điều tạo ra lòng tin",
+     "2": "YouTube bắt buộc",
+     "3": "Nó giấu bug"
+    },
+    "why": "Hành vi an toàn là một tính năng."
+   }
+  }
+ },
+ "w24-3": {
+  "cards": {
+   "0": {
+    "h": "Ba thứ tự theo chiều sâu",
+    "p": "Mỗi thứ tự nói bạn ghé nút vào lúc nào so với các con của nó:\n- **pre-order**: nút, trái, phải. Tốt để sao chép hay tuần tự hóa một cây\n- **in-order**: trái, nút, phải\n- **post-order**: trái, phải, nút. Tốt khi các con phải xong trước, như giải phóng bộ nhớ hay tính kích thước\n\nTrên một **cây tìm kiếm nhị phân** (cây con trái nhỏ hơn, cây con phải lớn hơn), in-order ghé các giá trị theo thứ tự đã sắp xếp.",
+    "cap": "In-order trên cây tìm kiếm nhị phân cho ra thứ tự đã sắp xếp."
+   },
+   "1": {
+    "h": "Kth Smallest in a BST",
+    "p": "In-order cho thứ tự đã sắp xếp, nên giá trị thứ k được ghé là đáp án. Làm bằng một stack tường minh và dừng ngay khi đến k, để không bao giờ ghé phần còn lại của cây.\n\nChi phí là O(h + k): đi xuống cạnh trái, rồi bước k lần. Với cây cân bằng đó là O(log n + k)."
+   },
+   "2": {
+    "h": "Right Side View",
+    "p": "Bạn thấy gì khi đứng bên phải cây? Nút **cuối cùng** của mỗi tầng. Đó là câu hỏi theo tầng (theo chiều rộng), nên dùng một queue và lấy nút cuối của mỗi vòng.\n\nMột phiên bản theo chiều sâu cũng được: ghé bên phải trước bên trái và ghi lại nút đầu tiên bạn gặp ở mỗi độ sâu mới."
+   },
+   "3": {
+    "h": "Chọn thứ tự một cách ngẫu nhiên",
+    "p": "Chọn cách duyệt theo thứ bài toán cần:\n- thứ tự đã sắp xếp từ BST: **in-order**\n- thứ gì đó theo từng tầng, hoặc nút gần nhất: **theo chiều rộng**\n- cần kết quả của các con trước: **post-order**\n- các con cần thông tin của cha: **pre-order**\n\nNói rõ cách nào và vì sao trước khi code. Câu đó thường là thứ người phỏng vấn đang chờ nghe."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Duyệt in-order trên cây tìm kiếm nhị phân cho ra…",
+    "a": {
+     "0": "thứ tự ngẫu nhiên",
+     "1": "thứ tự đã sắp xếp",
+     "2": "thứ tự theo tầng",
+     "3": "thứ tự chèn ngược lại"
+    },
+    "why": "Trái (nhỏ hơn), nút, phải (lớn hơn)."
+   },
+   "1": {
+    "q": "pre-order của T(5, T(3), T(7)) là…",
+    "a": {
+     "0": "3 5 7",
+     "1": "5 3 7",
+     "2": "3 7 5",
+     "3": "7 5 3"
+    },
+    "why": "Nút trước, rồi trái, rồi phải."
+   },
+   "2": {
+    "q": "Right Side View lấy từ mỗi tầng…",
+    "a": {
+     "0": "nút đầu tiên từ bên trái",
+     "1": "nút cuối cùng từ bên trái",
+     "2": "giá trị lớn nhất",
+     "3": "lá"
+    },
+    "why": "Nút ngoài cùng bên phải che khuất phần còn lại."
+   }
+  }
+ },
+ "w25-1": {
+  "cards": {
+   "0": {
+    "h": "Không có nhãn, tự tìm nhóm",
+    "p": "**Học không giám sát** nhận các đầu vào không kèm đáp án, và tìm cấu trúc: các nhóm phần tử giống nhau, các phần tử bất thường, hay những cách đơn giản hơn để mô tả dữ liệu.\n\n**Phân cụm** chia dữ liệu thành các nhóm mà thành viên gần nhau. Ví dụ: gom câu hỏi của người dùng thành chủ đề, tìm các phân khúc khách hàng, hay phát hiện trang nguồn nào gần như trùng nhau."
+   },
+   "1": {
+    "h": "k-means trong hai bước",
+    "p": "Chọn k tâm khởi đầu, rồi lặp lại hai bước đến khi không còn gì thay đổi:\n- **gán**: mỗi điểm về tâm gần nhất\n- **cập nhật**: mỗi tâm dời đến trung bình các điểm của nó\n\nMỗi bước chỉ có thể làm giảm tổng bình phương khoảng cách từ các điểm đến tâm của chúng, nên nó luôn ổn định. Nhưng nó có thể ổn định ở một cách sắp xếp kém, nên hãy chạy vài lần từ các điểm khởi đầu ngẫu nhiên khác nhau và giữ kết quả tốt nhất.",
+    "cap": "Kể cả từ một khởi đầu tệ, gán-rồi-cập-nhật kéo mỗi tâm vào nhóm của nó."
+   },
+   "2": {
+    "h": "Một phiên bản mềm của cùng ý tưởng",
+    "p": "k-means đưa ra lựa chọn cứng: mỗi điểm thuộc đúng một cụm. Model **Gaussian mixture** đưa ra lựa chọn mềm: mỗi điểm có một xác suất cho mỗi cụm, và mỗi cụm có tâm **và** độ phân tán riêng.\n\nNó được huấn luyện bằng thuật toán **EM**, chính là hai bước của k-means làm mềm đi: ước lượng xác suất thuộc về của mỗi điểm, rồi fit lại mỗi cụm theo các điểm có trọng số đó, và lặp lại."
+   },
+   "3": {
+    "h": "Chọn k",
+    "p": "Tổng khoảng cách luôn giảm khi k tăng (với k = n mỗi điểm là tâm của chính nó), nên bạn không thể chỉ cực tiểu hóa nó. Vẽ nó theo k và tìm **khuỷu tay (elbow)**, chỗ thêm một cụm không còn giúp nhiều.\n\nThường câu trả lời trung thực đến từ mục đích sử dụng: nếu bạn cần 3 hạng khách hàng, k = 3. Kiểm tra bằng cách đọc vài phần tử từ mỗi cụm và hỏi các nhóm có hợp lý không."
+   },
+   "4": {
+    "h": "Quên scale",
+    "p": "k-means đo khoảng cách thông thường. Nếu một đặc trưng là thu nhập tính bằng đô la và một cái là tuổi tính bằng năm, thu nhập lấn át và tuổi gần như bị bỏ qua.\n\nChuẩn hóa đặc trưng trước, như với gradient descent. Và nhớ rằng k-means giả định các khối tròn, cỡ tương đương; hình dài mảnh hay lồng nhau cần phương pháp khác."
+   },
+   "5": {
+    "h": "Phát hiện bất thường: thứ không khớp",
+    "p": "Mặt kia của việc tìm nhóm là tìm thứ không thuộc nhóm nào. Fit một model cho dữ liệu bình thường, như một phân phối Gaussian cho mỗi đặc trưng, rồi đánh dấu các điểm mới có xác suất rất nhỏ.\n\nNó được dùng ở nơi các ca xấu hiếm và đa dạng: gian lận thẻ, máy móc sắp hỏng, một làn sóng câu hỏi lạ bất ngờ đổ vào app của bạn. Bạn không cần ví dụ cho mọi loại vấn đề, chỉ cần một bức tranh tốt về thế nào là bình thường."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "k-means xen kẽ giữa…",
+    "a": {
+     "0": "tách và gộp",
+     "1": "gán điểm về tâm gần nhất và dời tâm đến trung bình",
+     "2": "sắp xếp và tìm kiếm",
+     "3": "huấn luyện và test"
+    },
+    "why": "Gán, cập nhật, lặp lại."
+   },
+   "1": {
+    "q": "Vì sao chạy k-means vài lần?",
+    "a": {
+     "0": "Mỗi lần nó ngẫu nhiên và có thể ổn định ở một cách sắp xếp kém",
+     "1": "Để có thêm cụm",
+     "2": "Để dùng GPU",
+     "3": "Nó không bao giờ hội tụ"
+    },
+    "why": "Giữ lần chạy có tổng khoảng cách nhỏ nhất."
+   },
+   "2": {
+    "q": "Tổng khoảng cách trong cụm khi k tăng…",
+    "a": {
+     "0": "luôn giảm",
+     "1": "luôn tăng",
+     "2": "giữ nguyên",
+     "3": "ngẫu nhiên"
+    },
+    "why": "Nhiều tâm hơn nghĩa là mọi điểm gần một tâm hơn; đó là lý do bạn tìm khuỷu tay."
+   },
+   "3": {
+    "q": "Thu nhập ($) và tuổi (năm) không scale trong k-means nghĩa là…",
+    "a": {
+     "0": "tuổi lấn át",
+     "1": "thu nhập lấn át khoảng cách",
+     "2": "cả hai được tính như nhau",
+     "3": "không có gì thay đổi"
+    },
+    "why": "Các con số của thu nhập lớn hơn nhiều."
+   }
+  }
+ },
+ "w25-2": {
+  "cards": {
+   "0": {
+    "h": "Chọn, khám phá, bỏ chọn",
+    "p": "**Quay lui (backtracking)** xây một lời giải từng lựa chọn một. Ở mỗi bước nó đưa ra một lựa chọn, đệ quy để khám phá mọi thứ theo sau, rồi **hoàn tác** lựa chọn đó và thử lựa chọn tiếp theo.\n\nHình dung các lựa chọn như một cái cây: gốc là \"chưa chọn gì\", mỗi tầng là một quyết định, và mỗi lá là một ứng viên hoàn chỉnh. Quay lui là một lần duyệt cây đó theo chiều sâu.",
+    "cap": "Mỗi đường đi thêm một số phía sau; quay lui duyệt cây này theo chiều sâu."
+   },
+   "1": {
+    "h": "Subsets",
+    "p": "Với mỗi số có hai lựa chọn: bỏ qua hoặc lấy. Đó là một cây quyết định có 2ⁿ lá, mỗi lá một tập con, nên riêng đầu ra đã là O(n · 2ⁿ).\n\nCode thêm đường đi hiện tại ở mọi nút và lần lượt thử từng số phía sau. `path.pop()` là bước bỏ chọn."
+   },
+   "2": {
+    "h": "Permutations",
+    "p": "Giờ thứ tự quan trọng và mỗi số dùng một lần. Ở mỗi tầng, chọn bất kỳ số nào chưa dùng. n lựa chọn, rồi n − 1, rồi n − 2: n! lá.\n\nMột list `used` theo dõi những gì đã lấy. Đánh dấu trước khi đệ quy, bỏ đánh dấu sau đó."
+   },
+   "3": {
+    "h": "Cắt tỉa sớm, thất bại nhanh",
+    "p": "Quay lui nhanh lên nhờ **không** khám phá các nhánh không thể thành công. Kiểm tra các ràng buộc ngay khi đưa ra một lựa chọn, và lùi lại ngay nếu có cái bị vi phạm.\n\nCác bộ giải tổng quát thêm hai mẹo: chọn tiếp biến còn **ít** lựa chọn hợp lệ nhất (ngõ cụt lộ ra sớm hơn), và sau mỗi lựa chọn, gạch bỏ các lựa chọn nó loại trừ cho các biến còn lại. Bộ giải Sudoku và bộ xếp thời khóa biểu làm đúng như vậy."
+   },
+   "4": {
+    "h": "Lưu đường đi thay vì một bản sao",
+    "p": "`out.append(path)` lưu một tham chiếu đến chính cái list bạn liên tục thay đổi. Khi quay lui kết thúc, `path` rỗng, nên mọi mục đã lưu cũng rỗng.\n\nLưu một bản sao, `path[:]` hoặc `list(path)`, ngay lúc bạn ghi lại.",
+    "tip": "Nếu mọi kết quả trông giống nhau, hoặc rỗng, bạn đã lưu tham chiếu thay vì bản sao."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Một tập 4 phần tử có bao nhiêu tập con?",
+    "a": {
+     "0": "4",
+     "1": "8",
+     "2": "16",
+     "3": "24"
+    },
+    "why": "2⁴: mỗi phần tử có hoặc không có."
+   },
+   "1": {
+    "q": "Có bao nhiêu hoán vị của 4 phần tử khác nhau?",
+    "a": {
+     "0": "16",
+     "1": "24",
+     "2": "4",
+     "3": "12"
+    },
+    "why": "4! = 24."
+   },
+   "2": {
+    "q": "Mọi tập con đã lưu đều rỗng. Bug là…",
+    "a": {
+     "0": "trường hợp cơ sở sai",
+     "1": "lưu path thay vì một bản sao",
+     "2": "đệ quy quá sâu",
+     "3": "sắp xếp"
+    },
+    "why": "Mọi mục trỏ đến cùng một list, cái cuối cùng rỗng."
+   },
+   "3": {
+    "q": "Chọn trước biến có ít lựa chọn hợp lệ nhất giúp ích vì…",
+    "a": {
+     "0": "nó theo thứ tự chữ cái",
+     "1": "ngõ cụt được tìm ra sớm hơn",
+     "2": "nó dùng ít bộ nhớ hơn",
+     "3": "nó tránh được đệ quy"
+    },
+    "why": "Thất bại sớm cắt bỏ những phần rất lớn của cây."
+   }
+  }
+ },
+ "w26-1": {
+  "cards": {
+   "0": {
+    "h": "Nộp hết mọi thứ trước",
+    "p": "Liệt kê những gì đến hạn trước kỳ thi và chỉ làm những cái đó. Kế hoạch chờ đến khi mọi thứ đã nộp."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Tuần này kế hoạch…",
+    "a": {
+     "0": "tạm dừng đến khi nộp xong bài tập",
+     "1": "quan trọng hơn việc học ở trường",
+     "2": "chỉ dành cho cuối tuần",
+     "3": "bị hủy"
+    },
+    "why": "Điểm số trước."
+   }
+  }
+ },
+ "w26-2": {
+  "cards": {
+   "0": {
+    "h": "Giữ thói quen sống",
+    "p": "Hai bài dễ từ các chủ đề bạn đã học. Mỗi bài 25 phút. Mục đích là giữ chuỗi ngày trong một tuần bận, không phải học thứ gì mới."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong tuần bận, luyện tập nhẹ có ích vì…",
+    "a": {
+     "0": "nó thay cho việc học",
+     "1": "nó giữ thói quen và các pattern luôn mới",
+     "2": "bài dễ là câu hỏi phỏng vấn",
+     "3": "nó không có ích"
+    },
+    "why": "Nhỏ và đều đặn tốt hơn lớn và hiếm hoi."
+   }
+  }
+ },
+ "w27-1": {
+  "cards": {
+   "0": {
+    "h": "Ôn bằng cách tự kiểm tra",
+    "p": "Đề thi cũ và câu hỏi luyện tập hiệu quả hơn đọc lại ghi chú. Rải mỗi môn qua nhiều ngày thay vì một khối liền, và trộn các chủ đề trong một buổi."
+   },
+   "1": {
+    "h": "Thời khóa biểu theo ngày thi",
+    "p": "Tính ngược từ mỗi kỳ thi. Môn thi sớm nhất và môn yếu nhất được nhiều khung giờ sớm nhất."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Cách ôn hiệu quả nhất thường là…",
+    "a": {
+     "0": "đọc lại ghi chú bài giảng",
+     "1": "làm đề cũ và câu hỏi luyện tập",
+     "2": "tô đậm",
+     "3": "làm ghi chú nhiều màu"
+    },
+    "why": "Luyện truy xuất trong điều kiện giống thi thật."
+   }
+  }
+ }
+}
