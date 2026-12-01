@@ -4,11 +4,16 @@ FILES = ['cards1.py', 'cards2.py', 'cards3.py'] if MONTH == '2027-01' else [f"ca
 C = {}; Q = {}; E = {}; QFIX = {}; ROT = False
 def helpers(ns):  # /teach layer helpers a cards file can use on its own C (round 6, content.md)
     card = lambda lid, h: next(c for c in ns['C'][lid] if c['h'] == h)
-    def lead(lid, h, text): card(lid, h)['p'] = text + ' ' + card(lid, h)['p']
+    def lead(lid, h, text):
+        if not card(lid, h)['p'].startswith(text): card(lid, h)['p'] = text + ' ' + card(lid, h)['p']  # safe to re-run on adopted cards
     def check(lid, h, *a): card(lid, h)['check'] = dict(zip(('q', 'a', 'ok', 'why'), a))
-    def try_after(lid, after, **c): ns['C'][lid].insert(ns['C'][lid].index(card(lid, after)) + 1, dict(k='try', **c))
+    def try_after(lid, after, **c):
+        ns['C'][lid][:] = [x for x in ns['C'][lid] if x['h'] != c['h']]; ns['C'][lid].insert(ns['C'][lid].index(card(lid, after)) + 1, dict(k='try', **c))
     def qfix(lid, j, a): QFIX.setdefault(lid, {})[j] = a  # new answers for quiz j, same right slot (before any rotation)
-    return dict(E={}, ck=lambda q, a, ok, why: dict(q=q, a=a, ok=ok, why=why), card=card, lead=lead, check=check, try_after=try_after, qfix=qfix)
+    def adopt(*lids):  # bring a lesson's current cards (one with no source file yet) into C, so the helpers can work on it
+        cur = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lessons', MONTH + '.json')))
+        for lid in lids: ns['C'][lid] = [{k: v for k, v in c.items() if k != 'fig'} for c in cur[lid]['cards']]
+    return dict(E={}, ck=lambda q, a, ok, why: dict(q=q, a=a, ok=ok, why=why), card=card, lead=lead, check=check, try_after=try_after, qfix=qfix, adopt=adopt)
 for f in FILES:
     ns = {}; ns.update(helpers(ns)); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f)).read(), ns); C.update(ns['C']); Q.update(ns.get('Q', {})); E.update(ns.get('E', {})); ROT = ROT or ns.get('ROTATE_QUIZ', False)
 assign = re.compile(r'^[\w\s,\[\]\.]+=(?!=)')

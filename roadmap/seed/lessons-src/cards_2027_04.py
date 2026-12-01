@@ -136,3 +136,92 @@ Q['w21-3'] = [
  dict(q="Why return −1 in the balanced check?", a=["It's the height of None", "To signal 'unbalanced below' and stop early", "Python needs a number", "To count nodes"], ok=1, why="It carries the failure up without extra passes."),
  dict(q="A binary search tree built from sorted input without balancing has lookups costing…", a=["O(1)", "O(log n)", "O(n)", "O(n²)"], ok=2, why="It degenerates into a chain."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+lead('w19-1', 'A tree asks yes/no questions', "You already make decisions this way: is it raining? Then is it far? Then take the tram.")
+check('w19-1', 'A tree asks yes/no questions', "A tree asks \"income > 50k?\" then \"has a visa?\". How many questions does one prediction take at most?", ["1", "2", "4"], 1, "You follow one path from the root to a leaf: one question per level.")
+check('w19-1', 'Pick the question that removes the most doubt', "Which split is best?", ["Each side half yes, half no", "One side all yes, one all no", "All examples on one side"], 1, "Pure groups mean no doubt is left: entropy drops to 0.")
+check('w19-1', 'A tree grown to the end memorises', "Training 100%, validation 75%. Which setting helps?", ["A bigger max_depth", "A smaller max_depth", "No limits at all"], 1, "A shallower tree can't memorise single noisy examples.")
+check('w19-1', 'Forests and boosting', "Boosting trains each new tree to…", ["copy the last tree", "fix the earlier mistakes", "use fewer features"], 1, "Each tree focuses on what the trees before it got wrong.")
+qfix('w19-1', 2, ['one very deep tree', 'averaging many trees', 'scaling the features', 'removing the test set'])
+qfix('w19-1', 3, ['grow the tree deeper', 'limit max_depth', 'drop the validation set', 'add more features'])
+E['w19-1'] = dict(read=0, q="Explain how a decision tree picks which question to ask first.",
+ pts=["It tries every possible question on the training data.", "It keeps the one that leaves the groups most pure, measured by the drop in entropy (information gain).", "Then it repeats inside each branch, which is why you limit depth to stop it memorising."])
+
+lead('w19-2', 'Two tables and a key', "Your chat app forgets everything when it restarts. Time to give it memory.")
+check('w19-2', 'Two tables and a key', "One conversation, 12 messages. How many rows in each table?", ["1 and 12", "12 and 12", "12 and 1"], 0, "One row in conversations, and 12 rows in messages that all point to it.")
+check('w19-2', 'Always use parameters', "Which line is safe from SQL injection?", ["execute(\"... ?\", (text,))", "execute(f\"... '{text}'\")", "execute(\"... \" + text)"], 0, "The ? placeholder sends text as data, so it can never run as SQL.")
+check('w19-2', 'Sending the whole history every time', "A chat has 400 messages. What do you send with a new question?", ["All 400 messages", "The last few messages", "No history at all"], 1, "Recent turns are what a follow-up needs, and they keep tokens and cost down.")
+qfix('w19-2', 0, ['the primary key', 'a foreign key', 'a plain text field', 'just an index'])
+qfix('w19-2', 1, ['It runs faster', 'Text never runs as SQL', 'SQLite requires it', 'The code is shorter'])
+E['w19-2'] = dict(read=0, q="Explain SQL injection and how parameters stop it.",
+ pts=["If you paste user text into SQL with an f-string, the text can contain SQL that runs.", "Something like `'); DROP TABLE messages; --` could delete your data.", "With ? placeholders the database treats the text as data only, never as SQL."])
+
+lead('w19-3', 'First in, first out', "Stacks were plates; queues are the line at a café.")
+check('w19-3', 'First in, first out', "Enqueue A, B, C, then dequeue. What comes out?", ["A", "C", "B"], 0, "First in, first out: A joined first.")
+check('w19-3', 'A queue from two stacks', "When do you pour from the in stack to the out stack?", ["On every push", "When out is empty", "When in is full"], 1, "Only when out runs dry; otherwise its top is already the oldest item.")
+check('w19-3', 'A circular buffer', "Capacity 5, tail at index 4. Where does the next item go?", ["Index 5", "Index 0", "Index 4"], 1, "(4 + 1) % 5 = 0: it wraps around.")
+check('w19-3', 'Using a list as a queue', "What should you use for a fast queue in Python?", ["list.pop(0)", "collections.deque", "list.insert(0, x)"], 1, "deque pops from the front in O(1); a list shifts everything.")
+qfix('w19-3', 1, ['Stacks are just fast', 'Each item pours once', 'It never pours at all', 'Python optimises it'])
+qfix('w19-3', 2, ['At any time', 'When closes < opens', 'Only at the end', 'When opens = n'])
+E['w19-3'] = dict(read=0, q="Explain how two stacks can act as a queue with O(1) amortized operations.",
+ pts=["Push new items onto the in stack.", "To dequeue, pop from the out stack; if it's empty, pour everything from in to out, which reverses the order.", "Each item is poured at most once, so the average cost per operation stays constant."])
+
+lead('w20-1', 'A test set you trust', "Trying a few questions you like isn't testing. This lesson makes your project measurable.")
+check('w20-1', 'A test set you trust', "Which row belongs in the test set?", ["Only questions it answers well", "A question it should refuse", "Questions with no expected answer"], 1, "Refusals matter as much as answers, so the set needs both, each with what should happen.")
+check('w20-1', 'Two numbers that matter', "It answered a question it should have refused. What's that outcome called?", ["A true refusal", "A false answer", "A true answer"], 1, "It should have refused but answered: that's the dangerous kind of mistake.")
+check('w20-1', 'Change one thing at a time', "You change chunk size and the prompt together, and the score rises. What do you know?", ["Chunk size helped", "The prompt helped", "Not which one helped"], 2, "Two changes at once can't be told apart: change one thing per run.")
+qfix('w20-1', 1, ["It's cheaper to run", "Randomness won't hide it", "High ones are banned", "Answers get longer"])
+E['w20-1'] = dict(read=1, q="Explain how you'd prove your RAG app is getting better, not just different.",
+ pts=["Keep a fixed test set of questions, including ones it should refuse, each with the expected outcome.", "Score each run the same way: correct answers and correct refusals.", "Change one thing per run, at temperature 0, so the score change has one cause."])
+
+lead('w20-2', 'Trees are recursive', "A folder holds files and more folders, each with files and more folders: that's a tree.")
+check('w20-2', 'Trees are recursive', "What does `depth(None)` return in the usual max-depth function?", ["0", "1", "None"], 0, "An empty tree has depth 0: that's the base case.")
+check('w20-2', 'Invert and compare', "After inverting, where does the root's old left child go?", ["It stays left", "It moves right", "It's removed"], 1, "Inverting swaps every node's left and right children.")
+check('w20-2', 'Breadth-first with a queue', "Which order does breadth-first visit a tree in?", ["Level by level", "Deepest first", "Largest first"], 0, "The queue holds one level at a time, so you go across before you go down.")
+try_after('w20-2', 'Invert and compare', h='Count the nodes', src=0,
+  p="Same two-line shape as max depth. Count every node in a tree. What goes in the blank?",
+  code='def count(n):\n    if n is None:\n        return 0\n    return ____',
+  check=ck("What goes in the blank?", ["1 + count(n.left) + count(n.right)", "count(n.left) + count(n.right)", "max(count(n.left), count(n.right))"], 0, "This node counts as 1, plus everything in both subtrees."))
+E['w20-2'] = dict(read=1, q="Explain how recursion solves Maximum Depth of Binary Tree.",
+ pts=["Base case: an empty tree (None) has depth 0.", "Otherwise the depth is 1 plus the larger depth of the left and right subtrees.", "Each subtree is a smaller tree, so the same function solves it."])
+
+adopt('w21-1')
+lead('w21-1', 'An image is a recipe, a container is a running copy', "\"It works on my machine\" stops being a problem once your app ships in a container.")
+check('w21-1', 'An image is a recipe, a container is a running copy', "You run the same image three times. How many containers?", ["One", "Three", "None until you push"], 1, "One recipe, three running copies.")
+check('w21-1', 'A small FastAPI Dockerfile', "You only changed main.py. Which step can Docker skip thanks to the cache?", ["Installing the requirements", "Copying your code", "Starting uvicorn"], 0, "requirements.txt didn't change, so the install layer is reused.")
+check('w21-1', 'Secrets at run time, not build time', "How should the API key reach the container?", ["COPY .env into the image", "Passed in when you run it", "Written in the Dockerfile"], 1, "Anything baked into the image travels with it; pass secrets at run time instead.")
+qfix('w21-1', 0, ['Docker needs that order', 'Installs stay cached', 'The image gets smaller', 'It hides the code'])
+qfix('w21-1', 2, ["It runs faster", 'Outside can connect', 'It turns on HTTPS', "It isn't needed"])
+E['w21-1'] = dict(read=1, q="Explain why the Dockerfile copies requirements.txt before the rest of your code.",
+ pts=["Docker builds in layers and reuses any layer whose inputs haven't changed.", "Requirements change rarely; your code changes all the time.", "Copying requirements first means the slow install step is cached when only your code changes."])
+
+lead('w21-2', 'One page, one column', "Your resume gets seconds of attention, so every line has to earn its place.")
+check('w21-2', 'One page, one column', "Which layout parses most reliably?", ["Two columns with icons", "One column, standard headings", "A designed PDF poster"], 1, "Software reads simple one-column resumes best, and so do skimming humans.")
+check('w21-2', 'Action, method, result', "Which bullet follows action, method, result?", ["Worked on a Python project", "Built a FastAPI app; cut replies to 2 s", "Passionate about clean code"], 1, "A verb, what you did, and a measurable result.")
+check('w21-2', 'Listing tools instead of work', "Should Kubernetes go on your resume if you've only read about it?", ["Yes, it looks good", "No, you'll be asked", "Only in bold"], 1, "Every listed tool is an interview question you need to answer.")
+qfix('w21-2', 0, ['Responsible for a chatbot', 'Worked with Python and APIs', 'Built a RAG app: 87% on 100 tests', 'Passionate about AI and data'])
+qfix('w21-2', 2, ['It saves space', "You'll be quizzed on them", 'Recruiters dislike lists', 'Parsers skip over them'])
+E['w21-2'] = dict(read=1, q="Explain what makes a strong resume bullet, using one of your own projects.",
+ pts=["Start with a strong action verb.", "Say what you did and how, naming the tools that matter.", "End with a result, with a number if you can, that you could explain in an interview."])
+
+lead('w21-3', 'Return one thing, track another', "Some tree problems need two answers from each subtree at once.")
+check('w21-3', 'Return one thing, track another', "A node's left subtree has height 3 and right has height 2. What's the longest path through it, in edges?", ["5", "3", "6"], 0, "Left height plus right height: 3 + 2 = 5 edges.")
+check('w21-3', 'Balanced Binary Tree in one pass', "Left height 4, right height 2. Is this node balanced?", ["Yes", "No", "Only if leaves match"], 1, "They differ by 2, more than the allowed 1.")
+check('w21-3', 'Recomputing heights from scratch', "Calling height() separately at every node of a long chain costs…", ["O(n)", "O(n log n)", "O(n²)"], 2, "Each call walks the rest of the chain, n times over.")
+qfix('w21-3', 1, ["It's the height of None", 'To flag and stop early', 'Python needs a number', 'To count the nodes'])
+E['w21-3'] = dict(read=0, q="Explain how Diameter of Binary Tree can be solved in one pass.",
+ pts=["Each recursive call returns its subtree's height.", "At each node, left height plus right height is the longest path through that node; keep the best seen so far.", "Every node is visited once, so it's O(n)."])
+
+C['w22-1'] = [
+ dict(h='Uni first this week', src=0,
+  p="Assignments come first this week. List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson only."),
+]
+qfix('w22-1', 0, ['before uni work', 'after uni, DSA only', 'instead of uni', 'never again'])
+C['w22-2'] = [
+ dict(h='Speed comes from repeats', src=0,
+  p="Pick the two tree problems you were slowest on. Solve them again from a blank editor and time yourself. Aim to beat your first time: in interviews, **recognising the pattern quickly** is half of the job.",
+  check=ck("Which redo builds interview speed best?", ["Read your old solution", "Blank editor, timed", "Watch a walkthrough"], 1, "Producing it again, against the clock, is exactly the skill an interview tests.")),
+]
+qfix('w22-2', 0, ['memorising the code', 'spotting the pattern faster', 'earning a badge', 'nothing at all'])

@@ -1,4 +1,4 @@
-Status: /teach lesson flow live on main; December 2026 to March 2027 done. April to December 2027 still old format.
+Status: /teach lesson flow live on main; December 2026 to April 2027 done. May to December 2027 still old format.
 Model: claude-opus-5-5
 ## Decisions (only ones later steps depend on)
 - Push to main (CLAUDE.md + user choice); also keep claude/teach-command-per-lesson-sxfad5 pushed (stop hook). plan.md is committed so a new session can resume; delete it when all steps are done.
@@ -10,7 +10,7 @@ Model: claude-opus-5-5
 - Helpers lead/check/try_after/qfix + ROTATE_QUIZ live in merge.py (see end of cards_2027_02.py). Scratch tools: vi_reuse.py <m> [assemble], view.py <m> (in the session scratchpad; recreate if missing). Only write VI keys listed in need-<m>.txt.
 - VI: reuse old translations where the English is unchanged (script pattern: match cards by heading, prefix translated leads); check answer slots with vi_tool export, since merge.py rotates check options.
 ## Steps (one commit per month, message "Placement Roadmap: /teach format for <Month> lessons")
-1. Each month in order: 2027-04 ... 2027-12 (cards_<YYYY_MM>.py; create it for 11, 12; add stubs to existing files)
+1. Each month in order: 2027-05 ... 2027-12 (April needed pip install scikit-learn for card outputs) (cards_<YYYY_MM>.py; create it for 11, 12; add stubs to existing files)
 2. Per month build from a scratch dir: python3 -I merge.py <m>; python3 mergefig.py <m>; python3 -I vi_tool.py export <m>; write vi/<m>.txt (keep unchanged keys' translations only if the English is identical); python3 -I vi_tool.py build <m>
 3. Per month check: node test/run.js (needs seed/out/seed.json, see test/run.js header); spot-check one lesson in a browser over http (python3 -m http.server in roadmap/)
 4. Last: bump CACHE in roadmap/sw.js once more, commit, push main + session branch

@@ -23,7 +23,17 @@
     "k": "idea",
     "h": "A tree asks yes/no questions",
     "src": 0,
-    "p": "A **decision tree** classifies by asking a question at each node (\"income > 50k?\", \"has a visa?\") and following the answer down to a leaf, which holds the prediction.\n\nTrees handle numbers and categories, need no feature scaling, and you can read the reasoning off the page. That last point matters when someone asks **why** the model decided something."
+    "p": "You already make decisions this way: is it raining? Then is it far? Then take the tram. A **decision tree** classifies by asking a question at each node (\"income > 50k?\", \"has a visa?\") and following the answer down to a leaf, which holds the prediction.\n\nTrees handle numbers and categories, need no feature scaling, and you can read the reasoning off the page. That last point matters when someone asks **why** the model decided something.",
+    "check": {
+     "q": "A tree asks \"income > 50k?\" then \"has a visa?\". How many questions does one prediction take at most?",
+     "a": [
+      "2",
+      "4",
+      "1"
+     ],
+     "ok": 0,
+     "why": "You follow one path from the root to a leaf: one question per level."
+    }
    },
    {
     "k": "idea",
@@ -31,7 +41,17 @@
     "src": 3,
     "p": "Training grows the tree greedily: at each node, try every possible question and keep the one that best separates the classes.\n\n\"Best\" is measured with **entropy**, the uncertainty in a group in bits. A 50/50 group has 1 bit; a pure group has 0. **Information gain** is the entropy before a split minus the weighted entropy after. The question with the biggest gain wins, then the process repeats inside each branch.",
     "code": "def H(pos, neg):\n    n = pos + neg\n    return float(sum(-p * np.log2(p) for p in (pos / n, neg / n) if p > 0))\nprint(H(6, 6), H(4, 0), round(H(5, 1), 3))",
-    "out": "1.0 0.0 0.65"
+    "out": "1.0 0.0 0.65",
+    "check": {
+     "q": "Which split is best?",
+     "a": [
+      "All examples on one side",
+      "Each side half yes, half no",
+      "One side all yes, one all no"
+     ],
+     "ok": 2,
+     "why": "Pure groups mean no doubt is left: entropy drops to 0."
+    }
    },
    {
     "k": "example",
@@ -50,13 +70,33 @@
     "k": "mistake",
     "h": "A tree grown to the end memorises",
     "src": 0,
-    "p": "Left alone, a tree keeps splitting until every leaf is pure, even if a leaf holds a single noisy example. That's overfitting in its purest form.\n\nLimit it: `max_depth`, `min_samples_leaf`, or prune branches whose gain is too small to trust. Choose the limits with the validation set, like any other setting."
+    "p": "Left alone, a tree keeps splitting until every leaf is pure, even if a leaf holds a single noisy example. That's overfitting in its purest form.\n\nLimit it: `max_depth`, `min_samples_leaf`, or prune branches whose gain is too small to trust. Choose the limits with the validation set, like any other setting.",
+    "check": {
+     "q": "Training 100%, validation 75%. Which setting helps?",
+     "a": [
+      "No limits at all",
+      "A bigger max_depth",
+      "A smaller max_depth"
+     ],
+     "ok": 2,
+     "why": "A shallower tree can't memorise single noisy examples."
+    }
    },
    {
     "k": "idea",
     "h": "Forests and boosting",
     "src": 1,
-    "p": "One deep tree has high variance: change a few examples and it changes shape. Ensembles fix that:\n- A **random forest** trains hundreds of trees, each on a random sample of rows and choosing among random subsets of features, then takes a vote. The trees' separate mistakes average out.\n- **Boosting** (XGBoost) trains small trees one after another, each focused on the examples the previous ones got wrong.\n\nOn tables of data, boosted trees are often the strongest model there is."
+    "p": "One deep tree has high variance: change a few examples and it changes shape. Ensembles fix that:\n- A **random forest** trains hundreds of trees, each on a random sample of rows and choosing among random subsets of features, then takes a vote. The trees' separate mistakes average out.\n- **Boosting** (XGBoost) trains small trees one after another, each focused on the examples the previous ones got wrong.\n\nOn tables of data, boosted trees are often the strongest model there is.",
+    "check": {
+     "q": "Boosting trains each new tree to…",
+     "a": [
+      "use fewer features",
+      "copy the last tree",
+      "fix the earlier mistakes"
+     ],
+     "ok": 2,
+     "why": "Each tree focuses on what the trees before it got wrong."
+    }
    },
    {
     "k": "real",
@@ -71,48 +111,57 @@
    {
     "q": "A group with 5 yes and 5 no has an entropy of…",
     "a": [
+     "5 bits",
      "0 bits",
      "0.5 bits",
-     "1 bit",
-     "5 bits"
+     "1 bit"
     ],
-    "ok": 2,
+    "ok": 3,
     "why": "A 50/50 split is maximum uncertainty for two classes."
    },
    {
     "q": "A split that leaves every group with the same yes/no ratio as before has information gain…",
     "a": [
-     "1",
-     "0",
      "negative",
-     "infinite"
+     "infinite",
+     "1",
+     "0"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Nothing became more certain."
    },
    {
     "q": "A random forest reduces variance mainly by…",
     "a": [
-     "using one very deep tree",
-     "averaging many trees trained on random samples",
      "scaling the features",
-     "removing the test set"
+     "removing the test set",
+     "one very deep tree",
+     "averaging many trees"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Independent mistakes cancel out in the vote."
    },
    {
     "q": "Your tree scores 100% on training data and 78% on validation. A good fix is…",
     "a": [
-     "grow it deeper",
-     "limit max_depth or min_samples_leaf",
-     "remove the validation set",
-     "use more features"
+     "limit max_depth",
+     "drop the validation set",
+     "add more features",
+     "grow the tree deeper"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "It's memorising; constrain its growth."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how a decision tree picks which question to ask first.",
+   "pts": [
+    "It tries every possible question on the training data.",
+    "It keeps the one that leaves the groups most pure, measured by the drop in entropy (information gain).",
+    "Then it repeats inside each branch, which is why you limit depth to stop it memorising."
+   ]
+  },
+  "read": 0
  },
  "w19-2": {
   "src": [
@@ -134,9 +183,19 @@
     "k": "idea",
     "h": "Two tables and a key",
     "src": 1,
-    "p": "A conversation has many messages: a **one-to-many** relationship. Model it as two tables:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` is a **foreign key**: it points at a row in `conversations`. Each fact lives in one place, so nothing gets out of sync.",
+    "p": "Your chat app forgets everything when it restarts. Time to give it memory. A conversation has many messages: a **one-to-many** relationship. Model it as two tables:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` is a **foreign key**: it points at a row in `conversations`. Each fact lives in one place, so nothing gets out of sync.",
     "code": "import sqlite3, json\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\n  CREATE TABLE conversations (id INTEGER PRIMARY KEY, created_at TEXT DEFAULT CURRENT_TIMESTAMP);\n  CREATE TABLE messages (\n    id INTEGER PRIMARY KEY,\n    conversation_id INTEGER NOT NULL REFERENCES conversations(id),\n    role TEXT CHECK (role IN ('user', 'assistant')),\n    text TEXT NOT NULL, sources TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);\n  CREATE INDEX idx_msg_conv ON messages(conversation_id, id);\n\"\"\")\nprint([r[0] for r in db.execute(\"SELECT name FROM sqlite_master WHERE type = 'table'\")])",
     "out": "['conversations', 'messages']",
+    "check": {
+     "q": "One conversation, 12 messages. How many rows in each table?",
+     "a": [
+      "1 and 12",
+      "12 and 12",
+      "12 and 1"
+     ],
+     "ok": 0,
+     "why": "One row in conversations, and 12 rows in messages that all point to it."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 164\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"10\" width=\"120\" height=\"74\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"68\" y=\"30\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s1\">conversations</text><text x=\"20\" y=\"52\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">id  PK</text><text x=\"20\" y=\"72\" text-anchor=\"start\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">created_at</text><rect x=\"176\" y=\"10\" width=\"156\" height=\"146\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"254\" y=\"30\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">messages</text><text x=\"188\" y=\"52\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">id  PK</text><text x=\"188\" y=\"70\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">conversation_id FK</text><text x=\"188\" y=\"88\" text-anchor=\"start\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">role</text><text x=\"188\" y=\"106\" text-anchor=\"start\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">text</text><text x=\"188\" y=\"124\" text-anchor=\"start\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">sources</text><text x=\"188\" y=\"142\" text-anchor=\"start\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">created_at</text><g class=\"s3\"><line x1=\"186\" y1=\"70\" x2=\"132\" y2=\"52\" style=\"stroke:var(--gold);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M132.0 52.0L138.9 51.1L137.0 56.9z\" style=\"fill:var(--gold)\"/></g><text x=\"150\" y=\"104\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink-muted)\" class=\"s3\">one</text><text x=\"150\" y=\"118\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink-muted)\" class=\"s3\">to many</text></svg>",
      "alt": "Two table boxes. conversations has id and created_at. messages has id, conversation_id, role, text, sources and created_at. An arrow from messages.conversation_id points to conversations.id: one conversation, many messages.",
@@ -149,7 +208,17 @@
     "src": 0,
     "p": "Never paste user text into SQL with an f-string. A question like `'); DROP TABLE messages; --` would run as SQL. That's **SQL injection**, one of the oldest attacks on the web.\n\nUse `?` placeholders and pass values separately. The database treats them strictly as data, never as code. Here the list of source URLs is stored as JSON text in one column.",
     "code": "cur = db.execute(\"INSERT INTO conversations DEFAULT VALUES\")\ncid = cur.lastrowid\nfor role, text, src in [(\"user\", \"Can I work 30 hours?\", None),\n                        (\"assistant\", \"During semester the limit is 48 hours a fortnight [1].\", [\"https://immi.homeaffairs.gov.au\"]),\n                        (\"user\", \"What about in the holidays?\", None)]:\n    db.execute(\"INSERT INTO messages (conversation_id, role, text, sources) VALUES (?, ?, ?, ?)\",\n               (cid, role, text, json.dumps(src)))\nprint(db.execute(\"SELECT COUNT(*) FROM messages WHERE conversation_id = ?\", (cid,)).fetchone())",
-    "out": "(3,)"
+    "out": "(3,)",
+    "check": {
+     "q": "Which line is safe from SQL injection?",
+     "a": [
+      "execute(\"... ?\", (text,))",
+      "execute(f\"... '{text}'\")",
+      "execute(\"... \" + text)"
+     ],
+     "ok": 0,
+     "why": "The ? placeholder sends text as data, so it can never run as SQL."
+    }
    },
    {
     "k": "example",
@@ -163,7 +232,17 @@
     "k": "mistake",
     "h": "Sending the whole history every time",
     "src": 0,
-    "p": "Every message you send costs tokens, and very long histories also bury the latest question. Old turns rarely matter for a follow-up like \"what about in the holidays?\".\n\nSend the last few turns, and keep the **current question's** retrieved sources fresh: retrieve again for each question instead of reusing chunks from five turns ago. A follow-up often needs different pages."
+    "p": "Every message you send costs tokens, and very long histories also bury the latest question. Old turns rarely matter for a follow-up like \"what about in the holidays?\".\n\nSend the last few turns, and keep the **current question's** retrieved sources fresh: retrieve again for each question instead of reusing chunks from five turns ago. A follow-up often needs different pages.",
+    "check": {
+     "q": "A chat has 400 messages. What do you send with a new question?",
+     "a": [
+      "The last few messages",
+      "No history at all",
+      "All 400 messages"
+     ],
+     "ok": 0,
+     "why": "Recent turns are what a follow-up needs, and they keep tokens and cost down."
+    }
    },
    {
     "k": "real",
@@ -177,23 +256,23 @@
    {
     "q": "messages.conversation_id is…",
     "a": [
-     "a primary key",
-     "a foreign key pointing to conversations",
-     "a text field",
-     "an index only"
+     "just an index",
+     "the primary key",
+     "a foreign key",
+     "a plain text field"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "It links each message to its conversation."
    },
    {
     "q": "Why use ? placeholders instead of an f-string?",
     "a": [
-     "Speed",
-     "So user text can never run as SQL",
-     "SQLite requires it",
-     "Shorter code"
+     "The code is shorter",
+     "It runs faster",
+     "Text never runs as SQL",
+     "SQLite requires it"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Parameters are always treated as data."
    },
    {
@@ -207,7 +286,16 @@
     "ok": 1,
     "why": "Reverse them before sending, so they're in time order."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain SQL injection and how parameters stop it.",
+   "pts": [
+    "If you paste user text into SQL with an f-string, the text can contain SQL that runs.",
+    "Something like `'); DROP TABLE messages; --` could delete your data.",
+    "With ? placeholders the database treats the text as data only, never as SQL."
+   ]
+  },
+  "read": 0
  },
  "w19-3": {
   "src": [
@@ -229,9 +317,19 @@
     "k": "idea",
     "h": "First in, first out",
     "src": 0,
-    "p": "A **queue** adds at the back (enqueue) and removes from the front (dequeue), like a line at a shop. It's how you process things in arrival order: requests, print jobs, and the nodes of a breadth-first search.\n\nDon't use a list's `pop(0)`: it shifts every item, O(n). Python's `collections.deque` does both ends in O(1).",
+    "p": "Stacks were plates; queues are the line at a café. A **queue** adds at the back (enqueue) and removes from the front (dequeue), like a line at a shop. It's how you process things in arrival order: requests, print jobs, and the nodes of a breadth-first search.\n\nDon't use a list's `pop(0)`: it shifts every item, O(n). Python's `collections.deque` does both ends in O(1).",
     "code": "from collections import deque\nq = deque()\nfor job in [\"a\", \"b\", \"c\"]:\n    q.append(job)   # enqueue at the back\nprint(q.popleft())  # dequeue from the front\nprint(q)",
-    "out": "a\ndeque(['b', 'c'])"
+    "out": "a\ndeque(['b', 'c'])",
+    "check": {
+     "q": "Enqueue A, B, C, then dequeue. What comes out?",
+     "a": [
+      "C",
+      "B",
+      "A"
+     ],
+     "ok": 2,
+     "why": "First in, first out: A joined first."
+    }
    },
    {
     "k": "example",
@@ -240,6 +338,16 @@
     "p": "Push new items onto an **in** stack. To dequeue, pop from an **out** stack; if it's empty, first pour everything from in to out, which reverses the order so the oldest is on top.\n\nOne dequeue can cost O(n) when it pours. But each item is poured at most once in its life, so over n operations the total work is O(n): **O(1) amortized** per operation.",
     "code": "class MyQueue:\n    def __init__(self):\n        self.inn, self.out = [], []\n    def push(self, x):\n        self.inn.append(x)\n    def pop(self):\n        if not self.out:\n            while self.inn:\n                self.out.append(self.inn.pop())\n        return self.out.pop()\n\nq = MyQueue()\nfor x in [1, 2, 3]:\n    q.push(x)\nprint(q.pop(), q.pop())",
     "out": "1 2",
+    "check": {
+     "q": "When do you pour from the in stack to the out stack?",
+     "a": [
+      "When out is empty",
+      "When in is full",
+      "On every push"
+     ],
+     "ok": 0,
+     "why": "Only when out runs dry; otherwise its top is already the oldest item."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 160\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"42\" y=\"148\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s1\">in</text><rect x=\"20\" y=\"100\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"42.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"20\" y=\"66\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"42.0\" y=\"85.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"20\" y=\"32\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"42.0\" y=\"51.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><line x1=\"16\" y1=\"132\" x2=\"68\" y2=\"132\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><text x=\"118\" y=\"148\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s1\">out</text><line x1=\"92\" y1=\"132\" x2=\"144\" y2=\"132\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><g class=\"s2\"><line x1=\"150\" y1=\"70\" x2=\"190\" y2=\"70\" style=\"stroke:var(--gold);stroke-width:3px;stroke-linecap:round\"/><path d=\"M190.0 70.0L182.4 73.7L182.4 66.3z\" style=\"fill:var(--gold)\"/></g><text x=\"170\" y=\"58\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink)\" class=\"s2\">pour</text><text x=\"222\" y=\"148\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s2\">in</text><line x1=\"196\" y1=\"132\" x2=\"248\" y2=\"132\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><text x=\"298\" y=\"148\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s2\">out</text><rect x=\"276\" y=\"100\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"298.0\" y=\"119.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">3</text><rect x=\"276\" y=\"66\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"298.0\" y=\"85.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">2</text><rect x=\"276\" y=\"32\" width=\"44\" height=\"30\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"298.0\" y=\"51.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><line x1=\"272\" y1=\"132\" x2=\"324\" y2=\"132\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><text x=\"298\" y=\"22\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">pop → 1</text></svg>",
      "alt": "Left: the in stack holds 1, 2, 3 with 3 on top; out is empty. After pouring, in is empty and out holds 3, 2, 1 with 1 on top, so pop returns 1, the oldest.",
@@ -250,7 +358,17 @@
     "k": "idea",
     "h": "A circular buffer",
     "src": 0,
-    "p": "A fixed-size queue can live in an array with two indexes, **head** and **tail**, that wrap around to 0 when they reach the end (using `% capacity`). Nothing ever shifts.\n\nThis is how many systems buffer data between a fast producer and a slow consumer: audio, network packets, log lines. When it's full, you must choose: block, refuse, or overwrite the oldest."
+    "p": "A fixed-size queue can live in an array with two indexes, **head** and **tail**, that wrap around to 0 when they reach the end (using `% capacity`). Nothing ever shifts.\n\nThis is how many systems buffer data between a fast producer and a slow consumer: audio, network packets, log lines. When it's full, you must choose: block, refuse, or overwrite the oldest.",
+    "check": {
+     "q": "Capacity 5, tail at index 4. Where does the next item go?",
+     "a": [
+      "Index 0",
+      "Index 4",
+      "Index 5"
+     ],
+     "ok": 0,
+     "why": "(4 + 1) % 5 = 0: it wraps around."
+    }
    },
    {
     "k": "example",
@@ -265,44 +383,63 @@
     "h": "Using a list as a queue",
     "src": 0,
     "p": "`list.pop(0)` looks harmless in a small test. In a breadth-first search over 100,000 nodes, it turns an O(n) algorithm into O(n²) because every pop shifts the whole list.\n\nWhenever you see \"process in arrival order\", reach for `deque` and `popleft()`.",
-    "tip": "If you hear \"level by level\" or \"shortest number of steps\", think queue."
+    "tip": "If you hear \"level by level\" or \"shortest number of steps\", think queue.",
+    "check": {
+     "q": "What should you use for a fast queue in Python?",
+     "a": [
+      "list.pop(0)",
+      "collections.deque",
+      "list.insert(0, x)"
+     ],
+     "ok": 1,
+     "why": "deque pops from the front in O(1); a list shifts everything."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Which gives O(1) removal from the front in Python?",
     "a": [
-     "list.pop(0)",
-     "deque.popleft()",
      "list.remove(x)",
-     "sorted()"
+     "sorted()",
+     "list.pop(0)",
+     "deque.popleft()"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "deque is built for both ends."
    },
    {
     "q": "In the two-stack queue, why is each operation O(1) amortized?",
     "a": [
-     "Stacks are fast",
-     "Each item moves from in to out at most once",
-     "It never pours",
-     "Python optimises it"
+     "It never pours at all",
+     "Python optimises it",
+     "Stacks are just fast",
+     "Each item pours once"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Total pouring over n operations is at most n."
    },
    {
     "q": "Generate Parentheses: when may you add \")\"?",
     "a": [
-     "Any time",
-     "When closes < opens",
      "Only at the end",
-     "When opens = n"
+     "When opens = n",
+     "At any time",
+     "When closes < opens"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Otherwise it closes nothing and the string is invalid."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how two stacks can act as a queue with O(1) amortized operations.",
+   "pts": [
+    "Push new items onto the in stack.",
+    "To dequeue, pop from the out stack; if it's empty, pour everything from in to out, which reverses the order.",
+    "Each item is poured at most once, so the average cost per operation stays constant."
+   ]
+  },
+  "read": 0
  },
  "w20-1": {
   "src": [
@@ -324,13 +461,33 @@
     "k": "idea",
     "h": "A test set you trust",
     "src": 1,
-    "p": "A RAG system can't be judged by trying a few questions you like. Build a fixed test set in a CSV:\n- the question, and its language\n- **should it answer?** yes or no\n- the expected source URL\n\nInclude the hard cases on purpose: questions the sources don't cover, questions about someone's personal visa case, and the same question in English and Vietnamese. Write them before you look at the system's answers, so you don't bend the test to fit."
+    "p": "Trying a few questions you like isn't testing. This lesson makes your project measurable. A RAG system can't be judged by trying a few questions you like. Build a fixed test set in a CSV:\n- the question, and its language\n- **should it answer?** yes or no\n- the expected source URL\n\nInclude the hard cases on purpose: questions the sources don't cover, questions about someone's personal visa case, and the same question in English and Vietnamese. Write them before you look at the system's answers, so you don't bend the test to fit.",
+    "check": {
+     "q": "Which row belongs in the test set?",
+     "a": [
+      "A question it should refuse",
+      "Questions with no expected answer",
+      "Only questions it answers well"
+     ],
+     "ok": 0,
+     "why": "Refusals matter as much as answers, so the set needs both, each with what should happen."
+    }
    },
    {
     "k": "idea",
     "h": "Two numbers that matter",
     "src": 2,
     "p": "Each question ends in one of four outcomes:\n- should answer, did answer correctly: a **true answer**\n- should refuse, did refuse: a **true refusal**\n- should answer, but refused: overcautious\n- should refuse, but answered: the dangerous one\n\nAccuracy over the answerable questions tells you it's useful. The refusal rate over the questions it should refuse tells you it's safe. Report both; either alone can look great while the other is terrible.",
+    "check": {
+     "q": "It answered a question it should have refused. What's that outcome called?",
+     "a": [
+      "A true answer",
+      "A true refusal",
+      "A false answer"
+     ],
+     "ok": 2,
+     "why": "It should have refused but answered: that's the dangerous kind of mistake."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 160\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"130\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">answered</text><text x=\"250\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">refused</text><text x=\"64\" y=\"52\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">should</text><text x=\"64\" y=\"66\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">answer</text><text x=\"64\" y=\"112\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">should</text><text x=\"64\" y=\"126\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">refuse</text><rect x=\"72\" y=\"24\" width=\"116\" height=\"54\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"130.0\" y=\"55.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink)\" class=\"s1\">true answer</text><rect x=\"192\" y=\"24\" width=\"116\" height=\"54\" rx=\"6\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s2\"/><text x=\"250.0\" y=\"55.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s2\">overcautious</text><rect x=\"72\" y=\"84\" width=\"116\" height=\"54\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--no-ink);stroke-width:2px\" class=\"s3\"/><text x=\"130.0\" y=\"115.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--no-ink)\" class=\"s3\">dangerous</text><rect x=\"192\" y=\"84\" width=\"116\" height=\"54\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"250.0\" y=\"115.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink)\" class=\"s1\">true refusal</text></svg>",
      "alt": "A 2 by 2 grid. Should answer and answered: true answer. Should answer but refused: overcautious. Should refuse but answered: dangerous. Should refuse and refused: true refusal.",
@@ -349,7 +506,17 @@
     "k": "idea",
     "h": "Change one thing at a time",
     "src": 1,
-    "p": "When you compare two chunk sizes, keep everything else fixed: same questions, same prompt, same model, temperature 0. Otherwise you can't tell which change moved the score.\n\nSave every run's answers with a note of what changed. Then a later change that breaks something shows up as a drop in a number you're already tracking. That's **regression testing**: rerun the whole set after every change."
+    "p": "When you compare two chunk sizes, keep everything else fixed: same questions, same prompt, same model, temperature 0. Otherwise you can't tell which change moved the score.\n\nSave every run's answers with a note of what changed. Then a later change that breaks something shows up as a drop in a number you're already tracking. That's **regression testing**: rerun the whole set after every change.",
+    "check": {
+     "q": "You change chunk size and the prompt together, and the score rises. What do you know?",
+     "a": [
+      "Chunk size helped",
+      "The prompt helped",
+      "Not which one helped"
+     ],
+     "ok": 2,
+     "why": "Two changes at once can't be told apart: change one thing per run."
+    }
    },
    {
     "k": "mistake",
@@ -363,37 +530,46 @@
    {
     "q": "Which outcome is the most dangerous for Project 1?",
     "a": [
-     "Refusing an answerable question",
-     "Answering a question it should refuse",
      "A slow answer",
-     "A long answer"
+     "A long answer",
+     "Refusing an answerable question",
+     "Answering a question it should refuse"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Confident answers outside the sources can mislead people about their visa."
    },
    {
     "q": "Why keep temperature 0 when comparing two chunk sizes?",
     "a": [
-     "It's cheaper",
-     "So randomness doesn't hide the effect of the change",
-     "Higher temperatures are banned",
-     "It makes answers longer"
+     "Randomness won't hide it",
+     "High ones are banned",
+     "Answers get longer",
+     "It's cheaper to run"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Change one thing; hold the rest still."
    },
    {
     "q": "In the scored run above, accuracy on answerable questions is…",
     "a": [
+     "3/4",
      "4/6",
      "5/6",
-     "6/10",
-     "3/4"
+     "6/10"
     ],
-    "ok": 0,
+    "ok": 1,
     "why": "Questions 1, 2, 5 and 6 are correct; 3 is wrong and 4 was refused."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you'd prove your RAG app is getting better, not just different.",
+   "pts": [
+    "Keep a fixed test set of questions, including ones it should refuse, each with the expected outcome.",
+    "Score each run the same way: correct answers and correct refusals.",
+    "Change one thing per run, at temperature 0, so the score change has one cause."
+   ]
+  },
+  "read": 1
  },
  "w20-2": {
   "src": [
@@ -415,9 +591,19 @@
     "k": "idea",
     "h": "Trees are recursive",
     "src": 0,
-    "p": "A **binary tree** node has a value and up to two children, `left` and `right`. Each child is itself the root of a smaller tree. So most tree problems have a two-line shape:\n- **base case**: an empty tree (`None`) has an obvious answer\n- **recursive case**: combine the answers from the left and right subtrees\n\nThe **depth** of a node is its distance from the root; the **height** of a tree is the depth of its deepest leaf.",
+    "p": "A folder holds files and more folders, each with files and more folders: that's a tree. A **binary tree** node has a value and up to two children, `left` and `right`. Each child is itself the root of a smaller tree. So most tree problems have a two-line shape:\n- **base case**: an empty tree (`None`) has an obvious answer\n- **recursive case**: combine the answers from the left and right subtrees\n\nThe **depth** of a node is its distance from the root; the **height** of a tree is the depth of its deepest leaf.",
     "code": "class T:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef max_depth(n):\n    if not n:\n        return 0\n    return 1 + max(max_depth(n.left), max_depth(n.right))\n\nroot = T(3, T(9), T(20, T(15), T(7)))\nprint(max_depth(root))",
     "out": "3",
+    "check": {
+     "q": "What does `depth(None)` return in the usual max-depth function?",
+     "a": [
+      "1",
+      "None",
+      "0"
+     ],
+     "ok": 2,
+     "why": "An empty tree has depth 0: that's the base case."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"170\" y1=\"26\" x2=\"110\" y2=\"72\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"170\" y1=\"26\" x2=\"230\" y2=\"72\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"230\" y1=\"72\" x2=\"196\" y2=\"118\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"230\" y1=\"72\" x2=\"264\" y2=\"118\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><circle cx=\"170\" cy=\"26\" r=\"15\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"170\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><circle cx=\"110\" cy=\"72\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"110\" y=\"76.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">9</text><circle cx=\"230\" cy=\"72\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"230\" y=\"76.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">20</text><circle cx=\"196\" cy=\"118\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"196\" y=\"122.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">15</text><circle cx=\"264\" cy=\"118\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"264\" y=\"122.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">7</text><text x=\"20\" y=\"30\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">depth 1</text><text x=\"20\" y=\"76\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">depth 2</text><text x=\"20\" y=\"122\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">depth 3</text></svg>",
      "alt": "A tree: 3 at the root, children 9 and 20, and 20 has children 15 and 7. Labels show depth 1, 2 and 3.",
@@ -430,7 +616,34 @@
     "src": 2,
     "p": "Invert Binary Tree: swap each node's children, then invert both subtrees. Same Tree: two trees match if both are empty, or both roots have equal values **and** their left and right subtrees match.\n\nEach node is visited once: O(n) time. Recursion uses the call stack, O(h) for a tree of height h. That's O(log n) when balanced and O(n) when the tree is a long chain.",
     "code": "def invert(n):\n    if n:\n        n.left, n.right = invert(n.right), invert(n.left)\n    return n\ndef same(a, b):\n    if not a or not b:\n        return a is b\n    return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)\ndef preorder(n):\n    return [n.val] + preorder(n.left) + preorder(n.right) if n else []\nprint(preorder(invert(T(4, T(2, T(1), T(3)), T(7, T(6), T(9))))))\nprint(same(T(1, T(2)), T(1, T(2))), same(T(1, T(2)), T(1, None, T(2))))",
-    "out": "[4, 7, 9, 6, 2, 3, 1]\nTrue False"
+    "out": "[4, 7, 9, 6, 2, 3, 1]\nTrue False",
+    "check": {
+     "q": "After inverting, where does the root's old left child go?",
+     "a": [
+      "It moves right",
+      "It's removed",
+      "It stays left"
+     ],
+     "ok": 0,
+     "why": "Inverting swaps every node's left and right children."
+    }
+   },
+   {
+    "k": "try",
+    "h": "Count the nodes",
+    "src": 0,
+    "p": "Same two-line shape as max depth. Count every node in a tree. What goes in the blank?",
+    "code": "def count(n):\n    if n is None:\n        return 0\n    return ____",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "max(count(n.left), count(n.right))",
+      "1 + count(n.left) + count(n.right)",
+      "count(n.left) + count(n.right)"
+     ],
+     "ok": 1,
+     "why": "This node counts as 1, plus everything in both subtrees."
+    }
    },
    {
     "k": "idea",
@@ -438,7 +651,17 @@
     "src": 1,
     "p": "Recursion goes deep first. To go **level by level**, use a queue: start with the root, and each round take every node currently in the queue, which is exactly one level, and add their children.\n\nCounting rounds gives the depth without recursion. The same loop gives level-order traversal, the right side view, and shortest paths in graphs later.",
     "code": "from collections import deque\ndef depth_bfs(root):\n    q, d = deque([root] if root else []), 0\n    while q:\n        d += 1\n        for _ in range(len(q)):\n            n = q.popleft()\n            q.extend(c for c in (n.left, n.right) if c)\n    return d\n\nprint(depth_bfs(root))",
-    "out": "3"
+    "out": "3",
+    "check": {
+     "q": "Which order does breadth-first visit a tree in?",
+     "a": [
+      "Largest first",
+      "Level by level",
+      "Deepest first"
+     ],
+     "ok": 1,
+     "why": "The queue holds one level at a time, so you go across before you go down."
+    }
    },
    {
     "k": "mistake",
@@ -451,37 +674,46 @@
    {
     "q": "max_depth(None) should return…",
     "a": [
-     "None",
-     "0",
      "1",
-     "-1"
+     "-1",
+     "None",
+     "0"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "An empty tree has no levels."
    },
    {
     "q": "Recursive tree traversal on a balanced tree of n nodes uses stack space…",
     "a": [
-     "O(1)",
-     "O(log n)",
      "O(n²)",
-     "O(n log n)"
+     "O(n log n)",
+     "O(1)",
+     "O(log n)"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The stack holds one frame per level of height."
    },
    {
     "q": "In BFS, `for _ in range(len(q))` processes…",
     "a": [
-     "one node",
      "exactly one level",
      "the whole tree",
-     "only leaves"
+     "only leaves",
+     "one node"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The queue holds one full level at the start of each round."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how recursion solves Maximum Depth of Binary Tree.",
+   "pts": [
+    "Base case: an empty tree (None) has depth 0.",
+    "Otherwise the depth is 1 plus the larger depth of the left and right subtrees.",
+    "Each subtree is a smaller tree, so the same function solves it."
+   ]
+  },
+  "read": 1
  },
  "w21-1": {
   "src": [
@@ -501,32 +733,62 @@
   "cards": [
    {
     "h": "An image is a recipe, a container is a running copy",
-    "p": "The Dockerfile lists the steps to build an image: base system, dependencies, your code, the start command. docker run starts a container from it, the same on your laptop and on AWS.",
-    "src": 0
+    "p": "\"It works on my machine\" stops being a problem once your app ships in a container. The Dockerfile lists the steps to build an image: base system, dependencies, your code, the start command. docker run starts a container from it, the same on your laptop and on AWS.",
+    "src": 0,
+    "check": {
+     "q": "You run the same image three times. How many containers?",
+     "a": [
+      "Three",
+      "None until you push",
+      "One"
+     ],
+     "ok": 0,
+     "why": "One recipe, three running copies."
+    }
    },
    {
     "h": "A small FastAPI Dockerfile",
     "p": "Copy requirements first so Docker can cache the install step when only your code changes.",
     "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
-    "src": 1
+    "src": 1,
+    "check": {
+     "q": "You only changed main.py. Which step can Docker skip thanks to the cache?",
+     "a": [
+      "Installing the requirements",
+      "Copying your code",
+      "Starting uvicorn"
+     ],
+     "ok": 0,
+     "why": "requirements.txt didn't change, so the install layer is reused."
+    }
    },
    {
     "h": "Secrets at run time, not build time",
     "p": "Never COPY .env into the image. Add it to .dockerignore and pass it when running.",
     "code": "docker build -t project1 .\ndocker run --env-file .env -p 8000:8000 project1",
-    "src": 2
+    "src": 2,
+    "check": {
+     "q": "How should the API key reach the container?",
+     "a": [
+      "Passed in when you run it",
+      "Written in the Dockerfile",
+      "COPY .env into the image"
+     ],
+     "ok": 0,
+     "why": "Anything baked into the image travels with it; pass secrets at run time instead."
+    }
    }
   ],
   "quiz": [
    {
     "q": "Why copy requirements.txt before the rest of the code?",
     "a": [
-     "Docker requires that order",
-     "So the dependency install is cached when only code changes",
-     "It makes the image smaller",
-     "To hide the code"
+     "It hides the code",
+     "Docker needs that order",
+     "Installs stay cached",
+     "The image gets smaller"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Layers are cached until something they depend on changes."
    },
    {
@@ -543,15 +805,24 @@
    {
     "q": "Why --host 0.0.0.0 for uvicorn inside Docker?",
     "a": [
-     "It's faster",
-     "So it accepts connections from outside the container",
-     "It enables HTTPS",
-     "It isn't needed"
+     "It turns on HTTPS",
+     "It isn't needed",
+     "It runs faster",
+     "Outside can connect"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "127.0.0.1 would only listen inside the container."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why the Dockerfile copies requirements.txt before the rest of your code.",
+   "pts": [
+    "Docker builds in layers and reuses any layer whose inputs haven't changed.",
+    "Requirements change rarely; your code changes all the time.",
+    "Copying requirements first means the slow install step is cached when only your code changes."
+   ]
+  },
+  "read": 1
  },
  "w21-2": {
   "src": [
@@ -569,20 +840,50 @@
     "k": "idea",
     "h": "One page, one column",
     "src": 0,
-    "p": "Recruiters skim a resume in seconds, often after software has parsed it. Keep it to **one page**, one column, standard headings, no tables or graphics that confuse parsers.\n\nOrder: contact (with GitHub and LinkedIn links), education, **projects**, skills, work. For an AI placement, projects matter most: put them above work experience while your jobs aren't in tech."
+    "p": "Your resume gets seconds of attention, so every line has to earn its place. Recruiters skim a resume in seconds, often after software has parsed it. Keep it to **one page**, one column, standard headings, no tables or graphics that confuse parsers.\n\nOrder: contact (with GitHub and LinkedIn links), education, **projects**, skills, work. For an AI placement, projects matter most: put them above work experience while your jobs aren't in tech.",
+    "check": {
+     "q": "Which layout parses most reliably?",
+     "a": [
+      "One column, standard headings",
+      "A designed PDF poster",
+      "Two columns with icons"
+     ],
+     "ok": 0,
+     "why": "Software reads simple one-column resumes best, and so do skimming humans."
+    }
    },
    {
     "k": "idea",
     "h": "Action, method, result",
     "src": 1,
-    "p": "Each bullet: a strong verb, what you did and how, and a result, with a number where you can.\n\nWeak: \"Worked on a chatbot project using Python.\"\nStrong: \"Built a RAG assistant in Python and FastAPI that answers visa questions from 120 official pages with cited sources; 87% accuracy on a 100-question test set.\"\n\nThe strong one says what, how, and how well, and every claim in it can be checked."
+    "p": "Each bullet: a strong verb, what you did and how, and a result, with a number where you can.\n\nWeak: \"Worked on a chatbot project using Python.\"\nStrong: \"Built a RAG assistant in Python and FastAPI that answers visa questions from 120 official pages with cited sources; 87% accuracy on a 100-question test set.\"\n\nThe strong one says what, how, and how well, and every claim in it can be checked.",
+    "check": {
+     "q": "Which bullet follows action, method, result?",
+     "a": [
+      "Built a FastAPI app; cut replies to 2 s",
+      "Passionate about clean code",
+      "Worked on a Python project"
+     ],
+     "ok": 0,
+     "why": "A verb, what you did, and a measurable result."
+    }
    },
    {
     "k": "mistake",
     "h": "Listing tools instead of work",
     "src": 0,
     "p": "A skills line like \"Python, NumPy, pandas, PyTorch, Docker, AWS, Kubernetes\" proves nothing on its own, and every item is a question you may be asked in an interview.\n\nOnly list what you can explain and have used in a project. Then make sure each one appears in a project bullet too, where it shows what you **did** with it.",
-    "tip": "Read each line out loud and ask: could I talk about this for 2 minutes? If not, cut it."
+    "tip": "Read each line out loud and ask: could I talk about this for 2 minutes? If not, cut it.",
+    "check": {
+     "q": "Should Kubernetes go on your resume if you've only read about it?",
+     "a": [
+      "Only in bold",
+      "Yes, it looks good",
+      "No, you'll be asked"
+     ],
+     "ok": 2,
+     "why": "Every listed tool is an interview question you need to answer."
+    }
    },
    {
     "k": "real",
@@ -595,37 +896,46 @@
    {
     "q": "Which bullet is strongest?",
     "a": [
+     "Built a RAG app: 87% on 100 tests",
+     "Passionate about AI and data",
      "Responsible for a chatbot",
-     "Worked with Python and APIs",
-     "Built a RAG app answering from 120 official pages; 87% accuracy on 100 test questions",
-     "Passionate about AI"
+     "Worked with Python and APIs"
     ],
-    "ok": 2,
+    "ok": 0,
     "why": "It has an action, a method and a measured result."
    },
    {
     "q": "For an AI placement with no tech jobs yet, projects go…",
     "a": [
-     "at the bottom",
      "above work experience",
      "on page 2",
-     "in a cover letter only"
+     "in a cover letter only",
+     "at the bottom"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "They're your strongest evidence."
    },
    {
     "q": "Why avoid listing tools you've barely used?",
     "a": [
-     "Space",
-     "Each one invites interview questions you can't answer",
-     "Recruiters dislike lists",
-     "Parsers skip them"
+     "Parsers skip over them",
+     "It saves space",
+     "You'll be quizzed on them",
+     "Recruiters dislike lists"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Every line on the page is fair game."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what makes a strong resume bullet, using one of your own projects.",
+   "pts": [
+    "Start with a strong action verb.",
+    "Say what you did and how, naming the tools that matter.",
+    "End with a result, with a number if you can, that you could explain in an interview."
+   ]
+  },
+  "read": 1
  },
  "w21-3": {
   "src": [
@@ -643,9 +953,19 @@
     "k": "idea",
     "h": "Return one thing, track another",
     "src": 0,
-    "p": "Diameter of Binary Tree asks for the longest path between any two nodes, which may not pass through the root.\n\nAt each node, the longest path **through** it is left height + right height. But what the node passes up to its parent is only its height, because a path can't fork. So the recursive function **returns** the height and **updates** a best-so-far diameter on the side.",
+    "p": "Some tree problems need two answers from each subtree at once. Diameter of Binary Tree asks for the longest path between any two nodes, which may not pass through the root.\n\nAt each node, the longest path **through** it is left height + right height. But what the node passes up to its parent is only its height, because a path can't fork. So the recursive function **returns** the height and **updates** a best-so-far diameter on the side.",
     "code": "class T:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\ndef diameter(root):\n    best = 0\n    def height(n):\n        nonlocal best\n        if not n:\n            return 0\n        l, r = height(n.left), height(n.right)\n        best = max(best, l + r)\n        return 1 + max(l, r)\n    height(root)\n    return best\n\nprint(diameter(T(1, T(2, T(4), T(5)), T(3))))",
     "out": "3",
+    "check": {
+     "q": "A node's left subtree has height 3 and right has height 2. What's the longest path through it, in edges?",
+     "a": [
+      "3",
+      "6",
+      "5"
+     ],
+     "ok": 2,
+     "why": "Left height plus right height: 3 + 2 = 5 edges."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"170\" y1=\"26\" x2=\"110\" y2=\"72\" style=\"stroke:var(--g);stroke-width:4px;stroke-linecap:round\" class=\"s2\"/><line x1=\"170\" y1=\"26\" x2=\"230\" y2=\"72\" style=\"stroke:var(--g);stroke-width:4px;stroke-linecap:round\" class=\"s2\"/><line x1=\"110\" y1=\"72\" x2=\"76\" y2=\"118\" style=\"stroke:var(--g);stroke-width:4px;stroke-linecap:round\" class=\"s2\"/><line x1=\"110\" y1=\"72\" x2=\"144\" y2=\"118\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><circle cx=\"170\" cy=\"26\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"170\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><circle cx=\"110\" cy=\"72\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"110\" y=\"76.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><circle cx=\"230\" cy=\"72\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"230\" y=\"76.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><circle cx=\"76\" cy=\"118\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"76\" y=\"122.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><circle cx=\"144\" cy=\"118\" r=\"15\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"144\" y=\"122.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><text x=\"330\" y=\"112\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">path 4-2-1-3</text><text x=\"330\" y=\"130\" text-anchor=\"end\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s3\">3 edges</text><text x=\"30\" y=\"30\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">at 1: left height 2</text><text x=\"30\" y=\"46\" text-anchor=\"start\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">right height 1</text></svg>",
      "alt": "A tree with root 1, children 2 and 3, and 2 has children 4 and 5. The path 4, 2, 1, 3 is highlighted: 3 edges, the diameter.",
@@ -658,13 +978,33 @@
     "src": 1,
     "p": "A tree is balanced if, at every node, the two subtree heights differ by at most 1. Checking heights separately at each node is O(n²) on a long chain.\n\nInstead, return the height, or −1 as a signal meaning \"already unbalanced below\". Once any subtree returns −1, pass it straight up. One visit per node: O(n).",
     "code": "def balanced(root):\n    def h(n):\n        if not n:\n            return 0\n        l, r = h(n.left), h(n.right)\n        if l < 0 or r < 0 or abs(l - r) > 1:\n            return -1\n        return 1 + max(l, r)\n    return h(root) >= 0\n\nprint(balanced(T(3, T(9), T(20, T(15), T(7)))), balanced(T(1, T(2, T(3, T(4))))))",
-    "out": "True False"
+    "out": "True False",
+    "check": {
+     "q": "Left height 4, right height 2. Is this node balanced?",
+     "a": [
+      "Yes",
+      "No",
+      "Only if leaves match"
+     ],
+     "ok": 1,
+     "why": "They differ by 2, more than the allowed 1."
+    }
    },
    {
     "k": "mistake",
     "h": "Recomputing heights from scratch",
     "src": 1,
-    "p": "The obvious solution calls `height()` at every node, and `height()` itself walks the whole subtree. On a balanced tree that's O(n log n); on a chain it's O(n²).\n\nWhenever a tree solution calls a full traversal **inside** another traversal, ask whether one bottom-up pass could return everything the parent needs."
+    "p": "The obvious solution calls `height()` at every node, and `height()` itself walks the whole subtree. On a balanced tree that's O(n log n); on a chain it's O(n²).\n\nWhenever a tree solution calls a full traversal **inside** another traversal, ask whether one bottom-up pass could return everything the parent needs.",
+    "check": {
+     "q": "Calling height() separately at every node of a long chain costs…",
+     "a": [
+      "O(n log n)",
+      "O(n²)",
+      "O(n)"
+     ],
+     "ok": 1,
+     "why": "Each call walks the rest of the chain, n times over."
+    }
    },
    {
     "k": "real",
@@ -677,23 +1017,23 @@
    {
     "q": "In Diameter, the recursive function returns…",
     "a": [
-     "the diameter",
      "the height",
      "the node count",
-     "a boolean"
+     "a boolean",
+     "the diameter"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "The parent needs height; the diameter is tracked separately."
    },
    {
     "q": "Why return −1 in the balanced check?",
     "a": [
-     "It's the height of None",
-     "To signal 'unbalanced below' and stop early",
+     "To flag and stop early",
      "Python needs a number",
-     "To count nodes"
+     "To count the nodes",
+     "It's the height of None"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "It carries the failure up without extra passes."
    },
    {
@@ -707,7 +1047,16 @@
     "ok": 2,
     "why": "It degenerates into a chain."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how Diameter of Binary Tree can be solved in one pass.",
+   "pts": [
+    "Each recursive call returns its subtree's height.",
+    "At each node, left height plus right height is the longest path through that node; keep the best seen so far.",
+    "Every node is visited once, so it's O(n)."
+   ]
+  },
+  "read": 0
  },
  "w22-1": {
   "src": [
@@ -719,20 +1068,20 @@
   "cards": [
    {
     "h": "Uni first this week",
-    "p": "List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson only.",
-    "src": 0
+    "src": 0,
+    "p": "Assignments come first this week. List what's due in the next two weeks and spend your study evenings on it. If you finish early, do the DSA lesson only."
    }
   ],
   "quiz": [
    {
     "q": "This week, plan work comes…",
     "a": [
-     "before uni",
-     "after uni assignments, and only the DSA lesson",
      "instead of uni",
-     "never again"
+     "never again",
+     "before uni work",
+     "after uni, DSA only"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Marks matter for placement selection."
    }
   ]
@@ -747,20 +1096,30 @@
   "cards": [
    {
     "h": "Speed comes from repeats",
-    "p": "Pick the two tree problems you were slowest on. Solve them again from a blank editor and time yourself. Aim to beat your first time.",
-    "src": 0
+    "src": 0,
+    "p": "Pick the two tree problems you were slowest on. Solve them again from a blank editor and time yourself. Aim to beat your first time: in interviews, **recognising the pattern quickly** is half of the job.",
+    "check": {
+     "q": "Which redo builds interview speed best?",
+     "a": [
+      "Read your old solution",
+      "Blank editor, timed",
+      "Watch a walkthrough"
+     ],
+     "ok": 1,
+     "why": "Producing it again, against the clock, is exactly the skill an interview tests."
+    }
    }
   ],
   "quiz": [
    {
     "q": "The goal of redoing slow problems is…",
     "a": [
+     "earning a badge",
+     "nothing at all",
      "memorising the code",
-     "recognising the pattern faster under time pressure",
-     "getting a badge",
-     "nothing"
+     "spotting the pattern faster"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Interviews are timed."
    }
   ]

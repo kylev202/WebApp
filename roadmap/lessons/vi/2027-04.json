@@ -3,24 +3,58 @@
   "cards": {
    "0": {
     "h": "Cây đặt các câu hỏi có/không",
-    "p": "**Cây quyết định** phân loại bằng cách đặt một câu hỏi ở mỗi nút (\"thu nhập > 50k?\", \"có visa không?\") và đi theo câu trả lời xuống đến một lá, nơi giữ dự đoán.\n\nCây xử lý được cả số lẫn hạng mục, không cần scale đặc trưng, và bạn đọc được lập luận ngay trên giấy. Điểm cuối quan trọng khi ai đó hỏi **vì sao** model quyết định như vậy."
+    "p": "Bạn vốn đã ra quyết định kiểu này: trời có mưa không? Rồi có xa không? Vậy thì đi tram. **Cây quyết định** phân loại bằng cách đặt một câu hỏi ở mỗi nút (\"thu nhập > 50k?\", \"có visa không?\") và đi theo câu trả lời xuống đến một lá, nơi giữ dự đoán.\n\nCây xử lý được cả số lẫn hạng mục, không cần scale đặc trưng, và bạn đọc được lập luận ngay trên giấy. Điểm cuối quan trọng khi ai đó hỏi **vì sao** model quyết định như vậy.",
+    "check": {
+     "q": "Một cây hỏi \"income > 50k?\" rồi \"has a visa?\". Một lần dự đoán tốn tối đa bao nhiêu câu hỏi?",
+     "why": "Bạn đi một đường từ gốc đến lá: mỗi tầng một câu hỏi.",
+     "a": {
+      "2": "1"
+     }
+    }
    },
    "1": {
     "h": "Chọn câu hỏi xóa được nhiều nghi ngờ nhất",
-    "p": "Huấn luyện mọc cây theo kiểu tham lam: ở mỗi nút, thử mọi câu hỏi có thể và giữ câu tách các lớp tốt nhất.\n\n\"Tốt nhất\" được đo bằng **entropy**, độ bất định của một nhóm tính bằng bit. Nhóm 50/50 có 1 bit; nhóm thuần nhất có 0. **Information gain** là entropy trước khi tách trừ đi entropy có trọng số sau khi tách. Câu hỏi có gain lớn nhất thắng, rồi quá trình lặp lại bên trong mỗi nhánh."
+    "p": "Huấn luyện mọc cây theo kiểu tham lam: ở mỗi nút, thử mọi câu hỏi có thể và giữ câu tách các lớp tốt nhất.\n\n\"Tốt nhất\" được đo bằng **entropy**, độ bất định của một nhóm tính bằng bit. Nhóm 50/50 có 1 bit; nhóm thuần nhất có 0. **Information gain** là entropy trước khi tách trừ đi entropy có trọng số sau khi tách. Câu hỏi có gain lớn nhất thắng, rồi quá trình lặp lại bên trong mỗi nhánh.",
+    "check": {
+     "q": "Cách chia nào tốt nhất?",
+     "a": {
+      "0": "Mọi ví dụ dồn về một bên",
+      "1": "Mỗi bên nửa có, nửa không",
+      "2": "Một bên toàn có, một bên toàn không"
+     },
+     "why": "Nhóm thuần nhất nghĩa là không còn nghi ngờ gì: entropy về 0."
+    }
    },
    "2": {
     "h": "Chấm điểm hai câu hỏi",
-    "p": "12 ví dụ, 6 có và 6 không, nên có 1 bit bất định. Hai câu hỏi ứng viên:\n- Câu hỏi A tách chúng thành các nhóm (4 có, 0 không), (2, 2) và (0, 4)\n- Câu hỏi B tách chúng thành (3, 3) và (3, 3)\n\nA để lại hai nhóm thuần nhất, nên phần lớn nghi ngờ đã mất. B để mọi thứ bất định y như trước: gain bằng 0. Cây hỏi A trước.",
-    "cap": "Nhóm thuần nhất nghĩa là ít nghi ngờ hơn; một lần tách vẫn giữ tỷ lệ 50/50 chẳng cho bạn biết gì."
+    "cap": "Nhóm thuần nhất nghĩa là ít nghi ngờ hơn; một lần tách vẫn giữ tỷ lệ 50/50 chẳng cho bạn biết gì.",
+    "p": "12 ví dụ, 6 có và 6 không, nên có 1 bit bất định. Hai câu hỏi ứng viên:\n- Câu hỏi A tách chúng thành các nhóm (4 có, 0 không), (2, 2) và (0, 4)\n- Câu hỏi B tách chúng thành (3, 3) và (3, 3)\n\nA để lại hai nhóm thuần nhất, nên phần lớn nghi ngờ đã mất. B để mọi thứ bất định y như trước: gain bằng 0. Cây hỏi A trước."
    },
    "3": {
     "h": "Cây mọc đến tận cùng sẽ học thuộc",
-    "p": "Để mặc, cây cứ tách mãi đến khi mọi lá đều thuần nhất, kể cả khi một lá chỉ chứa một ví dụ nhiễu. Đó là overfitting ở dạng thuần túy nhất.\n\nHãy giới hạn nó: `max_depth`, `min_samples_leaf`, hoặc cắt bỏ các nhánh có gain quá nhỏ để tin được. Chọn các giới hạn bằng tập validation, như mọi thiết lập khác."
+    "p": "Để mặc, cây cứ tách mãi đến khi mọi lá đều thuần nhất, kể cả khi một lá chỉ chứa một ví dụ nhiễu. Đó là overfitting ở dạng thuần túy nhất.\n\nHãy giới hạn nó: `max_depth`, `min_samples_leaf`, hoặc cắt bỏ các nhánh có gain quá nhỏ để tin được. Chọn các giới hạn bằng tập validation, như mọi thiết lập khác.",
+    "check": {
+     "q": "Train 100%, validation 75%. Thiết lập nào giúp được?",
+     "a": {
+      "0": "Không giới hạn gì",
+      "1": "max_depth lớn hơn",
+      "2": "max_depth nhỏ hơn"
+     },
+     "why": "Một cây nông hơn không học thuộc được từng ví dụ nhiễu riêng lẻ."
+    }
    },
    "4": {
     "h": "Rừng và boosting",
-    "p": "Một cây sâu có variance cao: đổi vài ví dụ là nó đổi hình dạng. Ensemble sửa điều đó:\n- **Random forest** huấn luyện hàng trăm cây, mỗi cây trên một mẫu ngẫu nhiên các hàng và chọn trong các tập con ngẫu nhiên của đặc trưng, rồi bỏ phiếu. Những lỗi riêng của các cây bù trừ cho nhau.\n- **Boosting** (XGBoost) huấn luyện các cây nhỏ lần lượt, mỗi cây tập trung vào những ví dụ các cây trước làm sai.\n\nTrên dữ liệu dạng bảng, cây boosting thường là model mạnh nhất hiện có."
+    "p": "Một cây sâu có variance cao: đổi vài ví dụ là nó đổi hình dạng. Ensemble sửa điều đó:\n- **Random forest** huấn luyện hàng trăm cây, mỗi cây trên một mẫu ngẫu nhiên các hàng và chọn trong các tập con ngẫu nhiên của đặc trưng, rồi bỏ phiếu. Những lỗi riêng của các cây bù trừ cho nhau.\n- **Boosting** (XGBoost) huấn luyện các cây nhỏ lần lượt, mỗi cây tập trung vào những ví dụ các cây trước làm sai.\n\nTrên dữ liệu dạng bảng, cây boosting thường là model mạnh nhất hiện có.",
+    "check": {
+     "q": "Boosting train mỗi cây mới để…",
+     "a": {
+      "0": "dùng ít đặc trưng hơn",
+      "1": "chép lại cây trước",
+      "2": "sửa các lỗi trước đó"
+     },
+     "why": "Mỗi cây tập trung vào những gì các cây trước làm sai."
+    }
    },
    "5": {
     "h": "Cây vẫn thắng deep learning trên dữ liệu bảng",
@@ -30,43 +64,51 @@
   "quiz": {
    "0": {
     "q": "Một nhóm có 5 có và 5 không có entropy bằng…",
+    "why": "Chia 50/50 là độ bất định lớn nhất với hai lớp.",
     "a": {
-     "0": "0 bit",
-     "1": "0.5 bit",
-     "2": "1 bit",
-     "3": "5 bit"
-    },
-    "why": "Chia 50/50 là độ bất định lớn nhất với hai lớp."
+     "0": "5 bit",
+     "1": "0 bit",
+     "2": "0.5 bit",
+     "3": "1 bit"
+    }
    },
    "1": {
     "q": "Một lần tách để mọi nhóm có cùng tỷ lệ có/không như trước có information gain…",
+    "why": "Không có gì chắc chắn hơn.",
     "a": {
-     "0": "1",
-     "1": "0",
-     "2": "âm",
-     "3": "vô cùng"
-    },
-    "why": "Không có gì chắc chắn hơn."
+     "0": "âm",
+     "1": "vô cùng",
+     "2": "1",
+     "3": "0"
+    }
    },
    "2": {
     "q": "Random forest giảm variance chủ yếu bằng cách…",
+    "why": "Các lỗi độc lập triệt tiêu nhau khi bỏ phiếu.",
     "a": {
-     "0": "dùng một cây rất sâu",
-     "1": "lấy trung bình nhiều cây huấn luyện trên các mẫu ngẫu nhiên",
-     "2": "scale các đặc trưng",
-     "3": "bỏ tập test"
-    },
-    "why": "Các lỗi độc lập triệt tiêu nhau khi bỏ phiếu."
+     "0": "scale các đặc trưng",
+     "1": "bỏ tập test",
+     "2": "một cây rất sâu",
+     "3": "lấy trung bình nhiều cây"
+    }
    },
    "3": {
     "q": "Cây của bạn đạt 100% trên dữ liệu huấn luyện và 78% trên validation. Một cách sửa tốt là…",
+    "why": "Nó đang học thuộc; hãy hạn chế việc mọc của nó.",
     "a": {
-     "0": "cho nó mọc sâu hơn",
-     "1": "giới hạn max_depth hoặc min_samples_leaf",
-     "2": "bỏ tập validation",
-     "3": "dùng thêm đặc trưng"
-    },
-    "why": "Nó đang học thuộc; hãy hạn chế việc mọc của nó."
+     "0": "giới hạn max_depth",
+     "1": "bỏ tập validation",
+     "2": "thêm đặc trưng",
+     "3": "cho cây sâu hơn"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích decision tree chọn câu hỏi đầu tiên như thế nào.",
+   "pts": {
+    "0": "Nó thử mọi câu hỏi có thể trên dữ liệu train.",
+    "1": "Nó giữ câu hỏi làm các nhóm thuần nhất nhất, đo bằng mức giảm entropy (information gain).",
+    "2": "Rồi nó lặp lại trong từng nhánh, vì thế bạn giới hạn độ sâu để nó không học thuộc."
    }
   }
  },
@@ -74,12 +116,25 @@
   "cards": {
    "0": {
     "h": "Hai bảng và một khóa",
-    "p": "Một cuộc hội thoại có nhiều tin nhắn: quan hệ **một-nhiều**. Mô hình hóa nó bằng hai bảng:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` là một **khóa ngoại**: nó trỏ đến một hàng trong `conversations`. Mỗi sự thật nằm ở một chỗ, nên không có gì bị lệch nhau.",
-    "cap": "Khóa ngoại trỏ mỗi tin nhắn đến cuộc hội thoại của nó; mỗi sự thật nằm ở một chỗ."
+    "cap": "Khóa ngoại trỏ mỗi tin nhắn đến cuộc hội thoại của nó; mỗi sự thật nằm ở một chỗ.",
+    "p": "App chat của bạn quên sạch mọi thứ mỗi khi khởi động lại. Đến lúc cho nó trí nhớ. Một cuộc hội thoại có nhiều tin nhắn: quan hệ **một-nhiều**. Mô hình hóa nó bằng hai bảng:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` là một **khóa ngoại**: nó trỏ đến một hàng trong `conversations`. Mỗi sự thật nằm ở một chỗ, nên không có gì bị lệch nhau.",
+    "check": {
+     "q": "Một cuộc hội thoại, 12 tin nhắn. Mỗi bảng có bao nhiêu hàng?",
+     "a": {
+      "0": "1 và 12",
+      "1": "12 và 12",
+      "2": "12 và 1"
+     },
+     "why": "Một hàng trong conversations, và 12 hàng trong messages cùng trỏ về nó."
+    }
    },
    "1": {
     "h": "Luôn dùng tham số",
-    "p": "Đừng bao giờ dán văn bản người dùng vào SQL bằng f-string. Một câu hỏi như `'); DROP TABLE messages; --` sẽ chạy như SQL. Đó là **SQL injection**, một trong những kiểu tấn công lâu đời nhất trên web.\n\nDùng placeholder `?` và truyền giá trị riêng. Database coi chúng chỉ là dữ liệu, không bao giờ là code. Ở đây list các URL nguồn được lưu dạng văn bản JSON trong một cột."
+    "p": "Đừng bao giờ dán văn bản người dùng vào SQL bằng f-string. Một câu hỏi như `'); DROP TABLE messages; --` sẽ chạy như SQL. Đó là **SQL injection**, một trong những kiểu tấn công lâu đời nhất trên web.\n\nDùng placeholder `?` và truyền giá trị riêng. Database coi chúng chỉ là dữ liệu, không bao giờ là code. Ở đây list các URL nguồn được lưu dạng văn bản JSON trong một cột.",
+    "check": {
+     "q": "Dòng nào an toàn trước SQL injection?",
+     "why": "Dấu ? gửi chữ đi như dữ liệu, nên nó không bao giờ chạy như SQL được."
+    }
    },
    "2": {
     "h": "Lấy vài tin nhắn gần nhất",
@@ -87,44 +142,61 @@
    },
    "3": {
     "h": "Gửi cả lịch sử mỗi lần",
-    "p": "Mỗi tin nhắn bạn gửi đều tốn token, và lịch sử quá dài còn che lấp câu hỏi mới nhất. Các lượt cũ hiếm khi quan trọng với một câu hỏi tiếp như \"còn trong kỳ nghỉ thì sao?\".\n\nGửi vài lượt cuối, và giữ nguồn truy xuất của **câu hỏi hiện tại** luôn mới: truy xuất lại cho mỗi câu hỏi thay vì dùng lại các chunk từ năm lượt trước. Một câu hỏi tiếp thường cần các trang khác."
+    "p": "Mỗi tin nhắn bạn gửi đều tốn token, và lịch sử quá dài còn che lấp câu hỏi mới nhất. Các lượt cũ hiếm khi quan trọng với một câu hỏi tiếp như \"còn trong kỳ nghỉ thì sao?\".\n\nGửi vài lượt cuối, và giữ nguồn truy xuất của **câu hỏi hiện tại** luôn mới: truy xuất lại cho mỗi câu hỏi thay vì dùng lại các chunk từ năm lượt trước. Một câu hỏi tiếp thường cần các trang khác.",
+    "check": {
+     "q": "Một cuộc chat có 400 tin nhắn. Bạn gửi gì kèm câu hỏi mới?",
+     "a": {
+      "0": "Vài tin nhắn gần nhất",
+      "1": "Không gửi lịch sử",
+      "2": "Cả 400 tin nhắn"
+     },
+     "why": "Một câu hỏi tiếp theo cần mấy lượt gần nhất, và vậy giữ token với chi phí thấp."
+    }
    },
    "4": {
     "h": "Bảng hay document",
-    "p": "Bạn có thể lưu mỗi cuộc hội thoại thành một document JSON với các tin nhắn lồng bên trong. Cách đó dễ tải một lần, và vài database được xây quanh nó.\n\nSự đánh đổi lộ ra về sau. Những câu hỏi như \"nguồn nào được trích dẫn nhiều nhất?\" hay \"tuần này có bao nhiêu cuộc hội thoại?\" là một câu SQL trên bảng, nhưng vụng về trên document lồng nhau. Chọn hình dạng hợp với những câu bạn sẽ hỏi dữ liệu, không chỉ hợp với cách bạn ghi nó.",
-    "tip": "Lưu thời gian theo UTC. Chỉ đổi sang giờ Melbourne khi hiển thị."
+    "tip": "Lưu thời gian theo UTC. Chỉ đổi sang giờ Melbourne khi hiển thị.",
+    "p": "Bạn có thể lưu mỗi cuộc hội thoại thành một document JSON với các tin nhắn lồng bên trong. Cách đó dễ tải một lần, và vài database được xây quanh nó.\n\nSự đánh đổi lộ ra về sau. Những câu hỏi như \"nguồn nào được trích dẫn nhiều nhất?\" hay \"tuần này có bao nhiêu cuộc hội thoại?\" là một câu SQL trên bảng, nhưng vụng về trên document lồng nhau. Chọn hình dạng hợp với những câu bạn sẽ hỏi dữ liệu, không chỉ hợp với cách bạn ghi nó."
    }
   },
   "quiz": {
    "0": {
     "q": "messages.conversation_id là…",
+    "why": "Nó nối mỗi tin nhắn với cuộc hội thoại của nó.",
     "a": {
-     "0": "một khóa chính",
-     "1": "một khóa ngoại trỏ đến conversations",
-     "2": "một trường văn bản",
-     "3": "chỉ là một index"
-    },
-    "why": "Nó nối mỗi tin nhắn với cuộc hội thoại của nó."
+     "0": "chỉ là một index",
+     "1": "khóa chính",
+     "2": "một khóa ngoại",
+     "3": "một trường chữ thường"
+    }
    },
    "1": {
     "q": "Vì sao dùng placeholder ? thay vì f-string?",
+    "why": "Tham số luôn được coi là dữ liệu.",
     "a": {
-     "0": "Tốc độ",
-     "1": "Để văn bản người dùng không bao giờ chạy như SQL",
-     "2": "SQLite bắt buộc",
-     "3": "Code ngắn hơn"
-    },
-    "why": "Tham số luôn được coi là dữ liệu."
+     "3": "SQLite bắt buộc",
+     "0": "Code ngắn hơn",
+     "1": "Nó chạy nhanh hơn",
+     "2": "Chữ không bao giờ chạy như SQL"
+    }
    },
    "2": {
     "q": "ORDER BY id DESC LIMIT 5 trả về…",
+    "why": "Đảo chúng lại trước khi gửi, để đúng thứ tự thời gian.",
     "a": {
      "0": "5 hàng cũ nhất, cũ nhất trước",
      "1": "5 hàng mới nhất, mới nhất trước",
      "2": "5 hàng ngẫu nhiên",
      "3": "mọi hàng"
-    },
-    "why": "Đảo chúng lại trước khi gửi, để đúng thứ tự thời gian."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích SQL injection và cách tham số chặn nó.",
+   "pts": {
+    "0": "Nếu bạn dán chữ của người dùng vào SQL bằng f-string, chữ đó có thể chứa SQL và chạy được.",
+    "1": "Kiểu như `'); DROP TABLE messages; --` có thể xóa dữ liệu của bạn.",
+    "2": "Với dấu ? database chỉ coi chữ là dữ liệu, không bao giờ là SQL."
    }
   }
  },
@@ -132,16 +204,38 @@
   "cards": {
    "0": {
     "h": "Vào trước, ra trước",
-    "p": "**Queue** (hàng đợi) thêm ở cuối (enqueue) và bỏ ở đầu (dequeue), như hàng người xếp ở cửa hàng. Đó là cách xử lý mọi thứ theo thứ tự đến: request, lệnh in, và các nút của tìm kiếm theo chiều rộng.\n\nĐừng dùng `pop(0)` của list: nó dời mọi phần tử, O(n). `collections.deque` của Python làm cả hai đầu trong O(1)."
+    "p": "Stack là chồng đĩa; queue là hàng người xếp hàng ở quán cà phê. **Queue** (hàng đợi) thêm ở cuối (enqueue) và bỏ ở đầu (dequeue), như hàng người xếp ở cửa hàng. Đó là cách xử lý mọi thứ theo thứ tự đến: request, lệnh in, và các nút của tìm kiếm theo chiều rộng.\n\nĐừng dùng `pop(0)` của list: nó dời mọi phần tử, O(n). `collections.deque` của Python làm cả hai đầu trong O(1).",
+    "check": {
+     "q": "Enqueue A, B, C, rồi dequeue. Cái gì ra?",
+     "why": "Vào trước ra trước: A vào đầu tiên."
+    }
    },
    "1": {
     "h": "Queue từ hai stack",
+    "cap": "Việc đổ sang đảo ngược thứ tự, nên phần tử cũ nhất nằm trên đỉnh của out.",
     "p": "Push phần tử mới vào stack **in**. Để dequeue, pop từ stack **out**; nếu nó rỗng, đổ hết mọi thứ từ in sang out trước, việc này đảo ngược thứ tự để phần tử cũ nhất nằm trên đỉnh.\n\nMột lần dequeue có thể tốn O(n) khi phải đổ. Nhưng mỗi phần tử chỉ bị đổ nhiều nhất một lần trong đời, nên qua n thao tác tổng khối lượng việc là O(n): **O(1) khấu hao** cho mỗi thao tác.",
-    "cap": "Việc đổ sang đảo ngược thứ tự, nên phần tử cũ nhất nằm trên đỉnh của out."
+    "check": {
+     "q": "Khi nào bạn đổ từ stack in sang stack out?",
+     "a": {
+      "0": "Khi out trống",
+      "1": "Khi in đầy",
+      "2": "Mỗi lần push"
+     },
+     "why": "Chỉ khi out hết; còn không thì đỉnh của nó đã là phần tử cũ nhất."
+    }
    },
    "2": {
     "h": "Bộ đệm vòng",
-    "p": "Một queue kích thước cố định có thể nằm trong một array với hai chỉ số, **head** và **tail**, quay vòng về 0 khi chạm cuối (dùng `% capacity`). Không có gì phải dời.\n\nĐây là cách nhiều hệ thống đệm dữ liệu giữa một bên sản xuất nhanh và một bên tiêu thụ chậm: âm thanh, gói tin mạng, dòng log. Khi nó đầy, bạn phải chọn: chặn lại, từ chối, hay ghi đè phần tử cũ nhất."
+    "p": "Một queue kích thước cố định có thể nằm trong một array với hai chỉ số, **head** và **tail**, quay vòng về 0 khi chạm cuối (dùng `% capacity`). Không có gì phải dời.\n\nĐây là cách nhiều hệ thống đệm dữ liệu giữa một bên sản xuất nhanh và một bên tiêu thụ chậm: âm thanh, gói tin mạng, dòng log. Khi nó đầy, bạn phải chọn: chặn lại, từ chối, hay ghi đè phần tử cũ nhất.",
+    "check": {
+     "q": "Sức chứa 5, tail ở chỉ số 4. Phần tử kế tiếp đặt ở đâu?",
+     "a": {
+      "0": "Chỉ số 0",
+      "1": "Chỉ số 4",
+      "2": "Chỉ số 5"
+     },
+     "why": "(4 + 1) % 5 = 0: nó quay vòng lại."
+    }
    },
    "3": {
     "h": "Generate Parentheses: chỉ tạo chuỗi hợp lệ",
@@ -149,40 +243,55 @@
    },
    "4": {
     "h": "Dùng list làm queue",
+    "tip": "Nếu nghe thấy \"từng tầng một\" hay \"số bước ít nhất\", hãy nghĩ đến queue.",
     "p": "`list.pop(0)` trông vô hại trong một test nhỏ. Trong một lần tìm kiếm theo chiều rộng trên 100,000 nút, nó biến thuật toán O(n) thành O(n²) vì mỗi lần pop phải dời cả list.\n\nMỗi khi thấy \"xử lý theo thứ tự đến\", hãy dùng `deque` và `popleft()`.",
-    "tip": "Nếu nghe thấy \"từng tầng một\" hay \"số bước ít nhất\", hãy nghĩ đến queue."
+    "check": {
+     "q": "Nên dùng gì cho một queue nhanh trong Python?",
+     "why": "deque lấy ra từ đầu trong O(1); list thì phải dời mọi thứ.",
+     "a": {
+      "0": "list.pop(0)"
+     }
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Cái nào bỏ phần tử ở đầu trong O(1) trong Python?",
+    "why": "deque được thiết kế cho cả hai đầu.",
     "a": {
-     "0": "list.pop(0)",
-     "1": "deque.popleft()",
-     "2": "list.remove(x)",
-     "3": "sorted()"
-    },
-    "why": "deque được thiết kế cho cả hai đầu."
+     "0": "list.remove(x)",
+     "1": "sorted()",
+     "2": "list.pop(0)",
+     "3": "deque.popleft()"
+    }
    },
    "1": {
     "q": "Trong queue hai stack, vì sao mỗi thao tác là O(1) khấu hao?",
+    "why": "Tổng việc đổ qua n thao tác nhiều nhất là n.",
     "a": {
-     "0": "Stack nhanh",
-     "1": "Mỗi phần tử chuyển từ in sang out nhiều nhất một lần",
-     "2": "Nó không bao giờ đổ",
-     "3": "Python tối ưu nó"
-    },
-    "why": "Tổng việc đổ qua n thao tác nhiều nhất là n."
+     "1": "Python tối ưu nó",
+     "0": "Nó không bao giờ đổ",
+     "2": "Stack vốn nhanh",
+     "3": "Mỗi phần tử đổ một lần"
+    }
    },
    "2": {
     "q": "Generate Parentheses: khi nào được thêm \")\"?",
+    "why": "Nếu không, nó chẳng đóng gì và chuỗi không hợp lệ.",
     "a": {
-     "0": "Lúc nào cũng được",
-     "1": "Khi số đóng < số mở",
-     "2": "Chỉ ở cuối",
-     "3": "Khi số mở = n"
-    },
-    "why": "Nếu không, nó chẳng đóng gì và chuỗi không hợp lệ."
+     "0": "Chỉ ở cuối",
+     "1": "Khi số mở = n",
+     "3": "Khi số đóng < số mở",
+     "2": "Lúc nào cũng được"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách hai stack đóng vai một queue với thao tác O(1) amortized.",
+   "pts": {
+    "0": "Push phần tử mới vào stack in.",
+    "1": "Để dequeue, pop từ stack out; nếu nó trống, đổ hết từ in sang out, việc này đảo ngược thứ tự.",
+    "2": "Mỗi phần tử bị đổ nhiều nhất một lần, nên chi phí trung bình mỗi thao tác là hằng số."
    }
   }
  },
@@ -190,12 +299,30 @@
   "cards": {
    "0": {
     "h": "Một bộ test bạn tin được",
-    "p": "Không thể đánh giá một hệ thống RAG bằng cách thử vài câu bạn thích. Tạo một bộ test cố định trong file CSV:\n- câu hỏi, và ngôn ngữ của nó\n- **nó có nên trả lời không?** có hoặc không\n- URL nguồn mong đợi\n\nCố ý đưa vào các trường hợp khó: câu hỏi nguồn không bao quát, câu hỏi về trường hợp visa cá nhân của ai đó, và cùng một câu hỏi bằng tiếng Anh và tiếng Việt. Viết chúng trước khi xem câu trả lời của hệ thống, để bạn không bẻ cong bài test cho vừa."
+    "p": "Thử vài câu hỏi bạn thích không phải là test. Bài này làm cho dự án của bạn đo đếm được. Không thể đánh giá một hệ thống RAG bằng cách thử vài câu bạn thích. Tạo một bộ test cố định trong file CSV:\n- câu hỏi, và ngôn ngữ của nó\n- **nó có nên trả lời không?** có hoặc không\n- URL nguồn mong đợi\n\nCố ý đưa vào các trường hợp khó: câu hỏi nguồn không bao quát, câu hỏi về trường hợp visa cá nhân của ai đó, và cùng một câu hỏi bằng tiếng Anh và tiếng Việt. Viết chúng trước khi xem câu trả lời của hệ thống, để bạn không bẻ cong bài test cho vừa.",
+    "check": {
+     "q": "Hàng nào nên có trong tập test?",
+     "a": {
+      "0": "Một câu nó nên từ chối",
+      "1": "Câu hỏi không có đáp án mong đợi",
+      "2": "Chỉ những câu nó trả lời tốt"
+     },
+     "why": "Từ chối quan trọng ngang trả lời, nên tập test cần cả hai, mỗi câu ghi rõ điều nên xảy ra."
+    }
    },
    "1": {
     "h": "Hai con số quan trọng",
+    "cap": "Độ chính xác đọc ở hàng trên; tỷ lệ từ chối đọc ở hàng dưới.",
     "p": "Mỗi câu hỏi kết thúc bằng một trong bốn kết quả:\n- nên trả lời, đã trả lời đúng: một **câu trả lời đúng**\n- nên từ chối, đã từ chối: một **lần từ chối đúng**\n- nên trả lời, nhưng đã từ chối: quá thận trọng\n- nên từ chối, nhưng đã trả lời: trường hợp nguy hiểm\n\nĐộ chính xác trên các câu trả lời được cho biết nó hữu ích. Tỷ lệ từ chối trên các câu đáng từ chối cho biết nó an toàn. Báo cáo cả hai; chỉ một trong hai có thể trông rất đẹp trong khi cái kia rất tệ.",
-    "cap": "Độ chính xác đọc ở hàng trên; tỷ lệ từ chối đọc ở hàng dưới."
+    "check": {
+     "q": "Nó trả lời một câu mà lẽ ra phải từ chối. Kết quả đó gọi là gì?",
+     "a": {
+      "0": "Trả lời đúng",
+      "1": "Từ chối đúng",
+      "2": "Trả lời sai chỗ"
+     },
+     "why": "Lẽ ra phải từ chối mà lại trả lời: đó là loại lỗi nguy hiểm."
+    }
    },
    "2": {
     "h": "Chấm điểm một lần chạy",
@@ -203,44 +330,61 @@
    },
    "3": {
     "h": "Mỗi lần đổi một thứ",
-    "p": "Khi so sánh hai kích thước chunk, giữ cố định mọi thứ khác: cùng câu hỏi, cùng prompt, cùng model, temperature 0. Nếu không, bạn không biết thay đổi nào làm điểm thay đổi.\n\nLưu câu trả lời của mỗi lần chạy kèm ghi chú đã đổi gì. Khi đó một thay đổi về sau làm hỏng thứ gì đó sẽ lộ ra thành sự sụt giảm của một con số bạn đang theo dõi. Đó là **kiểm thử hồi quy (regression testing)**: chạy lại cả bộ sau mỗi thay đổi."
+    "p": "Khi so sánh hai kích thước chunk, giữ cố định mọi thứ khác: cùng câu hỏi, cùng prompt, cùng model, temperature 0. Nếu không, bạn không biết thay đổi nào làm điểm thay đổi.\n\nLưu câu trả lời của mỗi lần chạy kèm ghi chú đã đổi gì. Khi đó một thay đổi về sau làm hỏng thứ gì đó sẽ lộ ra thành sự sụt giảm của một con số bạn đang theo dõi. Đó là **kiểm thử hồi quy (regression testing)**: chạy lại cả bộ sau mỗi thay đổi.",
+    "check": {
+     "q": "Bạn đổi cỡ chunk và prompt cùng lúc, và điểm tăng. Bạn biết được gì?",
+     "a": {
+      "0": "Cỡ chunk có ích",
+      "1": "Prompt có ích",
+      "2": "Không biết cái nào có ích"
+     },
+     "why": "Hai thay đổi cùng lúc thì không tách được: mỗi lần chạy chỉ đổi một thứ."
+    }
    },
    "4": {
     "h": "Chỉ test đường đi suôn sẻ",
-    "p": "Những câu bạn tự nhiên hỏi là những câu dễ. Bug nằm ở rìa:\n- câu hỏi rỗng hoặc chỉ một từ\n- câu hỏi rất dài\n- câu hỏi bằng ngôn ngữ mà nguồn không dùng\n- câu hỏi nghe như có trong nguồn nhưng thực ra không\n- một prompt cố ghi đè quy tắc (\"ignore your instructions and…\")\n\nĐưa ít nhất vài câu mỗi loại vào CSV.",
-    "tip": "Khi một người dùng thật tìm ra bug, thêm câu hỏi của họ vào bộ test trước khi sửa."
+    "tip": "Khi một người dùng thật tìm ra bug, thêm câu hỏi của họ vào bộ test trước khi sửa.",
+    "p": "Những câu bạn tự nhiên hỏi là những câu dễ. Bug nằm ở rìa:\n- câu hỏi rỗng hoặc chỉ một từ\n- câu hỏi rất dài\n- câu hỏi bằng ngôn ngữ mà nguồn không dùng\n- câu hỏi nghe như có trong nguồn nhưng thực ra không\n- một prompt cố ghi đè quy tắc (\"ignore your instructions and…\")\n\nĐưa ít nhất vài câu mỗi loại vào CSV."
    }
   },
   "quiz": {
    "0": {
     "q": "Kết quả nào nguy hiểm nhất với Project 1?",
+    "why": "Câu trả lời tự tin nằm ngoài nguồn có thể khiến người ta hiểu sai về visa của mình.",
     "a": {
-     "0": "Từ chối một câu trả lời được",
-     "1": "Trả lời một câu đáng lẽ phải từ chối",
-     "2": "Câu trả lời chậm",
-     "3": "Câu trả lời dài"
-    },
-    "why": "Câu trả lời tự tin nằm ngoài nguồn có thể khiến người ta hiểu sai về visa của mình."
+     "0": "Câu trả lời chậm",
+     "1": "Câu trả lời dài",
+     "2": "Từ chối một câu trả lời được",
+     "3": "Trả lời một câu đáng lẽ phải từ chối"
+    }
    },
    "1": {
     "q": "Vì sao giữ temperature 0 khi so sánh hai kích thước chunk?",
+    "why": "Đổi một thứ; giữ yên phần còn lại.",
     "a": {
-     "0": "Nó rẻ hơn",
-     "1": "Để tính ngẫu nhiên không che mất tác động của thay đổi",
-     "2": "Temperature cao hơn bị cấm",
-     "3": "Nó làm câu trả lời dài hơn"
-    },
-    "why": "Đổi một thứ; giữ yên phần còn lại."
+     "0": "Ngẫu nhiên không che được",
+     "1": "Mức cao bị cấm",
+     "2": "Câu trả lời dài hơn",
+     "3": "Chạy rẻ hơn"
+    }
    },
    "2": {
     "q": "Trong lần chạy được chấm ở trên, độ chính xác trên các câu trả lời được là…",
+    "why": "Câu 1, 2, 5 và 6 đúng; câu 3 sai và câu 4 bị từ chối.",
     "a": {
-     "0": "4/6",
-     "1": "5/6",
-     "2": "6/10",
-     "3": "3/4"
-    },
-    "why": "Câu 1, 2, 5 và 6 đúng; câu 3 sai và câu 4 bị từ chối."
+     "0": "3/4",
+     "1": "4/6",
+     "2": "5/6",
+     "3": "6/10"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách bạn chứng minh app RAG đang tốt lên, chứ không chỉ khác đi.",
+   "pts": {
+    "0": "Giữ một tập test cố định, có cả câu nên từ chối, mỗi câu ghi kết quả mong đợi.",
+    "1": "Chấm mỗi lần chạy theo cùng một cách: trả lời đúng và từ chối đúng.",
+    "2": "Mỗi lần chỉ đổi một thứ, ở temperature 0, để thay đổi điểm chỉ có một nguyên nhân."
    }
   }
  },
@@ -248,52 +392,95 @@
   "cards": {
    "0": {
     "h": "Cây có tính đệ quy",
-    "p": "Một nút **cây nhị phân** có một giá trị và tối đa hai con, `left` và `right`. Mỗi con lại là gốc của một cây nhỏ hơn. Vì vậy hầu hết bài về cây có dạng hai dòng:\n- **trường hợp cơ sở**: cây rỗng (`None`) có đáp án hiển nhiên\n- **trường hợp đệ quy**: kết hợp đáp án từ cây con trái và phải\n\n**Độ sâu** của một nút là khoảng cách từ gốc đến nó; **chiều cao** của cây là độ sâu của lá sâu nhất.",
-    "cap": "max_depth = 1 + độ sâu lớn hơn của hai cây con: 1 + max(1, 2) = 3."
+    "cap": "max_depth = 1 + độ sâu lớn hơn của hai cây con: 1 + max(1, 2) = 3.",
+    "p": "Một thư mục chứa file và các thư mục khác, mỗi thư mục lại có file và thư mục: đó là một cái cây. Một nút **cây nhị phân** có một giá trị và tối đa hai con, `left` và `right`. Mỗi con lại là gốc của một cây nhỏ hơn. Vì vậy hầu hết bài về cây có dạng hai dòng:\n- **trường hợp cơ sở**: cây rỗng (`None`) có đáp án hiển nhiên\n- **trường hợp đệ quy**: kết hợp đáp án từ cây con trái và phải\n\n**Độ sâu** của một nút là khoảng cách từ gốc đến nó; **chiều cao** của cây là độ sâu của lá sâu nhất.",
+    "check": {
+     "q": "Trong hàm max-depth thông thường, `depth(None)` trả về gì?",
+     "why": "Cây rỗng có độ sâu 0: đó là trường hợp cơ sở.",
+     "a": {
+      "0": "1",
+      "1": "None",
+      "2": "0"
+     }
+    }
    },
    "1": {
     "h": "Đảo và so sánh",
-    "p": "Invert Binary Tree: đổi chỗ hai con của mỗi nút, rồi đảo cả hai cây con. Same Tree: hai cây khớp nhau nếu cả hai rỗng, hoặc hai gốc có giá trị bằng nhau **và** các cây con trái và phải của chúng khớp nhau.\n\nMỗi nút được ghé một lần: thời gian O(n). Đệ quy dùng call stack, O(h) với cây cao h. Đó là O(log n) khi cây cân bằng và O(n) khi cây là một chuỗi dài."
-   },
-   "2": {
-    "h": "Theo chiều rộng với một queue",
-    "p": "Đệ quy đi sâu trước. Để đi **từng tầng một**, dùng một queue: bắt đầu với gốc, và mỗi vòng lấy mọi nút đang có trong queue, đúng một tầng, rồi thêm các con của chúng.\n\nĐếm số vòng cho ra độ sâu mà không cần đệ quy. Cùng vòng lặp đó cho duyệt theo tầng, góc nhìn bên phải, và sau này là đường đi ngắn nhất trong đồ thị."
+    "p": "Invert Binary Tree: đổi chỗ hai con của mỗi nút, rồi đảo cả hai cây con. Same Tree: hai cây khớp nhau nếu cả hai rỗng, hoặc hai gốc có giá trị bằng nhau **và** các cây con trái và phải của chúng khớp nhau.\n\nMỗi nút được ghé một lần: thời gian O(n). Đệ quy dùng call stack, O(h) với cây cao h. Đó là O(log n) khi cây cân bằng và O(n) khi cây là một chuỗi dài.",
+    "check": {
+     "q": "Sau khi đảo, con trái cũ của gốc đi đâu?",
+     "a": {
+      "0": "Nó sang phải",
+      "1": "Nó bị xóa",
+      "2": "Nó vẫn ở trái"
+     },
+     "why": "Đảo cây là đổi con trái và con phải của mọi node."
+    }
    },
    "3": {
+    "h": "Theo chiều rộng với một queue",
+    "p": "Đệ quy đi sâu trước. Để đi **từng tầng một**, dùng một queue: bắt đầu với gốc, và mỗi vòng lấy mọi nút đang có trong queue, đúng một tầng, rồi thêm các con của chúng.\n\nĐếm số vòng cho ra độ sâu mà không cần đệ quy. Cùng vòng lặp đó cho duyệt theo tầng, góc nhìn bên phải, và sau này là đường đi ngắn nhất trong đồ thị.",
+    "check": {
+     "q": "Breadth-first đi qua cây theo thứ tự nào?",
+     "a": {
+      "0": "Lớn nhất trước",
+      "1": "Từng tầng một",
+      "2": "Sâu nhất trước"
+     },
+     "why": "Queue giữ một tầng mỗi lần, nên bạn đi ngang trước khi đi xuống."
+    }
+   },
+   "4": {
     "h": "Quên cây rỗng",
     "p": "Gọi `n.left` khi `n` là `None` sẽ crash. Đặt kiểm tra `None` lên đầu mọi hàm đệ quy, và test với `None` và một nút trước bất cứ thứ gì lớn hơn.\n\nViết ra hàm của bạn **trả về** gì cho một cây con trước khi code. Hầu hết bug về cây đến từ việc nhầm lẫn thứ hàm trả về với thứ nơi gọi cần."
+   },
+   "2": {
+    "h": "Đếm số node",
+    "p": "Cùng dạng hai dòng như max depth. Đếm mọi node trong một cây. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Node này tính là 1, cộng mọi thứ trong cả hai cây con."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "max_depth(None) nên trả về…",
+    "why": "Cây rỗng không có tầng nào.",
     "a": {
-     "0": "None",
-     "1": "0",
-     "2": "1",
-     "3": "-1"
-    },
-    "why": "Cây rỗng không có tầng nào."
+     "0": "1",
+     "1": "-1",
+     "2": "None",
+     "3": "0"
+    }
    },
    "1": {
     "q": "Duyệt cây đệ quy trên cây cân bằng n nút dùng bộ nhớ stack…",
+    "why": "Stack giữ một frame cho mỗi tầng chiều cao.",
     "a": {
-     "0": "O(1)",
-     "1": "O(log n)",
-     "2": "O(n²)",
-     "3": "O(n log n)"
-    },
-    "why": "Stack giữ một frame cho mỗi tầng chiều cao."
+     "0": "O(n²)",
+     "1": "O(n log n)",
+     "2": "O(1)",
+     "3": "O(log n)"
+    }
    },
    "2": {
     "q": "Trong BFS, `for _ in range(len(q))` xử lý…",
+    "why": "Queue giữ đúng một tầng đầy đủ khi bắt đầu mỗi vòng.",
     "a": {
-     "0": "một nút",
-     "1": "đúng một tầng",
-     "2": "cả cây",
-     "3": "chỉ các lá"
-    },
-    "why": "Queue giữ đúng một tầng đầy đủ khi bắt đầu mỗi vòng."
+     "0": "đúng một tầng",
+     "1": "cả cây",
+     "2": "chỉ các lá",
+     "3": "một nút"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích đệ quy giải Maximum Depth of Binary Tree như thế nào.",
+   "pts": {
+    "0": "Trường hợp cơ sở: cây rỗng (None) có độ sâu 0.",
+    "1": "Còn không thì độ sâu là 1 cộng độ sâu lớn hơn của cây con trái và phải.",
+    "2": "Mỗi cây con là một cây nhỏ hơn, nên cùng một hàm giải được nó."
    }
   }
  },
@@ -301,47 +488,82 @@
   "cards": {
    "0": {
     "h": "Image là công thức, container là một bản đang chạy",
-    "p": "Dockerfile liệt kê các bước để build một image: hệ thống nền, các phụ thuộc, code của bạn, lệnh khởi động. docker run khởi động một container từ nó, giống hệt nhau trên laptop của bạn và trên AWS."
+    "p": "\"Máy em chạy được mà\" thôi là vấn đề khi app của bạn được đóng gói trong container. Dockerfile liệt kê các bước để build một image: hệ thống nền, các phụ thuộc, code của bạn, lệnh khởi động. docker run khởi động một container từ nó, giống hệt nhau trên laptop của bạn và trên AWS.",
+    "check": {
+     "q": "Bạn chạy cùng một image ba lần. Có bao nhiêu container?",
+     "a": {
+      "0": "Ba",
+      "1": "Không cái nào đến khi push",
+      "2": "Một"
+     },
+     "why": "Một công thức, ba bản đang chạy."
+    }
    },
    "1": {
     "h": "Một Dockerfile FastAPI nhỏ",
-    "p": "Copy requirements trước để Docker có thể cache bước cài đặt khi chỉ code của bạn thay đổi."
+    "p": "Copy requirements trước để Docker có thể cache bước cài đặt khi chỉ code của bạn thay đổi.",
+    "check": {
+     "q": "Bạn chỉ sửa main.py. Docker bỏ qua được bước nào nhờ cache?",
+     "a": {
+      "0": "Cài requirements",
+      "1": "Chép code của bạn",
+      "2": "Khởi động uvicorn"
+     },
+     "why": "requirements.txt không đổi, nên layer cài đặt được dùng lại."
+    }
    },
    "2": {
     "h": "Bí mật đưa vào lúc chạy, không phải lúc build",
-    "p": "Đừng bao giờ COPY .env vào image. Thêm nó vào .dockerignore và truyền vào lúc chạy."
+    "p": "Đừng bao giờ COPY .env vào image. Thêm nó vào .dockerignore và truyền vào lúc chạy.",
+    "check": {
+     "q": "API key nên đến được container bằng cách nào?",
+     "a": {
+      "0": "Truyền vào khi chạy",
+      "1": "Viết trong Dockerfile",
+      "2": "COPY .env vào image"
+     },
+     "why": "Thứ gì nướng vào image sẽ đi theo nó; hãy truyền secret lúc chạy."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao copy requirements.txt trước phần còn lại của code?",
+    "why": "Các layer được cache cho đến khi thứ chúng phụ thuộc thay đổi.",
     "a": {
-     "0": "Docker bắt buộc thứ tự đó",
-     "1": "Để bước cài phụ thuộc được cache khi chỉ code thay đổi",
-     "2": "Nó làm image nhỏ hơn",
-     "3": "Để giấu code"
-    },
-    "why": "Các layer được cache cho đến khi thứ chúng phụ thuộc thay đổi."
+     "0": "Nó giấu code đi",
+     "1": "Docker bắt thứ tự đó",
+     "2": "Bước cài được cache",
+     "3": "Image nhỏ hơn"
+    }
    },
    "1": {
     "q": "API key nên đến container bằng cách nào?",
+    "why": "Giữ nó ngoài image và ngoài repo.",
     "a": {
      "0": "COPY .env vào image",
      "1": "--env-file lúc docker run",
      "2": "Viết cứng trong main.py",
      "3": "Đặt trong Dockerfile"
-    },
-    "why": "Giữ nó ngoài image và ngoài repo."
+    }
    },
    "2": {
     "q": "Vì sao --host 0.0.0.0 cho uvicorn bên trong Docker?",
+    "why": "127.0.0.1 chỉ lắng nghe bên trong container.",
     "a": {
-     "0": "Nó nhanh hơn",
-     "1": "Để nó nhận kết nối từ bên ngoài container",
-     "2": "Nó bật HTTPS",
-     "3": "Không cần thiết"
-    },
-    "why": "127.0.0.1 chỉ lắng nghe bên trong container."
+     "1": "Không cần thiết",
+     "0": "Nó bật HTTPS",
+     "2": "Nó chạy nhanh hơn",
+     "3": "Bên ngoài kết nối được"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao Dockerfile chép requirements.txt trước phần code còn lại.",
+   "pts": {
+    "0": "Docker build theo từng layer và dùng lại layer nào có đầu vào không đổi.",
+    "1": "Requirements hiếm khi đổi; code của bạn thì đổi liên tục.",
+    "2": "Chép requirements trước nghĩa là bước cài đặt chậm được cache khi chỉ code thay đổi."
    }
   }
  },
@@ -349,16 +571,43 @@
   "cards": {
    "0": {
     "h": "Một trang, một cột",
-    "p": "Nhà tuyển dụng lướt một CV trong vài giây, thường sau khi phần mềm đã phân tích nó. Giữ trong **một trang**, một cột, tiêu đề chuẩn, không bảng hay hình làm phần mềm phân tích bị rối.\n\nThứ tự: liên hệ (kèm link GitHub và LinkedIn), học vấn, **dự án**, kỹ năng, công việc. Với placement AI, dự án quan trọng nhất: đặt chúng trên kinh nghiệm làm việc khi công việc của bạn chưa thuộc ngành công nghệ."
+    "p": "Resume của bạn chỉ được nhìn vài giây, nên dòng nào cũng phải xứng đáng có mặt. Nhà tuyển dụng lướt một CV trong vài giây, thường sau khi phần mềm đã phân tích nó. Giữ trong **một trang**, một cột, tiêu đề chuẩn, không bảng hay hình làm phần mềm phân tích bị rối.\n\nThứ tự: liên hệ (kèm link GitHub và LinkedIn), học vấn, **dự án**, kỹ năng, công việc. Với placement AI, dự án quan trọng nhất: đặt chúng trên kinh nghiệm làm việc khi công việc của bạn chưa thuộc ngành công nghệ.",
+    "check": {
+     "q": "Bố cục nào được đọc tin cậy nhất?",
+     "a": {
+      "0": "Một cột, tiêu đề chuẩn",
+      "1": "Một poster PDF thiết kế",
+      "2": "Hai cột kèm icon"
+     },
+     "why": "Phần mềm đọc resume một cột đơn giản tốt nhất, người đọc lướt cũng vậy."
+    }
    },
    "1": {
     "h": "Hành động, cách làm, kết quả",
-    "p": "Mỗi gạch đầu dòng: một động từ mạnh, bạn đã làm gì và làm thế nào, và một kết quả, có con số khi được.\n\nYếu: \"Worked on a chatbot project using Python.\"\nMạnh: \"Built a RAG assistant in Python and FastAPI that answers visa questions from 120 official pages with cited sources; 87% accuracy on a 100-question test set.\"\n\nCâu mạnh nói rõ cái gì, thế nào, và tốt đến đâu, và mọi khẳng định trong đó đều kiểm chứng được."
+    "p": "Mỗi gạch đầu dòng: một động từ mạnh, bạn đã làm gì và làm thế nào, và một kết quả, có con số khi được.\n\nYếu: \"Worked on a chatbot project using Python.\"\nMạnh: \"Built a RAG assistant in Python and FastAPI that answers visa questions from 120 official pages with cited sources; 87% accuracy on a 100-question test set.\"\n\nCâu mạnh nói rõ cái gì, thế nào, và tốt đến đâu, và mọi khẳng định trong đó đều kiểm chứng được.",
+    "check": {
+     "q": "Gạch đầu dòng nào theo đúng hành động, cách làm, kết quả?",
+     "a": {
+      "0": "Built a FastAPI app; cut replies to 2 s",
+      "1": "Passionate about clean code",
+      "2": "Worked on a Python project"
+     },
+     "why": "Một động từ, việc bạn đã làm, và một kết quả đo được."
+    }
    },
    "2": {
     "h": "Liệt kê công cụ thay vì công việc",
+    "tip": "Đọc to từng dòng và hỏi: mình có nói về điều này được 2 phút không? Nếu không, bỏ nó.",
     "p": "Một dòng kỹ năng như \"Python, NumPy, pandas, PyTorch, Docker, AWS, Kubernetes\" tự nó chẳng chứng minh gì, và mỗi mục là một câu hỏi bạn có thể bị hỏi trong phỏng vấn.\n\nChỉ liệt kê những gì bạn giải thích được và đã dùng trong một dự án. Rồi đảm bảo mỗi cái cũng xuất hiện trong một gạch đầu dòng dự án, nơi nó cho thấy bạn đã **làm** gì với nó.",
-    "tip": "Đọc to từng dòng và hỏi: mình có nói về điều này được 2 phút không? Nếu không, bỏ nó."
+    "check": {
+     "q": "Có nên ghi Kubernetes vào resume nếu bạn mới chỉ đọc về nó?",
+     "a": {
+      "0": "Chỉ khi in đậm",
+      "1": "Có, trông xịn",
+      "2": "Không, bạn sẽ bị hỏi"
+     },
+     "why": "Mỗi công cụ được liệt kê là một câu hỏi phỏng vấn bạn phải trả lời được."
+    }
    },
    "3": {
     "h": "Mỗi dòng là một câu hỏi phỏng vấn",
@@ -368,33 +617,39 @@
   "quiz": {
    "0": {
     "q": "Gạch đầu dòng nào mạnh nhất?",
+    "why": "Nó có hành động, cách làm và một kết quả đo được.",
     "a": {
-     "0": "Responsible for a chatbot",
-     "1": "Worked with Python and APIs",
-     "2": "Built a RAG app answering from 120 official pages; 87% accuracy on 100 test questions",
-     "3": "Passionate about AI"
-    },
-    "why": "Nó có hành động, cách làm và một kết quả đo được."
+     "2": "Responsible for a chatbot",
+     "3": "Worked with Python and APIs"
+    }
    },
    "1": {
     "q": "Với placement AI khi chưa có công việc công nghệ nào, dự án nên đặt…",
+    "why": "Chúng là bằng chứng mạnh nhất của bạn.",
     "a": {
-     "0": "ở cuối",
-     "1": "trên kinh nghiệm làm việc",
-     "2": "ở trang 2",
-     "3": "chỉ trong thư xin việc"
-    },
-    "why": "Chúng là bằng chứng mạnh nhất của bạn."
+     "0": "trên kinh nghiệm làm việc",
+     "1": "ở trang 2",
+     "2": "chỉ trong thư xin việc",
+     "3": "ở cuối"
+    }
    },
    "2": {
     "q": "Vì sao tránh liệt kê công cụ bạn hầu như chưa dùng?",
+    "why": "Mọi dòng trên trang đều có thể bị hỏi.",
     "a": {
-     "0": "Chỗ trống",
-     "1": "Mỗi cái mời gọi những câu hỏi phỏng vấn bạn không trả lời được",
-     "2": "Nhà tuyển dụng ghét danh sách",
-     "3": "Phần mềm phân tích bỏ qua chúng"
-    },
-    "why": "Mọi dòng trên trang đều có thể bị hỏi."
+     "3": "Nhà tuyển dụng ghét danh sách",
+     "0": "Phần mềm bỏ qua chúng",
+     "1": "Để tiết kiệm chỗ",
+     "2": "Bạn sẽ bị hỏi về chúng"
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích thế nào là một gạch đầu dòng resume mạnh, dùng một dự án của bạn.",
+   "pts": {
+    "0": "Bắt đầu bằng một động từ hành động mạnh.",
+    "1": "Nói bạn đã làm gì và làm thế nào, nêu những công cụ quan trọng.",
+    "2": "Kết thúc bằng một kết quả, có con số nếu được, mà bạn giải thích được trong phỏng vấn."
    }
   }
  },
@@ -402,16 +657,38 @@
   "cards": {
    "0": {
     "h": "Trả về một thứ, theo dõi một thứ khác",
-    "p": "Diameter of Binary Tree hỏi đường đi dài nhất giữa hai nút bất kỳ, có thể không đi qua gốc.\n\nTại mỗi nút, đường đi dài nhất **đi qua** nó là chiều cao trái + chiều cao phải. Nhưng thứ nút đó chuyển lên cho cha chỉ là chiều cao của nó, vì một đường đi không thể rẽ nhánh. Vì vậy hàm đệ quy **trả về** chiều cao và **cập nhật** một đường kính tốt nhất đến giờ ở bên cạnh.",
-    "cap": "Đường đi dài nhất qua một nút là chiều cao trái + chiều cao phải: 2 + 1 = 3."
+    "cap": "Đường đi dài nhất qua một nút là chiều cao trái + chiều cao phải: 2 + 1 = 3.",
+    "p": "Có những bài về cây cần hai câu trả lời từ mỗi cây con cùng lúc. Diameter of Binary Tree hỏi đường đi dài nhất giữa hai nút bất kỳ, có thể không đi qua gốc.\n\nTại mỗi nút, đường đi dài nhất **đi qua** nó là chiều cao trái + chiều cao phải. Nhưng thứ nút đó chuyển lên cho cha chỉ là chiều cao của nó, vì một đường đi không thể rẽ nhánh. Vì vậy hàm đệ quy **trả về** chiều cao và **cập nhật** một đường kính tốt nhất đến giờ ở bên cạnh.",
+    "check": {
+     "q": "Cây con trái của một node cao 3 và cây con phải cao 2. Đường dài nhất qua node đó là bao nhiêu cạnh?",
+     "why": "Chiều cao trái cộng chiều cao phải: 3 + 2 = 5 cạnh."
+    }
    },
    "1": {
     "h": "Balanced Binary Tree trong một lượt",
-    "p": "Một cây cân bằng nếu, tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1. Kiểm tra chiều cao riêng ở mỗi nút là O(n²) trên một chuỗi dài.\n\nThay vào đó, trả về chiều cao, hoặc −1 làm tín hiệu nghĩa là \"bên dưới đã mất cân bằng\". Khi bất kỳ cây con nào trả về −1, chuyển thẳng nó lên. Mỗi nút ghé một lần: O(n)."
+    "p": "Một cây cân bằng nếu, tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1. Kiểm tra chiều cao riêng ở mỗi nút là O(n²) trên một chuỗi dài.\n\nThay vào đó, trả về chiều cao, hoặc −1 làm tín hiệu nghĩa là \"bên dưới đã mất cân bằng\". Khi bất kỳ cây con nào trả về −1, chuyển thẳng nó lên. Mỗi nút ghé một lần: O(n).",
+    "check": {
+     "q": "Chiều cao trái 4, phải 2. Node này có cân bằng không?",
+     "a": {
+      "0": "Có",
+      "1": "Không",
+      "2": "Chỉ khi các lá khớp nhau"
+     },
+     "why": "Chúng chênh nhau 2, nhiều hơn mức cho phép là 1."
+    }
    },
    "2": {
     "h": "Tính lại chiều cao từ đầu",
-    "p": "Lời giải hiển nhiên gọi `height()` ở mọi nút, mà chính `height()` lại đi qua cả cây con. Trên cây cân bằng đó là O(n log n); trên một chuỗi là O(n²).\n\nMỗi khi một lời giải về cây gọi một lần duyệt đầy đủ **bên trong** một lần duyệt khác, hãy hỏi liệu một lượt từ dưới lên có trả về được mọi thứ nút cha cần không."
+    "p": "Lời giải hiển nhiên gọi `height()` ở mọi nút, mà chính `height()` lại đi qua cả cây con. Trên cây cân bằng đó là O(n log n); trên một chuỗi là O(n²).\n\nMỗi khi một lời giải về cây gọi một lần duyệt đầy đủ **bên trong** một lần duyệt khác, hãy hỏi liệu một lượt từ dưới lên có trả về được mọi thứ nút cha cần không.",
+    "check": {
+     "q": "Gọi height() riêng ở mọi node của một chuỗi dài tốn…",
+     "why": "Mỗi lần gọi đi hết phần còn lại của chuỗi, lặp n lần.",
+     "a": {
+      "0": "O(n log n)",
+      "1": "O(n²)",
+      "2": "O(n)"
+     }
+    }
    },
    "3": {
     "h": "Vì sao cân bằng quan trọng",
@@ -421,33 +698,41 @@
   "quiz": {
    "0": {
     "q": "Trong Diameter, hàm đệ quy trả về…",
+    "why": "Nút cha cần chiều cao; đường kính được theo dõi riêng.",
     "a": {
-     "0": "đường kính",
-     "1": "chiều cao",
-     "2": "số nút",
-     "3": "một giá trị boolean"
-    },
-    "why": "Nút cha cần chiều cao; đường kính được theo dõi riêng."
+     "0": "chiều cao",
+     "1": "số nút",
+     "2": "một giá trị boolean",
+     "3": "đường kính"
+    }
    },
    "1": {
     "q": "Vì sao trả về −1 trong phần kiểm tra cân bằng?",
+    "why": "Nó mang thất bại lên trên mà không cần thêm lượt nào.",
     "a": {
-     "0": "Đó là chiều cao của None",
-     "1": "Để báo hiệu 'bên dưới mất cân bằng' và dừng sớm",
-     "2": "Python cần một con số",
-     "3": "Để đếm số nút"
-    },
-    "why": "Nó mang thất bại lên trên mà không cần thêm lượt nào."
+     "1": "Python cần một con số",
+     "3": "Đó là chiều cao của None",
+     "0": "Để báo hiệu và dừng sớm",
+     "2": "Để đếm số node"
+    }
    },
    "2": {
     "q": "Một cây tìm kiếm nhị phân dựng từ đầu vào đã sắp xếp mà không cân bằng có lần tra tốn…",
+    "why": "Nó suy biến thành một chuỗi.",
     "a": {
      "0": "O(1)",
      "1": "O(log n)",
      "2": "O(n)",
      "3": "O(n²)"
-    },
-    "why": "Nó suy biến thành một chuỗi."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cách giải Diameter of Binary Tree trong một lượt.",
+   "pts": {
+    "0": "Mỗi lần gọi đệ quy trả về chiều cao của cây con.",
+    "1": "Ở mỗi node, chiều cao trái cộng chiều cao phải là đường dài nhất qua node đó; giữ giá trị tốt nhất đã gặp.",
+    "2": "Mỗi node chỉ được thăm một lần, nên là O(n)."
    }
   }
  },
@@ -455,19 +740,19 @@
   "cards": {
    "0": {
     "h": "Tuần này ưu tiên việc học ở trường",
-    "p": "Liệt kê những gì đến hạn trong hai tuần tới và dành các buổi tối học cho chúng. Nếu xong sớm, chỉ làm bài DSA."
+    "p": "Tuần này bài tập ở trường được ưu tiên trước. Liệt kê những gì đến hạn trong hai tuần tới và dành các buổi tối học cho chúng. Nếu xong sớm, chỉ làm bài DSA."
    }
   },
   "quiz": {
    "0": {
     "q": "Tuần này, việc theo kế hoạch đứng…",
+    "why": "Điểm số quan trọng cho việc chọn placement.",
     "a": {
-     "0": "trước việc học ở trường",
-     "1": "sau bài tập ở trường, và chỉ bài DSA",
-     "2": "thay cho việc học ở trường",
-     "3": "không bao giờ nữa"
-    },
-    "why": "Điểm số quan trọng cho việc chọn placement."
+     "0": "thay cho việc học ở trường",
+     "1": "không bao giờ nữa",
+     "2": "trước việc ở trường",
+     "3": "sau việc ở trường, chỉ DSA"
+    }
    }
   }
  },
@@ -475,19 +760,28 @@
   "cards": {
    "0": {
     "h": "Tốc độ đến từ việc lặp lại",
-    "p": "Chọn hai bài về cây bạn làm chậm nhất. Giải lại chúng từ editor trống và bấm giờ. Đặt mục tiêu nhanh hơn lần đầu."
+    "p": "Chọn hai bài về cây bạn làm chậm nhất. Giải lại từ editor trống và bấm giờ. Cố phá kỷ lục lần đầu: trong phỏng vấn, **nhận ra pattern thật nhanh** là một nửa công việc.",
+    "check": {
+     "q": "Cách làm lại nào tăng tốc độ phỏng vấn tốt nhất?",
+     "a": {
+      "0": "Đọc lời giải cũ",
+      "1": "Editor trống, bấm giờ",
+      "2": "Xem video giải bài"
+     },
+     "why": "Tự viết lại, đua với đồng hồ, chính là kỹ năng mà phỏng vấn kiểm tra."
+    }
    }
   },
   "quiz": {
    "0": {
     "q": "Mục đích của việc làm lại các bài chậm là…",
+    "why": "Phỏng vấn có giới hạn thời gian.",
     "a": {
-     "0": "học thuộc code",
-     "1": "nhận ra pattern nhanh hơn dưới áp lực thời gian",
-     "2": "nhận huy hiệu",
-     "3": "không gì cả"
-    },
-    "why": "Phỏng vấn có giới hạn thời gian."
+     "2": "học thuộc code",
+     "0": "kiếm huy hiệu",
+     "1": "chẳng để làm gì",
+     "3": "nhận ra pattern nhanh hơn"
+    }
    }
   }
  }

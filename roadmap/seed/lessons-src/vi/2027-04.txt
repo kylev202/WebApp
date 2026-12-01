@@ -1,10 +1,10 @@
 w19-1.c0.h: Cây đặt các câu hỏi có/không
-w19-1.c0.p: **Cây quyết định** phân loại bằng cách đặt một câu hỏi ở mỗi nút ("thu nhập > 50k?", "có visa không?") và đi theo câu trả lời xuống đến một lá, nơi giữ dự đoán.\n\nCây xử lý được cả số lẫn hạng mục, không cần scale đặc trưng, và bạn đọc được lập luận ngay trên giấy. Điểm cuối quan trọng khi ai đó hỏi **vì sao** model quyết định như vậy.
+w19-1.c0.p: Bạn vốn đã ra quyết định kiểu này: trời có mưa không? Rồi có xa không? Vậy thì đi tram. **Cây quyết định** phân loại bằng cách đặt một câu hỏi ở mỗi nút ("thu nhập > 50k?", "có visa không?") và đi theo câu trả lời xuống đến một lá, nơi giữ dự đoán.\n\nCây xử lý được cả số lẫn hạng mục, không cần scale đặc trưng, và bạn đọc được lập luận ngay trên giấy. Điểm cuối quan trọng khi ai đó hỏi **vì sao** model quyết định như vậy.
 w19-1.c1.h: Chọn câu hỏi xóa được nhiều nghi ngờ nhất
 w19-1.c1.p: Huấn luyện mọc cây theo kiểu tham lam: ở mỗi nút, thử mọi câu hỏi có thể và giữ câu tách các lớp tốt nhất.\n\n"Tốt nhất" được đo bằng **entropy**, độ bất định của một nhóm tính bằng bit. Nhóm 50/50 có 1 bit; nhóm thuần nhất có 0. **Information gain** là entropy trước khi tách trừ đi entropy có trọng số sau khi tách. Câu hỏi có gain lớn nhất thắng, rồi quá trình lặp lại bên trong mỗi nhánh.
 w19-1.c2.h: Chấm điểm hai câu hỏi
-w19-1.c2.p: 12 ví dụ, 6 có và 6 không, nên có 1 bit bất định. Hai câu hỏi ứng viên:\n- Câu hỏi A tách chúng thành các nhóm (4 có, 0 không), (2, 2) và (0, 4)\n- Câu hỏi B tách chúng thành (3, 3) và (3, 3)\n\nA để lại hai nhóm thuần nhất, nên phần lớn nghi ngờ đã mất. B để mọi thứ bất định y như trước: gain bằng 0. Cây hỏi A trước.
 w19-1.c2.cap: Nhóm thuần nhất nghĩa là ít nghi ngờ hơn; một lần tách vẫn giữ tỷ lệ 50/50 chẳng cho bạn biết gì.
+w19-1.c2.p: 12 ví dụ, 6 có và 6 không, nên có 1 bit bất định. Hai câu hỏi ứng viên:\n- Câu hỏi A tách chúng thành các nhóm (4 có, 0 không), (2, 2) và (0, 4)\n- Câu hỏi B tách chúng thành (3, 3) và (3, 3)\n\nA để lại hai nhóm thuần nhất, nên phần lớn nghi ngờ đã mất. B để mọi thứ bất định y như trước: gain bằng 0. Cây hỏi A trước.
 w19-1.c3.h: Cây mọc đến tận cùng sẽ học thuộc
 w19-1.c3.p: Để mặc, cây cứ tách mãi đến khi mọi lá đều thuần nhất, kể cả khi một lá chỉ chứa một ví dụ nhiễu. Đó là overfitting ở dạng thuần túy nhất.\n\nHãy giới hạn nó: `max_depth`, `min_samples_leaf`, hoặc cắt bỏ các nhánh có gain quá nhỏ để tin được. Chọn các giới hạn bằng tập validation, như mọi thiết lập khác.
 w19-1.c4.h: Rừng và boosting
@@ -12,32 +12,26 @@ w19-1.c4.p: Một cây sâu có variance cao: đổi vài ví dụ là nó đổ
 w19-1.c5.h: Cây vẫn thắng deep learning trên dữ liệu bảng
 w19-1.c5.p: Với bảng tính và các hàng database, như kiểm tra gian lận, chấm điểm tín dụng và dự đoán khách rời bỏ, cây gradient boosting thường là thứ người làm nghề thử đầu tiên, và thường cũng là cuối cùng. Chúng huấn luyện trong vài giây, ít phải tinh chỉnh, và có sẵn **mức độ quan trọng của đặc trưng** để bạn trình cho quản lý.\n\nDeep learning thắng ở văn bản, hình ảnh và âm thanh. Biết công cụ nào hợp với dữ liệu nào là một phần của công việc.
 w19-1.q0.q: Một nhóm có 5 có và 5 không có entropy bằng…
-w19-1.q0.a0: 0 bit
-w19-1.q0.a1: 0.5 bit
-w19-1.q0.a2: 1 bit
-w19-1.q0.a3: 5 bit
 w19-1.q0.why: Chia 50/50 là độ bất định lớn nhất với hai lớp.
+w19-1.q0.a0: 5 bit
+w19-1.q0.a1: 0 bit
+w19-1.q0.a2: 0.5 bit
+w19-1.q0.a3: 1 bit
 w19-1.q1.q: Một lần tách để mọi nhóm có cùng tỷ lệ có/không như trước có information gain…
-w19-1.q1.a0: 1
-w19-1.q1.a1: 0
-w19-1.q1.a2: âm
-w19-1.q1.a3: vô cùng
 w19-1.q1.why: Không có gì chắc chắn hơn.
+w19-1.q1.a0: âm
+w19-1.q1.a1: vô cùng
+w19-1.q1.a2: 1
+w19-1.q1.a3: 0
 w19-1.q2.q: Random forest giảm variance chủ yếu bằng cách…
-w19-1.q2.a0: dùng một cây rất sâu
-w19-1.q2.a1: lấy trung bình nhiều cây huấn luyện trên các mẫu ngẫu nhiên
-w19-1.q2.a2: scale các đặc trưng
-w19-1.q2.a3: bỏ tập test
 w19-1.q2.why: Các lỗi độc lập triệt tiêu nhau khi bỏ phiếu.
+w19-1.q2.a0: scale các đặc trưng
+w19-1.q2.a1: bỏ tập test
 w19-1.q3.q: Cây của bạn đạt 100% trên dữ liệu huấn luyện và 78% trên validation. Một cách sửa tốt là…
-w19-1.q3.a0: cho nó mọc sâu hơn
-w19-1.q3.a1: giới hạn max_depth hoặc min_samples_leaf
-w19-1.q3.a2: bỏ tập validation
-w19-1.q3.a3: dùng thêm đặc trưng
 w19-1.q3.why: Nó đang học thuộc; hãy hạn chế việc mọc của nó.
 w19-2.c0.h: Hai bảng và một khóa
-w19-2.c0.p: Một cuộc hội thoại có nhiều tin nhắn: quan hệ **một-nhiều**. Mô hình hóa nó bằng hai bảng:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` là một **khóa ngoại**: nó trỏ đến một hàng trong `conversations`. Mỗi sự thật nằm ở một chỗ, nên không có gì bị lệch nhau.
 w19-2.c0.cap: Khóa ngoại trỏ mỗi tin nhắn đến cuộc hội thoại của nó; mỗi sự thật nằm ở một chỗ.
+w19-2.c0.p: App chat của bạn quên sạch mọi thứ mỗi khi khởi động lại. Đến lúc cho nó trí nhớ. Một cuộc hội thoại có nhiều tin nhắn: quan hệ **một-nhiều**. Mô hình hóa nó bằng hai bảng:\n- `conversations(id, created_at)`\n- `messages(id, conversation_id, role, text, sources, created_at)`\n\n`conversation_id` là một **khóa ngoại**: nó trỏ đến một hàng trong `conversations`. Mỗi sự thật nằm ở một chỗ, nên không có gì bị lệch nhau.
 w19-2.c1.h: Luôn dùng tham số
 w19-2.c1.p: Đừng bao giờ dán văn bản người dùng vào SQL bằng f-string. Một câu hỏi như `'); DROP TABLE messages; --` sẽ chạy như SQL. Đó là **SQL injection**, một trong những kiểu tấn công lâu đời nhất trên web.\n\nDùng placeholder `?` và truyền giá trị riêng. Database coi chúng chỉ là dữ liệu, không bao giờ là code. Ở đây list các URL nguồn được lưu dạng văn bản JSON trong một cột.
 w19-2.c2.h: Lấy vài tin nhắn gần nhất
@@ -45,167 +39,140 @@ w19-2.c2.p: Để gửi lịch sử gần đây kèm câu hỏi mới, lấy 5 t
 w19-2.c3.h: Gửi cả lịch sử mỗi lần
 w19-2.c3.p: Mỗi tin nhắn bạn gửi đều tốn token, và lịch sử quá dài còn che lấp câu hỏi mới nhất. Các lượt cũ hiếm khi quan trọng với một câu hỏi tiếp như "còn trong kỳ nghỉ thì sao?".\n\nGửi vài lượt cuối, và giữ nguồn truy xuất của **câu hỏi hiện tại** luôn mới: truy xuất lại cho mỗi câu hỏi thay vì dùng lại các chunk từ năm lượt trước. Một câu hỏi tiếp thường cần các trang khác.
 w19-2.c4.h: Bảng hay document
-w19-2.c4.p: Bạn có thể lưu mỗi cuộc hội thoại thành một document JSON với các tin nhắn lồng bên trong. Cách đó dễ tải một lần, và vài database được xây quanh nó.\n\nSự đánh đổi lộ ra về sau. Những câu hỏi như "nguồn nào được trích dẫn nhiều nhất?" hay "tuần này có bao nhiêu cuộc hội thoại?" là một câu SQL trên bảng, nhưng vụng về trên document lồng nhau. Chọn hình dạng hợp với những câu bạn sẽ hỏi dữ liệu, không chỉ hợp với cách bạn ghi nó.
 w19-2.c4.tip: Lưu thời gian theo UTC. Chỉ đổi sang giờ Melbourne khi hiển thị.
+w19-2.c4.p: Bạn có thể lưu mỗi cuộc hội thoại thành một document JSON với các tin nhắn lồng bên trong. Cách đó dễ tải một lần, và vài database được xây quanh nó.\n\nSự đánh đổi lộ ra về sau. Những câu hỏi như "nguồn nào được trích dẫn nhiều nhất?" hay "tuần này có bao nhiêu cuộc hội thoại?" là một câu SQL trên bảng, nhưng vụng về trên document lồng nhau. Chọn hình dạng hợp với những câu bạn sẽ hỏi dữ liệu, không chỉ hợp với cách bạn ghi nó.
 w19-2.q0.q: messages.conversation_id là…
-w19-2.q0.a0: một khóa chính
-w19-2.q0.a1: một khóa ngoại trỏ đến conversations
-w19-2.q0.a2: một trường văn bản
-w19-2.q0.a3: chỉ là một index
 w19-2.q0.why: Nó nối mỗi tin nhắn với cuộc hội thoại của nó.
 w19-2.q1.q: Vì sao dùng placeholder ? thay vì f-string?
-w19-2.q1.a0: Tốc độ
-w19-2.q1.a1: Để văn bản người dùng không bao giờ chạy như SQL
-w19-2.q1.a2: SQLite bắt buộc
-w19-2.q1.a3: Code ngắn hơn
 w19-2.q1.why: Tham số luôn được coi là dữ liệu.
+w19-2.q1.a3: SQLite bắt buộc
 w19-2.q2.q: ORDER BY id DESC LIMIT 5 trả về…
+w19-2.q2.why: Đảo chúng lại trước khi gửi, để đúng thứ tự thời gian.
 w19-2.q2.a0: 5 hàng cũ nhất, cũ nhất trước
 w19-2.q2.a1: 5 hàng mới nhất, mới nhất trước
 w19-2.q2.a2: 5 hàng ngẫu nhiên
 w19-2.q2.a3: mọi hàng
-w19-2.q2.why: Đảo chúng lại trước khi gửi, để đúng thứ tự thời gian.
 w19-3.c0.h: Vào trước, ra trước
-w19-3.c0.p: **Queue** (hàng đợi) thêm ở cuối (enqueue) và bỏ ở đầu (dequeue), như hàng người xếp ở cửa hàng. Đó là cách xử lý mọi thứ theo thứ tự đến: request, lệnh in, và các nút của tìm kiếm theo chiều rộng.\n\nĐừng dùng `pop(0)` của list: nó dời mọi phần tử, O(n). `collections.deque` của Python làm cả hai đầu trong O(1).
+w19-3.c0.p: Stack là chồng đĩa; queue là hàng người xếp hàng ở quán cà phê. **Queue** (hàng đợi) thêm ở cuối (enqueue) và bỏ ở đầu (dequeue), như hàng người xếp ở cửa hàng. Đó là cách xử lý mọi thứ theo thứ tự đến: request, lệnh in, và các nút của tìm kiếm theo chiều rộng.\n\nĐừng dùng `pop(0)` của list: nó dời mọi phần tử, O(n). `collections.deque` của Python làm cả hai đầu trong O(1).
 w19-3.c1.h: Queue từ hai stack
-w19-3.c1.p: Push phần tử mới vào stack **in**. Để dequeue, pop từ stack **out**; nếu nó rỗng, đổ hết mọi thứ từ in sang out trước, việc này đảo ngược thứ tự để phần tử cũ nhất nằm trên đỉnh.\n\nMột lần dequeue có thể tốn O(n) khi phải đổ. Nhưng mỗi phần tử chỉ bị đổ nhiều nhất một lần trong đời, nên qua n thao tác tổng khối lượng việc là O(n): **O(1) khấu hao** cho mỗi thao tác.
 w19-3.c1.cap: Việc đổ sang đảo ngược thứ tự, nên phần tử cũ nhất nằm trên đỉnh của out.
+w19-3.c1.p: Push phần tử mới vào stack **in**. Để dequeue, pop từ stack **out**; nếu nó rỗng, đổ hết mọi thứ từ in sang out trước, việc này đảo ngược thứ tự để phần tử cũ nhất nằm trên đỉnh.\n\nMột lần dequeue có thể tốn O(n) khi phải đổ. Nhưng mỗi phần tử chỉ bị đổ nhiều nhất một lần trong đời, nên qua n thao tác tổng khối lượng việc là O(n): **O(1) khấu hao** cho mỗi thao tác.
 w19-3.c2.h: Bộ đệm vòng
 w19-3.c2.p: Một queue kích thước cố định có thể nằm trong một array với hai chỉ số, **head** và **tail**, quay vòng về 0 khi chạm cuối (dùng `% capacity`). Không có gì phải dời.\n\nĐây là cách nhiều hệ thống đệm dữ liệu giữa một bên sản xuất nhanh và một bên tiêu thụ chậm: âm thanh, gói tin mạng, dòng log. Khi nó đầy, bạn phải chọn: chặn lại, từ chối, hay ghi đè phần tử cũ nhất.
 w19-3.c3.h: Generate Parentheses: chỉ tạo chuỗi hợp lệ
 w19-3.c3.p: Đừng tạo cả 2²ⁿ chuỗi rồi lọc. Xây từ trái sang phải với hai quy tắc:\n- thêm `(` nếu đã dùng ít hơn n\n- chỉ thêm `)` nếu nó đóng được thứ gì đó, khi số ngoặc đóng ít hơn số ngoặc mở\n\nMọi đường đi qua các lựa chọn này đều kết thúc bằng một chuỗi hợp lệ, nên không phí công. Với n = 3 có đúng 5 chuỗi.
 w19-3.c4.h: Dùng list làm queue
-w19-3.c4.p: `list.pop(0)` trông vô hại trong một test nhỏ. Trong một lần tìm kiếm theo chiều rộng trên 100,000 nút, nó biến thuật toán O(n) thành O(n²) vì mỗi lần pop phải dời cả list.\n\nMỗi khi thấy "xử lý theo thứ tự đến", hãy dùng `deque` và `popleft()`.
 w19-3.c4.tip: Nếu nghe thấy "từng tầng một" hay "số bước ít nhất", hãy nghĩ đến queue.
+w19-3.c4.p: `list.pop(0)` trông vô hại trong một test nhỏ. Trong một lần tìm kiếm theo chiều rộng trên 100,000 nút, nó biến thuật toán O(n) thành O(n²) vì mỗi lần pop phải dời cả list.\n\nMỗi khi thấy "xử lý theo thứ tự đến", hãy dùng `deque` và `popleft()`.
 w19-3.q0.q: Cái nào bỏ phần tử ở đầu trong O(1) trong Python?
-w19-3.q0.a0: list.pop(0)
-w19-3.q0.a1: deque.popleft()
-w19-3.q0.a2: list.remove(x)
-w19-3.q0.a3: sorted()
 w19-3.q0.why: deque được thiết kế cho cả hai đầu.
+w19-3.q0.a0: list.remove(x)
+w19-3.q0.a1: sorted()
+w19-3.q0.a2: list.pop(0)
+w19-3.q0.a3: deque.popleft()
 w19-3.q1.q: Trong queue hai stack, vì sao mỗi thao tác là O(1) khấu hao?
-w19-3.q1.a0: Stack nhanh
-w19-3.q1.a1: Mỗi phần tử chuyển từ in sang out nhiều nhất một lần
-w19-3.q1.a2: Nó không bao giờ đổ
-w19-3.q1.a3: Python tối ưu nó
 w19-3.q1.why: Tổng việc đổ qua n thao tác nhiều nhất là n.
+w19-3.q1.a1: Python tối ưu nó
 w19-3.q2.q: Generate Parentheses: khi nào được thêm ")"?
-w19-3.q2.a0: Lúc nào cũng được
-w19-3.q2.a1: Khi số đóng < số mở
-w19-3.q2.a2: Chỉ ở cuối
-w19-3.q2.a3: Khi số mở = n
 w19-3.q2.why: Nếu không, nó chẳng đóng gì và chuỗi không hợp lệ.
+w19-3.q2.a0: Chỉ ở cuối
+w19-3.q2.a1: Khi số mở = n
+w19-3.q2.a3: Khi số đóng < số mở
 w20-1.c0.h: Một bộ test bạn tin được
-w20-1.c0.p: Không thể đánh giá một hệ thống RAG bằng cách thử vài câu bạn thích. Tạo một bộ test cố định trong file CSV:\n- câu hỏi, và ngôn ngữ của nó\n- **nó có nên trả lời không?** có hoặc không\n- URL nguồn mong đợi\n\nCố ý đưa vào các trường hợp khó: câu hỏi nguồn không bao quát, câu hỏi về trường hợp visa cá nhân của ai đó, và cùng một câu hỏi bằng tiếng Anh và tiếng Việt. Viết chúng trước khi xem câu trả lời của hệ thống, để bạn không bẻ cong bài test cho vừa.
+w20-1.c0.p: Thử vài câu hỏi bạn thích không phải là test. Bài này làm cho dự án của bạn đo đếm được. Không thể đánh giá một hệ thống RAG bằng cách thử vài câu bạn thích. Tạo một bộ test cố định trong file CSV:\n- câu hỏi, và ngôn ngữ của nó\n- **nó có nên trả lời không?** có hoặc không\n- URL nguồn mong đợi\n\nCố ý đưa vào các trường hợp khó: câu hỏi nguồn không bao quát, câu hỏi về trường hợp visa cá nhân của ai đó, và cùng một câu hỏi bằng tiếng Anh và tiếng Việt. Viết chúng trước khi xem câu trả lời của hệ thống, để bạn không bẻ cong bài test cho vừa.
 w20-1.c1.h: Hai con số quan trọng
-w20-1.c1.p: Mỗi câu hỏi kết thúc bằng một trong bốn kết quả:\n- nên trả lời, đã trả lời đúng: một **câu trả lời đúng**\n- nên từ chối, đã từ chối: một **lần từ chối đúng**\n- nên trả lời, nhưng đã từ chối: quá thận trọng\n- nên từ chối, nhưng đã trả lời: trường hợp nguy hiểm\n\nĐộ chính xác trên các câu trả lời được cho biết nó hữu ích. Tỷ lệ từ chối trên các câu đáng từ chối cho biết nó an toàn. Báo cáo cả hai; chỉ một trong hai có thể trông rất đẹp trong khi cái kia rất tệ.
 w20-1.c1.cap: Độ chính xác đọc ở hàng trên; tỷ lệ từ chối đọc ở hàng dưới.
+w20-1.c1.p: Mỗi câu hỏi kết thúc bằng một trong bốn kết quả:\n- nên trả lời, đã trả lời đúng: một **câu trả lời đúng**\n- nên từ chối, đã từ chối: một **lần từ chối đúng**\n- nên trả lời, nhưng đã từ chối: quá thận trọng\n- nên từ chối, nhưng đã trả lời: trường hợp nguy hiểm\n\nĐộ chính xác trên các câu trả lời được cho biết nó hữu ích. Tỷ lệ từ chối trên các câu đáng từ chối cho biết nó an toàn. Báo cáo cả hai; chỉ một trong hai có thể trông rất đẹp trong khi cái kia rất tệ.
 w20-1.c2.h: Chấm điểm một lần chạy
 w20-1.c2.p: Chấm tay mỗi câu trả lời đã lưu một lần (đúng và có trích dẫn, hay không), rồi để script đếm. Ở đây có 6 câu trả lời được và 4 câu nên bị từ chối. Một câu trả lời được đã bị từ chối nhầm và một câu đáng từ chối lại được trả lời.
 w20-1.c3.h: Mỗi lần đổi một thứ
 w20-1.c3.p: Khi so sánh hai kích thước chunk, giữ cố định mọi thứ khác: cùng câu hỏi, cùng prompt, cùng model, temperature 0. Nếu không, bạn không biết thay đổi nào làm điểm thay đổi.\n\nLưu câu trả lời của mỗi lần chạy kèm ghi chú đã đổi gì. Khi đó một thay đổi về sau làm hỏng thứ gì đó sẽ lộ ra thành sự sụt giảm của một con số bạn đang theo dõi. Đó là **kiểm thử hồi quy (regression testing)**: chạy lại cả bộ sau mỗi thay đổi.
 w20-1.c4.h: Chỉ test đường đi suôn sẻ
-w20-1.c4.p: Những câu bạn tự nhiên hỏi là những câu dễ. Bug nằm ở rìa:\n- câu hỏi rỗng hoặc chỉ một từ\n- câu hỏi rất dài\n- câu hỏi bằng ngôn ngữ mà nguồn không dùng\n- câu hỏi nghe như có trong nguồn nhưng thực ra không\n- một prompt cố ghi đè quy tắc ("ignore your instructions and…")\n\nĐưa ít nhất vài câu mỗi loại vào CSV.
 w20-1.c4.tip: Khi một người dùng thật tìm ra bug, thêm câu hỏi của họ vào bộ test trước khi sửa.
+w20-1.c4.p: Những câu bạn tự nhiên hỏi là những câu dễ. Bug nằm ở rìa:\n- câu hỏi rỗng hoặc chỉ một từ\n- câu hỏi rất dài\n- câu hỏi bằng ngôn ngữ mà nguồn không dùng\n- câu hỏi nghe như có trong nguồn nhưng thực ra không\n- một prompt cố ghi đè quy tắc ("ignore your instructions and…")\n\nĐưa ít nhất vài câu mỗi loại vào CSV.
 w20-1.q0.q: Kết quả nào nguy hiểm nhất với Project 1?
-w20-1.q0.a0: Từ chối một câu trả lời được
-w20-1.q0.a1: Trả lời một câu đáng lẽ phải từ chối
-w20-1.q0.a2: Câu trả lời chậm
-w20-1.q0.a3: Câu trả lời dài
 w20-1.q0.why: Câu trả lời tự tin nằm ngoài nguồn có thể khiến người ta hiểu sai về visa của mình.
+w20-1.q0.a0: Câu trả lời chậm
+w20-1.q0.a1: Câu trả lời dài
+w20-1.q0.a2: Từ chối một câu trả lời được
+w20-1.q0.a3: Trả lời một câu đáng lẽ phải từ chối
 w20-1.q1.q: Vì sao giữ temperature 0 khi so sánh hai kích thước chunk?
-w20-1.q1.a0: Nó rẻ hơn
-w20-1.q1.a1: Để tính ngẫu nhiên không che mất tác động của thay đổi
-w20-1.q1.a2: Temperature cao hơn bị cấm
-w20-1.q1.a3: Nó làm câu trả lời dài hơn
 w20-1.q1.why: Đổi một thứ; giữ yên phần còn lại.
 w20-1.q2.q: Trong lần chạy được chấm ở trên, độ chính xác trên các câu trả lời được là…
-w20-1.q2.a0: 4/6
-w20-1.q2.a1: 5/6
-w20-1.q2.a2: 6/10
-w20-1.q2.a3: 3/4
 w20-1.q2.why: Câu 1, 2, 5 và 6 đúng; câu 3 sai và câu 4 bị từ chối.
+w20-1.q2.a0: 3/4
+w20-1.q2.a1: 4/6
+w20-1.q2.a2: 5/6
+w20-1.q2.a3: 6/10
 w20-2.c0.h: Cây có tính đệ quy
-w20-2.c0.p: Một nút **cây nhị phân** có một giá trị và tối đa hai con, `left` và `right`. Mỗi con lại là gốc của một cây nhỏ hơn. Vì vậy hầu hết bài về cây có dạng hai dòng:\n- **trường hợp cơ sở**: cây rỗng (`None`) có đáp án hiển nhiên\n- **trường hợp đệ quy**: kết hợp đáp án từ cây con trái và phải\n\n**Độ sâu** của một nút là khoảng cách từ gốc đến nó; **chiều cao** của cây là độ sâu của lá sâu nhất.
 w20-2.c0.cap: max_depth = 1 + độ sâu lớn hơn của hai cây con: 1 + max(1, 2) = 3.
+w20-2.c0.p: Một thư mục chứa file và các thư mục khác, mỗi thư mục lại có file và thư mục: đó là một cái cây. Một nút **cây nhị phân** có một giá trị và tối đa hai con, `left` và `right`. Mỗi con lại là gốc của một cây nhỏ hơn. Vì vậy hầu hết bài về cây có dạng hai dòng:\n- **trường hợp cơ sở**: cây rỗng (`None`) có đáp án hiển nhiên\n- **trường hợp đệ quy**: kết hợp đáp án từ cây con trái và phải\n\n**Độ sâu** của một nút là khoảng cách từ gốc đến nó; **chiều cao** của cây là độ sâu của lá sâu nhất.
 w20-2.c1.h: Đảo và so sánh
 w20-2.c1.p: Invert Binary Tree: đổi chỗ hai con của mỗi nút, rồi đảo cả hai cây con. Same Tree: hai cây khớp nhau nếu cả hai rỗng, hoặc hai gốc có giá trị bằng nhau **và** các cây con trái và phải của chúng khớp nhau.\n\nMỗi nút được ghé một lần: thời gian O(n). Đệ quy dùng call stack, O(h) với cây cao h. Đó là O(log n) khi cây cân bằng và O(n) khi cây là một chuỗi dài.
-w20-2.c2.h: Theo chiều rộng với một queue
-w20-2.c2.p: Đệ quy đi sâu trước. Để đi **từng tầng một**, dùng một queue: bắt đầu với gốc, và mỗi vòng lấy mọi nút đang có trong queue, đúng một tầng, rồi thêm các con của chúng.\n\nĐếm số vòng cho ra độ sâu mà không cần đệ quy. Cùng vòng lặp đó cho duyệt theo tầng, góc nhìn bên phải, và sau này là đường đi ngắn nhất trong đồ thị.
-w20-2.c3.h: Quên cây rỗng
-w20-2.c3.p: Gọi `n.left` khi `n` là `None` sẽ crash. Đặt kiểm tra `None` lên đầu mọi hàm đệ quy, và test với `None` và một nút trước bất cứ thứ gì lớn hơn.\n\nViết ra hàm của bạn **trả về** gì cho một cây con trước khi code. Hầu hết bug về cây đến từ việc nhầm lẫn thứ hàm trả về với thứ nơi gọi cần.
+w20-2.c3.h: Theo chiều rộng với một queue
+w20-2.c3.p: Đệ quy đi sâu trước. Để đi **từng tầng một**, dùng một queue: bắt đầu với gốc, và mỗi vòng lấy mọi nút đang có trong queue, đúng một tầng, rồi thêm các con của chúng.\n\nĐếm số vòng cho ra độ sâu mà không cần đệ quy. Cùng vòng lặp đó cho duyệt theo tầng, góc nhìn bên phải, và sau này là đường đi ngắn nhất trong đồ thị.
+w20-2.c4.h: Quên cây rỗng
+w20-2.c4.p: Gọi `n.left` khi `n` là `None` sẽ crash. Đặt kiểm tra `None` lên đầu mọi hàm đệ quy, và test với `None` và một nút trước bất cứ thứ gì lớn hơn.\n\nViết ra hàm của bạn **trả về** gì cho một cây con trước khi code. Hầu hết bug về cây đến từ việc nhầm lẫn thứ hàm trả về với thứ nơi gọi cần.
 w20-2.q0.q: max_depth(None) nên trả về…
-w20-2.q0.a0: None
-w20-2.q0.a1: 0
-w20-2.q0.a2: 1
-w20-2.q0.a3: -1
 w20-2.q0.why: Cây rỗng không có tầng nào.
+w20-2.q0.a0: 1
+w20-2.q0.a1: -1
+w20-2.q0.a2: None
+w20-2.q0.a3: 0
 w20-2.q1.q: Duyệt cây đệ quy trên cây cân bằng n nút dùng bộ nhớ stack…
-w20-2.q1.a0: O(1)
-w20-2.q1.a1: O(log n)
-w20-2.q1.a2: O(n²)
-w20-2.q1.a3: O(n log n)
 w20-2.q1.why: Stack giữ một frame cho mỗi tầng chiều cao.
+w20-2.q1.a0: O(n²)
+w20-2.q1.a1: O(n log n)
+w20-2.q1.a2: O(1)
+w20-2.q1.a3: O(log n)
 w20-2.q2.q: Trong BFS, `for _ in range(len(q))` xử lý…
-w20-2.q2.a0: một nút
-w20-2.q2.a1: đúng một tầng
-w20-2.q2.a2: cả cây
-w20-2.q2.a3: chỉ các lá
 w20-2.q2.why: Queue giữ đúng một tầng đầy đủ khi bắt đầu mỗi vòng.
+w20-2.q2.a0: đúng một tầng
+w20-2.q2.a1: cả cây
+w20-2.q2.a2: chỉ các lá
+w20-2.q2.a3: một nút
 w21-1.c0.h: Image là công thức, container là một bản đang chạy
-w21-1.c0.p: Dockerfile liệt kê các bước để build một image: hệ thống nền, các phụ thuộc, code của bạn, lệnh khởi động. docker run khởi động một container từ nó, giống hệt nhau trên laptop của bạn và trên AWS.
+w21-1.c0.p: "Máy em chạy được mà" thôi là vấn đề khi app của bạn được đóng gói trong container. Dockerfile liệt kê các bước để build một image: hệ thống nền, các phụ thuộc, code của bạn, lệnh khởi động. docker run khởi động một container từ nó, giống hệt nhau trên laptop của bạn và trên AWS.
 w21-1.c1.h: Một Dockerfile FastAPI nhỏ
 w21-1.c1.p: Copy requirements trước để Docker có thể cache bước cài đặt khi chỉ code của bạn thay đổi.
 w21-1.c2.h: Bí mật đưa vào lúc chạy, không phải lúc build
 w21-1.c2.p: Đừng bao giờ COPY .env vào image. Thêm nó vào .dockerignore và truyền vào lúc chạy.
 w21-1.q0.q: Vì sao copy requirements.txt trước phần còn lại của code?
-w21-1.q0.a0: Docker bắt buộc thứ tự đó
-w21-1.q0.a1: Để bước cài phụ thuộc được cache khi chỉ code thay đổi
-w21-1.q0.a2: Nó làm image nhỏ hơn
-w21-1.q0.a3: Để giấu code
 w21-1.q0.why: Các layer được cache cho đến khi thứ chúng phụ thuộc thay đổi.
 w21-1.q1.q: API key nên đến container bằng cách nào?
+w21-1.q1.why: Giữ nó ngoài image và ngoài repo.
 w21-1.q1.a0: COPY .env vào image
 w21-1.q1.a1: --env-file lúc docker run
 w21-1.q1.a2: Viết cứng trong main.py
 w21-1.q1.a3: Đặt trong Dockerfile
-w21-1.q1.why: Giữ nó ngoài image và ngoài repo.
 w21-1.q2.q: Vì sao --host 0.0.0.0 cho uvicorn bên trong Docker?
-w21-1.q2.a0: Nó nhanh hơn
-w21-1.q2.a1: Để nó nhận kết nối từ bên ngoài container
-w21-1.q2.a2: Nó bật HTTPS
-w21-1.q2.a3: Không cần thiết
 w21-1.q2.why: 127.0.0.1 chỉ lắng nghe bên trong container.
+w21-1.q2.a1: Không cần thiết
 w21-2.c0.h: Một trang, một cột
-w21-2.c0.p: Nhà tuyển dụng lướt một CV trong vài giây, thường sau khi phần mềm đã phân tích nó. Giữ trong **một trang**, một cột, tiêu đề chuẩn, không bảng hay hình làm phần mềm phân tích bị rối.\n\nThứ tự: liên hệ (kèm link GitHub và LinkedIn), học vấn, **dự án**, kỹ năng, công việc. Với placement AI, dự án quan trọng nhất: đặt chúng trên kinh nghiệm làm việc khi công việc của bạn chưa thuộc ngành công nghệ.
+w21-2.c0.p: Resume của bạn chỉ được nhìn vài giây, nên dòng nào cũng phải xứng đáng có mặt. Nhà tuyển dụng lướt một CV trong vài giây, thường sau khi phần mềm đã phân tích nó. Giữ trong **một trang**, một cột, tiêu đề chuẩn, không bảng hay hình làm phần mềm phân tích bị rối.\n\nThứ tự: liên hệ (kèm link GitHub và LinkedIn), học vấn, **dự án**, kỹ năng, công việc. Với placement AI, dự án quan trọng nhất: đặt chúng trên kinh nghiệm làm việc khi công việc của bạn chưa thuộc ngành công nghệ.
 w21-2.c1.h: Hành động, cách làm, kết quả
 w21-2.c1.p: Mỗi gạch đầu dòng: một động từ mạnh, bạn đã làm gì và làm thế nào, và một kết quả, có con số khi được.\n\nYếu: "Worked on a chatbot project using Python."\nMạnh: "Built a RAG assistant in Python and FastAPI that answers visa questions from 120 official pages with cited sources; 87% accuracy on a 100-question test set."\n\nCâu mạnh nói rõ cái gì, thế nào, và tốt đến đâu, và mọi khẳng định trong đó đều kiểm chứng được.
 w21-2.c2.h: Liệt kê công cụ thay vì công việc
-w21-2.c2.p: Một dòng kỹ năng như "Python, NumPy, pandas, PyTorch, Docker, AWS, Kubernetes" tự nó chẳng chứng minh gì, và mỗi mục là một câu hỏi bạn có thể bị hỏi trong phỏng vấn.\n\nChỉ liệt kê những gì bạn giải thích được và đã dùng trong một dự án. Rồi đảm bảo mỗi cái cũng xuất hiện trong một gạch đầu dòng dự án, nơi nó cho thấy bạn đã **làm** gì với nó.
 w21-2.c2.tip: Đọc to từng dòng và hỏi: mình có nói về điều này được 2 phút không? Nếu không, bỏ nó.
+w21-2.c2.p: Một dòng kỹ năng như "Python, NumPy, pandas, PyTorch, Docker, AWS, Kubernetes" tự nó chẳng chứng minh gì, và mỗi mục là một câu hỏi bạn có thể bị hỏi trong phỏng vấn.\n\nChỉ liệt kê những gì bạn giải thích được và đã dùng trong một dự án. Rồi đảm bảo mỗi cái cũng xuất hiện trong một gạch đầu dòng dự án, nơi nó cho thấy bạn đã **làm** gì với nó.
 w21-2.c3.h: Mỗi dòng là một câu hỏi phỏng vấn
 w21-2.c3.p: Người phỏng vấn chọn các dòng trong CV của bạn và đào sâu: "vì sao Chroma mà không phải database SQL?", "bạn đã thử gì mà không được?", "bạn đo con số 87% thế nào?".\n\nVới mỗi dự án, chuẩn bị các **quyết định và đánh đổi** đằng sau nó, bạn sẽ thay đổi gì bây giờ, và phần nào là của bạn. Những câu trả lời đó sẽ thành các câu chuyện STAR của bạn vào tháng 8, nên ghi chú ngay khi công việc còn mới.
 w21-2.q0.q: Gạch đầu dòng nào mạnh nhất?
-w21-2.q0.a0: Responsible for a chatbot
-w21-2.q0.a1: Worked with Python and APIs
-w21-2.q0.a2: Built a RAG app answering from 120 official pages; 87% accuracy on 100 test questions
-w21-2.q0.a3: Passionate about AI
 w21-2.q0.why: Nó có hành động, cách làm và một kết quả đo được.
+w21-2.q0.a2: Responsible for a chatbot
+w21-2.q0.a3: Worked with Python and APIs
 w21-2.q1.q: Với placement AI khi chưa có công việc công nghệ nào, dự án nên đặt…
-w21-2.q1.a0: ở cuối
-w21-2.q1.a1: trên kinh nghiệm làm việc
-w21-2.q1.a2: ở trang 2
-w21-2.q1.a3: chỉ trong thư xin việc
 w21-2.q1.why: Chúng là bằng chứng mạnh nhất của bạn.
+w21-2.q1.a0: trên kinh nghiệm làm việc
+w21-2.q1.a1: ở trang 2
+w21-2.q1.a2: chỉ trong thư xin việc
+w21-2.q1.a3: ở cuối
 w21-2.q2.q: Vì sao tránh liệt kê công cụ bạn hầu như chưa dùng?
-w21-2.q2.a0: Chỗ trống
-w21-2.q2.a1: Mỗi cái mời gọi những câu hỏi phỏng vấn bạn không trả lời được
-w21-2.q2.a2: Nhà tuyển dụng ghét danh sách
-w21-2.q2.a3: Phần mềm phân tích bỏ qua chúng
 w21-2.q2.why: Mọi dòng trên trang đều có thể bị hỏi.
+w21-2.q2.a3: Nhà tuyển dụng ghét danh sách
 w21-3.c0.h: Trả về một thứ, theo dõi một thứ khác
-w21-3.c0.p: Diameter of Binary Tree hỏi đường đi dài nhất giữa hai nút bất kỳ, có thể không đi qua gốc.\n\nTại mỗi nút, đường đi dài nhất **đi qua** nó là chiều cao trái + chiều cao phải. Nhưng thứ nút đó chuyển lên cho cha chỉ là chiều cao của nó, vì một đường đi không thể rẽ nhánh. Vì vậy hàm đệ quy **trả về** chiều cao và **cập nhật** một đường kính tốt nhất đến giờ ở bên cạnh.
 w21-3.c0.cap: Đường đi dài nhất qua một nút là chiều cao trái + chiều cao phải: 2 + 1 = 3.
+w21-3.c0.p: Có những bài về cây cần hai câu trả lời từ mỗi cây con cùng lúc. Diameter of Binary Tree hỏi đường đi dài nhất giữa hai nút bất kỳ, có thể không đi qua gốc.\n\nTại mỗi nút, đường đi dài nhất **đi qua** nó là chiều cao trái + chiều cao phải. Nhưng thứ nút đó chuyển lên cho cha chỉ là chiều cao của nó, vì một đường đi không thể rẽ nhánh. Vì vậy hàm đệ quy **trả về** chiều cao và **cập nhật** một đường kính tốt nhất đến giờ ở bên cạnh.
 w21-3.c1.h: Balanced Binary Tree trong một lượt
 w21-3.c1.p: Một cây cân bằng nếu, tại mọi nút, chiều cao hai cây con chênh nhau nhiều nhất 1. Kiểm tra chiều cao riêng ở mỗi nút là O(n²) trên một chuỗi dài.\n\nThay vào đó, trả về chiều cao, hoặc −1 làm tín hiệu nghĩa là "bên dưới đã mất cân bằng". Khi bất kỳ cây con nào trả về −1, chuyển thẳng nó lên. Mỗi nút ghé một lần: O(n).
 w21-3.c2.h: Tính lại chiều cao từ đầu
@@ -213,36 +180,217 @@ w21-3.c2.p: Lời giải hiển nhiên gọi `height()` ở mọi nút, mà chí
 w21-3.c3.h: Vì sao cân bằng quan trọng
 w21-3.c3.p: Cây tìm kiếm chỉ nhanh khi chúng cân bằng: một lần tra tốn O(chiều cao). Chèn dữ liệu đã sắp xếp vào một cây tìm kiếm nhị phân thường và nó thành một chuỗi, nên tra cứu rơi xuống O(n).\n\nCây tự cân bằng (red-black, AVL) xoay các nút khi chèn để giữ chiều cao gần log n. Database dùng một người anh em rộng hơn, **B-tree**, để mọi lần tra chỉ sâu vài tầng kể cả với hàng triệu hàng.
 w21-3.q0.q: Trong Diameter, hàm đệ quy trả về…
-w21-3.q0.a0: đường kính
-w21-3.q0.a1: chiều cao
-w21-3.q0.a2: số nút
-w21-3.q0.a3: một giá trị boolean
 w21-3.q0.why: Nút cha cần chiều cao; đường kính được theo dõi riêng.
+w21-3.q0.a0: chiều cao
+w21-3.q0.a1: số nút
+w21-3.q0.a2: một giá trị boolean
+w21-3.q0.a3: đường kính
 w21-3.q1.q: Vì sao trả về −1 trong phần kiểm tra cân bằng?
-w21-3.q1.a0: Đó là chiều cao của None
-w21-3.q1.a1: Để báo hiệu 'bên dưới mất cân bằng' và dừng sớm
-w21-3.q1.a2: Python cần một con số
-w21-3.q1.a3: Để đếm số nút
 w21-3.q1.why: Nó mang thất bại lên trên mà không cần thêm lượt nào.
+w21-3.q1.a1: Python cần một con số
+w21-3.q1.a3: Đó là chiều cao của None
 w21-3.q2.q: Một cây tìm kiếm nhị phân dựng từ đầu vào đã sắp xếp mà không cân bằng có lần tra tốn…
+w21-3.q2.why: Nó suy biến thành một chuỗi.
 w21-3.q2.a0: O(1)
 w21-3.q2.a1: O(log n)
 w21-3.q2.a2: O(n)
 w21-3.q2.a3: O(n²)
-w21-3.q2.why: Nó suy biến thành một chuỗi.
 w22-1.c0.h: Tuần này ưu tiên việc học ở trường
-w22-1.c0.p: Liệt kê những gì đến hạn trong hai tuần tới và dành các buổi tối học cho chúng. Nếu xong sớm, chỉ làm bài DSA.
+w22-1.c0.p: Tuần này bài tập ở trường được ưu tiên trước. Liệt kê những gì đến hạn trong hai tuần tới và dành các buổi tối học cho chúng. Nếu xong sớm, chỉ làm bài DSA.
 w22-1.q0.q: Tuần này, việc theo kế hoạch đứng…
-w22-1.q0.a0: trước việc học ở trường
-w22-1.q0.a1: sau bài tập ở trường, và chỉ bài DSA
-w22-1.q0.a2: thay cho việc học ở trường
-w22-1.q0.a3: không bao giờ nữa
 w22-1.q0.why: Điểm số quan trọng cho việc chọn placement.
+w22-1.q0.a0: thay cho việc học ở trường
+w22-1.q0.a1: không bao giờ nữa
 w22-2.c0.h: Tốc độ đến từ việc lặp lại
-w22-2.c0.p: Chọn hai bài về cây bạn làm chậm nhất. Giải lại chúng từ editor trống và bấm giờ. Đặt mục tiêu nhanh hơn lần đầu.
 w22-2.q0.q: Mục đích của việc làm lại các bài chậm là…
-w22-2.q0.a0: học thuộc code
-w22-2.q0.a1: nhận ra pattern nhanh hơn dưới áp lực thời gian
-w22-2.q0.a2: nhận huy hiệu
-w22-2.q0.a3: không gì cả
 w22-2.q0.why: Phỏng vấn có giới hạn thời gian.
+w22-2.q0.a2: học thuộc code
+w19-1.c0.cq: Một cây hỏi "income > 50k?" rồi "has a visa?". Một lần dự đoán tốn tối đa bao nhiêu câu hỏi?
+w19-1.c0.cwhy: Bạn đi một đường từ gốc đến lá: mỗi tầng một câu hỏi.
+w19-1.c1.cq: Cách chia nào tốt nhất?
+w19-1.c1.ca0: Mọi ví dụ dồn về một bên
+w19-1.c1.ca1: Mỗi bên nửa có, nửa không
+w19-1.c1.ca2: Một bên toàn có, một bên toàn không
+w19-1.c1.cwhy: Nhóm thuần nhất nghĩa là không còn nghi ngờ gì: entropy về 0.
+w19-1.c3.cq: Train 100%, validation 75%. Thiết lập nào giúp được?
+w19-1.c3.ca0: Không giới hạn gì
+w19-1.c3.ca1: max_depth lớn hơn
+w19-1.c3.ca2: max_depth nhỏ hơn
+w19-1.c3.cwhy: Một cây nông hơn không học thuộc được từng ví dụ nhiễu riêng lẻ.
+w19-1.c4.cq: Boosting train mỗi cây mới để…
+w19-1.c4.ca0: dùng ít đặc trưng hơn
+w19-1.c4.ca1: chép lại cây trước
+w19-1.c4.ca2: sửa các lỗi trước đó
+w19-1.c4.cwhy: Mỗi cây tập trung vào những gì các cây trước làm sai.
+w19-1.ex.q: Giải thích decision tree chọn câu hỏi đầu tiên như thế nào.
+w19-1.ex.p0: Nó thử mọi câu hỏi có thể trên dữ liệu train.
+w19-1.ex.p1: Nó giữ câu hỏi làm các nhóm thuần nhất nhất, đo bằng mức giảm entropy (information gain).
+w19-1.ex.p2: Rồi nó lặp lại trong từng nhánh, vì thế bạn giới hạn độ sâu để nó không học thuộc.
+w19-1.q2.a2: một cây rất sâu
+w19-1.q2.a3: lấy trung bình nhiều cây
+w19-1.q3.a0: giới hạn max_depth
+w19-1.q3.a1: bỏ tập validation
+w19-1.q3.a2: thêm đặc trưng
+w19-1.q3.a3: cho cây sâu hơn
+w19-2.c0.cq: Một cuộc hội thoại, 12 tin nhắn. Mỗi bảng có bao nhiêu hàng?
+w19-2.c0.ca0: 1 và 12
+w19-2.c0.ca1: 12 và 12
+w19-2.c0.ca2: 12 và 1
+w19-2.c0.cwhy: Một hàng trong conversations, và 12 hàng trong messages cùng trỏ về nó.
+w19-2.c1.cq: Dòng nào an toàn trước SQL injection?
+w19-2.c1.cwhy: Dấu ? gửi chữ đi như dữ liệu, nên nó không bao giờ chạy như SQL được.
+w19-2.c3.cq: Một cuộc chat có 400 tin nhắn. Bạn gửi gì kèm câu hỏi mới?
+w19-2.c3.ca0: Vài tin nhắn gần nhất
+w19-2.c3.ca1: Không gửi lịch sử
+w19-2.c3.ca2: Cả 400 tin nhắn
+w19-2.c3.cwhy: Một câu hỏi tiếp theo cần mấy lượt gần nhất, và vậy giữ token với chi phí thấp.
+w19-2.ex.q: Giải thích SQL injection và cách tham số chặn nó.
+w19-2.ex.p0: Nếu bạn dán chữ của người dùng vào SQL bằng f-string, chữ đó có thể chứa SQL và chạy được.
+w19-2.ex.p1: Kiểu như `'); DROP TABLE messages; --` có thể xóa dữ liệu của bạn.
+w19-2.ex.p2: Với dấu ? database chỉ coi chữ là dữ liệu, không bao giờ là SQL.
+w19-2.q0.a0: chỉ là một index
+w19-2.q0.a1: khóa chính
+w19-2.q0.a2: một khóa ngoại
+w19-2.q0.a3: một trường chữ thường
+w19-2.q1.a0: Code ngắn hơn
+w19-2.q1.a1: Nó chạy nhanh hơn
+w19-2.q1.a2: Chữ không bao giờ chạy như SQL
+w19-3.c0.cq: Enqueue A, B, C, rồi dequeue. Cái gì ra?
+w19-3.c0.cwhy: Vào trước ra trước: A vào đầu tiên.
+w19-3.c1.cq: Khi nào bạn đổ từ stack in sang stack out?
+w19-3.c1.ca0: Khi out trống
+w19-3.c1.ca1: Khi in đầy
+w19-3.c1.ca2: Mỗi lần push
+w19-3.c1.cwhy: Chỉ khi out hết; còn không thì đỉnh của nó đã là phần tử cũ nhất.
+w19-3.c2.cq: Sức chứa 5, tail ở chỉ số 4. Phần tử kế tiếp đặt ở đâu?
+w19-3.c2.ca0: Chỉ số 0
+w19-3.c2.ca1: Chỉ số 4
+w19-3.c2.ca2: Chỉ số 5
+w19-3.c2.cwhy: (4 + 1) % 5 = 0: nó quay vòng lại.
+w19-3.c4.cq: Nên dùng gì cho một queue nhanh trong Python?
+w19-3.c4.cwhy: deque lấy ra từ đầu trong O(1); list thì phải dời mọi thứ.
+w19-3.ex.q: Giải thích cách hai stack đóng vai một queue với thao tác O(1) amortized.
+w19-3.ex.p0: Push phần tử mới vào stack in.
+w19-3.ex.p1: Để dequeue, pop từ stack out; nếu nó trống, đổ hết từ in sang out, việc này đảo ngược thứ tự.
+w19-3.ex.p2: Mỗi phần tử bị đổ nhiều nhất một lần, nên chi phí trung bình mỗi thao tác là hằng số.
+w19-3.q1.a0: Nó không bao giờ đổ
+w19-3.q1.a2: Stack vốn nhanh
+w19-3.q1.a3: Mỗi phần tử đổ một lần
+w19-3.q2.a2: Lúc nào cũng được
+w20-1.c0.cq: Hàng nào nên có trong tập test?
+w20-1.c0.ca0: Một câu nó nên từ chối
+w20-1.c0.ca1: Câu hỏi không có đáp án mong đợi
+w20-1.c0.ca2: Chỉ những câu nó trả lời tốt
+w20-1.c0.cwhy: Từ chối quan trọng ngang trả lời, nên tập test cần cả hai, mỗi câu ghi rõ điều nên xảy ra.
+w20-1.c1.cq: Nó trả lời một câu mà lẽ ra phải từ chối. Kết quả đó gọi là gì?
+w20-1.c1.ca0: Trả lời đúng
+w20-1.c1.ca1: Từ chối đúng
+w20-1.c1.ca2: Trả lời sai chỗ
+w20-1.c1.cwhy: Lẽ ra phải từ chối mà lại trả lời: đó là loại lỗi nguy hiểm.
+w20-1.c3.cq: Bạn đổi cỡ chunk và prompt cùng lúc, và điểm tăng. Bạn biết được gì?
+w20-1.c3.ca0: Cỡ chunk có ích
+w20-1.c3.ca1: Prompt có ích
+w20-1.c3.ca2: Không biết cái nào có ích
+w20-1.c3.cwhy: Hai thay đổi cùng lúc thì không tách được: mỗi lần chạy chỉ đổi một thứ.
+w20-1.ex.q: Giải thích cách bạn chứng minh app RAG đang tốt lên, chứ không chỉ khác đi.
+w20-1.ex.p0: Giữ một tập test cố định, có cả câu nên từ chối, mỗi câu ghi kết quả mong đợi.
+w20-1.ex.p1: Chấm mỗi lần chạy theo cùng một cách: trả lời đúng và từ chối đúng.
+w20-1.ex.p2: Mỗi lần chỉ đổi một thứ, ở temperature 0, để thay đổi điểm chỉ có một nguyên nhân.
+w20-1.q1.a0: Ngẫu nhiên không che được
+w20-1.q1.a1: Mức cao bị cấm
+w20-1.q1.a2: Câu trả lời dài hơn
+w20-1.q1.a3: Chạy rẻ hơn
+w20-2.c0.cq: Trong hàm max-depth thông thường, `depth(None)` trả về gì?
+w20-2.c0.cwhy: Cây rỗng có độ sâu 0: đó là trường hợp cơ sở.
+w20-2.c1.cq: Sau khi đảo, con trái cũ của gốc đi đâu?
+w20-2.c1.ca0: Nó sang phải
+w20-2.c1.ca1: Nó bị xóa
+w20-2.c1.ca2: Nó vẫn ở trái
+w20-2.c1.cwhy: Đảo cây là đổi con trái và con phải của mọi node.
+w20-2.c2.h: Đếm số node
+w20-2.c2.p: Cùng dạng hai dòng như max depth. Đếm mọi node trong một cây. Chỗ trống điền gì?
+w20-2.c2.cq: Chỗ trống điền gì?
+w20-2.c2.cwhy: Node này tính là 1, cộng mọi thứ trong cả hai cây con.
+w20-2.c3.cq: Breadth-first đi qua cây theo thứ tự nào?
+w20-2.c3.ca0: Lớn nhất trước
+w20-2.c3.ca1: Từng tầng một
+w20-2.c3.ca2: Sâu nhất trước
+w20-2.c3.cwhy: Queue giữ một tầng mỗi lần, nên bạn đi ngang trước khi đi xuống.
+w20-2.ex.q: Giải thích đệ quy giải Maximum Depth of Binary Tree như thế nào.
+w20-2.ex.p0: Trường hợp cơ sở: cây rỗng (None) có độ sâu 0.
+w20-2.ex.p1: Còn không thì độ sâu là 1 cộng độ sâu lớn hơn của cây con trái và phải.
+w20-2.ex.p2: Mỗi cây con là một cây nhỏ hơn, nên cùng một hàm giải được nó.
+w21-1.c0.cq: Bạn chạy cùng một image ba lần. Có bao nhiêu container?
+w21-1.c0.ca0: Ba
+w21-1.c0.ca1: Không cái nào đến khi push
+w21-1.c0.ca2: Một
+w21-1.c0.cwhy: Một công thức, ba bản đang chạy.
+w21-1.c1.cq: Bạn chỉ sửa main.py. Docker bỏ qua được bước nào nhờ cache?
+w21-1.c1.ca0: Cài requirements
+w21-1.c1.ca1: Chép code của bạn
+w21-1.c1.ca2: Khởi động uvicorn
+w21-1.c1.cwhy: requirements.txt không đổi, nên layer cài đặt được dùng lại.
+w21-1.c2.cq: API key nên đến được container bằng cách nào?
+w21-1.c2.ca0: Truyền vào khi chạy
+w21-1.c2.ca1: Viết trong Dockerfile
+w21-1.c2.ca2: COPY .env vào image
+w21-1.c2.cwhy: Thứ gì nướng vào image sẽ đi theo nó; hãy truyền secret lúc chạy.
+w21-1.ex.q: Giải thích vì sao Dockerfile chép requirements.txt trước phần code còn lại.
+w21-1.ex.p0: Docker build theo từng layer và dùng lại layer nào có đầu vào không đổi.
+w21-1.ex.p1: Requirements hiếm khi đổi; code của bạn thì đổi liên tục.
+w21-1.ex.p2: Chép requirements trước nghĩa là bước cài đặt chậm được cache khi chỉ code thay đổi.
+w21-1.q0.a0: Nó giấu code đi
+w21-1.q0.a1: Docker bắt thứ tự đó
+w21-1.q0.a2: Bước cài được cache
+w21-1.q0.a3: Image nhỏ hơn
+w21-1.q2.a0: Nó bật HTTPS
+w21-1.q2.a2: Nó chạy nhanh hơn
+w21-1.q2.a3: Bên ngoài kết nối được
+w21-2.c0.cq: Bố cục nào được đọc tin cậy nhất?
+w21-2.c0.ca0: Một cột, tiêu đề chuẩn
+w21-2.c0.ca1: Một poster PDF thiết kế
+w21-2.c0.ca2: Hai cột kèm icon
+w21-2.c0.cwhy: Phần mềm đọc resume một cột đơn giản tốt nhất, người đọc lướt cũng vậy.
+w21-2.c1.cq: Gạch đầu dòng nào theo đúng hành động, cách làm, kết quả?
+w21-2.c1.ca0: Built a FastAPI app; cut replies to 2 s
+w21-2.c1.ca1: Passionate about clean code
+w21-2.c1.ca2: Worked on a Python project
+w21-2.c1.cwhy: Một động từ, việc bạn đã làm, và một kết quả đo được.
+w21-2.c2.cq: Có nên ghi Kubernetes vào resume nếu bạn mới chỉ đọc về nó?
+w21-2.c2.ca0: Chỉ khi in đậm
+w21-2.c2.ca1: Có, trông xịn
+w21-2.c2.ca2: Không, bạn sẽ bị hỏi
+w21-2.c2.cwhy: Mỗi công cụ được liệt kê là một câu hỏi phỏng vấn bạn phải trả lời được.
+w21-2.ex.q: Giải thích thế nào là một gạch đầu dòng resume mạnh, dùng một dự án của bạn.
+w21-2.ex.p0: Bắt đầu bằng một động từ hành động mạnh.
+w21-2.ex.p1: Nói bạn đã làm gì và làm thế nào, nêu những công cụ quan trọng.
+w21-2.ex.p2: Kết thúc bằng một kết quả, có con số nếu được, mà bạn giải thích được trong phỏng vấn.
+w21-2.q2.a0: Phần mềm bỏ qua chúng
+w21-2.q2.a1: Để tiết kiệm chỗ
+w21-2.q2.a2: Bạn sẽ bị hỏi về chúng
+w21-3.c0.cq: Cây con trái của một node cao 3 và cây con phải cao 2. Đường dài nhất qua node đó là bao nhiêu cạnh?
+w21-3.c0.cwhy: Chiều cao trái cộng chiều cao phải: 3 + 2 = 5 cạnh.
+w21-3.c1.cq: Chiều cao trái 4, phải 2. Node này có cân bằng không?
+w21-3.c1.ca0: Có
+w21-3.c1.ca1: Không
+w21-3.c1.ca2: Chỉ khi các lá khớp nhau
+w21-3.c1.cwhy: Chúng chênh nhau 2, nhiều hơn mức cho phép là 1.
+w21-3.c2.cq: Gọi height() riêng ở mọi node của một chuỗi dài tốn…
+w21-3.c2.cwhy: Mỗi lần gọi đi hết phần còn lại của chuỗi, lặp n lần.
+w21-3.ex.q: Giải thích cách giải Diameter of Binary Tree trong một lượt.
+w21-3.ex.p0: Mỗi lần gọi đệ quy trả về chiều cao của cây con.
+w21-3.ex.p1: Ở mỗi node, chiều cao trái cộng chiều cao phải là đường dài nhất qua node đó; giữ giá trị tốt nhất đã gặp.
+w21-3.ex.p2: Mỗi node chỉ được thăm một lần, nên là O(n).
+w21-3.q1.a0: Để báo hiệu và dừng sớm
+w21-3.q1.a2: Để đếm số node
+w22-1.q0.a2: trước việc ở trường
+w22-1.q0.a3: sau việc ở trường, chỉ DSA
+w22-2.c0.p: Chọn hai bài về cây bạn làm chậm nhất. Giải lại từ editor trống và bấm giờ. Cố phá kỷ lục lần đầu: trong phỏng vấn, **nhận ra pattern thật nhanh** là một nửa công việc.
+w22-2.c0.cq: Cách làm lại nào tăng tốc độ phỏng vấn tốt nhất?
+w22-2.c0.ca0: Đọc lời giải cũ
+w22-2.c0.ca1: Editor trống, bấm giờ
+w22-2.c0.ca2: Xem video giải bài
+w22-2.c0.cwhy: Tự viết lại, đua với đồng hồ, chính là kỹ năng mà phỏng vấn kiểm tra.
+w22-2.q0.a0: kiếm huy hiệu
+w22-2.q0.a1: chẳng để làm gì
+w22-2.q0.a3: nhận ra pattern nhanh hơn
