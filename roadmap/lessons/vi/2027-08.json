@@ -1,0 +1,532 @@
+{
+ "w36-1": {
+  "cards": {
+   "0": {
+    "h": "Lập bản đồ học kỳ 2 ngay ngày đầu",
+    "p": "Đọc mọi đề cương môn học, liệt kê từng bài đánh giá kèm tỷ trọng và hạn nộp, và đưa tất cả vào lịch với lời nhắc trước một tuần. Đánh dấu những bài nặng."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Lúc nào là tốt nhất để đưa mọi hạn nộp vào lịch?",
+    "a": {
+     "0": "Tuần trước kỳ thi",
+     "1": "Tuần 1 của học kỳ",
+     "2": "Khi mỗi bài được thông báo trên lớp",
+     "3": "Không bao giờ, Canvas là đủ"
+    },
+    "why": "Bạn có thể lên kế hoạch tránh các đợt chồng lịch từ sớm."
+   }
+  }
+ },
+ "w36-2": {
+  "cards": {
+   "0": {
+    "h": "Xác nhận bằng văn bản",
+    "p": "Swinburne yêu cầu đăng ký ít nhất 6 tháng trước ngày bắt đầu. Email nhóm placement để xác nhận hồ sơ của bạn đã hoàn tất cho năm 2028, hoàn thành mọi thứ còn thiếu trong tuần này, và giữ email xác nhận của họ."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Vì sao giữ email xác nhận?",
+    "a": {
+     "0": "Để ghi vào CV",
+     "1": "Đó là bằng chứng hồ sơ của bạn đã hoàn tất nếu sau này có ai thắc mắc",
+     "2": "Để trả lời tất cả",
+     "3": "Không có lý do"
+    },
+    "why": "Hồ sơ bằng văn bản bảo vệ bạn."
+   }
+  }
+ },
+ "w36-3": {
+  "cards": {
+   "0": {
+    "h": "Dùng lại đáp án của các bài toán nhỏ hơn",
+    "p": "Climbing Stairs: mỗi lần bạn leo 1 hoặc 2 bậc; có bao nhiêu cách để lên bậc n? Bước cuối của bạn hoặc là bước 1 bậc từ n − 1 hoặc bước 2 bậc từ n − 2, nên:\n\nways(n) = ways(n − 1) + ways(n − 2)\n\n**Quy hoạch động (dynamic programming)** áp dụng khi hai điều cùng đúng: đáp án tốt nhất (hoặc tổng) được xây từ đáp án của các phiên bản nhỏ hơn (**cấu trúc con tối ưu**), và các phiên bản nhỏ hơn đó xuất hiện đi xuất hiện lại (**bài toán con chồng lấp**)."
+   },
+   "1": {
+    "h": "Đệ quy thuần lặp lại chính nó",
+    "p": "Viết trực tiếp, đệ quy tính đi tính lại cùng những giá trị: ways(30) gọi ways(28) hai lần, ways(27) ba lần, và cứ thế. Số lời gọi tăng khoảng như 1.6ⁿ.\n\nĐếm số lời gọi làm sự lãng phí trở nên cụ thể.",
+    "cap": "Mỗi lời gọi được tô sáng là việc đã làm ở chỗ khác; memoisation làm mỗi việc một lần."
+   },
+   "2": {
+    "h": "Memoise, rồi làm từ dưới lên",
+    "p": "**Memoisation** (từ trên xuống): giữ đệ quy, nhưng lưu cache mỗi đáp án lần đầu bạn tính nó. `functools.cache` làm việc đó trong một dòng. Giờ mỗi n chỉ tính một lần: O(n).\n\n**Lập bảng (tabulation)** (từ dưới lên): điền bảng từ trường hợp nhỏ nhất trở lên, để mọi giá trị bạn cần đã có sẵn. Ở đây chỉ hai giá trị cuối là quan trọng, nên bảng thu lại còn hai biến: thời gian O(n), bộ nhớ O(1)."
+   },
+   "3": {
+    "h": "Bốn câu hỏi cho mọi bài DP",
+    "p": "- **Trạng thái**: `dp[i]` nghĩa là gì, trong một câu?\n- **Công thức truy hồi**: `dp[i]` được xây từ các trạng thái nhỏ hơn thế nào?\n- **Trường hợp cơ sở**: trạng thái nào có đáp án hiển nhiên?\n- **Thứ tự**: phải điền bảng theo thứ tự nào để đầu vào của mỗi trạng thái đã sẵn sàng?\n\nNếu bạn trả lời được cả bốn bằng văn bản, code chỉ là vài dòng. Nếu không, code cũng chưa giúp được."
+   },
+   "4": {
+    "h": "Tham lam không phải DP",
+    "p": "Tham lam chọn bước trông tốt nhất ngay bây giờ và không bao giờ xem lại. Nó chỉ đúng khi lựa chọn cục bộ đó được chứng minh là an toàn. DP xem xét **mọi** cách xây đáp án từ những đáp án nhỏ hơn và giữ cách tốt nhất.\n\nĐổi tiền với các đồng [1, 3, 4] và số tiền 6 cho thấy sự khác biệt: tham lam lấy 4 + 1 + 1 (3 đồng), nhưng 3 + 3 (2 đồng) tốt hơn. Phản ví dụ đó là bài của tuần sau.",
+    "tip": "Vẽ cây đệ quy cho n nhỏ và khoanh tròn các lời gọi lặp lại; đó chính là phần chồng lấp mà DP loại bỏ."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "DP áp dụng khi bài toán có cấu trúc con tối ưu và…",
+    "a": {
+     "0": "đầu vào đã sắp xếp",
+     "1": "bài toán con chồng lấp",
+     "2": "một đồ thị",
+     "3": "không có đệ quy"
+    },
+    "why": "Bài toán con lặp lại là thứ cache tiết kiệm được."
+   },
+   "1": {
+    "q": "Climbing Stairs có memoise chạy trong…",
+    "a": {
+     "0": "O(2ⁿ)",
+     "1": "O(n)",
+     "2": "O(log n)",
+     "3": "O(n²)"
+    },
+    "why": "Mỗi n chỉ tính một lần."
+   },
+   "2": {
+    "q": "Climbing Stairs làm từ dưới lên cần thêm bao nhiêu bộ nhớ?",
+    "a": {
+     "0": "O(n)",
+     "1": "O(1)",
+     "2": "O(n²)",
+     "3": "O(log n)"
+    },
+    "why": "Chỉ giữ hai giá trị cuối."
+   }
+  }
+ },
+ "w37-1": {
+  "cards": {
+   "0": {
+    "h": "Xác thực và phân quyền",
+    "p": "- **Xác thực (authentication)**: bạn là ai? Kiểm tra mật khẩu và cấp token\n- **Phân quyền (authorisation)**: bạn được làm gì? Kiểm tra, ở mỗi request, rằng người dùng này thuộc tổ chức này và có vai trò này\n\nLỗ hổng web nghiêm trọng phổ biến nhất là phân quyền bị hỏng: người dùng đã đăng nhập truy cập được dữ liệu không phải của họ, thường chỉ bằng cách đổi một id trên URL. Đăng nhập không phải là được phép."
+   },
+   "1": {
+    "h": "Kiểm tra quyền thành viên ở mọi endpoint",
+    "p": "Biến việc kiểm tra thành một dependency, để không endpoint nào quên được. Token cho bạn biết người dùng **là ai**; database cho bạn biết họ được truy cập **gì**. Đừng bao giờ lấy tổ chức hay vai trò từ body của request.\n\nTrả về 404 thay vì 403 cho bản ghi của tổ chức khác, để người ngoài thậm chí không xác nhận được bản ghi đó tồn tại."
+   },
+   "2": {
+    "h": "Audit log chỉ được thêm vào",
+    "p": "Một **audit log** ghi lại mọi sự kiện đúng như nó đã xảy ra: ai hỏi gì, khi nào, điều luật nào được trích dẫn, câu trả lời là gì. Nó trả lời \"ai đã thấy gì, và chúng ta đã nói gì với họ?\" sau nhiều tháng.\n\nSức mạnh của nó đến từ việc **bất biến**: các hàng chỉ được thêm vào, app không bao giờ sửa hay xóa. Nếu có gì sai, bạn tái hiện được chính xác chuyện đã xảy ra. Cho user database của app quyền INSERT trên bảng đó nhưng không có UPDATE hay DELETE."
+   },
+   "3": {
+    "h": "Bảng audit",
+    "p": "Lưu sự thật, không lưu bản tóm tắt: nguyên văn câu hỏi, nguyên văn câu trả lời, id các điều luật và ngày hợp nhất của mỗi Act được dùng. Luật thay đổi; bản ghi phải cho thấy câu trả lời đã dựa vào phiên bản nào.\n\nDùng giờ máy chủ theo UTC, và một id do database sinh ra để client không làm giả được thứ tự."
+   },
+   "4": {
+    "h": "Tin những gì client gửi lên",
+    "p": "Bất cứ thứ gì từ trình duyệt đều có thể bị người dùng sửa: trường ẩn, vai trò trong một form, org id trong body của request, kể cả nội dung của token nếu bạn không kiểm tra chữ ký của nó.\n\nMáy chủ xác định danh tính từ một token **đã được kiểm tra** và quyền từ chính database của nó, ở mọi request. Chỉ lưu mật khẩu dưới dạng hash chậm có salt (bcrypt hoặc argon2), không bao giờ lưu dạng văn bản thường.",
+    "tip": "Viết một test trong đó người dùng A yêu cầu tổ chức của người dùng B và mong đợi 404."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Phân quyền trả lời câu hỏi…",
+    "a": {
+     "0": "bạn là ai",
+     "1": "bạn được phép làm gì",
+     "2": "mật khẩu của bạn",
+     "3": "thời hạn token của bạn"
+    },
+    "why": "Xác thực là danh tính; phân quyền là quyền hạn."
+   },
+   "1": {
+    "q": "Tổ chức và vai trò của người dùng nên lấy từ đâu?",
+    "a": {
+     "0": "Body của request",
+     "1": "Một trường ẩn trong form",
+     "2": "Token đã kiểm tra và database của máy chủ",
+     "3": "Chỉ URL"
+    },
+    "why": "Bất cứ thứ gì client gửi đều có thể bị sửa."
+   },
+   "2": {
+    "q": "Vì sao làm audit log chỉ được thêm vào?",
+    "a": {
+     "0": "Tốc độ",
+     "1": "Để hồ sơ những gì đã xảy ra không thể bị lặng lẽ thay đổi",
+     "2": "Để tiết kiệm chỗ",
+     "3": "SQLite cần thế"
+    },
+    "why": "Giá trị của nó là đáng tin về sau."
+   },
+   "3": {
+    "q": "Vì sao lưu ngày hợp nhất của mỗi Act cùng câu trả lời?",
+    "a": {
+     "0": "Để sắp xếp",
+     "1": "Luật thay đổi; nó cho thấy câu trả lời đã dùng phiên bản nào",
+     "2": "SQL bắt buộc",
+     "3": "Để rút ngắn câu trả lời"
+    },
+    "why": "Audit phải cho thấy câu trả lời đã dựa vào gì tại thời điểm đó."
+   }
+  }
+ },
+ "w37-2": {
+  "cards": {
+   "0": {
+    "h": "House Robber",
+    "p": "Bạn không được trộm hai nhà liền kề. Gọi `best[i]` là số tiền nhiều nhất bạn lấy được từ i nhà đầu tiên. Với nhà i, hoặc bỏ qua nó (giữ `best[i − 1]`) hoặc trộm nó (giá trị của nó cộng `best[i − 2]`):\n\nbest[i] = max(best[i − 1], best[i − 2] + nums[i])\n\nLại chỉ cần hai giá trị trước: thời gian O(n), bộ nhớ O(1)."
+   },
+   "1": {
+    "h": "Coin Change: vì sao tham lam thất bại",
+    "p": "Ít đồng xu nhất để tạo một số tiền. `dp[a]` là số đồng ít nhất cho số tiền a. Với mỗi đồng c, bạn có thể kết thúc bằng c, còn lại a − c:\n\ndp[a] = 1 + min(dp[a − c]) trên các đồng c ≤ a\n\nVới các đồng [1, 3, 4] và số tiền 6, tham lam chộp 4 trước và cần 3 đồng. DP thử mọi đồng cuối và tìm ra 3 + 3. O(amount × coins).",
+    "cap": "Mỗi ô thử mọi đồng cuối; dp[6] = 2 đến từ 3 + 3."
+   },
+   "2": {
+    "h": "Viết công thức truy hồi trước",
+    "p": "Trước khi viết code, viết một dòng: `dp[i]` nghĩa là gì và nó được tính từ các trạng thái nhỏ hơn thế nào. Với Coin Change: \"dp[a] = số đồng ít nhất có tổng bằng a = 1 + min trên các đồng của dp[a − c]\".\n\nRồi kiểm tra bằng tay trên một trường hợp nhỏ, điền bảng trên giấy cho các số tiền từ 0 đến 6. Nếu bảng đúng, code chỉ là vòng lặp điền bảng."
+   },
+   "3": {
+    "h": "Quên trường hợp không thể",
+    "p": "Có những số tiền không tạo được, như 3 từ các đồng [2]. Khởi tạo bảng bằng vô cùng, không phải 0 hay −1, để `min()` không bao giờ chọn một đường không thể, và chỉ đổi vô cùng thành −1 ở cuối.\n\nKhởi tạo bằng 0 làm mọi số tiền trông như miễn phí; khởi tạo bằng −1 làm các đường không thể thắng mọi lần `min()`."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Công thức truy hồi của House Robber là…",
+    "a": {
+     "0": "best[i] = best[i-1] + nums[i]",
+     "1": "best[i] = max(best[i-1], best[i-2] + nums[i])",
+     "2": "best[i] = nums[i]",
+     "3": "best[i] = min(best[i-1], nums[i])"
+    },
+    "why": "Bỏ qua nhà i, hoặc trộm nó và cộng thêm kết quả tốt nhất đến i − 2."
+   },
+   "1": {
+    "q": "Các đồng [1, 3, 4], số tiền 6: số đồng ít nhất là…",
+    "a": {
+     "0": "3",
+     "1": "2",
+     "2": "6",
+     "3": "1"
+    },
+    "why": "3 + 3. Cách tham lam 4 + 1 + 1 dùng 3 đồng."
+   },
+   "2": {
+    "q": "Vì sao khởi tạo bảng Coin Change bằng vô cùng?",
+    "a": {
+     "0": "Tốc độ",
+     "1": "Để các số tiền không thể không bao giờ thắng một lần min()",
+     "2": "Python cần thế",
+     "3": "Để tiết kiệm bộ nhớ"
+    },
+    "why": "Vô cùng đánh dấu 'chưa có cách nào' một cách an toàn."
+   }
+  }
+ },
+ "w38-1": {
+  "cards": {
+   "0": {
+    "h": "Cùng công thức, app thứ hai",
+    "p": "Dùng lại thiết lập Docker và AWS từ Project 1: cùng kiểu image, cùng quy tắc security group, cùng chính sách khởi động lại, và kiểm tra cảnh báo chi phí vẫn còn hoạt động. Đưa các bước cài đặt của cả hai app vào script để một máy chủ mới chỉ là một lệnh.\n\nThứ thay đổi là cấu hình: cổng khác, file database khác, bí mật khác. Giữ chúng **ngoài** code là điều giúp dùng lại dễ dàng."
+   },
+   "1": {
+    "h": "Cấu hình nằm trong biến môi trường",
+    "p": "Bất cứ thứ gì khác nhau giữa laptop và máy chủ (API key, bí mật ký JWT, đường dẫn database, các origin được phép) thuộc về biến môi trường, đọc một lần lúc khởi động. Code giống hệt nhau ở mọi nơi.\n\nThất bại sớm: nếu thiếu một biến bắt buộc, dừng ngay lúc khởi động với lỗi rõ ràng, thay vì crash ở request đầu tiên một giờ sau."
+   },
+   "2": {
+    "h": "Đo tốc độ bằng phân vị",
+    "p": "Trung bình che giấu những người dùng chậm nhất của bạn. Sắp xếp thời gian phản hồi và đọc **phân vị** thay vào đó:\n- **p50** (trung vị): một nửa số request nhanh hơn mức này\n- **p95, p99**: 5% hay 1% chậm nhất chậm hơn mức này\n\nPhần đuôi chậm rất quan trọng: một trang gửi 10 request bị giữ lại bởi request chậm nhất, nên hầu hết các lần tải trang gặp p90 của bạn hoặc tệ hơn.",
+    "cap": "Trung bình (369 ms) trông ổn; p99 cho thấy cứ 100 người dùng có 1 người chờ khoảng 4 giây."
+   },
+   "3": {
+    "h": "Máy chủ không trạng thái mở rộng ngang",
+    "p": "Vì người dùng mang một token đã ký và mọi dữ liệu nằm trong database, bất kỳ bản nào của app cũng trả lời được bất kỳ request nào. Máy chủ không nhớ gì về người dùng giữa các request: nó **không trạng thái (stateless)**.\n\nĐó là điều cho phép bạn chạy hai hay mười bản sau một load balancer khi lưu lượng tăng, và thay một bản mà không đăng xuất ai. Khi đó database trở thành phần khó mở rộng, một vấn đề tốt để hiểu trước khi phỏng vấn.",
+    "tip": "Test app đã deploy với tư cách hai người dùng khác nhau trên hai trình duyệt, và thử đọc dữ liệu của người kia."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Bí mật ký JWT nên nằm ở đâu?",
+    "a": {
+     "0": "Trong code",
+     "1": "Trong một biến môi trường trên máy chủ",
+     "2": "Trong README",
+     "3": "Trong Docker image"
+    },
+    "why": "Cấu hình khác nhau theo môi trường thì nằm ngoài code."
+   },
+   "1": {
+    "q": "Thời gian phản hồi trung bình là 369 ms nhưng p99 là 3,838 ms. Điều này cho bạn biết…",
+    "a": {
+     "0": "mọi thứ đều nhanh",
+     "1": "một phần nhỏ request rất chậm",
+     "2": "trung bình bị sai",
+     "3": "không gì cả"
+    },
+    "why": "Phần đuôi ẩn sau con số trung bình."
+   },
+   "2": {
+    "q": "Vì sao máy chủ không trạng thái dễ mở rộng ngang?",
+    "a": {
+     "0": "Chúng dùng ít CPU hơn",
+     "1": "Bản nào cũng phục vụ được request nào, vì trạng thái nằm trong token và database",
+     "2": "Chúng không cần database",
+     "3": "Chúng được viết bằng Python"
+    },
+    "why": "Không có trạng thái người dùng nào gắn với một máy."
+   }
+  }
+ },
+ "w38-2": {
+  "cards": {
+   "0": {
+    "h": "Longest Increasing Subsequence",
+    "p": "Định nghĩa trạng thái thật cẩn thận: `dp[i]` = độ dài dãy con tăng dài nhất **kết thúc tại chỉ số i**. Khi đó mỗi `dp[i]` nhìn lại mọi j trước đó có giá trị nhỏ hơn:\n\ndp[i] = 1 + max(dp[j]) với j < i và nums[j] < nums[i]\n\nĐáp án là `dp[i]` lớn nhất, không phải `dp[-1]`, vì dãy con tốt nhất có thể kết thúc ở bất cứ đâu. O(n²)."
+   },
+   "1": {
+    "h": "Word Break",
+    "p": "`dp[i]` = i ký tự đầu tiên có tách được thành các từ trong từ điển không? `dp[0]` là đúng (tiền tố rỗng). Với mỗi i, tìm một điểm tách j mà `dp[j]` đúng và `s[j:i]` là một từ.\n\nĐặt các từ vào một set để mỗi lần kiểm tra là O(1) trung bình. O(n²) điểm tách, mỗi điểm một lần cắt chuỗi tối đa n ký tự."
+   },
+   "2": {
+    "h": "Trạng thái hai chiều",
+    "p": "Có những bài cần hai chỉ số. **Dãy con chung dài nhất** của chuỗi a và b: `dp[i][j]` là đáp án cho i chữ đầu của a và j chữ đầu của b.\n- hai chữ khớp: `dp[i][j] = dp[i−1][j−1] + 1`\n- ngược lại: `max(dp[i−1][j], dp[i][j−1])`\n\nCùng hình dạng bảng này chạy các công cụ so sánh khác biệt (diff), trình kiểm tra chính tả (edit distance) và căn chỉnh DNA."
+   },
+   "3": {
+    "h": "Một trạng thái mơ hồ",
+    "p": "\"dp[i] là đáp án cho i\" không phải là một trạng thái; đó là một mong ước. Cụm từ chính xác \"**kết thúc tại** i\" mới là thứ làm LIS giải được, vì nó cho bạn biết trạng thái nào trước đó có thể được nối dài.\n\nNếu công thức truy hồi của bạn cứ cần thông tin mà trạng thái không giữ, trạng thái đã sai. Thêm phần còn thiếu vào định nghĩa, kể cả khi điều đó nghĩa là thêm một chỉ số thứ hai.",
+    "tip": "Nói trạng thái thành một câu đầy đủ, có chữ 'kết thúc' hoặc 'đầu tiên', trước khi viết bất kỳ dòng code nào."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Trong LIS, dp[i] nghĩa là…",
+    "a": {
+     "0": "LIS của cả array",
+     "1": "dãy con tăng dài nhất kết thúc tại i",
+     "2": "số phần tử nhỏ hơn i",
+     "3": "nums[i] đã sắp xếp"
+    },
+    "why": "Kết thúc tại i là điều cho phép các phần tử sau nối dài nó."
+   },
+   "1": {
+    "q": "Đáp án LIS là…",
+    "a": {
+     "0": "dp[-1]",
+     "1": "max(dp)",
+     "2": "dp[0]",
+     "3": "len(nums)"
+    },
+    "why": "Dãy con tốt nhất có thể kết thúc ở bất kỳ chỉ số nào."
+   },
+   "2": {
+    "q": "dp[0] của Word Break là…",
+    "a": {
+     "0": "False",
+     "1": "True",
+     "2": "0",
+     "3": "không xác định"
+    },
+    "why": "Tiền tố rỗng hiển nhiên là tách được."
+   }
+  }
+ },
+ "w39-1": {
+  "cards": {
+   "0": {
+    "h": "Cho thấy những phần khó",
+    "p": "Những điểm thú vị của Project 2 là tìm kiếm trên các Act dài, tài khoản và audit log. Giải thích mỗi phần trong vài bước đánh số, kèm sơ đồ kiến trúc và bảng kết quả (độ chính xác top-5, tỷ lệ từ chối)."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Nhà tuyển dụng nên biết gì ở màn hình đầu tiên của README?",
+    "a": {
+     "0": "Mọi phụ thuộc",
+     "1": "Nó làm gì, cho ai, và chạy tốt đến đâu",
+     "2": "Lịch sử commit của bạn",
+     "3": "Giấy phép"
+    },
+    "why": "Vấn đề, demo, kết quả."
+   }
+  }
+ },
+ "w39-2": {
+  "cards": {
+   "0": {
+    "h": "Tình huống, Nhiệm vụ, Hành động, Kết quả",
+    "p": "Một câu trả lời về hành vi (\"kể về một lần…\") hiệu quả nhất khi là một câu chuyện ngắn:\n- **Situation (tình huống)**: ở đâu và khi nào, trong một hai câu\n- **Task (nhiệm vụ)**: bạn chịu trách nhiệm gì\n- **Action (hành động)**: **bạn** đã làm gì, từng bước. Đây là phần lớn câu trả lời\n- **Result (kết quả)**: điều gì đã thay đổi, có con số nếu được, và bạn học được gì\n\nĐặt mục tiêu dưới 2 phút. Người phỏng vấn chấm điểm Hành động và Kết quả; giữ phần dẫn dắt ngắn gọn."
+   },
+   "1": {
+    "h": "Một câu chuyện, viết ra đầy đủ",
+    "p": "Một ví dụ bịa ra để minh họa hình dạng; câu chuyện của bạn phải dùng những gì thật sự đã xảy ra.\n\n**S**: Vào tháng 4, app RAG của tôi trả lời sai 40% câu hỏi test tiếng Việt, hai tuần trước khi người test bắt đầu.\n**T**: Tôi phải tìm ra vì sao và sửa nó mà không làm hỏng câu trả lời tiếng Anh.\n**A**: Tôi gắn nhãn từng lỗi và thấy phần lớn lấy về các trang tiếng Anh không khớp câu hỏi. Tôi thử dịch câu hỏi trước khi tìm kiếm, giữ cố định bộ test 100 câu, và so sánh hai phiên bản.\n**R**: Độ chính xác tiếng Việt tăng từ 60% lên 84% trong khi tiếng Anh không đổi, và giờ tôi test mọi thay đổi với cả bộ câu hỏi."
+   },
+   "2": {
+    "h": "Bốn câu chuyện bao quát hầu hết câu hỏi",
+    "p": "Chuẩn bị các câu chuyện thật cho:\n- **làm việc nhóm hoặc mâu thuẫn**: một bất đồng ở chỗ làm hoặc trong nhóm ở trường, và bạn đã giải quyết thế nào\n- **một vấn đề khó bạn đã giải**: thường từ một dự án\n- **một sai lầm hoặc thất bại**: điều gì đã sai, bạn đã thay đổi gì sau đó\n- **áp lực hoặc nhiều hạn chót cùng lúc**: ca làm cộng bài tập\n\nMột câu chuyện có thể uốn để hợp với nhiều câu hỏi. Ghi chú về mỗi câu chuyện để bạn kể lại bằng lời của mình, không phải đọc thuộc."
+   },
+   "3": {
+    "h": "Nói \"chúng tôi\" suốt cả câu chuyện",
+    "p": "Người phỏng vấn muốn biết **bạn** đã làm gì. \"Chúng tôi đã xây hệ thống\" che mất phần của bạn. Nói \"tôi\" cho hành động của bạn và ghi công rõ ràng cho người khác ở chỗ xứng đáng.\n\nNhững lỗi thường gặp khác: hoàn toàn không có kết quả, kết quả không có con số khi đáng lẽ có, và một câu chuyện \"thất bại\" thật ra là khoe khoang. Chọn một sai lầm thật và cho thấy bạn đã học được gì.",
+    "tip": "Ghi âm mình kể mỗi câu chuyện một lần; hầu hết mọi người phát hiện ra mình dành quá nhiều thời gian cho phần Tình huống."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Phần nào của câu trả lời STAR nên chiếm nhiều thời gian nhất?",
+    "a": {
+     "0": "Tình huống",
+     "1": "Nhiệm vụ",
+     "2": "Hành động",
+     "3": "Kết quả"
+    },
+    "why": "Nó cho thấy bạn thật sự đã làm gì."
+   },
+   "1": {
+    "q": "Một phần Kết quả tốt gồm…",
+    "a": {
+     "0": "một bản tóm tắt Tình huống",
+     "1": "điều gì đã thay đổi, có con số nếu được",
+     "2": "tên các thành viên trong nhóm",
+     "3": "một câu hỏi cho người phỏng vấn"
+    },
+    "why": "Kết quả đo được là thứ làm câu chuyện đáng tin."
+   },
+   "2": {
+    "q": "Vì sao tránh nói \"chúng tôi\" suốt cả câu chuyện?",
+    "a": {
+     "0": "Nó bất lịch sự",
+     "1": "Nó che mất những gì cá nhân bạn đã làm",
+     "2": "Nó quá dài",
+     "3": "Người phỏng vấn không thích làm việc nhóm"
+    },
+    "why": "Họ đang đánh giá bạn, không phải nhóm của bạn."
+   }
+  }
+ },
+ "w39-3": {
+  "cards": {
+   "0": {
+    "h": "Sắp xếp theo điểm bắt đầu, rồi quét",
+    "p": "Hầu hết các bài về khoảng trở nên dễ khi các khoảng đã sắp xếp theo điểm bắt đầu. Khi đó khoảng nào chồng lên khoảng hiện tại chắc chắn đứng ngay sau nó.\n\nMerge Intervals: giữ một list kết quả. Với mỗi khoảng, nếu nó bắt đầu trước khi khoảng đã gộp cuối cùng kết thúc, kéo dài điểm kết thúc của khoảng đó; ngược lại thì bắt đầu một khoảng mới. Sắp xếp tốn O(n log n) và lượt quét O(n).",
+    "cap": "Sau khi sắp xếp, một khoảng chỉ có thể chồng lên khoảng ngay trước nó."
+   },
+   "1": {
+    "h": "Insert Interval trong một lượt",
+    "p": "List đã được sắp xếp và không chồng lấp. Ba giai đoạn:\n- chép các khoảng kết thúc **trước** khi khoảng mới bắt đầu\n- gộp mọi khoảng chồng lên khoảng mới vào nó\n- chép phần còn lại\n\nKhông cần sắp xếp: O(n)."
+   },
+   "2": {
+    "h": "Hai đầu chạm nhau: có chồng lấp không?",
+    "p": "[1, 4] và [4, 5] có chồng lấp không? Tùy bài: cuộc họp kết thúc lúc 4 và cuộc bắt đầu lúc 4 không trùng nhau, nhưng các khoảng gộp lại thường nối chúng. Hãy hỏi, và chọn phép so sánh tương ứng: `<=` gộp các đầu chạm nhau, `<` giữ chúng tách rời.\n\nCũng nên sắp xếp một bản sao, hoặc nói rõ bạn sắp xếp tại chỗ đầu vào. Thay đổi list của bên gọi mà không nói là một bug thật trong code sản phẩm.",
+    "tip": "Vẽ các khoảng thành thanh trên trục số trước khi code; chỗ chồng lấp hiện rõ trên giấy."
+   },
+   "3": {
+    "h": "Khoảng có mặt ở khắp nơi",
+    "p": "Kiểm tra lịch rảnh/bận, hệ thống đặt chỗ, gộp các dải địa chỉ IP, kết hợp các đoạn tô sáng chồng nhau, và tìm xem một loạt kết quả tìm kiếm phủ những phần nào của một Act dài: tất cả đều là khoảng.\n\nTrong Project 2, gộp các đoạn khớp chồng lấp trước khi hiển thị giúp không in cùng một tiểu mục hai lần."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Merge Intervals trước hết sắp xếp theo…",
+    "a": {
+     "0": "điểm kết thúc",
+     "1": "điểm bắt đầu",
+     "2": "độ dài",
+     "3": "không gì cả"
+    },
+    "why": "Khi đó các khoảng chồng lấp nằm kề nhau."
+   },
+   "1": {
+    "q": "merge([[1,4],[4,5]]) với `s <= last_end` cho ra…",
+    "a": {
+     "0": "[[1,4],[4,5]]",
+     "1": "[[1,5]]",
+     "2": "[[4,4]]",
+     "3": "một lỗi"
+    },
+    "why": "<= coi các đầu chạm nhau là chồng lấp."
+   },
+   "2": {
+    "q": "Insert Interval vào một list đã sắp xếp, không chồng lấp có thể chạy trong…",
+    "a": {
+     "0": "O(n log n)",
+     "1": "O(n)",
+     "2": "O(n²)",
+     "3": "luôn là O(log n)"
+    },
+    "why": "Một lượt: trước, chồng lấp, sau."
+   }
+  }
+ },
+ "w40-1": {
+  "cards": {
+   "0": {
+    "h": "Giới thiệu trong 30 giây",
+    "p": "Tên, khóa học, bạn đang tìm gì (một placement AI năm 2028), rồi mỗi dự án một dòng kèm kết quả. Kết thúc bằng một câu hỏi cho họ: Công ty có nhận sinh viên placement không, và tuyển thế nào?"
+   },
+   "1": {
+    "h": "Liên lạc lại ngay trong ngày",
+    "p": "Kết nối trên LinkedIn kèm một lời nhắn ngắn nhắc nơi hai bên gặp nhau và đã nói chuyện gì. Mọi người nhớ một lời liên lạc lại nhanh và cụ thể."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Cách tốt nhất để kết thúc cuộc trò chuyện với nhà tuyển dụng ở một sự kiện việc làm?",
+    "a": {
+     "0": "Đưa CV rồi đi",
+     "1": "Hỏi họ tuyển sinh viên placement thế nào, rồi kết nối LinkedIn ngay trong ngày",
+     "2": "Hỏi về lương",
+     "3": "Không nói gì"
+    },
+    "why": "Một câu hỏi cộng một lần liên lạc lại giữ cánh cửa luôn mở."
+   }
+  }
+ },
+ "w40-2": {
+  "cards": {
+   "0": {
+    "h": "Giữ khoảng kết thúc sớm nhất",
+    "p": "Non-overlapping Intervals: bỏ ít khoảng nhất để phần còn lại không chồng lấp. Đảo ngược lại: giữ **nhiều** khoảng không chồng lấp nhất, rồi lấy tổng trừ đi.\n\nQuy tắc tham lam: sắp xếp theo thời điểm **kết thúc**, và luôn giữ khoảng kết thúc sớm nhất trong số các khoảng còn vừa. Kết thúc sớm để lại nhiều chỗ nhất cho mọi thứ sau nó.",
+    "cap": "Kết thúc sớm nhất trước giữ lại các khoảng ngắn; một khoảng dài là thứ duy nhất phải bỏ."
+   },
+   "1": {
+    "h": "Code",
+    "p": "Theo dõi điểm kết thúc của khoảng được giữ gần nhất. Mỗi khoảng bắt đầu tại hoặc sau điểm đó thì được giữ và đẩy điểm kết thúc lên; khoảng nào bắt đầu sớm hơn sẽ chồng lấp, nên bị bỏ. O(n log n) cho việc sắp xếp, O(n) cho lượt quét, O(1) bộ nhớ thêm."
+   },
+   "2": {
+    "h": "Vì sao tham lam an toàn ở đây",
+    "p": "Lấy một lời giải tốt nhất bất kỳ. Đổi khoảng đầu tiên của nó lấy khoảng kết thúc sớm nhất trong tất cả. Điều đó không thể gây ra chồng lấp mới, vì khoảng được đổi vào kết thúc không muộn hơn. Vậy có một lời giải tốt nhất bắt đầu bằng khoảng kết thúc sớm nhất, và lập luận đó lặp lại trên phần còn lại.\n\nĐó là hình dạng của mọi chứng minh tham lam: cho thấy lựa chọn tham lam luôn có thể được đổi vào một đáp án tối ưu mà không làm nó tệ đi."
+   },
+   "3": {
+    "h": "Sắp xếp theo điểm bắt đầu thay vào đó",
+    "p": "Sắp xếp theo điểm bắt đầu và giữ khoảng bắt đầu sớm nhất sẽ thất bại: một khoảng dài bắt đầu trước có thể chặn nhiều khoảng ngắn. Với [[1, 10], [2, 3], [4, 5]], giữ [1, 10] nghĩa là phải bỏ hai khoảng, trong khi chỉ bỏ [1, 10] là đủ.\n\nKhi một quy tắc tham lam nảy ra trong đầu, hãy tìm một phản ví dụ nhỏ trước khi tin nó.",
+    "tip": "Lập lịch hoạt động, phòng họp và bài này đều dùng 'kết thúc sớm nhất trước'."
+   }
+  },
+  "quiz": {
+   "0": {
+    "q": "Non-overlapping Intervals sắp xếp theo…",
+    "a": {
+     "0": "điểm bắt đầu",
+     "1": "điểm kết thúc",
+     "2": "độ dài",
+     "3": "điểm giữa"
+    },
+    "why": "Kết thúc sớm nhất để lại nhiều chỗ nhất."
+   },
+   "1": {
+    "q": "Với [[1,10],[2,3],[4,5]], số lần bỏ ít nhất là…",
+    "a": {
+     "0": "0",
+     "1": "1",
+     "2": "2",
+     "3": "3"
+    },
+    "why": "Bỏ [1, 10]."
+   },
+   "2": {
+    "q": "Một chứng minh tham lam thường cho thấy rằng…",
+    "a": {
+     "0": "tham lam thì nhanh",
+     "1": "lựa chọn tham lam có thể được đổi vào một lời giải tối ưu mà không làm nó tệ đi",
+     "2": "DP chậm hơn",
+     "3": "cần phải sắp xếp"
+    },
+    "why": "Đó là lập luận hoán đổi (exchange argument)."
+   }
+  }
+ }
+}
