@@ -1,7 +1,7 @@
 // Offline support. Network first (so updates show up straight away), falling back to the
 // cached copy when offline or the network is slow. Bump CACHE when releasing.
 // Only the roadmap's own caches are cleared: other apps on this site keep theirs.
-const CACHE = 'roadmap-v1.5.0';
+const CACHE = 'roadmap-v1.6.0';
 const MONTHS = ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'];
 const SHELL = ['./', './index.html', './store.js', './py-worker.js', './data/plan.json', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/favicon-32.png',
