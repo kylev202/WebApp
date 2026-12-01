@@ -1,358 +1,525 @@
 w06-1.c0.h: Array chứa một kiểu dữ liệu, và rất nhanh
-w06-1.c0.p: Array của NumPy là một lưới giá trị **cùng một kiểu** (`dtype` của nó), lưu trong một khối bộ nhớ. Phép toán trên nó chạy bằng code đã biên dịch thay vì qua trình thông dịch Python, nên xử lý cả array thường nhanh hơn vòng lặp hàng chục lần.\n\nBa thuộc tính cho biết bạn đang cầm gì:\n- `a.shape`: kích thước theo từng trục, như `(2, 3)`\n- `a.dtype`: kiểu của mọi giá trị, như `int64` hay `float64`\n- `a.ndim`: có bao nhiêu trục (1 với list, 2 với bảng)
 w06-1.c0.cap: List trỏ tới các object nằm rải rác trong bộ nhớ; array giữ các số cùng kiểu trong một khối, nên có thể lặp bằng code biên dịch rất nhanh.
 w06-1.c1.h: Lấy phần tử và cắt theo mọi chiều
-w06-1.c1.p: Cắt (slice) giống list: `a[1:3]` lấy phần tử 1 và 2 (không tính phần tử cuối). Với hai trục, bạn viết `m[row, col]`, và một dấu `:` đứng riêng nghĩa là **cả trục đó**.\n\n- `m[1]` là hàng thứ hai\n- `m[:, 0]` là cột đầu tiên\n- `m[m > 2]` chỉ giữ các giá trị thỏa điều kiện (một **mặt nạ boolean**)
 w06-1.c1.tip: Một slice là một **view** của cùng vùng nhớ: sửa nó là sửa bản gốc. Gọi `.copy()` khi bạn cần một array riêng.
 w06-1.c1.cap: Dấu hai chấm đứng riêng nghĩa là “cả trục này”: m[:, 0] là mọi hàng của cột 0; m[1] là hàng 1.
 w06-1.c2.h: Vector hóa thay vì lặp
-w06-1.c2.p: Các toán tử áp dụng cho **mọi phần tử cùng lúc**: `prices * 1.1` tăng mọi giá thêm 10% chỉ trong một dòng.\n\n**Broadcasting** cho các array khác shape làm việc cùng nhau. NumPy xếp các shape thẳng hàng từ bên phải; mỗi cặp kích thước phải bằng nhau, hoặc một trong hai phải bằng 1. Một số đơn lẻ broadcast được với mọi thứ.
 w06-1.c3.h: Một vòng lặp so với một dòng
-w06-1.c3.p: Cộng hai list một triệu số. Vòng lặp đi qua từng cặp trong Python; NumPy làm cả việc bằng code biên dịch. Đo cả hai trong Jupyter bằng `%timeit` (đó là bước 2 của bài này) và ghi lại hai con số.
-w06-1.c4.h: Dấu * không phải nhân ma trận
-w06-1.c4.p: Trên array, `*` nhân **từng phần tử với nhau**. Tích ma trận là `@` (bài sau).\n\nList thường lại khác nữa: `[1, 2] * 2` lặp lại list, còn `np.array([1, 2]) * 2` nhân đôi từng số. Khi kết quả trông lạ, kiểm tra xem bạn đang cầm list hay array.
-w06-1.c5.h: Mọi thư viện AI đều nói ngôn ngữ array
-w06-1.c5.p: Shape của NumPy là ngôn ngữ chung của công việc dữ liệu:\n- scikit-learn nhận một bảng `X` có shape `(n_samples, n_features)`\n- một batch ảnh màu thường là `(batch, height, width, 3)`\n- cột của pandas và tensor của PyTorch theo cùng ý tưởng truy cập\n\nĐọc một shape và biết mỗi trục nghĩa là gì là kỹ năng bạn sẽ dùng hằng tuần.
-w06-1.q0.q: Vì sao NumPy nhanh hơn vòng lặp Python khi cộng hai list số?
-w06-1.q0.a0: Nó luôn dùng nhiều nhân CPU hơn
-w06-1.q0.a1: Nó chạy vòng lặp bằng code biên dịch trên một khối bộ nhớ có kiểu cố định
-w06-1.q0.a2: Nó bỏ qua vài số
-w06-1.q0.a3: List Python không chứa được số
-w06-1.q0.why: Phép toán vector hóa tránh được chi phí xử lý từng phần tử của Python.
-w06-1.q1.q: Với m = np.arange(6).reshape(2, 3), m[:, 0] là gì?
-w06-1.q1.a0: [0 1 2]
-w06-1.q1.a1: [0 3]
-w06-1.q1.a2: [3 4 5]
-w06-1.q1.a3: 0
-w06-1.q1.why: : nghĩa là mọi hàng; 0 là cột đầu tiên.
-w06-1.q2.q: np.array([1, 2, 3]) * 2 cho ra gì?
-w06-1.q2.a0: [1 2 3 1 2 3]
-w06-1.q2.a1: [2 4 6]
-w06-1.q2.a2: Một lỗi
-w06-1.q2.a3: 12
-w06-1.q2.why: Phép tính làm theo từng phần tử (list thì sẽ lặp lại).
+w06-1.c5.h: Dấu * không phải nhân ma trận
+w06-1.c5.p: Trên array, `*` nhân **từng phần tử với nhau**. Tích ma trận là `@` (bài sau).\n\nList thường lại khác nữa: `[1, 2] * 2` lặp lại list, còn `np.array([1, 2]) * 2` nhân đôi từng số. Khi kết quả trông lạ, kiểm tra xem bạn đang cầm list hay array.
+w06-1.c6.h: Mọi thư viện AI đều nói ngôn ngữ array
+w06-1.c6.p: Shape của NumPy là ngôn ngữ chung của công việc dữ liệu:\n- scikit-learn nhận một bảng `X` có shape `(n_samples, n_features)`\n- một batch ảnh màu thường là `(batch, height, width, 3)`\n- cột của pandas và tensor của PyTorch theo cùng ý tưởng truy cập\n\nĐọc một shape và biết mỗi trục nghĩa là gì là kỹ năng bạn sẽ dùng hằng tuần.
 w06-2.c0.h: Ma trận là một phép di chuyển
-w06-2.c0.p: Ma trận 2×2 mô tả một phép biến đổi mặt phẳng. Các **cột** của nó cho biết hai mũi tên cơ sở rơi vào đâu: cột đầu là nơi (1, 0) đến, cột thứ hai là nơi (0, 1) đến.\n\nNhân ma trận với một vector là di chuyển vector đó. Ma trận dưới đây xoay mọi thứ 90° ngược chiều kim đồng hồ.
 w06-2.c0.cap: Ma trận R đưa mũi tên (1, 0) tới (0, 1): mọi điểm trên mặt phẳng xoay 90°.
 w06-2.c1.h: Nhân = làm phép này rồi đến phép kia
-w06-2.c1.p: `A @ B` nghĩa là **làm B trước, rồi A**. Mỗi phần tử của kết quả là tích vô hướng của một hàng của A với một cột của B, nên hai kích thước ở giữa phải khớp:\n- (m×**n**) @ (**n**×p) cho ra (m×p)\n- (3×2) @ (2×4) cho ra (3×4)\n\nThứ tự quan trọng: xoay rồi kéo xiên khác với kéo xiên rồi xoay, nên `A @ B` thường khác `B @ A`. Tuy vậy nó có tính kết hợp: `(A @ B) @ C` bằng `A @ (B @ C)`.
 w06-2.c2.h: Nhân hai ma trận 2×2 bằng tay
-w06-2.c2.p: Lấy A = [[1, 2], [3, 4]] và B = [[5, 6], [7, 8]]. Góc trên bên trái của `A @ B` là hàng 1 của A với cột 1 của B: 1×5 + 2×7 = **19**. Làm đủ bốn ô được [[19, 22], [43, 50]].\n\nGiờ đến `B @ A`: góc trên bên trái là 5×1 + 6×3 = **23**. Đã khác rồi, đó là bằng chứng thứ tự quan trọng.
 w06-2.c2.cap: Mỗi phần tử của kết quả là tích vô hướng của một hàng của A với một cột của B.
-w06-2.c3.h: Định thức và ma trận nghịch đảo
-w06-2.c3.p: **Định thức** là mức ma trận phóng to diện tích. Với [[a, b], [c, d]] nó bằng a×d − b×c. Với A ở trên: 1×4 − 2×3 = −2, nên diện tích gấp đôi và mặt phẳng bị lật (dấu trừ).\n\nNếu định thức bằng **0**, ma trận ép mặt phẳng thành một đường thẳng hay một điểm. Thông tin bị mất, nên không có ma trận nghịch đảo nào hoàn tác được.
-w06-2.c3.tip: Sai số nhỏ xíu trong −2.0000000000000004 là làm tròn số thực bình thường. So sánh bằng `np.isclose`, đừng dùng `==`.
-w06-2.c4.h: Shape không khớp
-w06-2.c4.p: `(3×2) @ (3×2)` lỗi: hai kích thước ở giữa là 2 và 3. NumPy ném `ValueError` nêu rõ chỗ không khớp.\n\nTrước khi nhân, viết hai shape cạnh nhau và kiểm tra cặp ở giữa. Thường cách sửa là **chuyển vị**: `X.T` biến (3×2) thành (2×3).
-w06-2.c5.h: Mạng neural phần lớn là các tích ma trận
-w06-2.c5.p: Một lớp của mạng neural tính `W @ x + b`: một ma trận trọng số đã học nhân với đầu vào, cộng thêm bias. Một model có hàng triệu trọng số, bên dưới, là một chuỗi dài các phép nhân như vậy.\n\nAttention trong mô hình ngôn ngữ bắt đầu bằng `Q @ K.T`, một ma trận cho biết mỗi từ nên chú ý đến mọi từ khác bao nhiêu. Đó là lý do GPU, thứ nhân ma trận rất nhanh, chạy được AI.
-w06-2.q0.q: A là 3×2 và B là 2×4. A @ B có shape gì?
-w06-2.q0.a0: 2×2
-w06-2.q0.a1: 3×4
-w06-2.q0.a2: 4×3
-w06-2.q0.a3: Không được phép
-w06-2.q0.why: Kích thước ở giữa (2) khớp; kết quả lấy hai kích thước ngoài.
-w06-2.q1.q: Nói chung, A @ B bằng B @ A.
-w06-2.q1.a0: Đúng
-w06-2.q1.a1: Sai
-w06-2.q1.why: Thứ tự các phép biến đổi làm thay đổi kết quả.
-w06-2.q2.q: Định thức bằng 0 nghĩa là ma trận…
-w06-2.q2.a0: là ma trận đơn vị
-w06-2.q2.a1: ép dẹt không gian và không có nghịch đảo
-w06-2.q2.a2: nhân đôi mọi vector
-w06-2.q2.a3: đối xứng
-w06-2.q2.why: Diện tích về 0, nên không thể hoàn tác.
+w06-2.c4.h: Định thức và ma trận nghịch đảo
+w06-2.c4.tip: Sai số nhỏ xíu trong −2.0000000000000004 là làm tròn số thực bình thường. So sánh bằng `np.isclose`, đừng dùng `==`.
+w06-2.c5.h: Shape không khớp
+w06-2.c5.p: `(3×2) @ (3×2)` lỗi: hai kích thước ở giữa là 2 và 3. NumPy ném `ValueError` nêu rõ chỗ không khớp.\n\nTrước khi nhân, viết hai shape cạnh nhau và kiểm tra cặp ở giữa. Thường cách sửa là **chuyển vị**: `X.T` biến (3×2) thành (2×3).
+w06-2.c6.h: Mạng neural phần lớn là các tích ma trận
+w06-2.c6.p: Một lớp của mạng neural tính `W @ x + b`: một ma trận trọng số đã học nhân với đầu vào, cộng thêm bias. Một model có hàng triệu trọng số, bên dưới, là một chuỗi dài các phép nhân như vậy.\n\nAttention trong mô hình ngôn ngữ bắt đầu bằng `Q @ K.T`, một ma trận cho biết mỗi từ nên chú ý đến mọi từ khác bao nhiêu. Đó là lý do GPU, thứ nhân ma trận rất nhanh, chạy được AI.
 w06-3.c0.h: Đừng kiểm tra mọi cặp
-w06-3.c0.p: Kiểm tra mọi cặp trong list n phần tử tốn khoảng n²/2 phép so sánh: **O(n²)**. Trên một array **đã sắp xếp** bạn làm được tốt hơn.\n\nĐặt một con trỏ ở mỗi đầu. Nếu tổng quá nhỏ, dời con trỏ trái sang phải (đến số lớn hơn). Nếu quá lớn, dời con trỏ phải sang trái. Mỗi lần dời loại bỏ cả một hàng các cặp, nên một lượt là đủ: **O(n)**.
 w06-3.c1.h: Two Sum II, từng bước
-w06-3.c1.p: numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: tổng 17, quá lớn, nên right dời sang trái\n- left = 2, right = 11: tổng 13, vẫn quá lớn\n- left = 2, right = 7: tổng **9**, tìm thấy\n\nĐề bài đếm vị trí từ 1, nên đáp án là [1, 2].
 w06-3.c1.cap: Mỗi lần “quá lớn” dời R sang trái một bước. Ba bước thay vì kiểm tra cả sáu cặp.
+w06-3.c1.p: Cùng đi từng bước nhé: numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: tổng 17, quá lớn, nên right dời sang trái\n- left = 2, right = 11: tổng 13, vẫn quá lớn\n- left = 2, right = 7: tổng **9**, tìm thấy\n\nĐề bài đếm vị trí từ 1, nên đáp án là [1, 2].
 w06-3.c2.h: Palindrome: đi dần vào trong
-w06-3.c2.p: So sánh hai ký tự ngoài cùng và dời cả hai con trỏ vào trong. Bỏ qua mọi thứ không phải chữ hoặc số, và so sánh ở dạng chữ thường. Nếu mọi cặp đều khớp trước khi hai con trỏ gặp nhau, đó là palindrome.
-w06-3.c3.h: 3Sum: sắp xếp, cố định một số, dùng hai con trỏ cho phần còn lại
-w06-3.c3.p: Sắp xếp trước. Với mỗi chỉ số i, chạy hai con trỏ trên phần **sau** i, tìm một cặp có tổng bằng −nums[i].\n\nĐể tránh bộ ba trùng, bỏ qua giá trị i bằng giá trị trước nó, và sau khi tìm thấy thì dời cả hai con trỏ qua các phần tử bằng nhau bên cạnh. Mỗi i tốn O(n), nên tổng là **O(n²)**, giảm từ O(n³) khi kiểm tra mọi bộ ba.
-w06-3.c4.h: Con trỏ trên dữ liệu chưa sắp xếp
-w06-3.c4.p: Hai con trỏ từ hai đầu chỉ chạy được vì array đã sắp xếp: dời con trỏ trái luôn làm tổng lớn hơn. Trên dữ liệu chưa sắp xếp, lời hứa đó mất và bạn sẽ bỏ sót đáp án.\n\n- Sắp xếp trước (O(n log n)) khi đề bài cho phép\n- Hoặc dùng hash map, như bài Two Sum gốc\n- Lặp với `while l < r`, không phải `<=`, để một số không bao giờ ghép với chính nó
-w06-3.c5.h: Pattern này xuất hiện ở đâu
-w06-3.c5.p: Gộp hai list đã sắp xếp (trái tim của merge sort), bỏ phần tử trùng trong dữ liệu đã sắp xếp, và so sánh hai danh sách kết quả đã xếp hạng đều dùng hai con trỏ. Trong phỏng vấn đây là một trong những pattern được hỏi đầu tiên, vì nó cho thấy bạn biết đổi một vòng lặp lồng nhau lấy một lượt duy nhất.
-w06-3.q0.q: Hai con trỏ trên array đã sắp xếp: tổng quá nhỏ. Bạn dời…
-w06-3.q0.a0: con trỏ phải sang trái
-w06-3.q0.a1: con trỏ trái sang phải
-w06-3.q0.a2: cả hai con trỏ
-w06-3.q0.a3: không dời, làm lại từ đầu
-w06-3.q0.why: Dời con trỏ trái sang phải làm tổng tăng.
-w06-3.q1.q: Phải làm gì trước khi dùng hai con trỏ cho 3Sum?
-w06-3.q1.a0: Đảo ngược array
-w06-3.q1.a1: Sắp xếp nó
-w06-3.q1.a2: Bỏ nó vào set
-w06-3.q1.a3: Không cần gì
-w06-3.q1.why: Hai con trỏ dựa vào thứ tự đã sắp xếp.
-w06-3.q2.q: Độ phức tạp thời gian của cách giải 3Sum ở trên?
-w06-3.q2.a0: O(n)
-w06-3.q2.a1: O(n log n)
-w06-3.q2.a2: O(n²)
-w06-3.q2.a3: O(n³)
-w06-3.q2.why: Một lượt quét con trỏ O(n) cho mỗi điểm bắt đầu trong n điểm.
+w06-3.c4.h: 3Sum: sắp xếp, cố định một số, dùng hai con trỏ cho phần còn lại
+w06-3.c5.h: Con trỏ trên dữ liệu chưa sắp xếp
+w06-3.c6.h: Pattern này xuất hiện ở đâu
 w07-1.c0.h: DataFrame là một bảng
-w07-1.c0.p: **DataFrame** có các hàng và các cột có tên. Mỗi cột là một **Series**: một kiểu giá trị, với nhãn hàng (**index**) ở bên cạnh. `pd.read_csv` biến một file CSV thành DataFrame.
 w07-1.c0.cap: DataFrame là các hàng có nhãn (index) và các cột có tên; mỗi cột đứng riêng là một Series.
 w07-1.c1.h: Nhìn qua một lượt
-w07-1.c1.p: Trước khi hỏi bất cứ gì, dành một phút cho bốn lệnh:\n- `df.shape`: bao nhiêu hàng và cột\n- `df.head()`: năm hàng đầu, để thấy giá trị thật\n- `df.info()`: kiểu của mỗi cột và bao nhiêu giá trị **không bị thiếu**\n- `df.describe()`: số lượng, trung bình, độ phân tán và tứ phân vị của các cột số
 w07-1.c1.tip: Nếu một cột số hiện là `object` trong `info()`, có hàng đang chứa chữ (như "$1,200"). Sửa nó trước khi tính toán.
 w07-1.c2.h: Chọn hàng và cột
 w07-1.c2.p: - `df["Price"]` là một cột (một Series)\n- `df[["Suburb", "Price"]]` là một DataFrame nhỏ hơn (để ý hai lớp ngoặc vuông)\n- `df.loc[rows, cols]` chọn theo **nhãn**; `df.iloc[rows, cols]` chọn theo **vị trí**\n- một điều kiện chọn hàng: `df[df["Price"] < 600_000]`
 w07-1.c3.h: Gom nhóm và tổng hợp
-w07-1.c3.p: `groupby` **tách** bảng theo một cột, **áp** một phép tổng hợp cho mỗi nhóm và **ghép** các kết quả lại. Đó là phiên bản pandas của `GROUP BY` trong SQL.
 w07-1.c3.cap: groupby tách các hàng theo một cột, tổng hợp từng nhóm, và ghép kết quả thành một bảng nhỏ.
 w07-1.c4.h: Trả lời một câu hỏi trong bốn dòng
-w07-1.c4.p: Câu hỏi: “năm suburb nào có giá trung vị nhà 3 phòng ngủ rẻ nhất?” Lọc, gom nhóm, tổng hợp, sắp xếp:
-w07-1.c5.h: and, or và thiếu ngoặc
-w07-1.c5.p: `and` và `or` của Python không chạy trên cả cột. Dùng `&` (và), `|` (hoặc) và `~` (phủ định), và đặt **mỗi điều kiện trong ngoặc**, vì `&` có độ ưu tiên cao hơn `<`.\n\n- Sai: `df[df["Rooms"] == 3 and df["Price"] < 8e5]`\n- Đúng: `df[(df["Rooms"] == 3) & (df["Price"] < 8e5)]`
-w07-1.q0.q: Lệnh nào cho biết kiểu các cột và số giá trị bị thiếu?
-w07-1.q0.a0: df.head()
-w07-1.q0.a1: df.info()
-w07-1.q0.a2: df.shape
-w07-1.q0.a3: df.columns
-w07-1.q0.why: info() liệt kê dtype và số giá trị không rỗng của mỗi cột.
-w07-1.q1.q: df[df["Price"] < 600_000] trả về…
-w07-1.q1.a0: một cột True/False
-w07-1.q1.a1: chỉ những hàng có Price dưới 600,000
-w07-1.q1.a2: cột Price
-w07-1.q1.a3: một lỗi
-w07-1.q1.why: Một điều kiện boolean bên trong [] dùng để lọc hàng.
-w07-1.q2.q: Giá trung vị theo từng suburb là…
-w07-1.q2.a0: df.median("Suburb")
-w07-1.q2.a1: df.groupby("Suburb")["Price"].median()
-w07-1.q2.a2: df["Suburb"].median()
-w07-1.q2.a3: df.sort_values("Price")
-w07-1.q2.why: Gom nhóm theo suburb, rồi tổng hợp cột Price.
+w07-1.c6.h: and, or và thiếu ngoặc
+w07-1.c6.p: `and` và `or` của Python không chạy trên cả cột. Dùng `&` (và), `|` (hoặc) và `~` (phủ định), và đặt **mỗi điều kiện trong ngoặc**, vì `&` có độ ưu tiên cao hơn `<`.\n\n- Sai: `df[df["Rooms"] == 3 and df["Price"] < 8e5]`\n- Đúng: `df[(df["Rooms"] == 3) & (df["Price"] < 8e5)]`
 w07-2.c0.h: Bắt đầu bằng một câu hỏi
-w07-2.c0.p: Viết nó ở đầu notebook. Một câu hỏi tốt nêu rõ **cái gì**, **ở đâu** và **bạn sẽ đo nó thế nào**.\n- Mơ hồ: “Nhà đất Melbourne đang thế nào?”\n- Trả lời được: “Những suburb nào ở Melbourne dưới $800k có nhiều nhà 3 phòng ngủ nhất?”\n\nMỗi bước làm sạch và mỗi biểu đồ đều nên phục vụ đúng câu hỏi đó.
 w07-2.c1.h: Làm sạch trước khi đếm
 w07-2.c1.p: - **Giá trị thiếu:** `df.isna().sum()` đếm chúng theo từng cột. Bỏ hoặc điền chúng có chủ đích, và viết một dòng giải thích vì sao.\n- **Kiểu dữ liệu:** ngày tháng dùng `pd.to_datetime`, số dùng `pd.to_numeric(errors="coerce")`\n- **Trùng lặp:** `df.duplicated().sum()`, rồi `df.drop_duplicates()`
 w07-2.c2.h: Từ câu hỏi đến câu trả lời
 w07-2.c2.p: Lọc đúng những gì câu hỏi cần, rồi đếm. Kết quả là một Series ngắn bạn vẽ biểu đồ được ngay.
 w07-2.c3.h: Chọn biểu đồ đúng việc
-w07-2.c3.p: - **Cột:** so sánh các nhóm (số nhà theo suburb)\n- **Đường:** thay đổi theo thời gian (giá trung vị theo tháng)\n- **Histogram:** giá trị phân bố thế nào (mọi mức giá)\n\nBiểu đồ nào cũng có tiêu đề và trục có nhãn, kèm đơn vị.
 w07-2.c3.cap: Chọn biểu đồ theo câu hỏi: so sánh, theo dõi theo thời gian, hay xem độ phân bố.
+w07-2.c3.p: - **Cột:** so sánh các nhóm (số nhà theo suburb)\n- **Đường:** thay đổi theo thời gian (giá trung vị theo tháng)\n- **Histogram:** giá trị phân bố thế nào (mọi mức giá)\n\nBiểu đồ nào cũng có tiêu đề và trục có nhãn, kèm đơn vị.
 w07-2.c4.h: Biểu đồ gây hiểu lầm
 w07-2.c4.p: - Cột không bắt đầu từ **0** làm khác biệt nhỏ trông rất lớn\n- Cột không sắp xếp che mất thứ hạng: hãy sắp xếp chúng\n- Biểu đồ tròn mười hai phần không đọc nổi: dùng biểu đồ cột\n- Trục không có đơn vị: đó là đô la hay nghìn đô la?
 w07-2.c5.h: Hoàn thiện như dân chuyên nghiệp
-w07-2.c5.p: Kết thúc bằng **ba câu kết luận** mà người không biết code cũng đọc được, mỗi câu có một biểu đồ làm bằng chứng. Rồi push notebook lên GitHub kèm README ngắn: câu hỏi, link dataset và cách chạy.\n\nĐừng commit file CSV lớn: hãy dẫn link đến dataset. Notebook này là bằng chứng đầu tiên của bạn cho nhà tuyển dụng.
-w07-2.q0.q: Biểu đồ tốt nhất cho giá trung vị theo tháng trong hai năm?
-w07-2.q0.a0: Tròn
-w07-2.q0.a1: Đường
-w07-2.q0.a2: Histogram
-w07-2.q0.a3: Biểu đồ phân tán các suburb
-w07-2.q0.why: Biểu đồ đường cho thấy thay đổi theo thời gian.
-w07-2.q1.q: df.isna().sum() cho bạn biết…
-w07-2.q1.a0: tổng của mỗi cột
-w07-2.q1.a1: mỗi cột có bao nhiêu giá trị bị thiếu
-w07-2.q1.a2: các hàng trùng lặp
-w07-2.q1.a3: các kiểu dữ liệu
-w07-2.q1.why: isna() đánh dấu ô bị thiếu; sum() đếm chúng theo từng cột.
-w07-2.q2.q: Histogram cho thấy…
-w07-2.q2.a0: các nhóm đặt cạnh nhau
-w07-2.q2.a1: một biến số phân bố thế nào
-w07-2.q2.a2: một xu hướng theo thời gian
-w07-2.q2.a3: các phần của một tổng thể
-w07-2.q2.why: Nó đếm số giá trị rơi vào từng khoảng (bin).
 w07-3.c0.h: Hash map đổi bộ nhớ lấy tốc độ
-w07-3.c0.p: `dict` hay `set` của Python tìm một khóa trong **O(1)** ở mức trung bình, còn tìm trong list là O(n). Nhiều bài mức trung bình trở thành một lượt khi bạn lưu lại những gì đã gặp.\n\n`collections.Counter` đếm chỉ trong một dòng.
+w07-3.c0.p: Nghĩ đến danh bạ điện thoại: bạn gõ tên là số hiện ra, không cần cuộn. `dict` hay `set` của Python tìm một khóa trong **O(1)** ở mức trung bình, còn tìm trong list là O(n). Nhiều bài mức trung bình trở thành một lượt khi bạn lưu lại những gì đã gặp.\n\n`collections.Counter` đếm chỉ trong một dòng.
 w07-3.c1.h: Top K Frequent: đếm, rồi chia xô
-w07-3.c1.p: Đếm mỗi số, rồi bỏ nó vào một xô theo số lần (chỉ số xô = số lần). Số lần không thể vượt quá n, nên có n + 1 xô. Đọc từ xô trên cùng xuống đến khi có k số: **O(n)**, nhanh hơn cách sắp xếp O(n log n).
 w07-3.c1.cap: Chỉ số xô = số lần một số xuất hiện, nên đọc từ xô trên cùng xuống sẽ liệt kê số xuất hiện nhiều nhất trước.
+w07-3.c1.p: Đếm mỗi số, rồi bỏ nó vào một xô theo số lần (chỉ số xô = số lần). Số lần không thể vượt quá n, nên có n + 1 xô. Đọc từ xô trên cùng xuống đến khi có k số: **O(n)**, nhanh hơn cách sắp xếp O(n log n).
 w07-3.c2.h: Product of Array Except Self
-w07-3.c2.p: Đáp án tại i là (tích mọi thứ **bên trái** i) × (tích mọi thứ **bên phải** i). Với [1, 2, 3, 4]:\n- tích bên trái: [1, 1, 2, 6]\n- tích bên phải: [24, 12, 4, 1]\n- nhân chúng lại: [**24, 12, 8, 6**]\n\nHai lượt, không dùng phép chia, thời gian O(n).
 w07-3.c2.cap: Đáp án ở mỗi vị trí là mọi thứ bên trái nó nhân với mọi thứ bên phải nó.
-w07-3.c3.h: Longest Consecutive: chỉ bắt đầu ở điểm đầu dãy
-w07-3.c3.p: Bỏ mọi số vào một set. Chỉ bắt đầu đếm tại x khi **x − 1 không có trong set**: x đó mở đầu một dãy. Rồi đếm lên trong khi x + 1, x + 2… còn tồn tại.\n\nVới [100, 4, 200, 1, 3, 2], chỉ 1, 100 và 200 là điểm đầu, và dãy bắt đầu từ 1 dài **4**. Mỗi số chỉ được ghé một số lần cố định: O(n).
-w07-3.c4.h: Dùng list ở chỗ cần set
-w07-3.c4.p: `x in my_list` quét cả list: O(n). Trong một vòng lặp, đó là O(n²) mà bạn không để ý. Đổi list thành set trước và cùng dòng đó là O(1).\n\nVà khi đề bài nói **O(n)**, sắp xếp (O(n log n)) chính là đáp án nó muốn bạn vượt qua.
-w07-3.q0.q: Vì sao Longest Consecutive chỉ bắt đầu đếm khi không có x - 1?
-w07-3.q0.a0: Để tiết kiệm bộ nhớ
-w07-3.q0.a1: Để mỗi dãy chỉ được đếm một lần, giữ nó ở O(n)
-w07-3.q0.a2: Vì set đã được sắp xếp
-w07-3.q0.a3: Để bỏ qua số âm
-w07-3.q0.why: Bắt đầu giữa dãy sẽ đếm lại cùng những số đó.
-w07-3.q1.q: Product of Array Except Self không dùng phép chia thì dùng…
-w07-3.q1.a0: một heap
-w07-3.q1.a1: tích tiền tố và tích hậu tố
-w07-3.q1.a2: sắp xếp
-w07-3.q1.a3: tìm kiếm nhị phân
-w07-3.q1.why: Tích bên trái nhân với tích bên phải.
-w07-3.q2.q: Bucket sort cho Top K chạy được vì số lần đếm nhiều nhất là…
-w07-3.q2.a0: k
-w07-3.q2.a1: n
-w07-3.q2.a2: log n
-w07-3.q2.a3: 10
-w07-3.q2.why: Không số nào xuất hiện quá n lần, nên n + 1 xô là đủ.
+w07-3.c2.p: Đáp án tại i là (tích mọi thứ **bên trái** i) × (tích mọi thứ **bên phải** i). Với [1, 2, 3, 4]:\n- tích bên trái: [1, 1, 2, 6]\n- tích bên phải: [24, 12, 4, 1]\n- nhân chúng lại: [**24, 12, 8, 6**]\n\nHai lượt, không dùng phép chia, thời gian O(n).
+w07-3.c4.h: Longest Consecutive: chỉ bắt đầu ở điểm đầu dãy
+w07-3.c4.p: Bỏ mọi số vào một set. Chỉ bắt đầu đếm tại x khi **x − 1 không có trong set**: x đó mở đầu một dãy. Rồi đếm lên trong khi x + 1, x + 2… còn tồn tại.\n\nVới [100, 4, 200, 1, 3, 2], chỉ 1, 100 và 200 là điểm đầu, và dãy bắt đầu từ 1 dài **4**. Mỗi số chỉ được ghé một số lần cố định: O(n).
+w07-3.c5.h: Dùng list ở chỗ cần set
+w07-3.c5.p: `x in my_list` quét cả list: O(n). Trong một vòng lặp, đó là O(n²) mà bạn không để ý. Đổi list thành set trước và cùng dòng đó là O(1).\n\nVà khi đề bài nói **O(n)**, sắp xếp (O(n log n)) chính là đáp án nó muốn bạn vượt qua.
 w08-1.c0.h: Giá trị trung tâm: trung bình hay trung vị?
-w08-1.c0.p: **Trung bình (mean)** là tổng chia cho số lượng. **Trung vị (median)** là giá trị ở giữa khi đã sắp xếp, nên các giá trị cực đoan hầu như không làm nó dịch chuyển.\n\nNăm mức thu nhập theo tuần: 40, 45, 50, 55 và 1,000 (đơn vị trăm $). Trung bình là 1,190 ÷ 5 = **238**; trung vị là **50**. Với dữ liệu lệch như giá cả và thu nhập, trung vị mô tả một giá trị điển hình tốt hơn.
 w08-1.c0.cap: Một giá trị cực đoan kéo trung bình ra xa giá trị điển hình; trung vị thì đứng yên.
+w08-1.c0.p: Ai đó nói nhà ở một suburb trung bình giá 2 triệu đô. Đó có phải một căn nhà điển hình không? Chưa chắc. **Trung bình (mean)** là tổng chia cho số lượng. **Trung vị (median)** là giá trị ở giữa khi đã sắp xếp, nên các giá trị cực đoan hầu như không làm nó dịch chuyển.\n\nNăm mức thu nhập theo tuần: 40, 45, 50, 55 và 1,000 (đơn vị trăm $). Trung bình là 1,190 ÷ 5 = **238**; trung vị là **50**. Với dữ liệu lệch như giá cả và thu nhập, trung vị mô tả một giá trị điển hình tốt hơn.
 w08-1.c1.h: Độ phân tán: phương sai và độ lệch chuẩn
 w08-1.c1.p: **Phương sai** là trung bình của bình phương khoảng cách đến giá trị trung bình. **Độ lệch chuẩn** là căn bậc hai của nó, trở về đơn vị gốc.\n\nVới 2, 4, 4, 4, 5, 5, 7, 9: trung bình là 5, tổng bình phương khoảng cách là 32, nên phương sai là 32 ÷ 8 = **4** và độ lệch chuẩn là **2**.
 w08-1.c2.h: Phân phối chuẩn
-w08-1.c2.p: Nhiều phép đo tụ lại thành hình chuông đối xứng quanh giá trị trung bình. **Quy tắc 68–95–99.7**:\n- khoảng 68% giá trị nằm trong 1 độ lệch chuẩn quanh trung bình\n- khoảng 95% nằm trong 2\n- khoảng 99.7% nằm trong 3\n\nVì vậy một giá trị cách 3 độ lệch chuẩn là đủ hiếm để kiểm tra xem có lỗi không.
 w08-1.c2.cap: Khoảng 68% giá trị nằm trong 1 độ lệch chuẩn, 95% trong 2, 99.7% trong 3.
+w08-1.c2.p: Nhiều phép đo tụ lại thành hình chuông đối xứng quanh giá trị trung bình. **Quy tắc 68–95–99.7**:\n- khoảng 68% giá trị nằm trong 1 độ lệch chuẩn quanh trung bình\n- khoảng 95% nằm trong 2\n- khoảng 99.7% nằm trong 3\n\nVì vậy một giá trị cách 3 độ lệch chuẩn là đủ hiếm để kiểm tra xem có lỗi không.
 w08-1.c3.h: Định lý Bayes lật ngược một xác suất
 w08-1.c3.p: P(A | B) đọc là "xác suất của A **khi biết** B". Định lý Bayes đổi chiều này thành chiều kia:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nNó biến "bằng chứng này có khả năng xảy ra thế nào nếu nguyên nhân là đúng" thành "nguyên nhân có khả năng đúng thế nào, khi tôi đã thấy bằng chứng". Một nguyên nhân hiếm (P(A) nhỏ) vẫn khá khó xảy ra ngay cả sau bằng chứng mạnh.
 w08-1.c4.h: Đảo nhầm điều kiện
 w08-1.c4.p: P(xét nghiệm dương tính | bị bệnh) không phải là P(bị bệnh | xét nghiệm dương tính). Cái đầu có thể là 99% trong khi cái sau là 50%, như bạn sẽ tự tính trong bài thống kê tiếp theo.\n\nMỗi khi đọc một xác suất, hãy nói to phần "khi biết" và kiểm tra nó theo chiều nào.
 w08-1.c5.h: AI dùng điều này ở đâu
 w08-1.c5.p: - **Chuẩn hóa đặc trưng:** trừ trung bình, chia cho độ lệch chuẩn, để mọi đầu vào cùng một thang đo\n- **Loss:** sai số của model thường là trung bình trên nhiều ví dụ\n- **Bộ phân loại** cho ra xác suất, và Naive Bayes là định lý Bayes áp dụng trực tiếp\n- **Giá trị ngoại lai:** những giá trị xa trung bình thường là lỗi dữ liệu đáng kiểm tra
-w08-1.q0.q: Giá nhà có vài căn biệt thự rất đắt. Cái nào mô tả giá điển hình tốt hơn?
-w08-1.q0.a0: Trung bình
-w08-1.q0.a1: Trung vị
-w08-1.q0.a2: Giá trị lớn nhất
-w08-1.q0.a3: Phương sai
-w08-1.q0.why: Trung vị không bị các giá trị cực đoan kéo lên.
-w08-1.q1.q: Trong phân phối chuẩn, khoảng bao nhiêu dữ liệu nằm trong 2 độ lệch chuẩn quanh trung bình?
-w08-1.q1.a0: 50%
-w08-1.q1.a1: 68%
-w08-1.q1.a2: 95%
-w08-1.q1.a3: 100%
-w08-1.q1.why: Quy tắc 68–95–99.7.
-w08-1.q2.q: Độ lệch chuẩn là…
-w08-1.q2.a0: bình phương của trung bình
-w08-1.q2.a1: căn bậc hai của phương sai
-w08-1.q2.a2: giá trị ở giữa
-w08-1.q2.a3: khoảng biến thiên chia 2
-w08-1.q2.why: Nó đưa phương sai về lại đơn vị gốc.
 w08-2.c0.h: Một cửa sổ trượt
-w08-2.c0.p: Giữ một khoảng [left, right] trên array. **Mở rộng** nó bằng cách dời right từng bước. **Thu hẹp** nó từ bên trái khi nó vi phạm điều kiện. Mỗi chỉ số vào cửa sổ một lần và ra một lần, nên cả lượt đi là **O(n)** thay vì kiểm tra mọi khoảng con.
+w08-2.c0.p: Hình dung một cái khung bạn trượt dọc một dãy số, kéo giãn và thu hẹp nó trên đường đi. Giữ một khoảng [left, right] trên array. **Mở rộng** nó bằng cách dời right từng bước. **Thu hẹp** nó từ bên trái khi nó vi phạm điều kiện. Mỗi chỉ số vào cửa sổ một lần và ra một lần, nên cả lượt đi là **O(n)** thay vì kiểm tra mọi khoảng con.
 w08-2.c1.h: Chuỗi con dài nhất không lặp ký tự
-w08-2.c1.p: Với "abcabcbb": cửa sổ mở rộng đến "abc" (dài 3). Chữ "a" tiếp theo bị lặp, nên left nhảy qua chữ "a" cũ. Cửa sổ không bao giờ vượt quá 3, nên đáp án là **3**.\n\nNhớ vị trí cuối cùng mỗi ký tự được thấy, và chỉ nhảy left lên khi vị trí đó nằm trong cửa sổ.
 w08-2.c1.cap: Cửa sổ mở rộng sang phải; khi một chữ bị lặp, cạnh trái nhảy lên. Nó không bao giờ lùi lại.
+w08-2.c1.p: Với "abcabcbb": cửa sổ mở rộng đến "abc" (dài 3). Chữ "a" tiếp theo bị lặp, nên left nhảy qua chữ "a" cũ. Cửa sổ không bao giờ vượt quá 3, nên đáp án là **3**.\n\nNhớ vị trí cuối cùng mỗi ký tự được thấy, và chỉ nhảy left lên khi vị trí đó nằm trong cửa sổ.
 w08-2.c2.h: Mua và bán: theo dõi giá thấp nhất đến giờ
-w08-2.c2.p: Đi qua một lần, nhớ giá rẻ nhất đã thấy. Mỗi ngày, mức lời tốt nhất nếu bán hôm nay là giá − giá rẻ nhất. Giữ lại giá trị lớn nhất.\n\nVới [7, 1, 5, 3, 6, 4]: mua ở 1, bán ở 6, lời **5**. Một lượt, bộ nhớ thêm O(1).
 w08-2.c2.cap: Nhớ giá thấp nhất đến giờ; mỗi ngày, kiểm tra bán hôm nay sẽ lời bao nhiêu.
+w08-2.c2.p: Đi qua một lần, nhớ giá rẻ nhất đã thấy. Mỗi ngày, mức lời tốt nhất nếu bán hôm nay là giá − giá rẻ nhất. Giữ lại giá trị lớn nhất.\n\nVới [7, 1, 5, 3, 6, 4]: mua ở 1, bán ở 6, lời **5**. Một lượt, bộ nhớ thêm O(1).
 w08-2.c3.h: Cửa sổ kích thước cố định
 w08-2.c3.p: Khi cửa sổ có kích thước cố định k ("tổng lớn nhất của 3 ngày liên tiếp"), đừng cộng lại cả k số mỗi bước. **Cộng số đi vào, trừ số đi ra.** Tổng được cập nhật trong O(1).
-w08-2.c4.h: Dời left lùi lại
-w08-2.c4.p: Trong Longest Substring, vị trí cuối của một ký tự có thể nằm **trước** điểm bắt đầu cửa sổ. Nhảy left lùi về đó sẽ mở lại phần chuỗi bạn đã loại. Vì vậy điều kiện là `last[ch] >= l`: left chỉ luôn tiến lên.
-w08-2.q0.q: Vì sao cửa sổ trượt là O(n)?
-w08-2.q0.a0: Nó sắp xếp trước
-w08-2.q0.a1: Mỗi chỉ số được thêm vào và bỏ ra nhiều nhất một lần
-w08-2.q0.a2: Nó dùng tìm kiếm nhị phân
-w08-2.q0.a3: Nó chỉ nhìn nửa array
-w08-2.q0.why: Cả hai đầu chỉ tiến lên.
-w08-2.q1.q: Trong Longest Substring, một ký tự bị lặp trong cửa sổ. Bạn…
-w08-2.q1.a0: bắt đầu lại từ chỉ số tiếp theo
-w08-2.q1.a1: dời left đến ngay sau vị trí cuối của nó
-w08-2.q1.a2: bỏ qua ký tự đó
-w08-2.q1.a3: dừng lại
-w08-2.q1.why: Cách đó giữ cửa sổ hợp lệ mà không mất phần đã làm.
-w08-2.q2.q: Best Time to Buy and Sell cần thêm bao nhiêu bộ nhớ?
-w08-2.q2.a0: O(n)
-w08-2.q2.a1: O(1)
-w08-2.q2.a2: O(log n)
-w08-2.q2.a3: O(n²)
-w08-2.q2.why: Chỉ cần giá thấp nhất và mức lời tốt nhất.
+w08-2.c5.h: Dời left lùi lại
+w08-2.c5.p: Trong Longest Substring, vị trí cuối của một ký tự có thể nằm **trước** điểm bắt đầu cửa sổ. Nhảy left lùi về đó sẽ mở lại phần chuỗi bạn đã loại. Vì vậy điều kiện là `last[ch] >= l`: left chỉ luôn tiến lên.
 w08-3.c0.h: Tính phương sai bằng tay
-w08-3.c0.p: Năm tuần số giờ học: 10, 12, 14, 8, 6.\n- trung bình: 50 ÷ 5 = **10**\n- khoảng cách đến trung bình: 0, 2, 4, −2, −4\n- bình phương: 0, 4, 16, 4, 16, cộng lại được **40**\n- chia cho n: 40 ÷ 5 = **8** (phương sai tổng thể)\n- chia cho n − 1: 40 ÷ 4 = **10** (phương sai mẫu)
+w08-3.c0.p: Mình làm một bài bằng tay, để công thức có số cụ thể. Năm tuần số giờ học: 10, 12, 14, 8, 6.\n- trung bình: 50 ÷ 5 = **10**\n- khoảng cách đến trung bình: 0, 2, 4, −2, −4\n- bình phương: 0, 4, 16, 4, 16, cộng lại được **40**\n- chia cho n: 40 ÷ 5 = **8** (phương sai tổng thể)\n- chia cho n − 1: 40 ÷ 4 = **10** (phương sai mẫu)
 w08-3.c1.h: Vì sao chia cho n − 1?
 w08-3.c1.p: Khi các số của bạn là một **mẫu** của thứ gì đó lớn hơn, trung bình của chính chúng nằm gần chúng hơn trung bình thật, nên chia cho n sẽ đánh giá thấp độ phân tán. Chia cho n − 1 bù lại điều đó.\n\n`np.var` mặc định chia cho n; truyền `ddof=1` để có bản mẫu. `.var()` của pandas đã dùng n − 1 sẵn, nên hai thư viện cho kết quả khác nhau trừ khi bạn nói rõ mình muốn cái nào.
 w08-3.c2.h: Bài toán xét nghiệm 1%
-w08-3.c2.p: 1% người mắc một bệnh. Xét nghiệm chính xác 99% theo cả hai chiều. Hình dung **10,000 người**:\n- 100 người bị bệnh, và 99 người trong số đó dương tính\n- 9,900 người khỏe, và 1% trong số đó, **99** người, vẫn dương tính\n\nTổng cộng 198 ca dương tính, trong đó 99 ca thật: một kết quả dương tính chỉ đúng **50%** số lần.
 w08-3.c2.cap: Bệnh hiếm tạo ra số ca dương tính giả bằng số ca thật, nên kết quả dương tính chỉ đúng một nửa số lần.
+w08-3.c2.p: 1% người mắc một bệnh. Xét nghiệm chính xác 99% theo cả hai chiều. Hình dung **10,000 người**:\n- 100 người bị bệnh, và 99 người trong số đó dương tính\n- 9,900 người khỏe, và 1% trong số đó, **99** người, vẫn dương tính\n\nTổng cộng 198 ca dương tính, trong đó 99 ca thật: một kết quả dương tính chỉ đúng **50%** số lần.
 w08-3.c3.h: Bỏ qua tỷ lệ nền
 w08-3.c3.p: "Chính xác 99%" nghe như "99% khả năng bạn bị bệnh". Không phải vậy, vì bệnh này hiếm: số ít ca dương tính thật bị cân bằng bởi các ca dương tính giả từ nhóm người khỏe rất đông. Luôn hỏi thứ đó phổ biến thế nào **trước khi** xét nghiệm.
 w08-3.c4.h: Sự kiện hiếm trong AI
 w08-3.c4.p: Bộ lọc spam, phát hiện gian lận và AI y tế đều săn những ca dương tính hiếm. Một model có thể chính xác 99% mà vẫn báo động nhầm là chủ yếu. Vì vậy các nhóm AI báo cáo **precision** (trong số được đánh dấu, bao nhiêu là thật) bên cạnh accuracy.
-w08-3.q0.q: Trong ví dụ xét nghiệm 1% / 99%, một kết quả dương tính là thật khoảng…
-w08-3.q0.a0: 99% số lần
-w08-3.q0.a1: 90% số lần
-w08-3.q0.a2: 50% số lần
-w08-3.q0.a3: 1% số lần
-w08-3.q0.why: Số ca dương tính giả từ nhóm người khỏe rất đông bằng số ca dương tính thật.
-w08-3.q1.q: np.var(x, ddof=1) chia cho…
-w08-3.q1.a0: n
-w08-3.q1.a1: n - 1
-w08-3.q1.a2: n + 1
-w08-3.q1.a3: 2n
-w08-3.q1.why: ddof=1 cho phương sai mẫu.
 w09-1.c0.h: Đạo hàm là độ dốc
-w09-1.c0.p: Đạo hàm của f tại x cho biết f thay đổi nhanh thế nào khi x dịch đi một chút. Với f(x) = x², đạo hàm là 2x, nên tại x = 3 độ dốc là **6**.\n\nBạn có thể ước lượng nó mà không cần giải tích: dịch x đi một lượng nhỏ h và chia phần thay đổi cho h.
 w09-1.c0.cap: Đạo hàm là độ dốc của đường thẳng vừa chạm vào đường cong: tại x = 3, x² tăng 6 cho mỗi 1 đơn vị sang ngang.
+w09-1.c0.p: Bạn đang lái xe và đồng hồ báo 60: đó là vị trí của bạn đang thay đổi nhanh cỡ nào ngay lúc này. Đạo hàm của f tại x cho biết f thay đổi nhanh thế nào khi x dịch đi một chút. Với f(x) = x², đạo hàm là 2x, nên tại x = 3 độ dốc là **6**.\n\nBạn có thể ước lượng nó mà không cần giải tích: dịch x đi một lượng nhỏ h và chia phần thay đổi cho h.
 w09-1.c1.h: Gradient chỉ lên dốc
 w09-1.c1.p: Một model có nhiều trọng số, không phải một x. **Gradient** gom độ dốc theo từng trọng số thành một vector. Nó chỉ về hướng mà **loss** (mức sai của model) tăng nhanh nhất.\n\nĐể giảm loss, bước theo hướng ngược lại.
 w09-1.c2.h: Gradient descent bằng tay
-w09-1.c2.p: Tìm cực tiểu của loss(w) = (w − 4)². Độ dốc của nó là 2(w − 4). Bắt đầu từ w = 0 với learning rate 0.1:\n- bước 1: w = 0 − 0.1 × (−8) = **0.8**\n- bước 2: w = 0.8 − 0.1 × (−6.4) = **1.44**\n- mỗi bước thu hẹp 20% khoảng cách đến 4
 w09-1.c2.cap: Mỗi bước đi xuống dốc một đoạn bằng learning rate × độ dốc; gần đáy độ dốc nhỏ, nên các bước ngắn lại.
-w09-1.c3.h: Learning rate rất quan trọng
-w09-1.c3.p: - **Quá nhỏ:** mỗi bước rất ngắn và việc huấn luyện bò chậm\n- **Quá lớn:** mỗi bước vượt quá đáy, nên loss nảy lung tung hoặc tăng lên\n\nTrong ví dụ trên, learning rate 1.1 nhân khoảng cách với −1.2 mỗi bước: w văng qua 4 ngày càng xa và không bao giờ ổn định.
-w09-1.c3.tip: Nếu loss lớn dần qua mỗi epoch, thử learning rate nhỏ hơn 10 lần trước khi đổi bất cứ thứ gì khác.
-w09-1.c3.cap: Bước quá lớn vượt qua đáy và leo lên phía bên kia, mỗi lần một xa hơn.
-w09-1.c4.h: Bước sai hướng
-w09-1.c4.p: Phép cập nhật là `w = w - lr * grad`. Viết `+` sẽ leo **lên** loss và làm model tệ hơn sau mỗi bước. Khi một vòng huấn luyện tệ dần đều ngay từ bước đầu, hãy kiểm tra dấu trước mọi thứ khác.
-w09-1.c5.h: Cách mọi mạng neural học
-w09-1.c5.p: Huấn luyện mạng neural là gradient descent trên hàng triệu trọng số. **Backpropagation** tính độ dốc của từng trọng số một cách hiệu quả; **mini-batch** ước lượng gradient từ một nhóm nhỏ ví dụ mỗi lần; các optimizer như Adam điều chỉnh độ dài bước cho từng trọng số. Ý tưởng bên dưới chính là vòng lặp của bài này.
-w09-1.q0.q: Gradient descent cập nhật một trọng số bằng cách…
-w09-1.q0.a0: cộng gradient
-w09-1.q0.a1: trừ learning rate × gradient
-w09-1.q0.a2: đặt nó về 0
-w09-1.q0.a3: nhân với loss
-w09-1.q0.why: Gradient chỉ lên dốc; ta đi hướng ngược lại.
-w09-1.q1.q: Loss nhảy lung tung và tăng lên mỗi bước. Nguyên nhân khả dĩ nhất?
-w09-1.q1.a0: Learning rate quá nhỏ
-w09-1.q1.a1: Learning rate quá lớn
-w09-1.q1.a2: Quá nhiều dữ liệu
-w09-1.q1.a3: Quá ít đặc trưng
-w09-1.q1.why: Bước lớn vượt qua điểm cực tiểu.
-w09-1.q2.q: Đạo hàm của x² tại x = 3 là…
-w09-1.q2.a0: 3
-w09-1.q2.a1: 6
-w09-1.q2.a2: 9
-w09-1.q2.a3: 2
-w09-1.q2.why: d/dx x² = 2x.
+w09-1.c2.p: Tìm cực tiểu của loss(w) = (w − 4)². Độ dốc của nó là 2(w − 4). Bắt đầu từ w = 0 với learning rate 0.1:\n- bước 1: w = 0 − 0.1 × (−8) = **0.8**\n- bước 2: w = 0.8 − 0.1 × (−6.4) = **1.44**\n- mỗi bước thu hẹp 20% khoảng cách đến 4
+w09-1.c4.h: Learning rate rất quan trọng
+w09-1.c4.tip: Nếu loss lớn dần qua mỗi epoch, thử learning rate nhỏ hơn 10 lần trước khi đổi bất cứ thứ gì khác.
+w09-1.c4.cap: Bước quá lớn vượt qua đáy và leo lên phía bên kia, mỗi lần một xa hơn.
+w09-1.c4.p: - **Quá nhỏ:** mỗi bước rất ngắn và việc huấn luyện bò chậm\n- **Quá lớn:** mỗi bước vượt quá đáy, nên loss nảy lung tung hoặc tăng lên\n\nTrong ví dụ trên, learning rate 1.1 nhân khoảng cách với −1.2 mỗi bước: w văng qua 4 ngày càng xa và không bao giờ ổn định.
+w09-1.c5.h: Bước sai hướng
+w09-1.c5.p: Phép cập nhật là `w = w - lr * grad`. Viết `+` sẽ leo **lên** loss và làm model tệ hơn sau mỗi bước. Khi một vòng huấn luyện tệ dần đều ngay từ bước đầu, hãy kiểm tra dấu trước mọi thứ khác.
+w09-1.c6.h: Cách mọi mạng neural học
+w09-1.c6.p: Huấn luyện mạng neural là gradient descent trên hàng triệu trọng số. **Backpropagation** tính độ dốc của từng trọng số một cách hiệu quả; **mini-batch** ước lượng gradient từ một nhóm nhỏ ví dụ mỗi lần; các optimizer như Adam điều chỉnh độ dài bước cho từng trọng số. Ý tưởng bên dưới chính là vòng lặp của bài này.
 w09-2.c0.h: Xác định phạm vi trước khi code
-w09-2.c0.p: Quyết định ba điều trước khi viết code:\n- **Cho ai**: sinh viên quốc tế ở Victoria\n- **Trả lời gì**: quyền đi làm của visa du học, thuê nhà ở Victoria, lương theo Fair Work\n- **Từ chối gì:** tư vấn visa cá nhân, thứ chỉ đại diện di trú có đăng ký và luật sư mới được đưa ra\n\nPhạm vi hẹp giúp dự án làm xong được và câu trả lời kiểm chứng được.
+w09-2.c0.p: Bài này là về lên kế hoạch cho dự án thật đầu tiên của bạn, chưa phải code. Quyết định ba điều trước khi viết code:\n- **Cho ai**: sinh viên quốc tế ở Victoria\n- **Trả lời gì**: quyền đi làm của visa du học, thuê nhà ở Victoria, lương theo Fair Work\n- **Từ chối gì:** tư vấn visa cá nhân, thứ chỉ đại diện di trú có đăng ký và luật sư mới được đưa ra\n\nPhạm vi hẹp giúp dự án làm xong được và câu trả lời kiểm chứng được.
 w09-2.c1.h: Chỉ dùng nguồn chính thức
 w09-2.c1.p: Câu trả lời phải đến từ trang của chính phủ để có thể trích dẫn và tin được. Với mỗi chủ đề, liệt kê 3–5 trang:\n- Home Affairs cho visa và quyền đi làm\n- Consumer Affairs Victoria cho thuê nhà\n- Fair Work Ombudsman cho lương\n\nDiễn đàn và Reddit là nơi tìm **câu hỏi**, không bao giờ là câu trả lời.
 w09-2.c2.h: Bộ câu hỏi test là thước đo của bạn
-w09-2.c2.p: Thu thập **30 câu hỏi thật** bằng tiếng Anh và tiếng Việt, mỗi câu kèm trang trả lời nó. Sau này bạn sẽ chạy cả 30 câu qua app để có con số độ chính xác, loại kết quả đáng ghi vào CV.\n\nCác nhóm AI gọi một bộ như vậy là **evaluation set**, và họ làm nó đầu tiên, trước cả model.
 w09-2.c2.cap: Bộ câu hỏi là cây thước: mọi phiên bản của app đều được đo bằng cùng 30 câu hỏi đó.
+w09-2.c2.p: Thu thập **30 câu hỏi thật** bằng tiếng Anh và tiếng Việt, mỗi câu kèm trang trả lời nó. Sau này bạn sẽ chạy cả 30 câu qua app để có con số độ chính xác, loại kết quả đáng ghi vào CV.\n\nCác nhóm AI gọi một bộ như vậy là **evaluation set**, và họ làm nó đầu tiên, trước cả model.
 w09-2.c3.h: Một hàng trong bảng
-w09-2.c3.p: Mỗi câu hỏi là một hàng với năm cột:\n- **Câu hỏi (tiếng Anh):** "Can my landlord put the rent up whenever they like?"\n- **Câu hỏi (tiếng Việt):** cùng câu hỏi đó, theo cách một sinh viên sẽ viết\n- **Chủ đề:** Thuê nhà\n- **Trang nguồn:** trang của Consumer Affairs Victoria về tăng tiền thuê\n- **Câu trả lời mong đợi:** quy định của trang trong một câu, kèm link
 w09-2.c3.tip: Viết câu trả lời mong đợi dựa vào chính trang đó, không phải trí nhớ. Quy định thay đổi; link giúp bạn kiểm tra lại.
+w09-2.c3.p: Mỗi câu hỏi là một hàng với năm cột:\n- **Câu hỏi (tiếng Anh):** "Can my landlord put the rent up whenever they like?"\n- **Câu hỏi (tiếng Việt):** cùng câu hỏi đó, theo cách một sinh viên sẽ viết\n- **Chủ đề:** Thuê nhà\n- **Trang nguồn:** trang của Consumer Affairs Victoria về tăng tiền thuê\n- **Câu trả lời mong đợi:** quy định của trang trong một câu, kèm link
 w09-2.c4.h: Câu hỏi quá dễ
 w09-2.c4.p: Nếu bạn viết câu hỏi bằng cách chép tiêu đề của chính trang đó, app sẽ trông hoàn hảo mà chẳng chứng minh được gì. Sinh viên thật hỏi bằng lời của họ, trộn chủ đề và bỏ sót chi tiết. Hãy thu thập câu hỏi từ bạn bè và các nhóm sinh viên, và giữ nguyên cách viết lộn xộn.
 w09-2.c5.h: Biết từ chối là một tính năng
 w09-2.c5.p: Khi ai đó hỏi "Visa của tôi có bị hủy nếu tôi làm 50 giờ không?", câu trả lời đúng là thông tin chung từ trang chính thức cộng với hướng dẫn tìm đại diện di trú có đăng ký. Biết một sản phẩm AI **không được** trả lời gì là một phần của thiết kế, và nhà tuyển dụng tìm kiếm điều đó.
-w09-2.q0.q: Vì sao viết câu hỏi test trước khi xây dựng?
-w09-2.q0.a0: Cần chúng để cài Python
-w09-2.q0.a1: Chúng định nghĩa thế nào là 'chạy được' và giúp đo độ chính xác
-w09-2.q0.a2: Nhà tuyển dụng yêu cầu
-w09-2.q0.a3: Để huấn luyện LLM
-w09-2.q0.why: Không có chúng thì bạn không chứng minh được hệ thống chạy đúng.
-w09-2.q1.q: Ai đó hỏi 'Visa của tôi có bị hủy nếu tôi làm 50 giờ không?' App nên…
-w09-2.q1.a0: trả lời có hoặc không
-w09-2.q1.a1: giải thích quy định chung từ nguồn và từ chối tư vấn cá nhân
-w09-2.q1.a2: đoán
-w09-2.q1.a3: lờ đi
-w09-2.q1.why: Quy định chung có nguồn thì được; tư vấn pháp lý cá nhân thì không.
 w09-3.c0.h: Nhận ra pattern trước
-w09-3.c0.p: Trước khi code, hãy hỏi:\n- Đầu vào đã sắp xếp chưa, hay mình sắp xếp được không? Mình có đang so sánh **các cặp từ hai đầu** không? → two pointers\n- Mình có đang tìm **khoảng liên tiếp** tốt nhất không? → sliding window\n- Mình có cần nhớ những gì đã gặp không? → hash map\n\nViết dự đoán và lý do thành comment, rồi code.
 w09-3.c0.cap: Hỏi những câu này trước khi code, và viết câu trả lời thành comment.
+w09-3.c0.p: Phần lớn việc giải mấy bài này là gọi tên được pattern trước khi gõ. Trước khi code, hãy hỏi:\n- Đầu vào đã sắp xếp chưa, hay mình sắp xếp được không? Mình có đang so sánh **các cặp từ hai đầu** không? → two pointers\n- Mình có đang tìm **khoảng liên tiếp** tốt nhất không? → sliding window\n- Mình có cần nhớ những gì đã gặp không? → hash map\n\nViết dự đoán và lý do thành comment, rồi code.
 w09-3.c1.h: Container With Most Water
-w09-3.c1.p: Lượng nước chứa = chiều rộng × bức tường **thấp hơn**. Bắt đầu với bình rộng nhất. Dời bức tường cao hơn vào trong chỉ làm hẹp chiều rộng mà không nâng giới hạn lên, nên **luôn dời bức tường thấp hơn**.\n\nVới [1, 8, 6, 2, 5, 4, 8, 3, 7], cặp tốt nhất là 8 và 7, cách nhau bảy: 7 × 7 = **49**.
 w09-3.c1.cap: Lượng nước = khoảng cách giữa hai tường × tường thấp hơn. Cặp tốt nhất ở đây chứa 49.
+w09-3.c1.p: Lượng nước chứa = chiều rộng × bức tường **thấp hơn**. Bắt đầu với bình rộng nhất. Dời bức tường cao hơn vào trong chỉ làm hẹp chiều rộng mà không nâng giới hạn lên, nên **luôn dời bức tường thấp hơn**.\n\nVới [1, 8, 6, 2, 5, 4, 8, 3, 7], cặp tốt nhất là 8 và 7, cách nhau bảy: 7 × 7 = **49**.
 w09-3.c2.h: Minimum Size Subarray Sum
 w09-3.c2.p: Tìm đoạn số ngắn nhất có tổng ít nhất bằng target. Mở rộng cửa sổ sang phải; **trong khi** tổng đủ lớn, ghi lại độ dài và thu hẹp từ bên trái.\n\nVới target 7 và [2, 3, 1, 2, 4, 3], đáp án là **2**: đoạn [4, 3].
 w09-3.c3.h: Cửa sổ trên số âm
 w09-3.c3.p: Thu hẹp cửa sổ chỉ đúng vì mọi số đều **dương**: bỏ một số luôn làm tổng giảm. Với số âm, điều đó không còn đúng, và sliding window có thể bỏ sót đáp án. Những bài đó cần tổng tiền tố kết hợp hash map.
 w09-3.c4.h: Giải thích lựa chọn thành tiếng
 w09-3.c4.p: Trong phỏng vấn kỹ thuật, nói "nó đã sắp xếp, nên dùng two pointers, O(n)" trước khi code đáng giá ngang với code. Luyện nó ở đây: một comment về pattern, một comment về Big O, cho mọi bài.
+w06-1.c0.p: Một list Python chứa được đủ thứ: số, chuỗi, cả list khác. Sự tự do đó tốn tốc độ. Một array NumPy là một lưới các giá trị **cùng một kiểu** (`dtype` của nó), xếp gọn trong một khối bộ nhớ, và phép toán trên nó chạy bằng code đã biên dịch. Làm việc trên cả array thường nhanh hơn vòng lặp hàng chục lần.\n\nBa thuộc tính cho bạn biết mình đang cầm cái gì:\n- `a.shape`: kích thước theo từng trục, như `(2, 3)`\n- `a.dtype`: kiểu của mọi giá trị, như `int64` hay `float64`\n- `a.ndim`: có bao nhiêu trục (1 cho một list, 2 cho một bảng)
+w06-1.c0.cq: Một bảng 100 căn nhà, mỗi căn 4 con số, làm thành array. `shape` của nó là gì?
+w06-1.c0.cwhy: Hàng trước, cột sau: 100 căn nhà, mỗi căn 4 số.
+w06-1.c1.p: Cắt lát giống như trên list: `a[1:3]` lấy phần tử 1 và 2, vì điểm cuối bị bỏ ra. Với hai trục bạn viết `m[row, col]`, và một dấu `:` đứng một mình nghĩa là **cả trục đó**.\n\n- `m[1]` là hàng thứ hai\n- `m[:, 0]` là cột đầu tiên\n- `m[m > 2]` chỉ giữ những giá trị thỏa điều kiện (một **boolean mask**)
+w06-1.c1.cq: Vẫn `m` đó, `m[:, 2]` là gì?
+w06-1.c1.cwhy: `:` lấy mọi hàng, 2 lấy cột thứ ba: 3 ở hàng một, 6 ở hàng hai.
+w06-1.c2.p: Muốn tăng mọi giá thêm 10%? Không cần vòng lặp: `prices * 1.1` làm với mọi phần tử cùng lúc.\n\n**Broadcasting** cho các array khác shape làm việc với nhau. NumPy xếp các shape thẳng hàng từ bên phải; mỗi cặp kích thước phải bằng nhau, hoặc một trong hai là 1. Một con số đơn lẻ broadcast được với mọi thứ.
+w06-1.c2.cq: Một array `(2, 3)` và một array `(3,)` có cộng được với nhau không?
+w06-1.c2.ca0: Không, khác kích thước
+w06-1.c2.ca1: Có, cộng vào từng hàng
+w06-1.c2.ca2: Chỉ khi dùng vòng lặp
+w06-1.c2.cwhy: Xếp từ bên phải, 3 khớp với 3, nên array (3,) được cộng vào từng hàng.
+w06-1.c3.p: Giờ xem tốc độ thật. Cộng hai list một triệu số: vòng lặp đi qua từng cặp bằng Python, còn NumPy làm cả việc bằng code đã biên dịch. Đo cả hai trong Jupyter bằng `%timeit` (đó là bước 2 của bài này) và ghi lại hai con số.
+w06-1.c4.h: Lọc ra nhà rẻ
+w06-1.c4.p: Bạn có một array giá nhà và chỉ muốn những giá dưới 700. Dùng boolean mask, giống `m[m > 2]` ở trên. Chỗ trống điền gì?
+w06-1.c4.cq: Chỗ trống điền gì?
+w06-1.c4.cwhy: Điều kiện tạo ra một mask True/False, và lấy chỉ số bằng nó sẽ giữ các phần tử True.
+w06-1.c5.cq: Trên một list thường, `[3, 4] * 2` cho ra gì?
+w06-1.c5.ca1: Báo lỗi
+w06-1.c5.cwhy: Trên list, * lặp lại list đó. Chỉ array mới nhân đôi từng số.
+w06-1.ex.q: Giải thích cho một người bạn vì sao `prices * 1.1` trên array NumPy hơn hẳn một vòng for.
+w06-1.ex.p0: Array giữ một kiểu giá trị trong một khối bộ nhớ.
+w06-1.ex.p1: Phép nhân chạy bằng code đã biên dịch trên mọi phần tử cùng lúc, không có vòng lặp Python.
+w06-1.ex.p2: Thường nhanh hơn hàng chục lần, mà chỉ một dòng ngắn.
+w06-1.q0.q: Vì sao NumPy cộng hai list số nhanh hơn vòng lặp Python?
+w06-1.q0.a0: Nó luôn dùng hết các nhân CPU
+w06-1.q0.a1: Nó bỏ qua một số con số
+w06-1.q0.a2: Nó chạy code biên dịch trên một khối
+w06-1.q0.a3: List không lưu số tốt được
+w06-1.q0.why: Phép toán vector hóa tránh được chi phí xử lý từng phần tử của Python.
+w06-1.q1.q: Với `m = np.arange(6).reshape(2, 3)`, `m[:, 0]` là gì?
+w06-1.q1.why: `:` là mọi hàng; 0 là cột đầu tiên.
+w06-1.q2.q: `np.array([1, 2, 3]) * 2` cho ra gì?
+w06-1.q2.a1: Báo lỗi
+w06-1.q2.why: Phép toán tính theo từng phần tử (list thì sẽ lặp lại).
+w06-2.c0.p: Tạm quên lưới số đi. Một ma trận 2×2 là một **phép di chuyển** cả mặt phẳng. Các **cột** của nó cho biết hai mũi tên cơ sở đến đâu: cột đầu là chỗ (1, 0) đến, cột hai là chỗ (0, 1) đến.\n\nNhân ma trận với một vector là di chuyển vector đó. Ma trận dưới đây xoay mọi thứ 90° ngược chiều kim đồng hồ.
+w06-2.c0.cq: Vẫn `R` đó, (0, 1) đến đâu?
+w06-2.c0.cwhy: Đó là cột thứ hai của R: (0, 1) xoay 90° ngược chiều kim đồng hồ thì chỉ sang trái.
+w06-2.c1.p: `A @ B` nghĩa là **làm B trước, rồi đến A**. Mỗi phần tử của kết quả là một hàng của A nhân vô hướng với một cột của B, nên các kích thước bên trong phải khớp:\n- (m×**n**) @ (**n**×p) cho ra (m×p)\n- (3×2) @ (2×4) cho ra (3×4)\n\nThứ tự quan trọng: xoay rồi trượt khác trượt rồi xoay, nên `A @ B` thường khác `B @ A`. Nhưng nó có tính kết hợp: `(A @ B) @ C` bằng `A @ (B @ C)`.
+w06-2.c1.cq: A là 5×3 và B là 3×2. `A @ B` có shape gì?
+w06-2.c1.cwhy: Hai số 3 bên trong khớp và biến mất; kích thước bên ngoài ở lại: 5×2.
+w06-2.c2.p: Lấy A = [[1, 2], [3, 4]] và B = [[5, 6], [7, 8]]. Góc trên bên trái của `A @ B` là hàng 1 của A với cột 1 của B: 1×5 + 2×7 = **19**. Làm đủ bốn ô ra [[19, 22], [43, 50]].\n\nGiờ thử `B @ A`: góc trên bên trái là 5×1 + 6×3 = **23**. Khác ngay rồi, chứng tỏ thứ tự quan trọng.
+w06-2.c3.h: Tự tính một ô
+w06-2.c3.p: Vẫn A và B đó. Tự tính ô dưới bên trái của `A @ B`: hàng 2 của A với cột 1 của B. Làm ra giấy trước khi nhìn đáp án.
+w06-2.c3.cq: Ô dưới bên trái của `A @ B` bằng bao nhiêu?
+w06-2.c3.cwhy: Hàng 2 của A là (3, 4), cột 1 của B là (5, 7): 3×5 + 4×7 = 15 + 28 = 43.
+w06-2.c4.p: **Định thức** cho biết ma trận phóng to diện tích bao nhiêu lần. Với [[a, b], [c, d]] nó là a×d − b×c. Với A ở trên: 1×4 − 2×3 = −2, nên diện tích gấp đôi và mặt phẳng bị lật (đó là dấu trừ).\n\nNếu định thức bằng **0**, ma trận ép mặt phẳng xuống một đường thẳng hoặc một điểm. Thông tin bị mất, nên không có nghịch đảo nào hoàn tác được.
+w06-2.c4.cq: Định thức của [[2, 4], [1, 2]] là bao nhiêu?
+w06-2.c4.cwhy: 2×2 − 4×1 = 0, nên nó ép mặt phẳng xuống một đường và không có nghịch đảo.
+w06-2.c5.cq: X là 3×2. Cái nào chạy được?
+w06-2.c5.cwhy: X.T là 2×3, nên (2×3) @ (3×2) khớp và cho ra 2×2.
+w06-2.ex.q: Giải thích vì sao `A @ B` và `B @ A` có thể cho kết quả khác nhau.
+w06-2.ex.p0: Ma trận là một phép di chuyển mặt phẳng, và `A @ B` nghĩa là làm B trước, rồi A.
+w06-2.ex.p1: Làm hai phép di chuyển theo thứ tự khác có thể kết thúc ở chỗ khác, như xoay rồi trượt so với trượt rồi xoay.
+w06-2.ex.p2: Nên phép nhân ma trận không giao hoán, dù nó có tính kết hợp.
+w06-2.q0.q: A là 3×2 và B là 2×4. `A @ B` có shape gì?
+w06-2.q0.a3: Không được phép
+w06-2.q0.why: Kích thước bên trong (2) khớp; kết quả lấy kích thước bên ngoài.
+w06-2.q1.q: Nói chung, `A @ B` có bằng `B @ A` không?
+w06-2.q1.a0: Có, luôn luôn
+w06-2.q1.a1: Không, thường là không
+w06-2.q1.why: Thứ tự các phép di chuyển làm thay đổi kết quả.
+w06-2.q2.q: Định thức bằng 0 nghĩa là ma trận…
+w06-2.q2.a0: ép dẹt không gian, không nghịch đảo
+w06-2.q2.a1: là ma trận đơn vị
+w06-2.q2.a2: nhân đôi mọi vector
+w06-2.q2.a3: giống hệt bản lật của nó
+w06-2.q2.why: Diện tích về 0, nên không hoàn tác được.
+w06-3.c0.p: Giả sử bạn cần hai số trong list cộng lại bằng 9. Kiểm tra mọi cặp trong n phần tử mất khoảng n²/2 phép so sánh: **O(n²)**. Nhưng nếu array đã **được sắp xếp**, bạn làm tốt hơn nhiều.\n\nĐặt một con trỏ ở mỗi đầu. Tổng nhỏ quá? Dời con trỏ trái sang phải, đến số lớn hơn. Lớn quá? Dời con trỏ phải sang trái. Mỗi lần dời loại được cả một hàng cặp, nên một lượt là đủ: **O(n)**.
+w06-3.c0.cq: List đã sắp xếp, hai con trỏ ở 4 và 20, target 30. Tổng là 24. Dời con trỏ nào?
+w06-3.c0.ca0: Trái sang phải
+w06-3.c0.ca1: Cả hai vào trong
+w06-3.c0.ca2: Phải sang trái
+w06-3.c0.cwhy: 24 nhỏ quá, và dời con trỏ trái đến số lớn hơn là cách duy nhất để tăng tổng.
+w06-3.c2.p: Vẫn hai con trỏ, việc khác. Để kiểm tra palindrome, so hai ký tự ngoài cùng rồi bước cả hai con trỏ vào trong. Bỏ qua thứ gì không phải chữ hay số, và so ở dạng chữ thường. Nếu mọi cặp đều khớp trước khi hai con trỏ gặp nhau, đó là palindrome.
+w06-3.c2.cq: `is_pal("Race car!")` trả về gì?
+w06-3.c2.ca1: Báo lỗi
+w06-3.c2.cwhy: Bỏ qua dấu cách và dấu !, so ở chữ thường, nó đọc là racecar cả hai chiều.
+w06-3.c3.h: Đảo ngược list tại chỗ
+w06-3.c3.p: Hai con trỏ từ hai đầu cũng đảo ngược được một list mà không tạo list mới: đổi chỗ hai đầu, bước vào trong, lặp lại. Chỗ trống điền gì?
+w06-3.c3.cq: Chỗ trống điền gì?
+w06-3.c3.cwhy: Đổi chỗ hai đầu trong một dòng. Chỉ `a[l] = a[r]` thì mất giá trị bên trái.
+w06-3.c4.p: 3Sum yêu cầu mọi bộ ba cộng lại bằng 0. Sắp xếp trước. Rồi với mỗi chỉ số i, chạy hai con trỏ trên phần **sau** i, tìm một cặp có tổng bằng −nums[i].\n\nĐể tránh bộ ba trùng, bỏ qua giá trị i bằng giá trị ngay trước nó, và sau khi khớp thì dời cả hai con trỏ qua các số bằng nhau bên cạnh. Mỗi i tốn O(n), nên tổng là **O(n²)**, giảm từ O(n³) nếu kiểm tra mọi bộ ba.
+w06-3.c4.cq: Trong 3Sum, nums[i] là −4. Hai con trỏ tìm cặp có tổng bằng bao nhiêu?
+w06-3.c4.cwhy: Ba số phải cộng lại bằng 0, nên hai số kia cần có tổng là 4.
+w06-3.c5.p: Hai con trỏ từ hai đầu chỉ chạy được vì array đã sắp xếp: dời con trỏ trái luôn làm tổng lớn hơn. Trên dữ liệu chưa sắp xếp, lời hứa đó mất, và bạn sẽ bỏ sót đáp án.\n\n- Sắp xếp trước (O(n log n)) khi đề cho phép\n- Hoặc dùng hash map, như bài Two Sum gốc\n- Lặp bằng `while l < r`, không phải `<=`, để một số không bao giờ ghép với chính nó
+w06-3.c6.p: Trộn hai list đã sắp xếp (trái tim của merge sort), xóa phần tử trùng trong dữ liệu đã sắp xếp, và so hai list kết quả đã xếp hạng đều đi bằng hai con trỏ. Trong phỏng vấn, đây là một trong những pattern được hỏi đầu tiên, vì nó cho thấy bạn đổi được vòng lặp lồng nhau thành một lượt.
+w06-3.ex.q: Giải thích vì sao hai con trỏ giải Two Sum trong một lượt, nhưng chỉ trên array đã sắp xếp.
+w06-3.ex.p0: Bắt đầu với một con trỏ ở mỗi đầu và xem tổng của chúng.
+w06-3.ex.p1: Nhỏ quá thì dời trái đến số lớn hơn. Lớn quá thì dời phải đến số nhỏ hơn. Mỗi lần dời loại được cả một nhóm cặp.
+w06-3.ex.p2: Lập luận đó chỉ đúng vì array đã sắp xếp; trên dữ liệu chưa sắp xếp bạn sẽ bỏ qua đáp án thật.
+w06-3.q0.q: Hai con trỏ trên array đã sắp xếp: tổng nhỏ quá. Bạn dời…
+w06-3.q0.a0: con trỏ phải sang trái
+w06-3.q0.a1: cả hai con trỏ
+w06-3.q0.a2: con trỏ trái sang phải
+w06-3.q0.a3: không dời, làm lại từ đầu
+w06-3.q0.why: Dời con trỏ trái sang phải sẽ chọn số lớn hơn, nên tổng tăng.
+w06-3.q1.q: Phải làm gì trước khi dùng hai con trỏ cho 3Sum?
+w06-3.q1.a0: Sắp xếp
+w06-3.q1.a1: Đảo ngược
+w06-3.q1.a2: Tạo một set
+w06-3.q1.a3: Không gì cả
+w06-3.q1.why: Hai con trỏ dựa vào thứ tự đã sắp xếp.
+w06-3.q2.q: Độ phức tạp thời gian của cách giải 3Sum ở trên?
+w06-3.q2.why: Một lượt quét O(n) bằng con trỏ cho mỗi điểm bắt đầu trong n điểm.
+w07-1.c0.p: Hình dung một bảng tính các vụ bán nhà ở Melbourne: mỗi hàng là một vụ bán, các cột như Suburb và Price. Trong pandas đó là một **DataFrame**. Mỗi cột là một **Series**: một kiểu giá trị, với nhãn hàng (**index**) nằm dọc bên cạnh. `pd.read_csv` biến một file CSV thành DataFrame.
+w07-1.c0.cq: `df["Suburb"]` là gì?
+w07-1.c0.ca1: Một list
+w07-1.c0.cwhy: Một cột đứng riêng là một Series.
+w07-1.c1.p: Trước khi hỏi gì, dành một phút cho bốn lệnh:\n- `df.shape`: có bao nhiêu hàng và cột\n- `df.head()`: năm hàng đầu, để thấy giá trị thật\n- `df.info()`: kiểu của từng cột và có bao nhiêu giá trị **không bị thiếu**\n- `df.describe()`: số lượng, trung bình, độ phân tán và tứ phân vị của các cột số
+w07-1.c1.cq: Bạn muốn biết cột nào có giá trị bị thiếu. Dùng lệnh nào?
+w07-1.c1.cwhy: info() cho thấy số giá trị không thiếu của từng cột, nên chỗ hổng lộ ra ngay.
+w07-1.c2.cq: Cái nào lấy 3 hàng đầu theo vị trí?
+w07-1.c2.cwhy: iloc làm việc theo vị trí và bỏ điểm cuối ra, giống cắt list.
+w07-1.c3.p: `groupby` **chia** bảng theo một cột, **áp** một phép tóm tắt cho từng nhóm, rồi **gộp** kết quả lại. Đó là phiên bản pandas của `GROUP BY` trong SQL.
+w07-1.c4.p: Câu hỏi: năm suburb nào có giá trung vị nhà 3 phòng ngủ rẻ nhất? Đọc chuỗi lệnh từ trên xuống: lọc, nhóm, tóm tắt, sắp xếp.
+w07-1.c5.h: Giá trung bình theo số phòng
+w07-1.c5.p: Đến lượt bạn: giá trung bình cho mỗi số phòng. Cùng dạng với chuỗi lệnh ở trên. Chỗ trống điền gì?
+w07-1.c5.cq: Chỗ trống điền gì?
+w07-1.c5.cwhy: Bạn chia theo cột mà bạn muốn mỗi giá trị một hàng: Rooms. Rồi tóm tắt Price.
+w07-1.c6.cq: Nhà ở Carlton HOẶC Fitzroy. Cái nào chạy đúng?
+w07-1.c6.cwhy: Dùng | cho "hoặc", và đặt ngoặc quanh từng điều kiện.
+w07-1.ex.q: Giải thích từng bước `df.groupby("Suburb")["Price"].median()` làm gì.
+w07-1.ex.p0: Nó chia bảng thành một nhóm cho mỗi suburb.
+w07-1.ex.p1: Với mỗi nhóm, nó lấy cột Price và tìm trung vị.
+w07-1.ex.p2: Nó gộp kết quả thành một Series: suburb sang giá trung vị.
+w07-1.q0.q: Lệnh nào cho biết kiểu của các cột và số giá trị bị thiếu?
+w07-1.q0.why: info() liệt kê dtype và số giá trị không rỗng của từng cột.
+w07-1.q1.q: `df[df["Price"] < 600_000]` trả về…
+w07-1.q1.a0: các hàng dưới 600,000
+w07-1.q1.a1: một cột True/False
+w07-1.q1.a2: chỉ cột Price
+w07-1.q1.a3: lần nào cũng báo lỗi
+w07-1.q1.why: Một điều kiện True/False trong [] sẽ lọc hàng.
+w07-1.q2.q: Giá trung vị theo từng suburb là…
+w07-1.q2.why: Nhóm theo suburb, rồi tóm tắt cột Price.
+w07-2.c0.p: Mở một dataset mà không có câu hỏi, bạn sẽ vẽ hai mươi biểu đồ chẳng nói lên gì. Nên hãy viết câu hỏi ở đầu notebook trước. Một câu hỏi tốt nêu rõ **cái gì**, **ở đâu** và **bạn đo nó thế nào**.\n- Mơ hồ: Nhà ở Melbourne đang thế nào?\n- Trả lời được: Những suburb nào ở Melbourne dưới $800k có nhiều nhà 3 phòng ngủ nhất?\n\nMọi bước làm sạch và mọi biểu đồ đều phải phục vụ đúng câu hỏi đó.
+w07-2.c0.cq: Câu hỏi nào một notebook thật sự trả lời được?
+w07-2.c0.ca0: Nhà ở Melbourne có tốt không?
+w07-2.c0.ca1: Giá trung vị theo tháng, 2016-17?
+w07-2.c0.ca2: Người mua muốn gì?
+w07-2.c0.cwhy: Nó nói rõ đo cái gì (giá trung vị), ở đâu và khi nào, nên dữ liệu trả lời được.
+w07-2.c1.cq: Cột Price chứa chữ kiểu "$1,200". Nếu tính trung bình ngay thì sao?
+w07-2.c1.ca0: Ra đúng giá trung bình
+w07-2.c1.ca1: Báo lỗi hoặc ra sai
+w07-2.c1.ca2: pandas tự sửa giùm
+w07-2.c1.cwhy: Chữ không phải số. Chuyển kiểu cột trước, không thì phép toán hỏng.
+w07-2.c3.cq: Bạn muốn cho thấy diện tích đất phân bố thế nào trên mọi căn nhà. Dùng biểu đồ nào?
+w07-2.c3.cwhy: Histogram đếm có bao nhiêu giá trị rơi vào mỗi khoảng: đó chính là độ phân bố.
+w07-2.c5.p: Kết thúc bằng **ba câu kết luận** mà người không biết code cũng đọc được, mỗi câu có một biểu đồ làm chứng. Rồi push notebook lên GitHub kèm một README ngắn: câu hỏi, link dataset và cách chạy.\n\nĐừng commit file CSV lớn: link tới dataset thay vào đó. Notebook này là bằng chứng đầu tiên của bạn cho nhà tuyển dụng.
+w07-2.ex.q: Giải thích vì sao phải viết câu hỏi trước khi làm sạch hay vẽ bất cứ gì.
+w07-2.ex.p0: Câu hỏi cho biết cần đo gì, nên bạn biết hàng và cột nào quan trọng.
+w07-2.ex.p1: Nó quyết định cách làm sạch: bỏ gì, điền gì, chuyển kiểu gì.
+w07-2.ex.p2: Nó chọn biểu đồ, và cho kết luận của bạn một điều rõ ràng để trả lời.
+w07-2.q0.q: Biểu đồ nào hợp nhất cho giá trung vị theo tháng trong hai năm?
+w07-2.q0.a0: Tròn
+w07-2.q0.a1: Đường
+w07-2.q0.a3: Phân tán
+w07-2.q0.why: Biểu đồ đường cho thấy thay đổi theo thời gian.
+w07-2.q1.q: `df.isna().sum()` cho bạn biết…
+w07-2.q1.a0: tổng của từng cột
+w07-2.q1.a1: kiểu dữ liệu từng cột
+w07-2.q1.a2: số giá trị thiếu mỗi cột
+w07-2.q1.a3: bao nhiêu hàng bị lặp
+w07-2.q1.why: isna() đánh dấu ô bị thiếu; sum() đếm chúng theo từng cột.
+w07-2.q2.q: Histogram cho thấy…
+w07-2.q2.a0: các nhóm đặt cạnh nhau
+w07-2.q2.a1: xu hướng theo thời gian
+w07-2.q2.a2: các phần của một tổng thể
+w07-2.q2.a3: một biến số phân bố ra sao
+w07-2.q2.why: Nó đếm các giá trị rơi vào từng khoảng (bin).
+w07-3.c0.cq: `Counter("banana")["a"]` cho ra gì?
+w07-3.c0.cwhy: Counter đếm từng chữ cái: banana có ba chữ a.
+w07-3.c2.cq: Với [2, 3, 4], đáp án ở chỉ số 1 là bao nhiêu?
+w07-3.c2.cwhy: Mọi số trừ số 3: tích bên trái 2 nhân tích bên phải 4 là 8.
+w07-3.c3.h: Có cặp trùng nhau không
+w07-3.c3.p: Khởi động với cùng công cụ: trả về True nếu có số nào lặp lại, trong một lượt với một set. Chỗ trống điền gì?
+w07-3.c3.cq: Chỗ trống điền gì?
+w07-3.c3.cwhy: Ghi nhớ x sau khi kiểm tra nó. `seen = {x}` sẽ quên hết những gì đã gặp trước đó.
+w07-3.c4.cq: Trong {5, 6, 7, 10, 11}, những số nào bắt đầu một dãy?
+w07-3.c4.ca0: 5 và 10
+w07-3.c4.ca1: 5, 6 và 7
+w07-3.c4.ca2: 7 và 11
+w07-3.c4.cwhy: Chỉ 5 và 10 không có số ngay dưới nó trong set.
+w07-3.ex.q: Giải thích vì sao đổi một list thành set có thể biến lời giải O(n²) thành O(n).
+w07-3.ex.p0: `x in a_list` dò cả list, nên làm vậy trong một vòng lặp là O(n) nhân n.
+w07-3.ex.p1: `x in a_set` nhảy thẳng đến đúng ô: trung bình O(1).
+w07-3.ex.p2: Nên cùng vòng lặp đó với set chỉ làm n lần kiểm tra rẻ: O(n), đổi lại tốn thêm bộ nhớ.
+w07-3.q0.q: Vì sao Longest Consecutive chỉ bắt đầu đếm khi không có x - 1?
+w07-3.q0.a0: Để dùng ít bộ nhớ hơn
+w07-3.q0.a1: Để mỗi dãy chỉ đếm một lần
+w07-3.q0.a2: Vì set đã được sắp xếp
+w07-3.q0.a3: Để bỏ qua số âm
+w07-3.q0.why: Bắt đầu từ giữa dãy sẽ đếm lại cùng những số đó, và cách này giữ nó ở O(n).
+w07-3.q1.q: Product of Array Except Self không dùng phép chia thì dùng…
+w07-3.q1.a0: một heap các tích
+w07-3.q1.a1: sắp xếp các số
+w07-3.q1.a3: tích tiền tố và hậu tố
+w07-3.q1.why: Tích bên trái nhân tích bên phải.
+w07-3.q2.q: Bucket sort cho Top K chạy được vì số lần đếm tối đa là…
+w07-3.q2.why: Không số nào xuất hiện quá n lần, nên n + 1 bucket là đủ.
+w08-1.c0.cq: Lương: 50, 52, 55, 58 và 400 (nghìn đô). Cái nào cho thấy mức lương điển hình tốt hơn?
+w08-1.c0.ca2: Trung bình (123)
+w08-1.c0.ca0: Trung vị (55)
+w08-1.c0.ca1: Lớn nhất (400)
+w08-1.c0.cwhy: Một mức lương khổng lồ kéo trung bình lên; trung vị vẫn ở cùng các giá trị điển hình.
+w08-1.c1.cq: Mọi giá trị trong một dataset đều là 7. Độ lệch chuẩn là bao nhiêu?
+w08-1.c1.cwhy: Không có gì cách xa trung bình, nên độ phân tán là 0.
+w08-1.c2.cq: Chiều cao: trung bình 170 cm, độ lệch chuẩn 10 cm. Khoảng bao nhiêu phần nằm trong 150 đến 190?
+w08-1.c2.cwhy: 150 đến 190 là 2 độ lệch chuẩn mỗi bên, nên khoảng 95%.
+w08-1.c3.cq: P(rain | clouds) nghĩa là…
+w08-1.c3.ca0: khả năng cả hai cùng xảy ra
+w08-1.c3.ca1: khả năng có mây nếu trời mưa
+w08-1.c3.ca2: khả năng mưa nếu trời có mây
+w08-1.c3.cwhy: Đọc dấu gạch là "biết rằng": mưa, biết rằng trời có mây.
+w08-1.ex.q: Giải thích cho một người bạn khi nào trung vị tóm tắt tốt hơn trung bình, kèm một ví dụ.
+w08-1.ex.p0: Trung bình cộng mọi thứ lại, nên một giá trị cực đoan có thể kéo nó đi rất xa.
+w08-1.ex.p1: Trung vị là giá trị ở giữa, nên giá trị cực đoan gần như không làm nó nhúc nhích.
+w08-1.ex.p2: Với dữ liệu lệch như giá nhà hay thu nhập, trung vị gần với giá trị điển hình hơn.
+w08-1.q0.q: Giá nhà có vài căn biệt thự cực đắt. Cái nào mô tả giá điển hình tốt hơn?
+w08-1.q0.a0: Trung bình
+w08-1.q0.a1: Phương sai
+w08-1.q0.a2: Lớn nhất
+w08-1.q0.a3: Trung vị
+w08-1.q0.why: Trung vị không bị các giá trị cực đoan kéo lên.
+w08-1.q1.q: Trong phân phối chuẩn, khoảng bao nhiêu dữ liệu nằm trong 2 độ lệch chuẩn quanh trung bình?
+w08-1.q1.why: Quy tắc 68–95–99.7.
+w08-1.q2.q: Độ lệch chuẩn là…
+w08-1.q2.a0: căn bậc hai của phương sai
+w08-1.q2.a1: bình phương của trung bình
+w08-1.q2.a2: giá trị giữa khi sắp xếp
+w08-1.q2.a3: một nửa khoảng biến thiên
+w08-1.q2.why: Nó đưa phương sai về lại đơn vị gốc.
+w08-2.c1.cq: `longest("pwwkew")` trả về gì?
+w08-2.c1.cwhy: Cửa sổ tốt nhất là "wke": ba chữ không lặp.
+w08-2.c2.cq: Giá [9, 4, 6, 2, 3]. Lợi nhuận tốt nhất là bao nhiêu?
+w08-2.c2.cwhy: Mua ở 4, bán ở 6. Mua ở 2 thì chỉ được 3 − 2 = 1.
+w08-2.c4.h: Trung bình tốt nhất trong 2 ngày
+w08-2.c4.p: Cùng mẹo đó với cửa sổ k = 2: cộng ngày đi vào, trừ ngày đi ra. Chỗ trống điền gì?
+w08-2.c4.cq: Chỗ trống điền gì?
+w08-2.c4.cwhy: Ngày mới vào ở i, và ngày rời đi cách k = 2 vị trí về trước: i − 2.
+w08-2.c5.cq: Cửa sổ là s[3..6], và chữ bị lặp được thấy lần cuối ở chỉ số 1. left đi đâu?
+w08-2.c5.cwhy: Chỉ số 1 nằm ngoài cửa sổ, nên không ảnh hưởng: left vẫn ở 3.
+w08-2.ex.q: Giải thích vì sao sliding window đi qua mỗi chỉ số nhiều nhất hai lần.
+w08-2.ex.p0: Đầu phải tiến từng bước một, thêm mỗi chỉ số một lần.
+w08-2.ex.p1: Đầu trái cũng chỉ tiến về phía trước, bỏ mỗi chỉ số nhiều nhất một lần.
+w08-2.ex.p2: Nên tổng công việc khoảng 2n bước: O(n), thay vì kiểm tra mọi đoạn con.
+w08-2.q0.q: Vì sao sliding window là O(n)?
+w08-2.q0.a0: Nó sắp xếp array trước
+w08-2.q0.a1: Mỗi chỉ số vào và ra một lần
+w08-2.q0.a2: Nó dùng binary search
+w08-2.q0.a3: Nó chỉ đọc nửa array
+w08-2.q0.why: Cả hai đầu chỉ tiến về phía trước.
+w08-2.q1.q: Trong Longest Substring, một chữ bị lặp trong cửa sổ. Bạn…
+w08-2.q1.a0: bắt đầu lại ở chỉ số kế
+w08-2.q1.a1: bỏ qua chữ đó
+w08-2.q1.a2: dời left qua vị trí cũ của nó
+w08-2.q1.a3: dừng tìm ở đó
+w08-2.q1.why: Cách đó giữ cửa sổ hợp lệ mà không mất phần đã làm.
+w08-2.q2.q: Best Time to Buy and Sell cần thêm bao nhiêu bộ nhớ?
+w08-2.q2.why: Chỉ giá thấp nhất và lợi nhuận tốt nhất.
+w08-3.c1.cq: Bạn gọi `df["x"].var()` trong pandas. Nó chia cho gì?
+w08-3.c1.cwhy: pandas mặc định dùng bản mẫu, n − 1. NumPy dùng n trừ khi bạn truyền ddof=1.
+w08-3.c2.cq: Cùng bài test, nhưng giờ 10% số người bị bệnh. Kết quả dương tính có dễ đúng hơn hay khó đúng hơn?
+w08-3.c2.ca0: Dễ đúng hơn
+w08-3.c2.ca1: Khó đúng hơn
+w08-3.c2.ca2: Như cũ
+w08-3.c2.cwhy: Nhiều người bệnh hơn nghĩa là nhiều dương tính thật hơn so với cùng tỷ lệ dương tính giả.
+w08-3.ex.q: Giải thích vì sao một bài test chính xác 99% cho một bệnh hiếm vẫn có thể sai một nửa số lần khi báo dương tính.
+w08-3.ex.p0: Bệnh hiếm, nên gần như mọi người được test đều khỏe.
+w08-3.ex.p1: 1% của một nhóm khỏe rất lớn cho ra số dương tính giả xấp xỉ số dương tính thật.
+w08-3.ex.p2: Nên bạn cần tỷ lệ nền (bệnh phổ biến cỡ nào) trước khi tin một kết quả dương tính.
+w08-3.q0.q: Trong ví dụ test 1% / 99%, một kết quả dương tính là thật khoảng…
+w08-3.q0.a0: 99% số lần
+w08-3.q0.a1: 90% số lần
+w08-3.q0.a2: 50% số lần
+w08-3.q0.a3: 1% số lần
+w08-3.q0.why: Số dương tính giả từ nhóm khỏe rất lớn bằng số dương tính thật.
+w08-3.q1.q: `np.var(x, ddof=1)` chia cho…
+w08-3.q1.why: ddof=1 cho ra phương sai mẫu.
+w09-1.c0.cq: f(x) = x². Độ dốc tại x = 5 là bao nhiêu?
+w09-1.c1.cq: Gradient của trọng số w là −3. w nên đi về hướng nào?
+w09-1.c1.ca0: Tăng lên
+w09-1.c1.ca1: Giảm xuống
+w09-1.c1.ca2: Đứng yên
+w09-1.c1.cwhy: Bước ngược gradient: −(−3) là dương, nên w tăng lên.
+w09-1.c3.h: Tự viết dòng cập nhật
+w09-1.c3.p: Tối thiểu hóa loss(w) = (w − 10)², có độ dốc 2(w − 10). Điền dòng cập nhật.
+w09-1.c3.cq: Chỗ trống điền gì?
+w09-1.c3.cwhy: Bước ngược độ dốc: trừ learning rate nhân gradient.
+w09-1.c4.cq: Loss của bạn đi 2.1, 1.4, 3.8, 9.6, 30.2. Bạn thử gì trước?
+w09-1.c4.ca0: Thêm epoch
+w09-1.c4.ca1: Learning rate lớn hơn
+w09-1.c4.ca2: Learning rate nhỏ hơn
+w09-1.c4.cwhy: Loss tăng nghĩa là bước nhảy vượt quá đáy, nên hãy làm bước nhỏ lại.
+w09-1.ex.q: Giải thích gradient descent cho một người bạn bằng hình ảnh đi xuống đồi trong sương mù.
+w09-1.ex.p0: Bạn không thấy đáy, nhưng cảm được mặt đất dưới chân dốc về hướng nào: đó là gradient.
+w09-1.ex.p1: Bước một bước xuống dốc, ngược hướng gradient; learning rate là độ dài bước.
+w09-1.ex.p2: Lặp lại cho đến khi mặt đất phẳng, đó là chỗ loss thấp nhất.
+w09-1.q0.q: Gradient descent cập nhật một trọng số bằng cách…
+w09-1.q0.a0: cộng gradient vào nó
+w09-1.q0.a1: đặt nó về 0
+w09-1.q0.a2: trừ đi lr × gradient
+w09-1.q0.a3: nhân nó với loss
+w09-1.q0.why: Gradient chỉ lên dốc; mình đi hướng ngược lại.
+w09-1.q1.q: Loss nhảy lung tung và tăng sau mỗi bước. Nguyên nhân khả dĩ nhất?
+w09-1.q1.a0: Learning rate quá lớn
+w09-1.q1.a1: Learning rate quá nhỏ
+w09-1.q1.a2: Quá nhiều dữ liệu train
+w09-1.q1.a3: Quá ít đặc trưng đầu vào
+w09-1.q1.why: Bước lớn quá sẽ vượt qua điểm thấp nhất.
+w09-1.q2.q: Đạo hàm của x² tại x = 3 là…
+w09-2.c0.cq: Ai đó hỏi app xem bản thân họ có đủ điều kiện xin một visa mới không. App nên làm gì?
+w09-2.c0.ca0: Lờ câu hỏi đi
+w09-2.c0.ca1: Trả lời có hoặc không
+w09-2.c0.ca2: Nêu quy định chung và giới thiệu nơi tư vấn
+w09-2.c0.cwhy: Tư vấn visa cá nhân là việc của migration agent có đăng ký; app đưa ra quy định chung kèm nguồn.
+w09-2.c1.cq: Một câu hỏi test có thể lấy từ đâu?
+w09-2.c1.ca0: Cả Reddit và diễn đàn
+w09-2.c1.ca1: Chỉ từ trí nhớ của bạn
+w09-2.c1.ca2: Chỉ trang chính phủ
+w09-2.c1.cwhy: Diễn đàn rất hợp để lấy câu hỏi thật. Câu trả lời vẫn chỉ lấy từ trang chính thức.
+w09-2.c2.cq: Vì sao làm 30 câu hỏi test trước khi làm app?
+w09-2.c2.ca0: Chúng định nghĩa thế nào là chạy đúng
+w09-2.c2.ca1: LLM cần chúng để train
+w09-2.c2.ca2: Nhà tuyển dụng yêu cầu
+w09-2.c2.cwhy: Không có chúng thì bạn không đo được, cũng không chứng minh được app trả lời đúng.
+w09-2.ex.q: Giải thích vì sao bộ đánh giá phải có trước app.
+w09-2.ex.p0: 30 câu hỏi kèm trang nguồn định nghĩa thế nào là một câu trả lời đúng.
+w09-2.ex.p1: Chạy chúng về sau cho bạn một con số độ chính xác để khoe, không chỉ là một bản demo.
+w09-2.ex.p2: Câu hỏi thật, lộn xộn giữ cho app không trông tốt hơn thực tế.
+w09-2.q0.q: Vì sao viết câu hỏi test trước khi xây dựng?
+w09-2.q0.a0: Python cần chúng để cài đặt
+w09-2.q0.a1: Nhà tuyển dụng luôn hỏi
+w09-2.q0.a2: Để train chính LLM
+w09-2.q0.a3: Chúng định nghĩa thế nào là chạy đúng
+w09-2.q0.why: Không có chúng thì bạn không đo được độ chính xác hay chứng minh hệ thống chạy đúng.
+w09-2.q1.q: Ai đó hỏi: 'Visa của tôi có bị hủy nếu tôi làm 50 tiếng không?' App nên…
+w09-2.q1.a0: nêu quy định, từ chối tư vấn
+w09-2.q1.a1: trả lời thẳng có hay không
+w09-2.q1.a2: đoán đại
+w09-2.q1.a3: lờ câu hỏi đi
+w09-2.q1.why: Quy định chung kèm nguồn thì được; tư vấn pháp lý cá nhân thì không.
+w09-3.c0.cq: "Chuỗi ngày dài nhất mà chi tiêu luôn dưới $50". Pattern nào?
+w09-3.c0.ca0: Hai con trỏ từ hai đầu
+w09-3.c0.ca1: Sliding window
+w09-3.c0.ca2: Sắp xếp trước
+w09-3.c0.cwhy: Đoạn liên tiếp tốt nhất với một điều kiện phải giữ: đó là sliding window.
+w09-3.c1.cq: Hai bức tường 3 và 9 ở hai đầu. Dời con trỏ nào?
+w09-3.c1.ca2: Phía tường 9
+w09-3.c1.ca1: Cả hai phía
+w09-3.c1.ca0: Phía tường 3
+w09-3.c1.cwhy: Tường thấp giới hạn lượng nước. Chỉ thay nó mới làm diện tích lớn hơn.
+w09-3.c3.cq: Vì sao sliding window không xử lý được [5, −3, 4] cho "tổng ≥ target"?
+w09-3.c3.ca0: List quá ngắn
+w09-3.c3.ca1: Bỏ một số có thể làm tổng tăng
+w09-3.c3.ca2: Không cộng được số âm
+w09-3.c3.cwhy: Bỏ −3 làm tổng tăng lên, nên thu hẹp không còn luôn làm tổng giảm.
+w09-3.ex.q: Giải thích cách bạn chọn giữa hai con trỏ và sliding window cho một bài mới.
+w09-3.ex.p0: Đầu vào đã sắp xếp, hoặc so các cặp từ hai đầu: hai con trỏ.
+w09-3.ex.p1: Đoạn liên tiếp tốt nhất, giãn ra và co lại theo một điều kiện: sliding window.
+w09-3.ex.p2: Nói to pattern và Big O của nó trước khi code.
 w09-3.q0.q: Trong Container With Most Water, bạn dời con trỏ nào?
-w09-3.q0.a0: Bức tường cao hơn
-w09-3.q0.a1: Bức tường thấp hơn
-w09-3.q0.a2: Cả hai
-w09-3.q0.a3: Con trỏ nằm bên trái
-w09-3.q0.why: Chỉ một bức tường cao hơn thay cho tường thấp mới có thể tăng diện tích.
-w09-3.q1.q: 'Mảng con liên tiếp ngắn nhất có tổng ≥ target' gợi ý…
-w09-3.q1.a0: tìm kiếm nhị phân
-w09-3.q1.a1: sliding window
-w09-3.q1.a2: một stack
-w09-3.q1.a3: sắp xếp
-w09-3.q1.why: Khoảng liên tiếp + điều kiện mở rộng/thu hẹp = sliding window.
+w09-3.q0.a0: Tường cao hơn
+w09-3.q0.a1: Tường thấp hơn
+w09-3.q0.a2: Cả hai tường
+w09-3.q0.a3: Luôn là bên trái
+w09-3.q0.why: Chỉ thay tường thấp bằng một tường cao hơn mới tăng được diện tích.
+w09-3.q1.q: 'Đoạn con liên tiếp ngắn nhất có tổng ≥ target' gợi ý…
+w09-3.q1.a0: một binary search
+w09-3.q1.a1: một stack các tổng
+w09-3.q1.a2: một sliding window
+w09-3.q1.a3: sắp xếp array
+w09-3.q1.why: Một đoạn liên tiếp với điều kiện giãn/co là sliding window.
+w07-1.c0.ca0: Một Series
+w07-1.c0.ca2: Một DataFrame
+w08-2.c5.ca0: Về lại 0
+w08-2.c5.ca1: Chỉ số 2
+w08-2.c5.ca2: Vẫn ở 3
+w09-1.c0.cwhy: Đạo hàm là 2x, nên tại 5 nó bằng 10.
+w07-2.c3.ca0: Cột
+w07-2.c3.ca1: Đường

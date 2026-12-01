@@ -19,9 +19,19 @@
     "k": "idea",
     "h": "Arrays hold one type, fast",
     "src": 0,
-    "p": "A NumPy array is a grid of values of **one type** (its `dtype`), stored in one block of memory. Maths on it runs in compiled code instead of the Python interpreter, so whole-array work is often tens of times faster than a loop.\n\nThree attributes tell you what you're holding:\n- `a.shape`: the size along each axis, like `(2, 3)`\n- `a.dtype`: the type of every value, like `int64` or `float64`\n- `a.ndim`: how many axes (1 for a list, 2 for a table)",
+    "p": "A Python list can hold anything: a number, a string, another list. That freedom costs speed. A NumPy array is a grid of values of **one type** (its `dtype`), packed into one block of memory, and maths on it runs in compiled code. Whole-array work is often tens of times faster than a loop.\n\nThree attributes tell you what you're holding:\n- `a.shape`: the size along each axis, like `(2, 3)`\n- `a.dtype`: the type of every value, like `int64` or `float64`\n- `a.ndim`: how many axes (1 for a list, 2 for a table)",
     "code": "import numpy as np\nm = np.array([[1, 2, 3],\n              [4, 5, 6]])\nprint(m.shape, m.dtype, m.ndim)",
     "out": "(2, 3) int64 2",
+    "check": {
+     "q": "A table of 100 houses with 4 numbers each, as an array. What's its `shape`?",
+     "a": [
+      "(4, 100)",
+      "(100, 4)",
+      "(400,)"
+     ],
+     "ok": 1,
+     "why": "Rows first, then columns: 100 houses, 4 numbers each."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 168\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"80\" y=\"16\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink-muted)\" class=\"s1\">Python list</text><rect x=\"35\" y=\"26\" width=\"30\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">•</text><rect x=\"65\" y=\"26\" width=\"30\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"80.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">•</text><rect x=\"95\" y=\"26\" width=\"30\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"110.0\" y=\"46.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">•</text><g class=\"s1\"><line x1=\"50\" y1=\"58\" x2=\"30\" y2=\"98\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M30.0 98.0L30.1 91.0L35.5 93.7z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s1\"><line x1=\"80\" y1=\"58\" x2=\"82\" y2=\"110\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M82.0 110.0L78.7 103.8L84.8 103.6z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s1\"><line x1=\"110\" y1=\"58\" x2=\"135\" y2=\"94\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M135.0 94.0L128.9 90.6L133.9 87.1z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"12\" y=\"100\" width=\"34\" height=\"28\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"29.0\" y=\"118.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"60\" y=\"112\" width=\"46\" height=\"28\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"83.0\" y=\"130.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">\"hi\"</text><rect x=\"118\" y=\"96\" width=\"38\" height=\"28\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"137.0\" y=\"114.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3.0</text><text x=\"80\" y=\"160\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:400;fill:var(--ink-muted)\" class=\"s1\">pointers to scattered objects</text><text x=\"258\" y=\"16\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">NumPy array</text><rect x=\"190\" y=\"50\" width=\"34\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"207.0\" y=\"70.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><rect x=\"224\" y=\"50\" width=\"34\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"241.0\" y=\"70.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">2</text><rect x=\"258\" y=\"50\" width=\"34\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"275.0\" y=\"70.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">3</text><rect x=\"292\" y=\"50\" width=\"34\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"309.0\" y=\"70.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">4</text><text x=\"258\" y=\"104\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">int64 int64 int64 int64</text><text x=\"258\" y=\"124\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:400;fill:var(--ink-muted)\" class=\"s2\">one type, one block</text></svg>",
      "alt": "Left: a Python list holds pointers to objects scattered in memory. Right: a NumPy array holds four int64 numbers side by side in one block.",
@@ -32,9 +42,19 @@
     "k": "idea",
     "h": "Index and slice in any dimension",
     "src": 0,
-    "p": "Slicing works like lists: `a[1:3]` takes items 1 and 2 (the end is excluded). With two axes you write `m[row, col]`, and a bare `:` means **all of that axis**.\n\n- `m[1]` is the second row\n- `m[:, 0]` is the first column\n- `m[m > 2]` keeps only the values that pass the test (a **boolean mask**)",
+    "p": "Slicing works like it does on lists: `a[1:3]` takes items 1 and 2, because the end is left out. With two axes you write `m[row, col]`, and a bare `:` means **all of that axis**.\n\n- `m[1]` is the second row\n- `m[:, 0]` is the first column\n- `m[m > 2]` keeps only the values that pass the test (a **boolean mask**)",
     "code": "m[1]        # array([4, 5, 6])\nm[:, 0]     # array([1, 4])\nm[m > 2]    # array([3, 4, 5, 6])",
     "tip": "A slice is a **view** of the same memory: changing it changes the original. Call `.copy()` when you need a separate array.",
+    "check": {
+     "q": "For the same `m`, what is `m[:, 2]`?",
+     "a": [
+      "[3, 6]",
+      "[4, 5, 6]",
+      "[1, 2, 3]"
+     ],
+     "ok": 0,
+     "why": "`:` takes every row, 2 takes the third column: 3 from row one, 6 from row two."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 128\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"100\" y=\"22\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"122.0\" y=\"44.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"148\" y=\"22\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"44.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"196\" y=\"22\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"218.0\" y=\"44.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><rect x=\"100\" y=\"66\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"122.0\" y=\"88.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><rect x=\"148\" y=\"66\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"88.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">5</text><rect x=\"196\" y=\"66\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"218.0\" y=\"88.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">6</text><rect x=\"100\" y=\"22\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"122.0\" y=\"44.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><rect x=\"100\" y=\"66\" width=\"44\" height=\"36\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"122.0\" y=\"88.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">4</text><text x=\"52\" y=\"70\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">m[:, 0]</text><rect x=\"94\" y=\"62\" width=\"154\" height=\"48\" rx=\"10\" style=\"fill:none;stroke:var(--b);stroke-width:3px\" class=\"s3\"/><text x=\"292\" y=\"91\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">m[1]</text></svg>",
      "alt": "A 2 by 3 grid holding 1 to 6. The first column, 1 and 4, is highlighted as m[:, 0]. The second row, 4 5 6, is outlined as m[1].",
@@ -45,23 +65,60 @@
     "k": "idea",
     "h": "Vectorise instead of looping",
     "src": 1,
-    "p": "Operators apply to **every element at once**: `prices * 1.1` raises every price by 10% in one line.\n\n**Broadcasting** lets arrays of different shapes work together. NumPy lines the shapes up from the right; each pair of sizes must be equal, or one of them must be 1. A single number broadcasts to anything.",
+    "p": "Want to raise every price by 10%? No loop needed: `prices * 1.1` does every element at once.\n\n**Broadcasting** lets arrays of different shapes work together. NumPy lines the shapes up from the right; each pair of sizes must be equal, or one of them must be 1. A single number broadcasts to anything.",
     "code": "prices = np.array([500, 650, 820])\nprint(prices * 1.1)\n\nprint(m + np.array([10, 20, 30]))  # each row",
-    "out": "[550. 715. 902.]\n[[11 22 33]\n [14 25 36]]"
+    "out": "[550. 715. 902.]\n[[11 22 33]\n [14 25 36]]",
+    "check": {
+     "q": "Can a `(2, 3)` array and a `(3,)` array be added?",
+     "a": [
+      "No, sizes differ",
+      "Yes, row by row",
+      "Only with a loop"
+     ],
+     "ok": 1,
+     "why": "Lined up from the right, 3 matches 3, so the (3,) array is added to each row."
+    }
    },
    {
     "k": "example",
     "h": "A loop against one line",
     "src": 0,
-    "p": "Add two lists of a million numbers. The loop visits each pair in Python; NumPy does the whole job in compiled code. Time both in Jupyter with `%timeit` (that's step 2 of this lesson) and write the two numbers down.",
+    "p": "Let's see the speed for real. Add two lists of a million numbers: the loop visits each pair in Python, while NumPy does the whole job in compiled code. Time both in Jupyter with `%timeit` (that's step 2 of this lesson) and write the two numbers down.",
     "code": "a = list(range(1_000_000))\nb = list(range(1_000_000))\n%timeit [x + y for x, y in zip(a, b)]\n\nA, B = np.array(a), np.array(b)\n%timeit A + B"
+   },
+   {
+    "k": "try",
+    "h": "Pick the cheap houses",
+    "src": 0,
+    "p": "You have an array of prices and want only the ones under 700. Use a boolean mask, like `m[m > 2]` above. What goes in the blank?",
+    "code": "prices = np.array([500, 650, 820, 690])\ncheap = prices[____]\n# cheap should be array([500, 650, 690])",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "prices[700]",
+      "prices < 700",
+      "700 > cheap"
+     ],
+     "ok": 1,
+     "why": "The condition makes a True/False mask, and indexing with it keeps the True ones."
+    }
    },
    {
     "k": "mistake",
     "h": "The * sign is not matrix multiplication",
     "src": 1,
     "p": "On arrays, `*` multiplies **element by element**. The matrix product is `@` (next lesson).\n\nPlain lists behave differently again: `[1, 2] * 2` repeats the list, while `np.array([1, 2]) * 2` doubles each number. When a result looks odd, check whether you're holding a list or an array.",
-    "code": "[1, 2] * 2              # [1, 2, 1, 2]\nnp.array([1, 2]) * 2    # array([2, 4])"
+    "code": "[1, 2] * 2              # [1, 2, 1, 2]\nnp.array([1, 2]) * 2    # array([2, 4])",
+    "check": {
+     "q": "What does `[3, 4] * 2` give on a plain list?",
+     "a": [
+      "[3, 4, 3, 4]",
+      "An error",
+      "[6, 8]"
+     ],
+     "ok": 0,
+     "why": "On a list, * repeats it. Only an array doubles each number."
+    }
    },
    {
     "k": "real",
@@ -74,37 +131,46 @@
    {
     "q": "Why is NumPy faster than a Python loop for adding two lists of numbers?",
     "a": [
-     "It uses more CPU cores always",
-     "It runs the loop in compiled code over one typed block of memory",
-     "It skips some numbers",
-     "Python lists can't hold numbers"
+     "It always uses all CPU cores",
+     "It skips some of the numbers",
+     "It runs compiled code on one block",
+     "Lists can't store numbers well"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "Vectorised operations avoid Python's per-item overhead."
    },
    {
-    "q": "For m = np.arange(6).reshape(2, 3), what is m[:, 0]?",
+    "q": "For `m = np.arange(6).reshape(2, 3)`, what is `m[:, 0]`?",
     "a": [
-     "[0 1 2]",
      "[0 3]",
+     "[0 1 2]",
      "[3 4 5]",
      "0"
     ],
-    "ok": 1,
-    "why": ": means every row; 0 is the first column."
+    "ok": 0,
+    "why": "`:` means every row; 0 is the first column."
    },
    {
-    "q": "What does np.array([1, 2, 3]) * 2 give?",
+    "q": "What does `np.array([1, 2, 3]) * 2` give?",
     "a": [
      "[1 2 3 1 2 3]",
-     "[2 4 6]",
      "An error",
-     "12"
+     "12",
+     "[2 4 6]"
     ],
-    "ok": 1,
-    "why": "Arithmetic is element by element (lists would repeat instead)."
+    "ok": 3,
+    "why": "Arithmetic is element by element (a list would repeat instead)."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain to a friend why `prices * 1.1` on a NumPy array beats a for loop.",
+   "pts": [
+    "The array holds one type of value in one block of memory.",
+    "The multiply runs in compiled code on every element at once, with no Python loop.",
+    "That's usually tens of times faster, and it's one short line."
+   ]
+  },
+  "read": 0
  },
  "w06-2": {
   "src": [
@@ -130,9 +196,19 @@
     "k": "idea",
     "h": "A matrix is a move",
     "src": 0,
-    "p": "A 2×2 matrix describes a transformation of the plane. Its **columns** say where the two basis arrows land: the first column is where (1, 0) goes, the second is where (0, 1) goes.\n\nMultiplying the matrix by a vector moves that vector. The matrix below rotates everything 90° anticlockwise.",
+    "p": "Forget grids of numbers for a second. A 2×2 matrix is a **move** of the whole plane. Its **columns** say where the two basis arrows land: the first column is where (1, 0) goes, the second is where (0, 1) goes.\n\nMultiplying the matrix by a vector moves that vector. The matrix below rotates everything 90° anticlockwise.",
     "code": "R = np.array([[0, -1],\n              [1,  0]])\nprint(R @ np.array([1, 0]))",
     "out": "[0 1]",
+    "check": {
+     "q": "Using the same `R`, where does (0, 1) land?",
+     "a": [
+      "(0, -1)",
+      "(1, 0)",
+      "(-1, 0)"
+     ],
+     "ok": 2,
+     "why": "It's R's second column: (0, 1) rotated 90° anticlockwise points left."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"112\" x2=\"240\" y2=\"112\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"120\" y1=\"140\" x2=\"120\" y2=\"20\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><g class=\"s1\"><line x1=\"120\" y1=\"112\" x2=\"190\" y2=\"112\" style=\"stroke:var(--g);stroke-width:4px;stroke-linecap:round\"/><path d=\"M190.0 112.0L179.9 116.9L179.9 107.1z\" style=\"fill:var(--g)\"/></g><text x=\"192\" y=\"134\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">(1, 0)</text><path d=\"M182 100 Q178 54 134 48\" style=\"fill:none;stroke:var(--b-ink);stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 5\" class=\"s2\"/><g class=\"s2\"><line x1=\"120\" y1=\"112\" x2=\"120\" y2=\"42\" style=\"stroke:var(--b);stroke-width:4px;stroke-linecap:round\"/><path d=\"M120.0 42.0L124.9 52.1L115.1 52.1z\" style=\"fill:var(--b)\"/></g><text x=\"112\" y=\"36\" text-anchor=\"end\" style=\"font-size:13px;font-weight:700;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">(0, 1)</text><text x=\"270\" y=\"60\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink)\" class=\"s2\">R rotates</text><text x=\"270\" y=\"78\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink)\" class=\"s2\">90° anticlockwise</text></svg>",
      "alt": "Axes with a green arrow from the origin to (1, 0). A dashed curve shows it turning into a blue arrow pointing to (0, 1).",
@@ -143,13 +219,23 @@
     "k": "idea",
     "h": "Multiplying = one move after another",
     "src": 1,
-    "p": "`A @ B` means **apply B first, then A**. Each entry of the result is a row of A dotted with a column of B, so the inner sizes must match:\n- (m×**n**) @ (**n**×p) gives (m×p)\n- (3×2) @ (2×4) gives (3×4)\n\nOrder matters: rotating then shearing is not shearing then rotating, so `A @ B` usually differs from `B @ A`. It is associative, though: `(A @ B) @ C` equals `A @ (B @ C)`."
+    "p": "`A @ B` means **apply B first, then A**. Each entry of the result is a row of A dotted with a column of B, so the inner sizes must match:\n- (m×**n**) @ (**n**×p) gives (m×p)\n- (3×2) @ (2×4) gives (3×4)\n\nOrder matters: rotating then shearing isn't shearing then rotating, so `A @ B` usually differs from `B @ A`. It is associative, though: `(A @ B) @ C` equals `A @ (B @ C)`.",
+    "check": {
+     "q": "A is 5×3 and B is 3×2. What shape is `A @ B`?",
+     "a": [
+      "3×3",
+      "5×2",
+      "2×5"
+     ],
+     "ok": 1,
+     "why": "The inner 3s match and drop out; the outer sizes stay: 5×2."
+    }
    },
    {
     "k": "example",
     "h": "Two 2×2 matrices by hand",
     "src": 1,
-    "p": "Take A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. Top-left of `A @ B` is row 1 of A with column 1 of B: 1×5 + 2×7 = **19**. Doing all four gives [[19, 22], [43, 50]].\n\nNow `B @ A`: top-left is 5×1 + 6×3 = **23**. Different already, which is the proof that order matters.",
+    "p": "Take A = [[1, 2], [3, 4]] and B = [[5, 6], [7, 8]]. The top-left of `A @ B` is row 1 of A with column 1 of B: 1×5 + 2×7 = **19**. Doing all four gives [[19, 22], [43, 50]].\n\nNow try `B @ A`: the top-left is 5×1 + 6×3 = **23**. Different already, which proves order matters.",
     "code": "A = np.array([[1, 2], [3, 4]])\nB = np.array([[5, 6], [7, 8]])\nprint(A @ B)\nprint(B @ A)",
     "out": "[[19 22]\n [43 50]]\n[[23 34]\n [31 46]]",
     "fig": {
@@ -159,19 +245,56 @@
     }
    },
    {
+    "k": "try",
+    "h": "One entry on your own",
+    "src": 1,
+    "p": "Same A and B. Work out the bottom-left entry of `A @ B` yourself: row 2 of A with column 1 of B. Do it on paper before you look at the options.",
+    "code": "A = [[1, 2],\n     [3, 4]]\nB = [[5, 6],\n     [7, 8]]\n# bottom-left of A @ B = 3×5 + 4×____ = ?",
+    "check": {
+     "q": "What is the bottom-left entry of `A @ B`?",
+     "a": [
+      "43",
+      "39",
+      "50"
+     ],
+     "ok": 0,
+     "why": "Row 2 of A is (3, 4), column 1 of B is (5, 7): 3×5 + 4×7 = 15 + 28 = 43."
+    }
+   },
+   {
     "k": "idea",
     "h": "Determinant and inverse",
     "src": 3,
-    "p": "The **determinant** is how much the matrix scales area. For [[a, b], [c, d]] it is a×d − b×c. For A above: 1×4 − 2×3 = −2, so areas double and the plane flips over (the minus sign).\n\nIf the determinant is **0**, the matrix squashes the plane onto a line or a point. Information is lost, so there is no inverse that can undo it.",
+    "p": "The **determinant** says how much the matrix scales area. For [[a, b], [c, d]] it's a×d − b×c. For A above: 1×4 − 2×3 = −2, so areas double and the plane flips over (that's the minus sign).\n\nIf the determinant is **0**, the matrix squashes the plane onto a line or a point. Information is lost, so no inverse can undo it.",
     "code": "print(np.linalg.det(A))\nprint(np.linalg.inv(A))",
     "out": "-2.0000000000000004\n[[-2.   1. ]\n [ 1.5 -0.5]]",
-    "tip": "The tiny error in −2.0000000000000004 is normal floating-point rounding. Compare with `np.isclose`, not `==`."
+    "tip": "The tiny error in −2.0000000000000004 is normal floating-point rounding. Compare with `np.isclose`, not `==`.",
+    "check": {
+     "q": "What's the determinant of [[2, 4], [1, 2]]?",
+     "a": [
+      "0",
+      "4",
+      "8"
+     ],
+     "ok": 0,
+     "why": "2×2 − 4×1 = 0, so it squashes the plane onto a line and has no inverse."
+    }
    },
    {
     "k": "mistake",
     "h": "Shapes that don't line up",
     "src": 3,
-    "p": "`(3×2) @ (3×2)` fails: the inner sizes are 2 and 3. NumPy raises a `ValueError` naming the mismatch.\n\nBefore multiplying, write the shapes side by side and check the middle pair. Often the fix is a **transpose**: `X.T` turns a (3×2) into a (2×3)."
+    "p": "`(3×2) @ (3×2)` fails: the inner sizes are 2 and 3. NumPy raises a `ValueError` naming the mismatch.\n\nBefore multiplying, write the shapes side by side and check the middle pair. Often the fix is a **transpose**: `X.T` turns a (3×2) into a (2×3).",
+    "check": {
+     "q": "X is 3×2. Which of these works?",
+     "a": [
+      "X @ X",
+      "X.T @ X",
+      "X @ X.T.T"
+     ],
+     "ok": 1,
+     "why": "X.T is 2×3, so (2×3) @ (3×2) lines up and gives 2×2."
+    }
    },
    {
     "k": "real",
@@ -182,37 +305,46 @@
   ],
   "quiz": [
    {
-    "q": "A is 3×2 and B is 2×4. What shape is A @ B?",
+    "q": "A is 3×2 and B is 2×4. What shape is `A @ B`?",
     "a": [
      "2×2",
-     "3×4",
      "4×3",
+     "3×4",
      "Not allowed"
     ],
-    "ok": 1,
-    "why": "Inner sizes (2) match; the result takes the outer sizes."
+    "ok": 2,
+    "why": "The inner sizes (2) match; the result takes the outer sizes."
    },
    {
-    "q": "In general, A @ B equals B @ A.",
+    "q": "In general, does `A @ B` equal `B @ A`?",
     "a": [
-     "True",
-     "False"
+     "Yes, always",
+     "No, not usually"
     ],
     "ok": 1,
-    "why": "The order of transformations changes the result."
+    "why": "The order of the moves changes the result."
    },
    {
     "q": "A determinant of 0 means the matrix…",
     "a": [
-     "is the identity",
-     "flattens space and has no inverse",
+     "flattens space, no inverse",
+     "is the identity matrix",
      "doubles every vector",
-     "is symmetric"
+     "is the same as its flip"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Area goes to zero, so you can't undo it."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why `A @ B` and `B @ A` can give different answers.",
+   "pts": [
+    "A matrix is a move of the plane, and `A @ B` means do B first, then A.",
+    "Doing two moves in a different order can end somewhere else, like rotate-then-shear versus shear-then-rotate.",
+    "So matrix multiplication isn't commutative, even though it is associative."
+   ]
+  },
+  "read": 0
  },
  "w06-3": {
   "src": [
@@ -234,13 +366,23 @@
     "k": "idea",
     "h": "Stop checking every pair",
     "src": 0,
-    "p": "Checking every pair in a list of n items takes about n²/2 comparisons: **O(n²)**. On a **sorted** array you can do better.\n\nPut one pointer at each end. If their sum is too small, move the left pointer right (to a bigger number). If it's too big, move the right pointer left. Each move rules out a whole row of pairs, so one pass is enough: **O(n)**."
+    "p": "Say you need two numbers in a list that add up to 9. Checking every pair of n items takes about n²/2 comparisons: **O(n²)**. But if the array is **sorted**, you can do much better.\n\nPut one pointer at each end. Sum too small? Move the left pointer right, to a bigger number. Too big? Move the right pointer left. Each move rules out a whole row of pairs, so one pass is enough: **O(n)**.",
+    "check": {
+     "q": "Sorted list, pointers on 4 and 20, target 30. The sum is 24. What do you move?",
+     "a": [
+      "Left pointer right",
+      "Both pointers in",
+      "Right pointer left"
+     ],
+     "ok": 0,
+     "why": "24 is too small, and moving left to a bigger number is the only way to raise the sum."
+    }
    },
    {
     "k": "example",
     "h": "Two Sum II, step by step",
     "src": 1,
-    "p": "numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: sum 17, too big, so right moves left\n- left = 2, right = 11: sum 13, still too big\n- left = 2, right = 7: sum **9**, found\n\nThe problem counts positions from 1, so the answer is [1, 2].",
+    "p": "Let's walk it: numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: sum 17, too big, so right moves left\n- left = 2, right = 11: sum 13, still too big\n- left = 2, right = 7: sum **9**, found\n\nThe problem counts positions from 1, so the answer is [1, 2].",
     "code": "def two_sum(numbers, target):\n    l, r = 0, len(numbers) - 1\n    while l < r:\n        s = numbers[l] + numbers[r]\n        if s == target:\n            return [l + 1, r + 1]\n        if s < target:\n            l += 1\n        else:\n            r -= 1\n\nprint(two_sum([2, 7, 11, 15], 9))",
     "out": "[1, 2]",
     "fig": {
@@ -253,27 +395,64 @@
     "k": "idea",
     "h": "Palindromes: walk inward",
     "src": 0,
-    "p": "Compare the outer characters and step both pointers inward. Skip anything that isn't a letter or digit, and compare in lower case. If every pair matches before the pointers meet, it's a palindrome.",
+    "p": "Same two pointers, different job. To check a palindrome, compare the outer characters and step both pointers inward. Skip anything that isn't a letter or digit, and compare in lower case. If every pair matches before the pointers meet, it's a palindrome.",
     "code": "def is_pal(s):\n    l, r = 0, len(s) - 1\n    while l < r:\n        if not s[l].isalnum(): l += 1; continue\n        if not s[r].isalnum(): r -= 1; continue\n        if s[l].lower() != s[r].lower(): return False\n        l += 1; r -= 1\n    return True\n\nprint(is_pal(\"A man, a plan, a canal: Panama\"))",
-    "out": "True"
+    "out": "True",
+    "check": {
+     "q": "What does `is_pal(\"Race car!\")` return?",
+     "a": [
+      "False",
+      "An error",
+      "True"
+     ],
+     "ok": 2,
+     "why": "Ignoring the space and the !, and comparing in lower case, it reads racecar both ways."
+    }
+   },
+   {
+    "k": "try",
+    "h": "Reverse a list in place",
+    "src": 0,
+    "p": "Two pointers from the ends can also reverse a list without making a new one: swap the ends, step inward, repeat. What goes in the blank?",
+    "code": "def reverse(a):\n    l, r = 0, len(a) - 1\n    while l < r:\n        ____\n        l += 1; r -= 1\n    return a\n\nreverse([1, 2, 3, 4])   # should give [4, 3, 2, 1]",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "a.reverse()",
+      "a[l], a[r] = a[r], a[l]",
+      "a[l] = a[r]"
+     ],
+     "ok": 1,
+     "why": "Swap the two ends in one line. `a[l] = a[r]` alone loses the left value."
+    }
    },
    {
     "k": "idea",
     "h": "3Sum: sort, fix one, two-pointer the rest",
     "src": 2,
-    "p": "Sort first. For each index i, run two pointers on the part **after** i, looking for a pair that sums to −nums[i].\n\nTo avoid duplicate triples, skip a value of i that equals the one before it, and after a match move both pointers past equal neighbours. That's O(n) per i, so **O(n²)** overall, down from O(n³) for checking every triple."
+    "p": "3Sum asks for every triple that adds up to 0. Sort first. Then for each index i, run two pointers on the part **after** i, looking for a pair that sums to −nums[i].\n\nTo avoid duplicate triples, skip a value of i that equals the one before it, and after a match move both pointers past equal neighbours. That's O(n) per i, so **O(n²)** overall, down from O(n³) for checking every triple.",
+    "check": {
+     "q": "In 3Sum, nums[i] is −4. What pair sum do the two pointers look for?",
+     "a": [
+      "4",
+      "0",
+      "−4"
+     ],
+     "ok": 0,
+     "why": "The three must add to 0, so the other two need to add up to 4."
+    }
    },
    {
     "k": "mistake",
     "h": "Pointers on unsorted data",
     "src": 0,
-    "p": "Two pointers from both ends only work because the array is sorted: moving left always makes the sum bigger. On unsorted data that promise is gone and you'll miss answers.\n\n- Sort first (O(n log n)) when the problem lets you\n- Or use a hash map instead, like the original Two Sum\n- Loop with `while l < r`, not `<=`, so a number is never paired with itself"
+    "p": "Two pointers from both ends only work because the array is sorted: moving left always makes the sum bigger. On unsorted data that promise is gone, and you'll miss answers.\n\n- Sort first (O(n log n)) when the problem lets you\n- Or use a hash map instead, like the original Two Sum\n- Loop with `while l < r`, not `<=`, so a number is never paired with itself"
    },
    {
     "k": "real",
     "h": "Where the pattern shows up",
     "src": 0,
-    "p": "Merging two sorted lists (the heart of merge sort), removing duplicates from sorted data, and comparing two ranked result lists all walk two pointers. In interviews it's one of the first patterns tested, because it shows you can trade a nested loop for a single pass."
+    "p": "Merging two sorted lists (the heart of merge sort), removing duplicates from sorted data, and comparing two ranked result lists all walk two pointers. In interviews it's one of the first patterns tested, because it shows you can swap a nested loop for a single pass."
    }
   ],
   "quiz": [
@@ -281,22 +460,22 @@
     "q": "Two pointers on a sorted array: the sum is too small. You move…",
     "a": [
      "the right pointer left",
+     "both of the pointers",
      "the left pointer right",
-     "both pointers",
-     "neither, restart"
+     "neither, start again"
     ],
-    "ok": 1,
-    "why": "Moving left right increases the sum."
+    "ok": 2,
+    "why": "Moving left to the right picks a bigger number, so the sum goes up."
    },
    {
     "q": "What must you do before two pointers on 3Sum?",
     "a": [
-     "Reverse the array",
      "Sort it",
-     "Put it in a set",
+     "Reverse it",
+     "Make a set",
      "Nothing"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Two pointers rely on sorted order."
    },
    {
@@ -310,7 +489,16 @@
     "ok": 2,
     "why": "An O(n) pointer sweep for each of n starting points."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why two pointers find Two Sum in one pass, but only on a sorted array.",
+   "pts": [
+    "Start with one pointer at each end and look at their sum.",
+    "Too small: move left to a bigger number. Too big: move right to a smaller one. Each move rules out a whole set of pairs.",
+    "That logic only holds because the array is sorted; on unsorted data you'd skip real answers."
+   ]
+  },
+  "read": 0
  },
  "w07-1": {
   "src": [
@@ -332,8 +520,18 @@
     "k": "idea",
     "h": "A DataFrame is a table",
     "src": 1,
-    "p": "A **DataFrame** has rows and named columns. Each column is a **Series**: one type of value, with the row labels (the **index**) on the side. `pd.read_csv` turns a CSV file into a DataFrame.",
+    "p": "Open a spreadsheet of Melbourne house sales in your head: rows of sales, columns like Suburb and Price. In pandas that's a **DataFrame**. Each column is a **Series**: one type of value, with the row labels (the **index**) down the side. `pd.read_csv` turns a CSV file into a DataFrame.",
     "code": "import pandas as pd\ndf = pd.read_csv(\"melb_housing.csv\")\ntype(df[\"Price\"])",
+    "check": {
+     "q": "What is `df[\"Suburb\"]`?",
+     "a": [
+      "A Series",
+      "A list",
+      "A DataFrame"
+     ],
+     "ok": 0,
+     "why": "One column on its own is a Series."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><g class=\"s1\"><rect x=\"20\" y=\"24\" width=\"30\" height=\"26\" rx=\"4\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"35.0\" y=\"41\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\"></text><rect x=\"54\" y=\"24\" width=\"92\" height=\"26\" rx=\"4\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"100.0\" y=\"41\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\">Suburb</text><rect x=\"150\" y=\"24\" width=\"64\" height=\"26\" rx=\"4\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"182.0\" y=\"41\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\">Rooms</text><rect x=\"218\" y=\"24\" width=\"104\" height=\"26\" rx=\"4\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"270.0\" y=\"41\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\">Price</text><rect x=\"20\" y=\"54\" width=\"30\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"35.0\" y=\"71\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">0</text><rect x=\"54\" y=\"54\" width=\"92\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"100.0\" y=\"71\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink)\">Brunswick</text><rect x=\"150\" y=\"54\" width=\"64\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"182.0\" y=\"71\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">2</text><rect x=\"218\" y=\"54\" width=\"104\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"270.0\" y=\"71\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">680,000</text><rect x=\"20\" y=\"84\" width=\"30\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"35.0\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">1</text><rect x=\"54\" y=\"84\" width=\"92\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"100.0\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink)\">Carlton</text><rect x=\"150\" y=\"84\" width=\"64\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"182.0\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">3</text><rect x=\"218\" y=\"84\" width=\"104\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"270.0\" y=\"101\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">940,000</text><rect x=\"20\" y=\"114\" width=\"30\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"35.0\" y=\"131\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink-muted);font-family:ui-monospace,Menlo,Consolas,monospace\">2</text><rect x=\"54\" y=\"114\" width=\"92\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"100.0\" y=\"131\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink)\">Hawthorn</text><rect x=\"150\" y=\"114\" width=\"64\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"182.0\" y=\"131\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">3</text><rect x=\"218\" y=\"114\" width=\"104\" height=\"26\" rx=\"4\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\"/><text x=\"270.0\" y=\"131\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:500;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\">1,200,000</text></g><rect x=\"14\" y=\"50\" width=\"42\" height=\"98\" rx=\"8\" style=\"fill:none;stroke:var(--gold);stroke-width:3px\" class=\"s2\"/><text x=\"35\" y=\"164\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\" class=\"s2\">index</text><rect x=\"213\" y=\"18\" width=\"114\" height=\"130\" rx=\"10\" style=\"fill:none;stroke:var(--b);stroke-width:3px\" class=\"s3\"/><text x=\"270\" y=\"164\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">one column = a Series</text><text x=\"150\" y=\"12\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">sample rows</text></svg>",
      "alt": "A small table with an index column 0 to 2 and columns Suburb, Rooms and Price. The index is outlined; the Price column is outlined and labelled a Series.",
@@ -344,21 +542,41 @@
     "k": "idea",
     "h": "Take a first look",
     "src": 0,
-    "p": "Before any question, spend a minute on four calls:\n- `df.shape`: how many rows and columns\n- `df.head()`: the first five rows, to see real values\n- `df.info()`: each column's type and how many values are **not missing**\n- `df.describe()`: count, mean, spread and quartiles of the number columns",
-    "tip": "If a number column shows up as `object` in `info()`, some rows hold text (like \"$1,200\"). Fix it before doing maths."
+    "p": "Before asking any question, spend a minute on four calls:\n- `df.shape`: how many rows and columns\n- `df.head()`: the first five rows, to see real values\n- `df.info()`: each column's type and how many values are **not missing**\n- `df.describe()`: count, mean, spread and quartiles of the number columns",
+    "tip": "If a number column shows up as `object` in `info()`, some rows hold text (like \"$1,200\"). Fix it before doing maths.",
+    "check": {
+     "q": "You want to know which columns have missing values. Which call?",
+     "a": [
+      "df.head()",
+      "df.info()",
+      "df.shape"
+     ],
+     "ok": 1,
+     "why": "info() shows the non-missing count for each column, so gaps stand out."
+    }
    },
    {
     "k": "idea",
     "h": "Pick rows and columns",
     "src": 1,
     "p": "- `df[\"Price\"]` is one column (a Series)\n- `df[[\"Suburb\", \"Price\"]]` is a smaller DataFrame (note the double brackets)\n- `df.loc[rows, cols]` selects by **label**; `df.iloc[rows, cols]` by **position**\n- a condition selects rows: `df[df[\"Price\"] < 600_000]`",
-    "code": "three_bed = df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 800_000)]\nthree_bed.loc[:, [\"Suburb\", \"Price\"]].head()"
+    "code": "three_bed = df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 800_000)]\nthree_bed.loc[:, [\"Suburb\", \"Price\"]].head()",
+    "check": {
+     "q": "Which gives the first 3 rows by position?",
+     "a": [
+      "df[3]",
+      "df.loc[0:3]",
+      "df.iloc[0:3]"
+     ],
+     "ok": 2,
+     "why": "iloc works by position and leaves out the end, like a list slice."
+    }
    },
    {
     "k": "idea",
     "h": "Group and summarise",
     "src": 2,
-    "p": "`groupby` **splits** the table by a column, **applies** a summary to each group and **combines** the results. It's pandas' version of SQL's `GROUP BY`.",
+    "p": "`groupby` **splits** the table by a column, **applies** a summary to each group, and **combines** the results. It's pandas' version of SQL's `GROUP BY`.",
     "code": "df.groupby(\"Suburb\")[\"Price\"].median()\ndf.groupby(\"Rooms\").agg(count=(\"Price\", \"size\"),\n                       median=(\"Price\", \"median\"))",
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"50\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\">table</text><text x=\"170\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s2\">split</text><text x=\"290\" y=\"14\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink-muted)\" class=\"s3\">apply + combine</text><rect x=\"10\" y=\"26\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">A  600</text><rect x=\"10\" y=\"54\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"69.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">B  900</text><rect x=\"10\" y=\"82\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"97.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">A  700</text><rect x=\"10\" y=\"110\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"125.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">B  1000</text><rect x=\"10\" y=\"138\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s1\"/><text x=\"50.0\" y=\"153.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">A  650</text><g class=\"s2\"><line x1=\"96\" y1=\"94\" x2=\"124\" y2=\"94\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M124.0 94.0L117.7 97.0L117.7 91.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"130\" y=\"26\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"41.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">A  600</text><rect x=\"130\" y=\"54\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"69.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">A  700</text><rect x=\"130\" y=\"82\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"97.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">A  650</text><rect x=\"130\" y=\"120\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"135.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">B  900</text><rect x=\"130\" y=\"148\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"170.0\" y=\"163.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">B  1000</text><g class=\"s3\"><line x1=\"216\" y1=\"94\" x2=\"244\" y2=\"94\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M244.0 94.0L237.7 97.0L237.7 91.0z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"250\" y=\"54\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s3\"/><text x=\"290.0\" y=\"69.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">A  650</text><rect x=\"250\" y=\"134\" width=\"80\" height=\"22\" rx=\"5\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"290.0\" y=\"149.5\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">B  950</text><text x=\"290\" y=\"96\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\" class=\"s3\">medians</text></svg>",
@@ -370,14 +588,41 @@
     "k": "example",
     "h": "Answer one question in four lines",
     "src": 0,
-    "p": "Question: “which five suburbs have the cheapest median 3-bedroom house?” Filter, group, summarise, sort:",
+    "p": "Question: which five suburbs have the cheapest median 3-bedroom house? Read the chain top to bottom: filter, group, summarise, sort.",
     "code": "(df[df[\"Rooms\"] == 3]\n   .groupby(\"Suburb\")[\"Price\"]\n   .median()\n   .sort_values()\n   .head(5))"
+   },
+   {
+    "k": "try",
+    "h": "Average price by room count",
+    "src": 2,
+    "p": "Now you: the mean price for each number of rooms. Same shape as the chain above. What goes in the blank?",
+    "code": "df.groupby(____)[\"Price\"].mean()",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "df[\"Rooms\"] == 3",
+      "\"Rooms\"",
+      "\"Price\""
+     ],
+     "ok": 1,
+     "why": "You split by the column you want one row per: Rooms. Then you summarise Price."
+    }
    },
    {
     "k": "mistake",
     "h": "and, or and missing brackets",
     "src": 1,
-    "p": "Python's `and` and `or` don't work on whole columns. Use `&` (and), `|` (or) and `~` (not), and wrap **each condition in brackets**, because `&` binds tighter than `<`.\n\n- Wrong: `df[df[\"Rooms\"] == 3 and df[\"Price\"] < 8e5]`\n- Right: `df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 8e5)]`"
+    "p": "Python's `and` and `or` don't work on whole columns. Use `&` (and), `|` (or) and `~` (not), and wrap **each condition in brackets**, because `&` binds tighter than `<`.\n\n- Wrong: `df[df[\"Rooms\"] == 3 and df[\"Price\"] < 8e5]`\n- Right: `df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 8e5)]`",
+    "check": {
+     "q": "Houses in Carlton OR Fitzroy. Which works?",
+     "a": [
+      "df[df.S == \"Carlton\" | df.S == \"Fitzroy\"]",
+      "df[df.S == \"Carlton\" or df.S == \"Fitzroy\"]",
+      "df[(df.S == \"Carlton\") | (df.S == \"Fitzroy\")]"
+     ],
+     "ok": 2,
+     "why": "Use | for or, and put brackets around each condition."
+    }
    }
   ],
   "quiz": [
@@ -385,23 +630,23 @@
     "q": "Which call gives column types and missing-value counts?",
     "a": [
      "df.head()",
-     "df.info()",
      "df.shape",
-     "df.columns"
+     "df.columns",
+     "df.info()"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "info() lists each column's dtype and non-null count."
    },
    {
-    "q": "df[df[\"Price\"] < 600_000] returns…",
+    "q": "`df[df[\"Price\"] < 600_000]` returns…",
     "a": [
+     "the rows under 600,000",
      "a True/False column",
-     "only the rows where Price is under 600,000",
-     "the Price column",
-     "an error"
+     "just the Price column",
+     "an error, every time"
     ],
-    "ok": 1,
-    "why": "A boolean condition inside [] filters rows."
+    "ok": 0,
+    "why": "A True/False condition inside [] filters rows."
    },
    {
     "q": "Median price per suburb is…",
@@ -414,7 +659,16 @@
     "ok": 1,
     "why": "Group by suburb, then summarise the Price column."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain what `df.groupby(\"Suburb\")[\"Price\"].median()` does, step by step.",
+   "pts": [
+    "It splits the table into one group per suburb.",
+    "For each group it takes the Price column and finds the median.",
+    "It combines the results into one Series: suburb to median price."
+   ]
+  },
+  "read": 1
  },
  "w07-2": {
   "src": [
@@ -440,14 +694,34 @@
     "k": "idea",
     "h": "Start with one question",
     "src": 3,
-    "p": "Write it at the top of the notebook. A good question names **what**, **where** and **how you'll measure it**.\n- Vague: “What's going on with Melbourne housing?”\n- Answerable: “Which Melbourne suburbs under $800k have the most 3-bedroom houses?”\n\nEvery cleaning step and every chart should serve that one question."
+    "p": "Open a dataset with no question and you'll make twenty charts that say nothing. So write the question at the top of the notebook first. A good one names **what**, **where** and **how you'll measure it**.\n- Vague: What's going on with Melbourne housing?\n- Answerable: Which Melbourne suburbs under $800k have the most 3-bedroom houses?\n\nEvery cleaning step and every chart should serve that one question.",
+    "check": {
+     "q": "Which question can a notebook actually answer?",
+     "a": [
+      "Is Melbourne housing good?",
+      "Median price by month, 2016-17?",
+      "What do buyers want?"
+     ],
+     "ok": 1,
+     "why": "It says what to measure (median price), where and when, so the data can answer it."
+    }
    },
    {
     "k": "idea",
     "h": "Clean before you count",
     "src": 2,
     "p": "- **Missing values:** `df.isna().sum()` counts them per column. Drop or fill them on purpose, and write one line saying why.\n- **Types:** dates with `pd.to_datetime`, numbers with `pd.to_numeric(errors=\"coerce\")`\n- **Duplicates:** `df.duplicated().sum()`, then `df.drop_duplicates()`",
-    "code": "df.isna().sum()\ndf = df.dropna(subset=[\"Price\"])          # no price, no use\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], dayfirst=True)"
+    "code": "df.isna().sum()\ndf = df.dropna(subset=[\"Price\"])          # no price, no use\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], dayfirst=True)",
+    "check": {
+     "q": "The Price column holds text like \"$1,200\". What happens if you take its mean first?",
+     "a": [
+      "You get the right mean",
+      "It fails or is wrong",
+      "pandas fixes it"
+     ],
+     "ok": 1,
+     "why": "Text isn't numbers. Convert the column first, or the maths breaks."
+    }
    },
    {
     "k": "example",
@@ -462,6 +736,16 @@
     "src": 1,
     "p": "- **Bar:** compare categories (houses per suburb)\n- **Line:** change over time (median price by month)\n- **Histogram:** how values are spread (all prices)\n\nEvery chart gets a title and labelled axes, with units.",
     "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.barh(answer.index, answer.values)\nax.set_title(\"3-bedroom houses under $800k, top 10 suburbs\")\nax.set_xlabel(\"Number of houses\")\nplt.show()",
+    "check": {
+     "q": "You want to show how land sizes are spread across all houses. Which chart?",
+     "a": [
+      "Bar",
+      "Line",
+      "Histogram"
+     ],
+     "ok": 2,
+     "why": "A histogram counts how many values fall into each range: that's a spread."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 140\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"12\" y1=\"102\" x2=\"104\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"120\" y1=\"102\" x2=\"230\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"236\" y1=\"102\" x2=\"340\" y2=\"102\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><g class=\"s1\"><rect x=\"18\" y=\"38\" width=\"16\" height=\"62\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\"/><rect x=\"40\" y=\"56\" width=\"16\" height=\"44\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\"/><rect x=\"62\" y=\"70\" width=\"16\" height=\"30\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\"/><rect x=\"84\" y=\"82\" width=\"16\" height=\"18\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\"/><text x=\"58\" y=\"124\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\">Bar</text><text x=\"58\" y=\"138\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">compare groups</text></g><g class=\"s2\"><path d=\"M124 92 L146 80 L168 84 L190 62 L212 54 L228 40\" style=\"fill:none;stroke:var(--g);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round\"/><text x=\"175\" y=\"124\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\">Line</text><text x=\"175\" y=\"138\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">change over time</text></g><g class=\"s3\"><rect x=\"240\" y=\"90\" width=\"14\" height=\"10\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"254\" y=\"74\" width=\"14\" height=\"26\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"268\" y=\"52\" width=\"14\" height=\"48\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"282\" y=\"38\" width=\"14\" height=\"62\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"296\" y=\"54\" width=\"14\" height=\"46\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"310\" y=\"76\" width=\"14\" height=\"24\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><rect x=\"324\" y=\"92\" width=\"14\" height=\"8\" rx=\"1\" style=\"fill:var(--gold);stroke:var(--gold-e);stroke-width:1px\"/><text x=\"289\" y=\"124\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\">Histogram</text><text x=\"289\" y=\"138\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">how values spread</text></g></svg>",
      "alt": "Three small charts: a bar chart labelled compare groups, a line chart labelled change over time, and a histogram labelled how values spread.",
@@ -478,7 +762,7 @@
     "k": "real",
     "h": "Finish like a professional",
     "src": 3,
-    "p": "End with **three sentences of findings** that a non-coder could read, each backed by a chart. Then push the notebook to GitHub with a short README: the question, the dataset link and how to run it.\n\nDon't commit a large CSV: link to the dataset instead. This notebook is your first piece of proof for employers."
+    "p": "End with **three sentences of findings** that someone who doesn't code could read, each backed by a chart. Then push the notebook to GitHub with a short README: the question, the dataset link and how to run it.\n\nDon't commit a large CSV: link to the dataset instead. This notebook is your first piece of proof for employers."
    }
   ],
   "quiz": [
@@ -488,34 +772,43 @@
      "Pie",
      "Line",
      "Histogram",
-     "Scatter of suburbs"
+     "Scatter"
     ],
     "ok": 1,
     "why": "Line charts show change over time."
    },
    {
-    "q": "df.isna().sum() tells you…",
+    "q": "`df.isna().sum()` tells you…",
     "a": [
      "the total of each column",
-     "how many missing values each column has",
-     "duplicate rows",
-     "the data types"
+     "the data type of each column",
+     "missing values per column",
+     "how many rows repeat"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "isna() marks missing cells; sum() counts them per column."
    },
    {
     "q": "A histogram shows…",
     "a": [
      "categories side by side",
-     "how one numeric variable is distributed",
      "a trend over time",
-     "parts of a whole"
+     "parts of a whole",
+     "how one number spreads"
     ],
-    "ok": 1,
-    "why": "It counts values falling into bins."
+    "ok": 3,
+    "why": "It counts values falling into ranges (bins)."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why you write the question before you clean or chart anything.",
+   "pts": [
+    "The question tells you what to measure, so you know which rows and columns matter.",
+    "It decides how to clean: what to drop, fill or convert.",
+    "It picks the chart, and it gives your findings something clear to answer."
+   ]
+  },
+  "read": 0
  },
  "w07-3": {
   "src": [
@@ -537,9 +830,19 @@
     "k": "idea",
     "h": "Hash maps trade memory for speed",
     "src": 2,
-    "p": "A Python `dict` or `set` finds a key in **O(1)** on average, where searching a list is O(n). Many medium problems become one pass once you store what you've seen.\n\n`collections.Counter` counts in one line.",
+    "p": "Think of a phone's contacts: you type a name and the number pops up, no scrolling. A Python `dict` or `set` finds a key in **O(1)** on average, where searching a list is O(n). Many medium problems become one pass once you store what you've seen.\n\n`collections.Counter` counts in one line.",
     "code": "from collections import Counter\nprint(Counter([1, 1, 1, 2, 2, 3]))",
-    "out": "Counter({1: 3, 2: 2, 3: 1})"
+    "out": "Counter({1: 3, 2: 2, 3: 1})",
+    "check": {
+     "q": "What does `Counter(\"banana\")[\"a\"]` give?",
+     "a": [
+      "3",
+      "6",
+      "1"
+     ],
+     "ok": 0,
+     "why": "Counter counts each letter: banana has three a's."
+    }
    },
    {
     "k": "example",
@@ -561,6 +864,16 @@
     "p": "The answer at i is (product of everything **left** of i) × (product of everything **right** of i). For [1, 2, 3, 4]:\n- left products: [1, 1, 2, 6]\n- right products: [24, 12, 4, 1]\n- multiply them: [**24, 12, 8, 6**]\n\nTwo passes, no division, O(n) time.",
     "code": "def product_except_self(nums):\n    n = len(nums); out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left; left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right; right *= nums[i]\n    return out\n\nprint(product_except_self([1, 2, 3, 4]))",
     "out": "[24, 12, 8, 6]",
+    "check": {
+     "q": "For [2, 3, 4], what's the answer at index 1?",
+     "a": [
+      "12",
+      "8",
+      "24"
+     ],
+     "ok": 1,
+     "why": "Everything except the 3: left product 2 times right product 4 is 8."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"8\" y=\"25\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">nums</text><rect x=\"140\" y=\"4\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"162.0\" y=\"24.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">1</text><rect x=\"188\" y=\"4\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"210.0\" y=\"24.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">2</text><rect x=\"236\" y=\"4\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"258.0\" y=\"24.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">3</text><rect x=\"284\" y=\"4\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"306.0\" y=\"24.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">4</text><text x=\"8\" y=\"67\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">left of i</text><rect x=\"140\" y=\"46\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"162.0\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><rect x=\"188\" y=\"46\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"210.0\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">1</text><rect x=\"236\" y=\"46\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"258.0\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">2</text><rect x=\"284\" y=\"46\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s2\"/><text x=\"306.0\" y=\"66.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">6</text><text x=\"8\" y=\"109\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">right of i</text><rect x=\"140\" y=\"88\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"162.0\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">24</text><rect x=\"188\" y=\"88\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"210.0\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">12</text><rect x=\"236\" y=\"88\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"258.0\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">4</text><rect x=\"284\" y=\"88\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s3\"/><text x=\"306.0\" y=\"108.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--b-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s3\">1</text><line x1=\"140\" y1=\"128\" x2=\"328\" y2=\"128\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s4\"/><text x=\"8\" y=\"155\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s4\">left × right</text><rect x=\"140\" y=\"134\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"162.0\" y=\"154.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">24</text><rect x=\"188\" y=\"134\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"210.0\" y=\"154.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">12</text><rect x=\"236\" y=\"134\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"258.0\" y=\"154.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">8</text><rect x=\"284\" y=\"134\" width=\"44\" height=\"32\" rx=\"6\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s4\"/><text x=\"306.0\" y=\"154.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--g-ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s4\">6</text></svg>",
      "alt": "Rows: nums 1 2 3 4; products to the left 1 1 2 6; products to the right 24 12 4 1; multiplied together 24 12 8 6.",
@@ -568,10 +881,37 @@
     }
    },
    {
+    "k": "try",
+    "h": "Contains a pair of duplicates",
+    "src": 2,
+    "p": "Warm-up with the same tool: return True if any number repeats, in one pass with a set. What goes in the blank?",
+    "code": "def has_dup(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        ____\n    return False",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "return False",
+      "seen.add(x)",
+      "seen = {x}"
+     ],
+     "ok": 1,
+     "why": "Remember x after checking it. `seen = {x}` would forget everything seen before."
+    }
+   },
+   {
     "k": "idea",
     "h": "Longest Consecutive: start only at starts",
     "src": 2,
-    "p": "Put every number in a set. Only start counting at x when **x − 1 is not in the set**: that x begins a run. Then count up while x + 1, x + 2… exist.\n\nFor [100, 4, 200, 1, 3, 2], only 1, 100 and 200 are starts, and the run from 1 has length **4**. Each number is visited a constant number of times: O(n)."
+    "p": "Put every number in a set. Only start counting at x when **x − 1 is not in the set**: that x begins a run. Then count up while x + 1, x + 2… exist.\n\nFor [100, 4, 200, 1, 3, 2], only 1, 100 and 200 are starts, and the run from 1 has length **4**. Each number is visited a constant number of times: O(n).",
+    "check": {
+     "q": "In {5, 6, 7, 10, 11}, which numbers start a run?",
+     "a": [
+      "5 and 10",
+      "5, 6 and 7",
+      "7 and 11"
+     ],
+     "ok": 0,
+     "why": "Only 5 and 10 have no number just below them in the set."
+    }
    },
    {
     "k": "mistake",
@@ -584,37 +924,46 @@
    {
     "q": "Why does Longest Consecutive only start counting when x - 1 is missing?",
     "a": [
-     "To save memory",
-     "So each run is counted once, keeping it O(n)",
+     "To use less memory",
+     "So each run counts once",
      "Because sets are sorted",
-     "To skip negatives"
+     "To skip negative numbers"
     ],
     "ok": 1,
-    "why": "Starting mid-run would recount the same numbers."
+    "why": "Starting mid-run would recount the same numbers, and that keeps it O(n)."
    },
    {
     "q": "Product of Array Except Self without division uses…",
     "a": [
-     "a heap",
-     "prefix and suffix products",
-     "sorting",
-     "binary search"
+     "a heap of products",
+     "sorting the numbers",
+     "binary search",
+     "prefix and suffix products"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Left products times right products."
    },
    {
     "q": "Bucket sort for Top K works because a count can be at most…",
     "a": [
-     "k",
      "n",
+     "k",
      "log n",
      "10"
     ],
-    "ok": 1,
-    "why": "No number appears more than n times, so n + 1 buckets suffice."
+    "ok": 0,
+    "why": "No number appears more than n times, so n + 1 buckets are enough."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why turning a list into a set can change an O(n²) solution into O(n).",
+   "pts": [
+    "`x in a_list` scans the list, so doing it inside a loop is O(n) times n.",
+    "`x in a_set` jumps straight to the right slot: O(1) on average.",
+    "So the same loop with a set does n cheap checks: O(n), at the cost of extra memory."
+   ]
+  },
+  "read": 2
  },
  "w08-1": {
   "src": [
@@ -640,7 +989,17 @@
     "k": "idea",
     "h": "Centre: mean or median?",
     "src": 0,
-    "p": "The **mean** is the sum divided by the count. The **median** is the middle value once sorted, so extreme values barely move it.\n\nFive weekly incomes: 40, 45, 50, 55 and 1,000 (in $ hundreds). The mean is 1,190 ÷ 5 = **238**; the median is **50**. For skewed data like prices and incomes, the median describes a typical value better.",
+    "p": "Someone says the average house in a suburb costs $2 million. Is that a typical house? Maybe not. The **mean** is the sum divided by the count. The **median** is the middle value once sorted, so extreme values barely move it.\n\nFive weekly incomes: 40, 45, 50, 55 and 1,000 (in $ hundreds). The mean is 1,190 ÷ 5 = **238**; the median is **50**. For skewed data like prices and incomes, the median describes a typical value better.",
+    "check": {
+     "q": "Salaries: 50, 52, 55, 58 and 400 (in $k). Which better shows a typical salary?",
+     "a": [
+      "Median (55)",
+      "Largest (400)",
+      "Mean (123)"
+     ],
+     "ok": 0,
+     "why": "One huge salary drags the mean up; the median stays with the typical values."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 122\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"64\" x2=\"320\" y2=\"64\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><text x=\"24.0\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">0</text><text x=\"169.0\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">500</text><text x=\"314.0\" y=\"84\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">1000</text><circle cx=\"35.6\" cy=\"58\" r=\"5\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"37.0\" cy=\"47\" r=\"5\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"38.5\" cy=\"36\" r=\"5\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"40.0\" cy=\"25\" r=\"5\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"314.0\" cy=\"58\" r=\"5.5\" style=\"fill:var(--no-fill)\" class=\"s1\"/><text x=\"314.0\" y=\"46\" text-anchor=\"end\" style=\"font-size:11px;font-weight:600;fill:var(--no-ink)\" class=\"s1\">one outlier</text><g class=\"s2\"><line x1=\"72.5\" y1=\"30\" x2=\"48.5\" y2=\"40\" style=\"stroke:var(--g);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M48.5 40.0L53.1 34.8L55.5 40.4z\" style=\"fill:var(--g)\"/></g><text x=\"76.5\" y=\"30\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">median 50</text><g class=\"s3\"><line x1=\"93.02\" y1=\"104\" x2=\"93.02\" y2=\"74\" style=\"stroke:var(--b);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M93.0 74.0L96.1 80.3L90.0 80.3z\" style=\"fill:var(--b)\"/></g><text x=\"99.02\" y=\"112\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">mean 238</text></svg>",
      "alt": "Four values clustered between 40 and 55 and one outlier at 1000. The median, 50, sits in the cluster; the mean, 238, is pulled towards the outlier.",
@@ -653,13 +1012,33 @@
     "src": 2,
     "p": "**Variance** is the average squared distance from the mean. **Standard deviation** is its square root, back in the original units.\n\nFor 2, 4, 4, 4, 5, 5, 7, 9: the mean is 5, the squared distances add to 32, so the variance is 32 ÷ 8 = **4** and the standard deviation is **2**.",
     "code": "import numpy as np\nx = np.array([2, 4, 4, 4, 5, 5, 7, 9])\nprint(x.mean(), x.var(), x.std())",
-    "out": "5.0 4.0 2.0"
+    "out": "5.0 4.0 2.0",
+    "check": {
+     "q": "Every value in a dataset is 7. What's the standard deviation?",
+     "a": [
+      "0",
+      "1",
+      "7"
+     ],
+     "ok": 0,
+     "why": "Nothing is away from the mean, so the spread is 0."
+    }
    },
    {
     "k": "idea",
     "h": "The normal distribution",
     "src": 3,
     "p": "Many measurements cluster in a symmetric bell shape around the mean. The **68–95–99.7 rule**:\n- about 68% of values lie within 1 standard deviation of the mean\n- about 95% within 2\n- about 99.7% within 3\n\nSo a value 3 standard deviations out is rare enough to check for an error.",
+    "check": {
+     "q": "Heights: mean 170 cm, standard deviation 10 cm. About what share is between 150 and 190?",
+     "a": [
+      "68%",
+      "95%",
+      "99.7%"
+     ],
+     "ok": 1,
+     "why": "150 to 190 is 2 standard deviations each side, so about 95%."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 172\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M32.0 128 L32.0 126.9 L38.9 126.3 L45.8 125.5 L52.7 124.3 L59.6 122.6 L66.5 120.4 L73.4 117.4 L80.3 113.7 L87.2 109.0 L94.1 103.4 L101.0 96.8 L107.9 89.4 L114.8 81.3 L121.7 72.7 L128.6 64.0 L135.5 55.5 L142.4 47.8 L149.3 41.2 L156.2 36.2 L163.1 33.1 L170.0 32.0 L176.9 33.1 L183.8 36.2 L190.7 41.2 L197.6 47.8 L204.5 55.5 L211.4 64.0 L218.3 72.7 L225.2 81.3 L232.1 89.4 L239.0 96.8 L245.9 103.4 L252.8 109.0 L259.7 113.7 L266.6 117.4 L273.5 120.4 L280.4 122.6 L287.3 124.3 L294.2 125.5 L301.1 126.3 L308.0 126.9 L308.0 128z\" style=\"fill:var(--surface-2)\" class=\"s3\"/><path d=\"M78.0 128 L78.0 115.0 L82.6 112.2 L87.2 109.0 L91.8 105.4 L96.4 101.3 L101.0 96.8 L105.6 92.0 L110.2 86.8 L114.8 81.3 L119.4 75.6 L124.0 69.8 L128.6 64.0 L133.2 58.3 L137.8 52.9 L142.4 47.8 L147.0 43.3 L151.6 39.4 L156.2 36.2 L160.8 33.9 L165.4 32.5 L170.0 32.0 L174.6 32.5 L179.2 33.9 L183.8 36.2 L188.4 39.4 L193.0 43.3 L197.6 47.8 L202.2 52.9 L206.8 58.3 L211.4 64.0 L216.0 69.8 L220.6 75.6 L225.2 81.3 L229.8 86.8 L234.4 92.0 L239.0 96.8 L243.6 101.3 L248.2 105.4 L252.8 109.0 L257.4 112.2 L262.0 115.0 L262.0 128z\" style=\"fill:var(--sel-bg)\" class=\"s2\"/><path d=\"M124.0 128 L124.0 69.8 L126.3 66.9 L128.6 64.0 L130.9 61.1 L133.2 58.3 L135.5 55.5 L137.8 52.9 L140.1 50.3 L142.4 47.8 L144.7 45.5 L147.0 43.3 L149.3 41.2 L151.6 39.4 L153.9 37.7 L156.2 36.2 L158.5 35.0 L160.8 33.9 L163.1 33.1 L165.4 32.5 L167.7 32.1 L170.0 32.0 L172.3 32.1 L174.6 32.5 L176.9 33.1 L179.2 33.9 L181.5 35.0 L183.8 36.2 L186.1 37.7 L188.4 39.4 L190.7 41.2 L193.0 43.3 L195.3 45.5 L197.6 47.8 L199.9 50.3 L202.2 52.9 L204.5 55.5 L206.8 58.3 L209.1 61.1 L211.4 64.0 L213.7 66.9 L216.0 69.8 L216.0 128z\" style=\"fill:var(--ok-bg)\" class=\"s1\"/><path d=\"M13.6 127.7 L18.2 127.6 L22.8 127.4 L27.4 127.2 L32.0 126.9 L36.6 126.6 L41.2 126.1 L45.8 125.5 L50.4 124.7 L55.0 123.8 L59.6 122.6 L64.2 121.2 L68.8 119.5 L73.4 117.4 L78.0 115.0 L82.6 112.2 L87.2 109.0 L91.8 105.4 L96.4 101.3 L101.0 96.8 L105.6 92.0 L110.2 86.8 L114.8 81.3 L119.4 75.6 L124.0 69.8 L128.6 64.0 L133.2 58.3 L137.8 52.9 L142.4 47.8 L147.0 43.3 L151.6 39.4 L156.2 36.2 L160.8 33.9 L165.4 32.5 L170.0 32.0 L174.6 32.5 L179.2 33.9 L183.8 36.2 L188.4 39.4 L193.0 43.3 L197.6 47.8 L202.2 52.9 L206.8 58.3 L211.4 64.0 L216.0 69.8 L220.6 75.6 L225.2 81.3 L229.8 86.8 L234.4 92.0 L239.0 96.8 L243.6 101.3 L248.2 105.4 L252.8 109.0 L257.4 112.2 L262.0 115.0 L266.6 117.4 L271.2 119.5 L275.8 121.2 L280.4 122.6 L285.0 123.8 L289.6 124.7 L294.2 125.5 L298.8 126.1 L303.4 126.6 L308.0 126.9 L312.6 127.2 L317.2 127.4 L321.8 127.6 L326.4 127.7\" style=\"fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\"/><line x1=\"10\" y1=\"128\" x2=\"330\" y2=\"128\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><text x=\"170\" y=\"112\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--g-ink)\" class=\"s1\">68%</text><text x=\"101.0\" y=\"122\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--b-ink)\" class=\"s2\">95%</text><text x=\"239.0\" y=\"122\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--b-ink)\" class=\"s2\"></text><text x=\"32\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">-3 sd</text><text x=\"78\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">-2 sd</text><text x=\"124\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">-1 sd</text><text x=\"170\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">mean</text><text x=\"216\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">+1 sd</text><text x=\"262\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">+2 sd</text><text x=\"308\" y=\"144\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\">+3 sd</text><text x=\"289.6\" y=\"70\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:700;fill:var(--ink-muted)\" class=\"s3\">99.7% within ±3</text></svg>",
      "alt": "A bell curve. The middle band within one standard deviation is shaded and labelled 68%; the band within two is labelled 95%; within three, 99.7%.",
@@ -670,7 +1049,17 @@
     "k": "idea",
     "h": "Bayes' rule flips a probability",
     "src": 1,
-    "p": "P(A | B) reads \"the probability of A **given** B\". Bayes' rule turns one direction into the other:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nIt turns \"how likely is this evidence if the cause is true\" into \"how likely is the cause, now that I've seen the evidence\". A rare cause (small P(A)) stays fairly unlikely even after strong evidence."
+    "p": "P(A | B) reads \"the probability of A **given** B\". Bayes' rule turns one direction into the other:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nIt turns \"how likely is this evidence if the cause is true\" into \"how likely is the cause, now that I've seen the evidence\". A rare cause (small P(A)) stays fairly unlikely even after strong evidence.",
+    "check": {
+     "q": "P(rain | clouds) means…",
+     "a": [
+      "chance of both together",
+      "chance of clouds if it rains",
+      "chance of rain if it's cloudy"
+     ],
+     "ok": 2,
+     "why": "Read the bar as \"given\": rain, given that it's cloudy."
+    }
    },
    {
     "k": "mistake",
@@ -687,14 +1076,14 @@
   ],
   "quiz": [
    {
-    "q": "House prices have a few huge mansions. Which better describes a typical price?",
+    "q": "House prices include a few huge mansions. Which better describes a typical price?",
     "a": [
      "Mean",
-     "Median",
+     "Variance",
      "Maximum",
-     "Variance"
+     "Median"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "The median isn't pulled up by extreme values."
    },
    {
@@ -711,15 +1100,24 @@
    {
     "q": "Standard deviation is…",
     "a": [
-     "the mean squared",
-     "the square root of the variance",
-     "the middle value",
-     "the range divided by 2"
+     "the square root of variance",
+     "the mean value squared",
+     "the middle sorted value",
+     "half of the full range"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "It brings variance back to the original units."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain to a friend when the median is a better summary than the mean, with an example.",
+   "pts": [
+    "The mean adds everything up, so one extreme value can pull it a long way.",
+    "The median is the middle value, so extremes barely move it.",
+    "For skewed data like house prices or incomes, the median is closer to a typical value."
+   ]
+  },
+  "read": 0
  },
  "w08-2": {
   "src": [
@@ -741,7 +1139,7 @@
     "k": "idea",
     "h": "A window that slides",
     "src": 2,
-    "p": "Keep a range [left, right] over the array. **Grow** it by moving right one step at a time. **Shrink** it from the left when it breaks the rule. Each index enters the window once and leaves once, so the whole walk is **O(n)** instead of checking every sub-range."
+    "p": "Picture a frame you slide along a row of numbers, stretching and shrinking it as you go. Keep a range [left, right] over the array. **Grow** it by moving right one step at a time. **Shrink** it from the left when it breaks the rule. Each index enters the window once and leaves once, so the whole walk is **O(n)** instead of checking every sub-range."
    },
    {
     "k": "example",
@@ -750,6 +1148,16 @@
     "p": "For \"abcabcbb\": the window grows to \"abc\" (length 3). The next \"a\" repeats, so left jumps past the old \"a\". The window never beats 3, so the answer is **3**.\n\nRemember where each character was last seen, and only jump left forward when that spot is inside the window.",
     "code": "def longest(s):\n    last, l, best = {}, 0, 0\n    for r, ch in enumerate(s):\n        if ch in last and last[ch] >= l:\n            l = last[ch] + 1\n        last[ch] = r\n        best = max(best, r - l + 1)\n    return best\n\nprint(longest(\"abcabcbb\"))",
     "out": "3",
+    "check": {
+     "q": "What does `longest(\"pwwkew\")` return?",
+     "a": [
+      "3",
+      "4",
+      "2"
+     ],
+     "ok": 0,
+     "why": "The best window is \"wke\": three letters with no repeats."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"14\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"31.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">a</text><rect x=\"53\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"70.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">b</text><rect x=\"92\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"109.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">c</text><rect x=\"131\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"148.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">a</text><rect x=\"170\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"187.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">b</text><rect x=\"209\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"226.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">c</text><rect x=\"248\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"265.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">b</text><rect x=\"287\" y=\"10\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"304.5\" y=\"30.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s1\">b</text><rect x=\"10\" y=\"6\" width=\"117\" height=\"40\" rx=\"10\" style=\"fill:none;stroke:var(--g);stroke-width:3px\" class=\"s1\"/><text x=\"170\" y=\"66\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--g-ink)\" class=\"s1\">window “abc”, length 3</text><rect x=\"14\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"31.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">a</text><rect x=\"53\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"70.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">b</text><rect x=\"92\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"109.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">c</text><rect x=\"131\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s2\"/><text x=\"148.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">a</text><rect x=\"170\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"187.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">b</text><rect x=\"209\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"226.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">c</text><rect x=\"248\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"265.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">b</text><rect x=\"287\" y=\"84\" width=\"35\" height=\"32\" rx=\"6\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"304.5\" y=\"104.5\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:600;fill:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace\" class=\"s2\">b</text><rect x=\"49\" y=\"80\" width=\"117\" height=\"40\" rx=\"10\" style=\"fill:none;stroke:var(--g);stroke-width:3px\" class=\"s2\"/><text x=\"170\" y=\"140\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s2\">a repeats: left jumps past the first a</text></svg>",
      "alt": "The string abcabcbb. First the window covers abc, length 3. Then the next a repeats, so the window moves to cover bca.",
@@ -763,6 +1171,16 @@
     "p": "Walk once, remembering the cheapest price seen so far. Each day, the best you could make by selling today is price − cheapest. Keep the maximum.\n\nFor [7, 1, 5, 3, 6, 4]: buy at 1, sell at 6, profit **5**. One pass, O(1) extra space.",
     "code": "def max_profit(prices):\n    low, best = float(\"inf\"), 0\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\n\nprint(max_profit([7, 1, 5, 3, 6, 4]))",
     "out": "5",
+    "check": {
+     "q": "Prices [9, 4, 6, 2, 3]. What's the best profit?",
+     "a": [
+      "1",
+      "0",
+      "2"
+     ],
+     "ok": 2,
+     "why": "Buy at 4, sell at 6. Buying at 2 only gets you 3 − 2 = 1."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"24\" y1=\"124\" x2=\"320\" y2=\"124\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><text x=\"40\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 1</text><text x=\"92\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 2</text><text x=\"144\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 3</text><text x=\"196\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 4</text><text x=\"248\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 5</text><text x=\"300\" y=\"142\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\">day 6</text><path d=\"M40 29 L92 107 L144 55 L196 81 L248 42 L300 68\" style=\"fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><circle cx=\"40\" cy=\"29\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"92\" cy=\"107\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"144\" cy=\"55\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"196\" cy=\"81\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"248\" cy=\"42\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"300\" cy=\"68\" r=\"4\" style=\"fill:var(--ink)\" class=\"s1\"/><circle cx=\"92\" cy=\"107\" r=\"8\" style=\"fill:var(--g)\" class=\"s2\"/><text x=\"106\" y=\"112\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">buy at 1</text><circle cx=\"248\" cy=\"42\" r=\"8\" style=\"fill:var(--b)\" class=\"s3\"/><text x=\"248\" y=\"28\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">sell at 6</text><g class=\"s3\"><line x1=\"270\" y1=\"107\" x2=\"270\" y2=\"46\" style=\"stroke:var(--b-ink);stroke-width:2px;stroke-linecap:round\"/><path d=\"M270.0 46.0L273.0 52.3L267.0 52.3z\" style=\"fill:var(--b-ink)\"/></g><text x=\"276\" y=\"78.5\" text-anchor=\"start\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">profit 5</text></svg>",
      "alt": "Prices over six days: 7, 1, 5, 3, 6, 4. Buy on day 2 at 1, sell on day 5 at 6, for a profit of 5.",
@@ -778,20 +1196,47 @@
     "out": "9"
    },
    {
+    "k": "try",
+    "h": "Best average over 2 days",
+    "src": 2,
+    "p": "Same trick on a window of k = 2: add the day coming in, subtract the day going out. What goes in the blank?",
+    "code": "def best_pair(xs):\n    s = xs[0] + xs[1]; best = s\n    for i in range(2, len(xs)):\n        s += ____\n        best = max(best, s)\n    return best / 2",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "xs[i] - xs[i - 1]",
+      "xs[i]",
+      "xs[i] - xs[i - 2]"
+     ],
+     "ok": 2,
+     "why": "The new day enters at i, and the day leaving is k = 2 places back: i − 2."
+    }
+   },
+   {
     "k": "mistake",
     "h": "Moving left backwards",
     "src": 1,
-    "p": "In Longest Substring, a character's last position can be **before** the window starts. Jumping left back to it would re-open part of the string you already ruled out. That's why the check is `last[ch] >= l`: left only ever moves forward."
+    "p": "In Longest Substring, a character's last position can be **before** the window starts. Jumping left back to it would re-open part of the string you already ruled out. That's why the check is `last[ch] >= l`: left only ever moves forward.",
+    "check": {
+     "q": "Window is s[3..6], and the repeated letter was last seen at index 1. Where does left go?",
+     "a": [
+      "Back to 0",
+      "Index 2",
+      "Stays at 3"
+     ],
+     "ok": 2,
+     "why": "Index 1 is outside the window, so it doesn't matter: left stays at 3."
+    }
    }
   ],
   "quiz": [
    {
-    "q": "Why is sliding window O(n)?",
+    "q": "Why is a sliding window O(n)?",
     "a": [
-     "It sorts first",
-     "Each index is added and removed at most once",
-     "It uses binary search",
-     "It only looks at half the array"
+     "It sorts the array first",
+     "Each index enters and leaves once",
+     "It uses a binary search",
+     "It only reads half the array"
     ],
     "ok": 1,
     "why": "Both ends only move forward."
@@ -799,26 +1244,35 @@
    {
     "q": "In Longest Substring, a character repeats inside the window. You…",
     "a": [
-     "restart from the next index",
-     "move left just past its last position",
-     "skip the character",
-     "stop"
+     "restart at the next index",
+     "skip that character",
+     "move left past its last spot",
+     "stop the search there"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "That keeps the window valid without losing progress."
    },
    {
     "q": "Best Time to Buy and Sell needs how much extra space?",
     "a": [
      "O(n)",
-     "O(1)",
      "O(log n)",
-     "O(n²)"
+     "O(n²)",
+     "O(1)"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "Just the lowest price and the best profit."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why a sliding window visits each index at most twice.",
+   "pts": [
+    "The right end moves forward one step at a time, adding each index once.",
+    "The left end also only moves forward, removing each index at most once.",
+    "So the total work is about 2n steps: O(n), instead of checking every sub-range."
+   ]
+  },
+  "read": 2
  },
  "w08-3": {
   "src": [
@@ -840,7 +1294,7 @@
     "k": "example",
     "h": "Variance by hand",
     "src": 0,
-    "p": "Five weeks of study hours: 10, 12, 14, 8, 6.\n- mean: 50 ÷ 5 = **10**\n- differences from the mean: 0, 2, 4, −2, −4\n- squared: 0, 4, 16, 4, 16, which add to **40**\n- divide by n: 40 ÷ 5 = **8** (population variance)\n- divide by n − 1: 40 ÷ 4 = **10** (sample variance)",
+    "p": "Let's do one by hand, so the formula has numbers in it. Five weeks of study hours: 10, 12, 14, 8, 6.\n- mean: 50 ÷ 5 = **10**\n- differences from the mean: 0, 2, 4, −2, −4\n- squared: 0, 4, 16, 4, 16, which add to **40**\n- divide by n: 40 ÷ 5 = **8** (population variance)\n- divide by n − 1: 40 ÷ 4 = **10** (sample variance)",
     "code": "import numpy as np\nh = np.array([10, 12, 14, 8, 6])\nprint(np.mean(h), np.var(h), np.var(h, ddof=1))",
     "out": "10.0 8.0 10.0"
    },
@@ -848,7 +1302,17 @@
     "k": "idea",
     "h": "Why divide by n − 1?",
     "src": 2,
-    "p": "When your numbers are a **sample** of something bigger, their own mean sits closer to them than the true mean does, so dividing by n underestimates the spread. Dividing by n − 1 corrects for that.\n\n`np.var` divides by n by default; pass `ddof=1` for the sample version. pandas' `.var()` already uses n − 1, so the two libraries disagree unless you say which you want."
+    "p": "When your numbers are a **sample** of something bigger, their own mean sits closer to them than the true mean does, so dividing by n underestimates the spread. Dividing by n − 1 corrects for that.\n\n`np.var` divides by n by default; pass `ddof=1` for the sample version. pandas' `.var()` already uses n − 1, so the two libraries disagree unless you say which you want.",
+    "check": {
+     "q": "You call `df[\"x\"].var()` in pandas. What does it divide by?",
+     "a": [
+      "n − 1",
+      "n + 1",
+      "n"
+     ],
+     "ok": 0,
+     "why": "pandas uses the sample version, n − 1, by default. NumPy uses n unless you pass ddof=1."
+    }
    },
    {
     "k": "example",
@@ -857,6 +1321,16 @@
     "p": "1% of people have a condition. The test is 99% accurate both ways. Picture **10,000 people**:\n- 100 are sick, and 99 of them test positive\n- 9,900 are well, and 1% of them, **99**, test positive anyway\n\nThat's 198 positives, of which 99 are real: a positive result is right only **50%** of the time.",
     "code": "sick, well = 100, 9_900\ntrue_pos = 0.99 * sick\nfalse_pos = 0.01 * well\nprint(true_pos / (true_pos + false_pos))",
     "out": "0.5",
+    "check": {
+     "q": "Same test, but now 10% of people are sick. Is a positive result more or less likely to be right?",
+     "a": [
+      "More likely",
+      "Less likely",
+      "The same"
+     ],
+     "ok": 0,
+     "why": "More sick people means more true positives against the same false-positive rate."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 196\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"120\" y=\"4\" width=\"100\" height=\"40\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"170.0\" y=\"21\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s1\">10,000</text><text x=\"170.0\" y=\"36\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s1\">people</text><line x1=\"150\" y1=\"44\" x2=\"82\" y2=\"70\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><line x1=\"190\" y1=\"44\" x2=\"258\" y2=\"70\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s1\"/><rect x=\"32\" y=\"70\" width=\"100\" height=\"40\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"82.0\" y=\"87\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s1\">100</text><text x=\"82.0\" y=\"102\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s1\">sick (1%)</text><rect x=\"208\" y=\"70\" width=\"100\" height=\"40\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"258.0\" y=\"87\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s1\">9,900</text><text x=\"258.0\" y=\"102\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s1\">well</text><line x1=\"62\" y1=\"110\" x2=\"44\" y2=\"136\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"102\" y1=\"110\" x2=\"120\" y2=\"136\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"238\" y1=\"110\" x2=\"214\" y2=\"136\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><line x1=\"278\" y1=\"110\" x2=\"296\" y2=\"136\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\" class=\"s2\"/><rect x=\"6\" y=\"136\" width=\"76\" height=\"40\" rx=\"8\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s2\"/><text x=\"44.0\" y=\"153\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s2\">99</text><text x=\"44.0\" y=\"168\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s2\">test positive</text><rect x=\"88\" y=\"136\" width=\"64\" height=\"40\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"120.0\" y=\"153\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s2\">1</text><text x=\"120.0\" y=\"168\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s2\">negative</text><rect x=\"176\" y=\"136\" width=\"76\" height=\"40\" rx=\"8\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s2\"/><text x=\"214.0\" y=\"153\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s2\">99</text><text x=\"214.0\" y=\"168\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s2\">test positive</text><rect x=\"258\" y=\"136\" width=\"76\" height=\"40\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"296.0\" y=\"153\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:800;fill:var(--ink)\" class=\"s2\">9,801</text><text x=\"296.0\" y=\"168\" text-anchor=\"middle\" style=\"font-size:10px;font-weight:500;fill:var(--ink-muted)\" class=\"s2\">negative</text><text x=\"170\" y=\"192\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\" class=\"s3\">198 positives, only 99 really sick: 50%</text></svg>",
      "alt": "A tree: 10,000 people split into 100 sick and 9,900 well. Of the sick, 99 test positive. Of the well, 99 also test positive. So 198 positives, of which 99 are real.",
@@ -889,17 +1363,26 @@
     "why": "False positives from the large healthy group equal the true positives."
    },
    {
-    "q": "np.var(x, ddof=1) divides by…",
+    "q": "`np.var(x, ddof=1)` divides by…",
     "a": [
-     "n",
      "n - 1",
+     "n",
      "n + 1",
      "2n"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "ddof=1 gives the sample variance."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why a 99% accurate test for a rare condition can still be wrong half the time when it says positive.",
+   "pts": [
+    "The condition is rare, so almost everyone tested is healthy.",
+    "1% of a huge healthy group is about as many false positives as there are true positives.",
+    "So you need the base rate (how common it is) before trusting a positive result."
+   ]
+  },
+  "read": 1
  },
  "w09-1": {
   "src": [
@@ -925,9 +1408,19 @@
     "k": "idea",
     "h": "A derivative is a slope",
     "src": 0,
-    "p": "The derivative of f at x says how fast f changes when x moves a tiny bit. For f(x) = x², the derivative is 2x, so at x = 3 the slope is **6**.\n\nYou can estimate it without any calculus: nudge x by a small h and divide the change by h.",
+    "p": "You're driving and the speedo says 60: that's how fast your position changes right now. The derivative of f at x says how fast f changes when x moves a tiny bit. For f(x) = x², the derivative is 2x, so at x = 3 the slope is **6**.\n\nYou can estimate it without any calculus: nudge x by a small h and divide the change by h.",
     "code": "f = lambda x: x ** 2\nh = 1e-5\nprint((f(3 + h) - f(3)) / h)",
     "out": "6.000009999951316",
+    "check": {
+     "q": "f(x) = x². What's the slope at x = 5?",
+     "a": [
+      "5",
+      "10",
+      "25"
+     ],
+     "ok": 1,
+     "why": "The derivative is 2x, so at 5 it's 10."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 170\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"30\" y1=\"150\" x2=\"320\" y2=\"150\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><line x1=\"40\" y1=\"160\" x2=\"40\" y2=\"20\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M40.0 150.0 L46.0 149.9 L52.0 149.8 L58.0 149.5 L64.0 149.0 L70.0 148.5 L76.0 147.8 L82.0 147.1 L88.0 146.2 L94.0 145.1 L100.0 144.0 L106.0 142.7 L112.0 141.4 L118.0 139.9 L124.0 138.2 L130.0 136.5 L136.0 134.6 L142.0 132.7 L148.0 130.6 L154.0 128.3 L160.0 126.0 L166.0 123.5 L172.0 121.0 L178.0 118.3 L184.0 115.4 L190.0 112.5 L196.0 109.4 L202.0 106.3 L208.0 103.0 L214.0 99.5 L220.0 96.0 L226.0 92.3 L232.0 88.6 L238.0 84.7 L244.0 80.6 L250.0 76.5 L256.0 72.2 L262.0 67.9 L268.0 63.4 L274.0 58.7 L280.0 54.0 L286.0 49.1 L292.0 44.2 L298.0 39.1 L304.0 33.8 L310.0 28.5\" style=\"fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><text x=\"70\" y=\"40\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">f(x) = x²</text><line x1=\"160\" y1=\"132\" x2=\"286.0\" y2=\"56.400000000000006\" style=\"stroke:var(--g);stroke-width:3px;stroke-linecap:round\" class=\"s2\"/><circle cx=\"220\" cy=\"96\" r=\"6\" style=\"fill:var(--g)\" class=\"s2\"/><line x1=\"220\" y1=\"150\" x2=\"220\" y2=\"96\" style=\"stroke:var(--border-strong);stroke-width:1.5px;stroke-linecap:round;stroke-dasharray:3 4\" class=\"s2\"/><text x=\"220\" y=\"165\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s2\">x = 3</text><text x=\"208\" y=\"86\" text-anchor=\"end\" style=\"font-size:13px;font-weight:800;fill:var(--g-ink)\" class=\"s3\">slope 6</text></svg>",
      "alt": "The curve x squared. At x = 3 a green tangent line touches the curve; its slope is 6.",
@@ -938,7 +1431,17 @@
     "k": "idea",
     "h": "The gradient points uphill",
     "src": 2,
-    "p": "A model has many weights, not one x. The **gradient** collects the slope with respect to each weight into one vector. It points in the direction where the **loss** (how wrong the model is) rises fastest.\n\nTo reduce the loss, step the opposite way."
+    "p": "A model has many weights, not one x. The **gradient** collects the slope with respect to each weight into one vector. It points in the direction where the **loss** (how wrong the model is) rises fastest.\n\nTo reduce the loss, step the opposite way.",
+    "check": {
+     "q": "The gradient for weight w is −3. Which way should w move?",
+     "a": [
+      "Up",
+      "Down",
+      "Stay put"
+     ],
+     "ok": 0,
+     "why": "Step against the gradient: −(−3) is positive, so w goes up."
+    }
    },
    {
     "k": "example",
@@ -954,11 +1457,38 @@
     }
    },
    {
+    "k": "try",
+    "h": "Write the update yourself",
+    "src": 2,
+    "p": "Minimise loss(w) = (w − 10)², whose slope is 2(w − 10). Fill in the update line.",
+    "code": "w, lr = 0.0, 0.1\nfor step in range(100):\n    grad = 2 * (w - 10)\n    w = ____\n# w should end near 10",
+    "check": {
+     "q": "What goes in the blank?",
+     "a": [
+      "lr * grad",
+      "w + lr * grad",
+      "w - lr * grad"
+     ],
+     "ok": 2,
+     "why": "Step against the slope: subtract the learning rate times the gradient."
+    }
+   },
+   {
     "k": "idea",
     "h": "The learning rate matters",
     "src": 1,
     "p": "- **Too small:** every step is tiny and training crawls\n- **Too big:** each step overshoots the bottom, so the loss bounces or grows\n\nIn the example above, a learning rate of 1.1 multiplies the gap by −1.2 each step: w swings past 4 further every time and never settles.",
     "tip": "If the loss gets bigger each epoch, try a learning rate 10 times smaller before changing anything else.",
+    "check": {
+     "q": "Your loss goes 2.1, 1.4, 3.8, 9.6, 30.2. What do you try first?",
+     "a": [
+      "More epochs",
+      "Bigger learning rate",
+      "Smaller learning rate"
+     ],
+     "ok": 2,
+     "why": "Growing loss means the steps overshoot, so make them smaller."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 174\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M75.5 45.2 L79.0 52.1 L82.5 58.8 L86.0 65.1 L89.5 71.2 L93.0 77.1 L96.5 82.7 L100.0 88.0 L103.5 93.1 L107.0 97.9 L110.5 102.4 L114.0 106.7 L117.5 110.8 L121.0 114.5 L124.5 118.0 L128.0 121.3 L131.5 124.3 L135.0 127.0 L138.5 129.5 L142.0 131.7 L145.5 133.6 L149.0 135.3 L152.5 136.8 L156.0 137.9 L159.5 138.8 L163.0 139.5 L166.5 139.9 L170.0 140.0 L173.5 139.9 L177.0 139.5 L180.5 138.8 L184.0 137.9 L187.5 136.8 L191.0 135.3 L194.5 133.6 L198.0 131.7 L201.5 129.5 L205.0 127.0 L208.5 124.3 L212.0 121.3 L215.5 118.0 L219.0 114.5 L222.5 110.8 L226.0 106.7 L229.5 102.4 L233.0 97.9 L236.5 93.1 L240.0 88.0 L243.5 82.7 L247.0 77.1 L250.5 71.2 L254.0 65.1 L257.5 58.8 L261.0 52.1 L264.5 45.2\" style=\"fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round\" class=\"s1\"/><line x1=\"20\" y1=\"148\" x2=\"320\" y2=\"148\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><circle cx=\"121.0\" cy=\"110.5\" r=\"4.5\" style=\"fill:var(--no-fill)\" class=\"s2\"/><circle cx=\"228.8\" cy=\"99.3\" r=\"4.5\" style=\"fill:var(--no-fill)\" class=\"s2\"/><circle cx=\"99.4\" cy=\"83.2\" r=\"4.5\" style=\"fill:var(--no-fill)\" class=\"s2\"/><circle cx=\"254.7\" cy=\"59.9\" r=\"4.5\" style=\"fill:var(--no-fill)\" class=\"s2\"/><g class=\"s2\"><line x1=\"121.0\" y1=\"110.52000000000001\" x2=\"228.79999999999998\" y2=\"99.30880000000002\" style=\"stroke:var(--no-fill);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M228.8 99.3L222.0 103.5L221.3 96.6z\" style=\"fill:var(--no-fill)\"/></g><g class=\"s2\"><line x1=\"228.79999999999998\" y1=\"99.30880000000002\" x2=\"99.44\" y2=\"83.164672\" style=\"stroke:var(--no-fill);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M99.4 83.2L107.0 80.6L106.2 87.5z\" style=\"fill:var(--no-fill)\"/></g><g class=\"s2\"><line x1=\"99.44\" y1=\"83.164672\" x2=\"254.672\" y2=\"59.91712767999999\" style=\"stroke:var(--no-fill);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M254.7 59.9L248.1 64.4L247.0 57.5z\" style=\"fill:var(--no-fill)\"/></g><text x=\"170\" y=\"166\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--no-ink)\" class=\"s3\">learning rate 1.1: each jump lands further out</text></svg>",
      "alt": "The same bowl. Red arrows jump from one side to the other, landing higher each time: the steps overshoot and grow.",
@@ -982,37 +1512,46 @@
    {
     "q": "Gradient descent updates a weight by…",
     "a": [
-     "adding the gradient",
-     "subtracting learning rate × gradient",
+     "adding the gradient to it",
      "setting it to zero",
-     "multiplying by the loss"
+     "subtracting lr × gradient",
+     "multiplying it by the loss"
     ],
-    "ok": 1,
+    "ok": 2,
     "why": "The gradient points uphill; we go the other way."
    },
    {
-    "q": "Loss jumps around and grows each step. Most likely cause?",
+    "q": "The loss jumps around and grows each step. Most likely cause?",
     "a": [
-     "Learning rate too small",
      "Learning rate too large",
-     "Too much data",
-     "Too few features"
+     "Learning rate too small",
+     "Too much training data",
+     "Too few input features"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "Big steps overshoot the minimum."
    },
    {
     "q": "The derivative of x² at x = 3 is…",
     "a": [
      "3",
-     "6",
      "9",
-     "2"
+     "2",
+     "6"
     ],
-    "ok": 1,
+    "ok": 3,
     "why": "d/dx x² = 2x."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain gradient descent to a friend using the idea of walking down a hill in fog.",
+   "pts": [
+    "You can't see the bottom, but you can feel which way the ground slopes under your feet: that's the gradient.",
+    "Take a step downhill, the opposite way to the gradient; the learning rate is the step size.",
+    "Repeat until the ground is flat, which is where the loss is lowest."
+   ]
+  },
+  "read": 2
  },
  "w09-2": {
   "src": [
@@ -1038,19 +1577,49 @@
     "k": "idea",
     "h": "Scope before code",
     "src": 3,
-    "p": "Decide three things before writing any code:\n- **Who** it's for: international students in Victoria\n- **What** it answers: student visa work rights, renting in Victoria, Fair Work pay\n- **What it refuses:** personal visa advice, which only registered migration agents and lawyers can give\n\nA tight scope makes the project finishable and its answers checkable."
+    "p": "This lesson is about planning your first real project, not code. Decide three things before writing any code:\n- **Who** it's for: international students in Victoria\n- **What** it answers: student visa work rights, renting in Victoria, Fair Work pay\n- **What it refuses:** personal visa advice, which only registered migration agents and lawyers can give\n\nA tight scope makes the project finishable and its answers checkable.",
+    "check": {
+     "q": "Someone asks the app whether they personally qualify for a new visa. What should it do?",
+     "a": [
+      "Ignore the question",
+      "Say yes or no",
+      "Explain the general rule and refer them"
+     ],
+     "ok": 2,
+     "why": "Personal visa advice is for registered migration agents; the app gives general rules with sources."
+    }
    },
    {
     "k": "idea",
     "h": "Only official sources",
     "src": 0,
-    "p": "Answers must come from government pages so they can be cited and trusted. For each topic, list 3–5 pages:\n- Home Affairs for visas and work rights\n- Consumer Affairs Victoria for renting\n- the Fair Work Ombudsman for pay\n\nForums and Reddit are where you find **questions**, never answers."
+    "p": "Answers must come from government pages so they can be cited and trusted. For each topic, list 3–5 pages:\n- Home Affairs for visas and work rights\n- Consumer Affairs Victoria for renting\n- the Fair Work Ombudsman for pay\n\nForums and Reddit are where you find **questions**, never answers.",
+    "check": {
+     "q": "Where can a test question come from?",
+     "a": [
+      "Reddit and forums too",
+      "Only your memory",
+      "Only government pages"
+     ],
+     "ok": 0,
+     "why": "Forums are great for real questions. Answers still come only from official pages."
+    }
    },
    {
     "k": "idea",
     "h": "Test questions are your measuring stick",
     "src": 3,
     "p": "Collect **30 real questions** in English and Vietnamese, each with the page that answers it. Later you'll run all 30 through the app to get an accuracy number, the kind of result that goes on a resume.\n\nAI teams call a set like this an **evaluation set**, and they build it first, before the model.",
+    "check": {
+     "q": "Why build the 30 test questions before the app?",
+     "a": [
+      "They define what working means",
+      "The LLM needs them to train",
+      "Recruiters ask for them"
+     ],
+     "ok": 0,
+     "why": "Without them you can't measure, or prove, that the app gets answers right."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"20\" width=\"140\" height=\"50\" rx=\"10\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"80\" y=\"42\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\" class=\"s1\">30 real questions</text><text x=\"80\" y=\"59\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\" class=\"s1\">English + Vietnamese</text><rect x=\"190\" y=\"20\" width=\"140\" height=\"50\" rx=\"10\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"260\" y=\"42\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\" class=\"s2\">Run them through</text><text x=\"260\" y=\"59\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\" class=\"s2\">your app</text><rect x=\"190\" y=\"108\" width=\"140\" height=\"50\" rx=\"10\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"260\" y=\"130\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\" class=\"s3\">Check each answer</text><text x=\"260\" y=\"147\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\" class=\"s3\">against its source page</text><rect x=\"10\" y=\"108\" width=\"140\" height=\"50\" rx=\"10\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s3\"/><text x=\"80\" y=\"130\" text-anchor=\"middle\" style=\"font-size:13px;font-weight:700;fill:var(--ink)\" class=\"s3\">Accuracy score</text><text x=\"80\" y=\"147\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:500;fill:var(--ink-muted)\" class=\"s3\">for your resume</text><g class=\"s2\"><line x1=\"152\" y1=\"45\" x2=\"186\" y2=\"45\" style=\"stroke:var(--border-strong);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M186.0 45.0L179.7 48.0L179.7 42.0z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s3\"><line x1=\"260\" y1=\"72\" x2=\"260\" y2=\"104\" style=\"stroke:var(--border-strong);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M260.0 104.0L257.0 97.7L263.0 97.7z\" style=\"fill:var(--border-strong)\"/></g><g class=\"s3\"><line x1=\"188\" y1=\"133\" x2=\"154\" y2=\"133\" style=\"stroke:var(--border-strong);stroke-width:2.5px;stroke-linecap:round\"/><path d=\"M154.0 133.0L160.3 130.0L160.3 136.0z\" style=\"fill:var(--border-strong)\"/></g><path d=\"M80 104 L80 74\" style=\"fill:none;stroke:var(--border-strong);stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 5\" class=\"s3\"/><text x=\"170\" y=\"172\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s3\">build the set first, then measure every version</text></svg>",
      "alt": "A loop of four boxes: 30 real questions, run them through your app, check each answer against its source page, accuracy score.",
@@ -1081,26 +1650,35 @@
    {
     "q": "Why write test questions before building?",
     "a": [
-     "They're needed to install Python",
-     "They define what 'working' means and let you measure accuracy",
-     "Recruiters ask for them",
-     "To train the LLM"
+     "Python needs them to install",
+     "Recruiters always ask",
+     "To train the LLM itself",
+     "They define what working means"
     ],
-    "ok": 1,
-    "why": "Without them you can't prove the system works."
+    "ok": 3,
+    "why": "Without them you can't measure accuracy or prove the system works."
    },
    {
     "q": "Someone asks, 'Will my visa be cancelled if I work 50 hours?' The app should…",
     "a": [
-     "answer yes or no",
-     "explain the general rule from the source and refuse personal advice",
-     "guess",
-     "ignore it"
+     "give the rule, refuse advice",
+     "answer yes or no straight",
+     "make its best guess",
+     "ignore the question"
     ],
-    "ok": 1,
+    "ok": 0,
     "why": "General rules with sources are fine; individual legal advice is not."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain why the evaluation set comes before the app.",
+   "pts": [
+    "The 30 questions with source pages define what a right answer looks like.",
+    "Running them later gives an accuracy number you can show, not just a demo.",
+    "Real, messy questions stop the app from looking better than it is."
+   ]
+  },
+  "read": 0
  },
  "w09-3": {
   "src": [
@@ -1122,7 +1700,17 @@
     "k": "idea",
     "h": "Spot the pattern first",
     "src": 2,
-    "p": "Before coding, ask:\n- Is the input sorted, or can I sort it? Am I comparing **pairs from both ends**? → two pointers\n- Am I looking for the best **contiguous range**? → sliding window\n- Do I need to remember what I've seen? → hash map\n\nWrite your guess and the reason as a comment, then code it.",
+    "p": "Most of solving these is naming the pattern before you type. Before coding, ask:\n- Is the input sorted, or can I sort it? Am I comparing **pairs from both ends**? → two pointers\n- Am I looking for the best **contiguous range**? → sliding window\n- Do I need to remember what I've seen? → hash map\n\nWrite your guess and the reason as a comment, then code it.",
+    "check": {
+     "q": "\"Longest stretch of days where spending stays under $50\". Which pattern?",
+     "a": [
+      "Two pointers from ends",
+      "Sliding window",
+      "Sorting first"
+     ],
+     "ok": 1,
+     "why": "A best contiguous range with a rule to keep: that's a sliding window."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"8\" width=\"196\" height=\"38\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><text x=\"14\" y=\"32\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s1\">Pairs from both ends, sorted?</text><g class=\"s1\"><line x1=\"204\" y1=\"27\" x2=\"222\" y2=\"27\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M222.0 27.0L216.6 29.6L216.6 24.4z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"226\" y=\"8\" width=\"110\" height=\"38\" rx=\"19\" style=\"fill:var(--sel-bg);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><text x=\"281\" y=\"32\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s1\">Two pointers</text><rect x=\"4\" y=\"56\" width=\"196\" height=\"38\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s2\"/><text x=\"14\" y=\"80\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s2\">Best contiguous range?</text><g class=\"s2\"><line x1=\"204\" y1=\"75\" x2=\"222\" y2=\"75\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M222.0 75.0L216.6 77.6L216.6 72.4z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"226\" y=\"56\" width=\"110\" height=\"38\" rx=\"19\" style=\"fill:var(--ok-bg);stroke:var(--g);stroke-width:2px\" class=\"s2\"/><text x=\"281\" y=\"80\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--g-ink)\" class=\"s2\">Sliding window</text><rect x=\"4\" y=\"104\" width=\"196\" height=\"38\" rx=\"8\" style=\"fill:var(--bg);stroke:var(--border-strong);stroke-width:2px\" class=\"s3\"/><text x=\"14\" y=\"128\" text-anchor=\"start\" style=\"font-size:12px;font-weight:600;fill:var(--ink)\" class=\"s3\">Remember what you've seen?</text><g class=\"s3\"><line x1=\"204\" y1=\"123\" x2=\"222\" y2=\"123\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><path d=\"M222.0 123.0L216.6 125.6L216.6 120.4z\" style=\"fill:var(--border-strong)\"/></g><rect x=\"226\" y=\"104\" width=\"110\" height=\"38\" rx=\"19\" style=\"fill:#fff4cc;stroke:var(--gold);stroke-width:2px\" class=\"s3\"/><text x=\"281\" y=\"128\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--ink)\" class=\"s3\">Hash map</text></svg>",
      "alt": "Three questions with answers: pairs from both ends of sorted data, use two pointers; best contiguous range, use a sliding window; need to remember what you have seen, use a hash map.",
@@ -1136,6 +1724,16 @@
     "p": "Water held = width × the **shorter** wall. Start with the widest container. Moving the taller wall inward can only shrink the width without raising the limit, so **always move the shorter wall**.\n\nFor [1, 8, 6, 2, 5, 4, 8, 3, 7], the best pair is 8 and 7, seven apart: 7 × 7 = **49**.",
     "code": "def max_area(h):\n    l, r, best = 0, len(h) - 1, 0\n    while l < r:\n        best = max(best, (r - l) * min(h[l], h[r]))\n        if h[l] < h[r]: l += 1\n        else: r -= 1\n    return best\n\nprint(max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]))",
     "out": "49",
+    "check": {
+     "q": "Walls 3 and 9 at the ends. Which pointer moves?",
+     "a": [
+      "The 3 side",
+      "Both sides",
+      "The 9 side"
+     ],
+     "ok": 0,
+     "why": "The short wall limits the water. Only replacing it can make the area bigger."
+    },
     "fig": {
      "svg": "<svg viewBox=\"0 0 340 176\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"69\" y=\"48\" width=\"238\" height=\"98\" rx=\"0\" style=\"fill:var(--sel-bg);stroke:none;stroke-width:0px\" class=\"s2\"/><rect x=\"22\" y=\"132\" width=\"26\" height=\"14\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"56\" y=\"34\" width=\"26\" height=\"112\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><rect x=\"90\" y=\"62\" width=\"26\" height=\"84\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"124\" y=\"118\" width=\"26\" height=\"28\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"158\" y=\"76\" width=\"26\" height=\"70\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"192\" y=\"90\" width=\"26\" height=\"56\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"226\" y=\"34\" width=\"26\" height=\"112\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"260\" y=\"104\" width=\"26\" height=\"42\" rx=\"3\" style=\"fill:var(--surface-2);stroke:var(--border-strong);stroke-width:2px\" class=\"s1\"/><rect x=\"294\" y=\"48\" width=\"26\" height=\"98\" rx=\"3\" style=\"fill:var(--b);stroke:var(--b);stroke-width:2px\" class=\"s1\"/><line x1=\"14\" y1=\"146\" x2=\"326\" y2=\"146\" style=\"stroke:var(--border-strong);stroke-width:2px;stroke-linecap:round\"/><text x=\"35\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">1</text><text x=\"69\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--b-ink)\" class=\"s1\">8</text><text x=\"103\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">6</text><text x=\"137\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">2</text><text x=\"171\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">5</text><text x=\"205\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">4</text><text x=\"239\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">8</text><text x=\"273\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--ink-muted)\" class=\"s1\">3</text><text x=\"307\" y=\"162\" text-anchor=\"middle\" style=\"font-size:11px;font-weight:600;fill:var(--b-ink)\" class=\"s1\">7</text><text x=\"170\" y=\"20\" text-anchor=\"middle\" style=\"font-size:12px;font-weight:700;fill:var(--b-ink)\" class=\"s3\">7 wide × 7 tall (the shorter wall) = 49</text></svg>",
      "alt": "Nine bars of heights 1, 8, 6, 2, 5, 4, 8, 3, 7. The bars of height 8 and 7, seven apart, are highlighted with water filled between them to height 7.",
@@ -1154,7 +1752,17 @@
     "k": "mistake",
     "h": "A window over negative numbers",
     "src": 2,
-    "p": "Shrinking the window works only because every number is **positive**: removing one always lowers the sum. With negative numbers that's no longer true, and the sliding window can miss the answer. Those problems need prefix sums with a hash map instead."
+    "p": "Shrinking the window works only because every number is **positive**: removing one always lowers the sum. With negative numbers that's no longer true, and the sliding window can miss the answer. Those problems need prefix sums with a hash map instead.",
+    "check": {
+     "q": "Why can't a sliding window handle [5, −3, 4] for \"sum ≥ target\"?",
+     "a": [
+      "The list is too short",
+      "Removing a number can raise the sum",
+      "Negative numbers can't be added"
+     ],
+     "ok": 1,
+     "why": "Dropping −3 makes the sum go up, so shrinking no longer always lowers it."
+    }
    },
    {
     "k": "real",
@@ -1169,8 +1777,8 @@
     "a": [
      "The taller wall",
      "The shorter wall",
-     "Both",
-     "Whichever is on the left"
+     "Both walls",
+     "Always the left"
     ],
     "ok": 1,
     "why": "Only a taller replacement for the short wall can increase the area."
@@ -1178,14 +1786,23 @@
    {
     "q": "'Smallest contiguous subarray with sum ≥ target' suggests…",
     "a": [
-     "binary search",
-     "sliding window",
-     "a stack",
-     "sorting"
+     "a binary search",
+     "a stack of sums",
+     "a sliding window",
+     "sorting the array"
     ],
-    "ok": 1,
-    "why": "Contiguous range + grow/shrink condition = sliding window."
+    "ok": 2,
+    "why": "A contiguous range with a grow/shrink condition is a sliding window."
    }
-  ]
+  ],
+  "explain": {
+   "q": "Explain how you decide between two pointers and a sliding window for a new problem.",
+   "pts": [
+    "Sorted input, or pairs compared from both ends: two pointers.",
+    "Best contiguous range that grows and shrinks under a rule: sliding window.",
+    "Say the pattern and its Big O out loud before you code."
+   ]
+  },
+  "read": 2
  }
 }

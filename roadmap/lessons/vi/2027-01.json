@@ -3,62 +3,93 @@
   "cards": {
    "0": {
     "h": "Array chứa một kiểu dữ liệu, và rất nhanh",
-    "p": "Array của NumPy là một lưới giá trị **cùng một kiểu** (`dtype` của nó), lưu trong một khối bộ nhớ. Phép toán trên nó chạy bằng code đã biên dịch thay vì qua trình thông dịch Python, nên xử lý cả array thường nhanh hơn vòng lặp hàng chục lần.\n\nBa thuộc tính cho biết bạn đang cầm gì:\n- `a.shape`: kích thước theo từng trục, như `(2, 3)`\n- `a.dtype`: kiểu của mọi giá trị, như `int64` hay `float64`\n- `a.ndim`: có bao nhiêu trục (1 với list, 2 với bảng)",
-    "cap": "List trỏ tới các object nằm rải rác trong bộ nhớ; array giữ các số cùng kiểu trong một khối, nên có thể lặp bằng code biên dịch rất nhanh."
+    "cap": "List trỏ tới các object nằm rải rác trong bộ nhớ; array giữ các số cùng kiểu trong một khối, nên có thể lặp bằng code biên dịch rất nhanh.",
+    "p": "Một list Python chứa được đủ thứ: số, chuỗi, cả list khác. Sự tự do đó tốn tốc độ. Một array NumPy là một lưới các giá trị **cùng một kiểu** (`dtype` của nó), xếp gọn trong một khối bộ nhớ, và phép toán trên nó chạy bằng code đã biên dịch. Làm việc trên cả array thường nhanh hơn vòng lặp hàng chục lần.\n\nBa thuộc tính cho bạn biết mình đang cầm cái gì:\n- `a.shape`: kích thước theo từng trục, như `(2, 3)`\n- `a.dtype`: kiểu của mọi giá trị, như `int64` hay `float64`\n- `a.ndim`: có bao nhiêu trục (1 cho một list, 2 cho một bảng)",
+    "check": {
+     "q": "Một bảng 100 căn nhà, mỗi căn 4 con số, làm thành array. `shape` của nó là gì?",
+     "why": "Hàng trước, cột sau: 100 căn nhà, mỗi căn 4 số."
+    }
    },
    "1": {
     "h": "Lấy phần tử và cắt theo mọi chiều",
-    "p": "Cắt (slice) giống list: `a[1:3]` lấy phần tử 1 và 2 (không tính phần tử cuối). Với hai trục, bạn viết `m[row, col]`, và một dấu `:` đứng riêng nghĩa là **cả trục đó**.\n\n- `m[1]` là hàng thứ hai\n- `m[:, 0]` là cột đầu tiên\n- `m[m > 2]` chỉ giữ các giá trị thỏa điều kiện (một **mặt nạ boolean**)",
     "tip": "Một slice là một **view** của cùng vùng nhớ: sửa nó là sửa bản gốc. Gọi `.copy()` khi bạn cần một array riêng.",
-    "cap": "Dấu hai chấm đứng riêng nghĩa là “cả trục này”: m[:, 0] là mọi hàng của cột 0; m[1] là hàng 1."
+    "cap": "Dấu hai chấm đứng riêng nghĩa là “cả trục này”: m[:, 0] là mọi hàng của cột 0; m[1] là hàng 1.",
+    "p": "Cắt lát giống như trên list: `a[1:3]` lấy phần tử 1 và 2, vì điểm cuối bị bỏ ra. Với hai trục bạn viết `m[row, col]`, và một dấu `:` đứng một mình nghĩa là **cả trục đó**.\n\n- `m[1]` là hàng thứ hai\n- `m[:, 0]` là cột đầu tiên\n- `m[m > 2]` chỉ giữ những giá trị thỏa điều kiện (một **boolean mask**)",
+    "check": {
+     "q": "Vẫn `m` đó, `m[:, 2]` là gì?",
+     "why": "`:` lấy mọi hàng, 2 lấy cột thứ ba: 3 ở hàng một, 6 ở hàng hai."
+    }
    },
    "2": {
     "h": "Vector hóa thay vì lặp",
-    "p": "Các toán tử áp dụng cho **mọi phần tử cùng lúc**: `prices * 1.1` tăng mọi giá thêm 10% chỉ trong một dòng.\n\n**Broadcasting** cho các array khác shape làm việc cùng nhau. NumPy xếp các shape thẳng hàng từ bên phải; mỗi cặp kích thước phải bằng nhau, hoặc một trong hai phải bằng 1. Một số đơn lẻ broadcast được với mọi thứ."
+    "p": "Muốn tăng mọi giá thêm 10%? Không cần vòng lặp: `prices * 1.1` làm với mọi phần tử cùng lúc.\n\n**Broadcasting** cho các array khác shape làm việc với nhau. NumPy xếp các shape thẳng hàng từ bên phải; mỗi cặp kích thước phải bằng nhau, hoặc một trong hai là 1. Một con số đơn lẻ broadcast được với mọi thứ.",
+    "check": {
+     "q": "Một array `(2, 3)` và một array `(3,)` có cộng được với nhau không?",
+     "a": {
+      "0": "Không, khác kích thước",
+      "1": "Có, cộng vào từng hàng",
+      "2": "Chỉ khi dùng vòng lặp"
+     },
+     "why": "Xếp từ bên phải, 3 khớp với 3, nên array (3,) được cộng vào từng hàng."
+    }
    },
    "3": {
     "h": "Một vòng lặp so với một dòng",
-    "p": "Cộng hai list một triệu số. Vòng lặp đi qua từng cặp trong Python; NumPy làm cả việc bằng code biên dịch. Đo cả hai trong Jupyter bằng `%timeit` (đó là bước 2 của bài này) và ghi lại hai con số."
-   },
-   "4": {
-    "h": "Dấu * không phải nhân ma trận",
-    "p": "Trên array, `*` nhân **từng phần tử với nhau**. Tích ma trận là `@` (bài sau).\n\nList thường lại khác nữa: `[1, 2] * 2` lặp lại list, còn `np.array([1, 2]) * 2` nhân đôi từng số. Khi kết quả trông lạ, kiểm tra xem bạn đang cầm list hay array."
+    "p": "Giờ xem tốc độ thật. Cộng hai list một triệu số: vòng lặp đi qua từng cặp bằng Python, còn NumPy làm cả việc bằng code đã biên dịch. Đo cả hai trong Jupyter bằng `%timeit` (đó là bước 2 của bài này) và ghi lại hai con số."
    },
    "5": {
+    "h": "Dấu * không phải nhân ma trận",
+    "p": "Trên array, `*` nhân **từng phần tử với nhau**. Tích ma trận là `@` (bài sau).\n\nList thường lại khác nữa: `[1, 2] * 2` lặp lại list, còn `np.array([1, 2]) * 2` nhân đôi từng số. Khi kết quả trông lạ, kiểm tra xem bạn đang cầm list hay array.",
+    "check": {
+     "q": "Trên một list thường, `[3, 4] * 2` cho ra gì?",
+     "a": {
+      "1": "Báo lỗi"
+     },
+     "why": "Trên list, * lặp lại list đó. Chỉ array mới nhân đôi từng số."
+    }
+   },
+   "6": {
     "h": "Mọi thư viện AI đều nói ngôn ngữ array",
     "p": "Shape của NumPy là ngôn ngữ chung của công việc dữ liệu:\n- scikit-learn nhận một bảng `X` có shape `(n_samples, n_features)`\n- một batch ảnh màu thường là `(batch, height, width, 3)`\n- cột của pandas và tensor của PyTorch theo cùng ý tưởng truy cập\n\nĐọc một shape và biết mỗi trục nghĩa là gì là kỹ năng bạn sẽ dùng hằng tuần."
+   },
+   "4": {
+    "h": "Lọc ra nhà rẻ",
+    "p": "Bạn có một array giá nhà và chỉ muốn những giá dưới 700. Dùng boolean mask, giống `m[m > 2]` ở trên. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Điều kiện tạo ra một mask True/False, và lấy chỉ số bằng nó sẽ giữ các phần tử True."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích cho một người bạn vì sao `prices * 1.1` trên array NumPy hơn hẳn một vòng for.",
+   "pts": {
+    "0": "Array giữ một kiểu giá trị trong một khối bộ nhớ.",
+    "1": "Phép nhân chạy bằng code đã biên dịch trên mọi phần tử cùng lúc, không có vòng lặp Python.",
+    "2": "Thường nhanh hơn hàng chục lần, mà chỉ một dòng ngắn."
    }
   },
   "quiz": {
    "0": {
-    "q": "Vì sao NumPy nhanh hơn vòng lặp Python khi cộng hai list số?",
+    "q": "Vì sao NumPy cộng hai list số nhanh hơn vòng lặp Python?",
     "a": {
-     "0": "Nó luôn dùng nhiều nhân CPU hơn",
-     "1": "Nó chạy vòng lặp bằng code biên dịch trên một khối bộ nhớ có kiểu cố định",
-     "2": "Nó bỏ qua vài số",
-     "3": "List Python không chứa được số"
+     "0": "Nó luôn dùng hết các nhân CPU",
+     "1": "Nó bỏ qua một số con số",
+     "2": "Nó chạy code biên dịch trên một khối",
+     "3": "List không lưu số tốt được"
     },
     "why": "Phép toán vector hóa tránh được chi phí xử lý từng phần tử của Python."
    },
    "1": {
-    "q": "Với m = np.arange(6).reshape(2, 3), m[:, 0] là gì?",
-    "a": {
-     "0": "[0 1 2]",
-     "1": "[0 3]",
-     "2": "[3 4 5]",
-     "3": "0"
-    },
-    "why": ": nghĩa là mọi hàng; 0 là cột đầu tiên."
+    "q": "Với `m = np.arange(6).reshape(2, 3)`, `m[:, 0]` là gì?",
+    "why": "`:` là mọi hàng; 0 là cột đầu tiên."
    },
    "2": {
-    "q": "np.array([1, 2, 3]) * 2 cho ra gì?",
+    "q": "`np.array([1, 2, 3]) * 2` cho ra gì?",
     "a": {
-     "0": "[1 2 3 1 2 3]",
-     "1": "[2 4 6]",
-     "2": "Một lỗi",
-     "3": "12"
+     "1": "Báo lỗi"
     },
-    "why": "Phép tính làm theo từng phần tử (list thì sẽ lặp lại)."
+    "why": "Phép toán tính theo từng phần tử (list thì sẽ lặp lại)."
    }
   }
  },
@@ -66,60 +97,89 @@
   "cards": {
    "0": {
     "h": "Ma trận là một phép di chuyển",
-    "p": "Ma trận 2×2 mô tả một phép biến đổi mặt phẳng. Các **cột** của nó cho biết hai mũi tên cơ sở rơi vào đâu: cột đầu là nơi (1, 0) đến, cột thứ hai là nơi (0, 1) đến.\n\nNhân ma trận với một vector là di chuyển vector đó. Ma trận dưới đây xoay mọi thứ 90° ngược chiều kim đồng hồ.",
-    "cap": "Ma trận R đưa mũi tên (1, 0) tới (0, 1): mọi điểm trên mặt phẳng xoay 90°."
+    "cap": "Ma trận R đưa mũi tên (1, 0) tới (0, 1): mọi điểm trên mặt phẳng xoay 90°.",
+    "p": "Tạm quên lưới số đi. Một ma trận 2×2 là một **phép di chuyển** cả mặt phẳng. Các **cột** của nó cho biết hai mũi tên cơ sở đến đâu: cột đầu là chỗ (1, 0) đến, cột hai là chỗ (0, 1) đến.\n\nNhân ma trận với một vector là di chuyển vector đó. Ma trận dưới đây xoay mọi thứ 90° ngược chiều kim đồng hồ.",
+    "check": {
+     "q": "Vẫn `R` đó, (0, 1) đến đâu?",
+     "why": "Đó là cột thứ hai của R: (0, 1) xoay 90° ngược chiều kim đồng hồ thì chỉ sang trái."
+    }
    },
    "1": {
     "h": "Nhân = làm phép này rồi đến phép kia",
-    "p": "`A @ B` nghĩa là **làm B trước, rồi A**. Mỗi phần tử của kết quả là tích vô hướng của một hàng của A với một cột của B, nên hai kích thước ở giữa phải khớp:\n- (m×**n**) @ (**n**×p) cho ra (m×p)\n- (3×2) @ (2×4) cho ra (3×4)\n\nThứ tự quan trọng: xoay rồi kéo xiên khác với kéo xiên rồi xoay, nên `A @ B` thường khác `B @ A`. Tuy vậy nó có tính kết hợp: `(A @ B) @ C` bằng `A @ (B @ C)`."
+    "p": "`A @ B` nghĩa là **làm B trước, rồi đến A**. Mỗi phần tử của kết quả là một hàng của A nhân vô hướng với một cột của B, nên các kích thước bên trong phải khớp:\n- (m×**n**) @ (**n**×p) cho ra (m×p)\n- (3×2) @ (2×4) cho ra (3×4)\n\nThứ tự quan trọng: xoay rồi trượt khác trượt rồi xoay, nên `A @ B` thường khác `B @ A`. Nhưng nó có tính kết hợp: `(A @ B) @ C` bằng `A @ (B @ C)`.",
+    "check": {
+     "q": "A là 5×3 và B là 3×2. `A @ B` có shape gì?",
+     "why": "Hai số 3 bên trong khớp và biến mất; kích thước bên ngoài ở lại: 5×2."
+    }
    },
    "2": {
     "h": "Nhân hai ma trận 2×2 bằng tay",
-    "p": "Lấy A = [[1, 2], [3, 4]] và B = [[5, 6], [7, 8]]. Góc trên bên trái của `A @ B` là hàng 1 của A với cột 1 của B: 1×5 + 2×7 = **19**. Làm đủ bốn ô được [[19, 22], [43, 50]].\n\nGiờ đến `B @ A`: góc trên bên trái là 5×1 + 6×3 = **23**. Đã khác rồi, đó là bằng chứng thứ tự quan trọng.",
-    "cap": "Mỗi phần tử của kết quả là tích vô hướng của một hàng của A với một cột của B."
-   },
-   "3": {
-    "h": "Định thức và ma trận nghịch đảo",
-    "p": "**Định thức** là mức ma trận phóng to diện tích. Với [[a, b], [c, d]] nó bằng a×d − b×c. Với A ở trên: 1×4 − 2×3 = −2, nên diện tích gấp đôi và mặt phẳng bị lật (dấu trừ).\n\nNếu định thức bằng **0**, ma trận ép mặt phẳng thành một đường thẳng hay một điểm. Thông tin bị mất, nên không có ma trận nghịch đảo nào hoàn tác được.",
-    "tip": "Sai số nhỏ xíu trong −2.0000000000000004 là làm tròn số thực bình thường. So sánh bằng `np.isclose`, đừng dùng `==`."
+    "cap": "Mỗi phần tử của kết quả là tích vô hướng của một hàng của A với một cột của B.",
+    "p": "Lấy A = [[1, 2], [3, 4]] và B = [[5, 6], [7, 8]]. Góc trên bên trái của `A @ B` là hàng 1 của A với cột 1 của B: 1×5 + 2×7 = **19**. Làm đủ bốn ô ra [[19, 22], [43, 50]].\n\nGiờ thử `B @ A`: góc trên bên trái là 5×1 + 6×3 = **23**. Khác ngay rồi, chứng tỏ thứ tự quan trọng."
    },
    "4": {
-    "h": "Shape không khớp",
-    "p": "`(3×2) @ (3×2)` lỗi: hai kích thước ở giữa là 2 và 3. NumPy ném `ValueError` nêu rõ chỗ không khớp.\n\nTrước khi nhân, viết hai shape cạnh nhau và kiểm tra cặp ở giữa. Thường cách sửa là **chuyển vị**: `X.T` biến (3×2) thành (2×3)."
+    "h": "Định thức và ma trận nghịch đảo",
+    "tip": "Sai số nhỏ xíu trong −2.0000000000000004 là làm tròn số thực bình thường. So sánh bằng `np.isclose`, đừng dùng `==`.",
+    "p": "**Định thức** cho biết ma trận phóng to diện tích bao nhiêu lần. Với [[a, b], [c, d]] nó là a×d − b×c. Với A ở trên: 1×4 − 2×3 = −2, nên diện tích gấp đôi và mặt phẳng bị lật (đó là dấu trừ).\n\nNếu định thức bằng **0**, ma trận ép mặt phẳng xuống một đường thẳng hoặc một điểm. Thông tin bị mất, nên không có nghịch đảo nào hoàn tác được.",
+    "check": {
+     "q": "Định thức của [[2, 4], [1, 2]] là bao nhiêu?",
+     "why": "2×2 − 4×1 = 0, nên nó ép mặt phẳng xuống một đường và không có nghịch đảo."
+    }
    },
    "5": {
+    "h": "Shape không khớp",
+    "p": "`(3×2) @ (3×2)` lỗi: hai kích thước ở giữa là 2 và 3. NumPy ném `ValueError` nêu rõ chỗ không khớp.\n\nTrước khi nhân, viết hai shape cạnh nhau và kiểm tra cặp ở giữa. Thường cách sửa là **chuyển vị**: `X.T` biến (3×2) thành (2×3).",
+    "check": {
+     "q": "X là 3×2. Cái nào chạy được?",
+     "why": "X.T là 2×3, nên (2×3) @ (3×2) khớp và cho ra 2×2."
+    }
+   },
+   "6": {
     "h": "Mạng neural phần lớn là các tích ma trận",
     "p": "Một lớp của mạng neural tính `W @ x + b`: một ma trận trọng số đã học nhân với đầu vào, cộng thêm bias. Một model có hàng triệu trọng số, bên dưới, là một chuỗi dài các phép nhân như vậy.\n\nAttention trong mô hình ngôn ngữ bắt đầu bằng `Q @ K.T`, một ma trận cho biết mỗi từ nên chú ý đến mọi từ khác bao nhiêu. Đó là lý do GPU, thứ nhân ma trận rất nhanh, chạy được AI."
+   },
+   "3": {
+    "h": "Tự tính một ô",
+    "p": "Vẫn A và B đó. Tự tính ô dưới bên trái của `A @ B`: hàng 2 của A với cột 1 của B. Làm ra giấy trước khi nhìn đáp án.",
+    "check": {
+     "q": "Ô dưới bên trái của `A @ B` bằng bao nhiêu?",
+     "why": "Hàng 2 của A là (3, 4), cột 1 của B là (5, 7): 3×5 + 4×7 = 15 + 28 = 43."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao `A @ B` và `B @ A` có thể cho kết quả khác nhau.",
+   "pts": {
+    "0": "Ma trận là một phép di chuyển mặt phẳng, và `A @ B` nghĩa là làm B trước, rồi A.",
+    "1": "Làm hai phép di chuyển theo thứ tự khác có thể kết thúc ở chỗ khác, như xoay rồi trượt so với trượt rồi xoay.",
+    "2": "Nên phép nhân ma trận không giao hoán, dù nó có tính kết hợp."
    }
   },
   "quiz": {
    "0": {
-    "q": "A là 3×2 và B là 2×4. A @ B có shape gì?",
+    "q": "A là 3×2 và B là 2×4. `A @ B` có shape gì?",
     "a": {
-     "0": "2×2",
-     "1": "3×4",
-     "2": "4×3",
      "3": "Không được phép"
     },
-    "why": "Kích thước ở giữa (2) khớp; kết quả lấy hai kích thước ngoài."
+    "why": "Kích thước bên trong (2) khớp; kết quả lấy kích thước bên ngoài."
    },
    "1": {
-    "q": "Nói chung, A @ B bằng B @ A.",
+    "q": "Nói chung, `A @ B` có bằng `B @ A` không?",
     "a": {
-     "0": "Đúng",
-     "1": "Sai"
+     "0": "Có, luôn luôn",
+     "1": "Không, thường là không"
     },
-    "why": "Thứ tự các phép biến đổi làm thay đổi kết quả."
+    "why": "Thứ tự các phép di chuyển làm thay đổi kết quả."
    },
    "2": {
     "q": "Định thức bằng 0 nghĩa là ma trận…",
     "a": {
-     "0": "là ma trận đơn vị",
-     "1": "ép dẹt không gian và không có nghịch đảo",
+     "0": "ép dẹt không gian, không nghịch đảo",
+     "1": "là ma trận đơn vị",
      "2": "nhân đôi mọi vector",
-     "3": "đối xứng"
+     "3": "giống hệt bản lật của nó"
     },
-    "why": "Diện tích về 0, nên không thể hoàn tác."
+    "why": "Diện tích về 0, nên không hoàn tác được."
    }
   }
  },
@@ -127,60 +187,90 @@
   "cards": {
    "0": {
     "h": "Đừng kiểm tra mọi cặp",
-    "p": "Kiểm tra mọi cặp trong list n phần tử tốn khoảng n²/2 phép so sánh: **O(n²)**. Trên một array **đã sắp xếp** bạn làm được tốt hơn.\n\nĐặt một con trỏ ở mỗi đầu. Nếu tổng quá nhỏ, dời con trỏ trái sang phải (đến số lớn hơn). Nếu quá lớn, dời con trỏ phải sang trái. Mỗi lần dời loại bỏ cả một hàng các cặp, nên một lượt là đủ: **O(n)**."
+    "p": "Giả sử bạn cần hai số trong list cộng lại bằng 9. Kiểm tra mọi cặp trong n phần tử mất khoảng n²/2 phép so sánh: **O(n²)**. Nhưng nếu array đã **được sắp xếp**, bạn làm tốt hơn nhiều.\n\nĐặt một con trỏ ở mỗi đầu. Tổng nhỏ quá? Dời con trỏ trái sang phải, đến số lớn hơn. Lớn quá? Dời con trỏ phải sang trái. Mỗi lần dời loại được cả một hàng cặp, nên một lượt là đủ: **O(n)**.",
+    "check": {
+     "q": "List đã sắp xếp, hai con trỏ ở 4 và 20, target 30. Tổng là 24. Dời con trỏ nào?",
+     "a": {
+      "0": "Trái sang phải",
+      "1": "Cả hai vào trong",
+      "2": "Phải sang trái"
+     },
+     "why": "24 nhỏ quá, và dời con trỏ trái đến số lớn hơn là cách duy nhất để tăng tổng."
+    }
    },
    "1": {
     "h": "Two Sum II, từng bước",
-    "p": "numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: tổng 17, quá lớn, nên right dời sang trái\n- left = 2, right = 11: tổng 13, vẫn quá lớn\n- left = 2, right = 7: tổng **9**, tìm thấy\n\nĐề bài đếm vị trí từ 1, nên đáp án là [1, 2].",
-    "cap": "Mỗi lần “quá lớn” dời R sang trái một bước. Ba bước thay vì kiểm tra cả sáu cặp."
+    "cap": "Mỗi lần “quá lớn” dời R sang trái một bước. Ba bước thay vì kiểm tra cả sáu cặp.",
+    "p": "Cùng đi từng bước nhé: numbers = [2, 7, 11, 15], target = 9.\n- left = 2, right = 15: tổng 17, quá lớn, nên right dời sang trái\n- left = 2, right = 11: tổng 13, vẫn quá lớn\n- left = 2, right = 7: tổng **9**, tìm thấy\n\nĐề bài đếm vị trí từ 1, nên đáp án là [1, 2]."
    },
    "2": {
     "h": "Palindrome: đi dần vào trong",
-    "p": "So sánh hai ký tự ngoài cùng và dời cả hai con trỏ vào trong. Bỏ qua mọi thứ không phải chữ hoặc số, và so sánh ở dạng chữ thường. Nếu mọi cặp đều khớp trước khi hai con trỏ gặp nhau, đó là palindrome."
-   },
-   "3": {
-    "h": "3Sum: sắp xếp, cố định một số, dùng hai con trỏ cho phần còn lại",
-    "p": "Sắp xếp trước. Với mỗi chỉ số i, chạy hai con trỏ trên phần **sau** i, tìm một cặp có tổng bằng −nums[i].\n\nĐể tránh bộ ba trùng, bỏ qua giá trị i bằng giá trị trước nó, và sau khi tìm thấy thì dời cả hai con trỏ qua các phần tử bằng nhau bên cạnh. Mỗi i tốn O(n), nên tổng là **O(n²)**, giảm từ O(n³) khi kiểm tra mọi bộ ba."
+    "p": "Vẫn hai con trỏ, việc khác. Để kiểm tra palindrome, so hai ký tự ngoài cùng rồi bước cả hai con trỏ vào trong. Bỏ qua thứ gì không phải chữ hay số, và so ở dạng chữ thường. Nếu mọi cặp đều khớp trước khi hai con trỏ gặp nhau, đó là palindrome.",
+    "check": {
+     "q": "`is_pal(\"Race car!\")` trả về gì?",
+     "a": {
+      "1": "Báo lỗi"
+     },
+     "why": "Bỏ qua dấu cách và dấu !, so ở chữ thường, nó đọc là racecar cả hai chiều."
+    }
    },
    "4": {
-    "h": "Con trỏ trên dữ liệu chưa sắp xếp",
-    "p": "Hai con trỏ từ hai đầu chỉ chạy được vì array đã sắp xếp: dời con trỏ trái luôn làm tổng lớn hơn. Trên dữ liệu chưa sắp xếp, lời hứa đó mất và bạn sẽ bỏ sót đáp án.\n\n- Sắp xếp trước (O(n log n)) khi đề bài cho phép\n- Hoặc dùng hash map, như bài Two Sum gốc\n- Lặp với `while l < r`, không phải `<=`, để một số không bao giờ ghép với chính nó"
+    "h": "3Sum: sắp xếp, cố định một số, dùng hai con trỏ cho phần còn lại",
+    "p": "3Sum yêu cầu mọi bộ ba cộng lại bằng 0. Sắp xếp trước. Rồi với mỗi chỉ số i, chạy hai con trỏ trên phần **sau** i, tìm một cặp có tổng bằng −nums[i].\n\nĐể tránh bộ ba trùng, bỏ qua giá trị i bằng giá trị ngay trước nó, và sau khi khớp thì dời cả hai con trỏ qua các số bằng nhau bên cạnh. Mỗi i tốn O(n), nên tổng là **O(n²)**, giảm từ O(n³) nếu kiểm tra mọi bộ ba.",
+    "check": {
+     "q": "Trong 3Sum, nums[i] là −4. Hai con trỏ tìm cặp có tổng bằng bao nhiêu?",
+     "why": "Ba số phải cộng lại bằng 0, nên hai số kia cần có tổng là 4."
+    }
    },
    "5": {
+    "h": "Con trỏ trên dữ liệu chưa sắp xếp",
+    "p": "Hai con trỏ từ hai đầu chỉ chạy được vì array đã sắp xếp: dời con trỏ trái luôn làm tổng lớn hơn. Trên dữ liệu chưa sắp xếp, lời hứa đó mất, và bạn sẽ bỏ sót đáp án.\n\n- Sắp xếp trước (O(n log n)) khi đề cho phép\n- Hoặc dùng hash map, như bài Two Sum gốc\n- Lặp bằng `while l < r`, không phải `<=`, để một số không bao giờ ghép với chính nó"
+   },
+   "6": {
     "h": "Pattern này xuất hiện ở đâu",
-    "p": "Gộp hai list đã sắp xếp (trái tim của merge sort), bỏ phần tử trùng trong dữ liệu đã sắp xếp, và so sánh hai danh sách kết quả đã xếp hạng đều dùng hai con trỏ. Trong phỏng vấn đây là một trong những pattern được hỏi đầu tiên, vì nó cho thấy bạn biết đổi một vòng lặp lồng nhau lấy một lượt duy nhất."
+    "p": "Trộn hai list đã sắp xếp (trái tim của merge sort), xóa phần tử trùng trong dữ liệu đã sắp xếp, và so hai list kết quả đã xếp hạng đều đi bằng hai con trỏ. Trong phỏng vấn, đây là một trong những pattern được hỏi đầu tiên, vì nó cho thấy bạn đổi được vòng lặp lồng nhau thành một lượt."
+   },
+   "3": {
+    "h": "Đảo ngược list tại chỗ",
+    "p": "Hai con trỏ từ hai đầu cũng đảo ngược được một list mà không tạo list mới: đổi chỗ hai đầu, bước vào trong, lặp lại. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Đổi chỗ hai đầu trong một dòng. Chỉ `a[l] = a[r]` thì mất giá trị bên trái."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao hai con trỏ giải Two Sum trong một lượt, nhưng chỉ trên array đã sắp xếp.",
+   "pts": {
+    "0": "Bắt đầu với một con trỏ ở mỗi đầu và xem tổng của chúng.",
+    "1": "Nhỏ quá thì dời trái đến số lớn hơn. Lớn quá thì dời phải đến số nhỏ hơn. Mỗi lần dời loại được cả một nhóm cặp.",
+    "2": "Lập luận đó chỉ đúng vì array đã sắp xếp; trên dữ liệu chưa sắp xếp bạn sẽ bỏ qua đáp án thật."
    }
   },
   "quiz": {
    "0": {
-    "q": "Hai con trỏ trên array đã sắp xếp: tổng quá nhỏ. Bạn dời…",
+    "q": "Hai con trỏ trên array đã sắp xếp: tổng nhỏ quá. Bạn dời…",
     "a": {
      "0": "con trỏ phải sang trái",
-     "1": "con trỏ trái sang phải",
-     "2": "cả hai con trỏ",
+     "1": "cả hai con trỏ",
+     "2": "con trỏ trái sang phải",
      "3": "không dời, làm lại từ đầu"
     },
-    "why": "Dời con trỏ trái sang phải làm tổng tăng."
+    "why": "Dời con trỏ trái sang phải sẽ chọn số lớn hơn, nên tổng tăng."
    },
    "1": {
     "q": "Phải làm gì trước khi dùng hai con trỏ cho 3Sum?",
     "a": {
-     "0": "Đảo ngược array",
-     "1": "Sắp xếp nó",
-     "2": "Bỏ nó vào set",
-     "3": "Không cần gì"
+     "0": "Sắp xếp",
+     "1": "Đảo ngược",
+     "2": "Tạo một set",
+     "3": "Không gì cả"
     },
     "why": "Hai con trỏ dựa vào thứ tự đã sắp xếp."
    },
    "2": {
     "q": "Độ phức tạp thời gian của cách giải 3Sum ở trên?",
-    "a": {
-     "0": "O(n)",
-     "1": "O(n log n)",
-     "2": "O(n²)",
-     "3": "O(n³)"
-    },
-    "why": "Một lượt quét con trỏ O(n) cho mỗi điểm bắt đầu trong n điểm."
+    "why": "Một lượt quét O(n) bằng con trỏ cho mỗi điểm bắt đầu trong n điểm."
    }
   }
  },
@@ -188,62 +278,87 @@
   "cards": {
    "0": {
     "h": "DataFrame là một bảng",
-    "p": "**DataFrame** có các hàng và các cột có tên. Mỗi cột là một **Series**: một kiểu giá trị, với nhãn hàng (**index**) ở bên cạnh. `pd.read_csv` biến một file CSV thành DataFrame.",
-    "cap": "DataFrame là các hàng có nhãn (index) và các cột có tên; mỗi cột đứng riêng là một Series."
+    "cap": "DataFrame là các hàng có nhãn (index) và các cột có tên; mỗi cột đứng riêng là một Series.",
+    "p": "Hình dung một bảng tính các vụ bán nhà ở Melbourne: mỗi hàng là một vụ bán, các cột như Suburb và Price. Trong pandas đó là một **DataFrame**. Mỗi cột là một **Series**: một kiểu giá trị, với nhãn hàng (**index**) nằm dọc bên cạnh. `pd.read_csv` biến một file CSV thành DataFrame.",
+    "check": {
+     "q": "`df[\"Suburb\"]` là gì?",
+     "a": {
+      "1": "Một list",
+      "0": "Một Series",
+      "2": "Một DataFrame"
+     },
+     "why": "Một cột đứng riêng là một Series."
+    }
    },
    "1": {
     "h": "Nhìn qua một lượt",
-    "p": "Trước khi hỏi bất cứ gì, dành một phút cho bốn lệnh:\n- `df.shape`: bao nhiêu hàng và cột\n- `df.head()`: năm hàng đầu, để thấy giá trị thật\n- `df.info()`: kiểu của mỗi cột và bao nhiêu giá trị **không bị thiếu**\n- `df.describe()`: số lượng, trung bình, độ phân tán và tứ phân vị của các cột số",
-    "tip": "Nếu một cột số hiện là `object` trong `info()`, có hàng đang chứa chữ (như \"$1,200\"). Sửa nó trước khi tính toán."
+    "tip": "Nếu một cột số hiện là `object` trong `info()`, có hàng đang chứa chữ (như \"$1,200\"). Sửa nó trước khi tính toán.",
+    "p": "Trước khi hỏi gì, dành một phút cho bốn lệnh:\n- `df.shape`: có bao nhiêu hàng và cột\n- `df.head()`: năm hàng đầu, để thấy giá trị thật\n- `df.info()`: kiểu của từng cột và có bao nhiêu giá trị **không bị thiếu**\n- `df.describe()`: số lượng, trung bình, độ phân tán và tứ phân vị của các cột số",
+    "check": {
+     "q": "Bạn muốn biết cột nào có giá trị bị thiếu. Dùng lệnh nào?",
+     "why": "info() cho thấy số giá trị không thiếu của từng cột, nên chỗ hổng lộ ra ngay."
+    }
    },
    "2": {
     "h": "Chọn hàng và cột",
-    "p": "- `df[\"Price\"]` là một cột (một Series)\n- `df[[\"Suburb\", \"Price\"]]` là một DataFrame nhỏ hơn (để ý hai lớp ngoặc vuông)\n- `df.loc[rows, cols]` chọn theo **nhãn**; `df.iloc[rows, cols]` chọn theo **vị trí**\n- một điều kiện chọn hàng: `df[df[\"Price\"] < 600_000]`"
+    "p": "- `df[\"Price\"]` là một cột (một Series)\n- `df[[\"Suburb\", \"Price\"]]` là một DataFrame nhỏ hơn (để ý hai lớp ngoặc vuông)\n- `df.loc[rows, cols]` chọn theo **nhãn**; `df.iloc[rows, cols]` chọn theo **vị trí**\n- một điều kiện chọn hàng: `df[df[\"Price\"] < 600_000]`",
+    "check": {
+     "q": "Cái nào lấy 3 hàng đầu theo vị trí?",
+     "why": "iloc làm việc theo vị trí và bỏ điểm cuối ra, giống cắt list."
+    }
    },
    "3": {
     "h": "Gom nhóm và tổng hợp",
-    "p": "`groupby` **tách** bảng theo một cột, **áp** một phép tổng hợp cho mỗi nhóm và **ghép** các kết quả lại. Đó là phiên bản pandas của `GROUP BY` trong SQL.",
-    "cap": "groupby tách các hàng theo một cột, tổng hợp từng nhóm, và ghép kết quả thành một bảng nhỏ."
+    "cap": "groupby tách các hàng theo một cột, tổng hợp từng nhóm, và ghép kết quả thành một bảng nhỏ.",
+    "p": "`groupby` **chia** bảng theo một cột, **áp** một phép tóm tắt cho từng nhóm, rồi **gộp** kết quả lại. Đó là phiên bản pandas của `GROUP BY` trong SQL."
    },
    "4": {
     "h": "Trả lời một câu hỏi trong bốn dòng",
-    "p": "Câu hỏi: “năm suburb nào có giá trung vị nhà 3 phòng ngủ rẻ nhất?” Lọc, gom nhóm, tổng hợp, sắp xếp:"
+    "p": "Câu hỏi: năm suburb nào có giá trung vị nhà 3 phòng ngủ rẻ nhất? Đọc chuỗi lệnh từ trên xuống: lọc, nhóm, tóm tắt, sắp xếp."
+   },
+   "6": {
+    "h": "and, or và thiếu ngoặc",
+    "p": "`and` và `or` của Python không chạy trên cả cột. Dùng `&` (và), `|` (hoặc) và `~` (phủ định), và đặt **mỗi điều kiện trong ngoặc**, vì `&` có độ ưu tiên cao hơn `<`.\n\n- Sai: `df[df[\"Rooms\"] == 3 and df[\"Price\"] < 8e5]`\n- Đúng: `df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 8e5)]`",
+    "check": {
+     "q": "Nhà ở Carlton HOẶC Fitzroy. Cái nào chạy đúng?",
+     "why": "Dùng | cho \"hoặc\", và đặt ngoặc quanh từng điều kiện."
+    }
    },
    "5": {
-    "h": "and, or và thiếu ngoặc",
-    "p": "`and` và `or` của Python không chạy trên cả cột. Dùng `&` (và), `|` (hoặc) và `~` (phủ định), và đặt **mỗi điều kiện trong ngoặc**, vì `&` có độ ưu tiên cao hơn `<`.\n\n- Sai: `df[df[\"Rooms\"] == 3 and df[\"Price\"] < 8e5]`\n- Đúng: `df[(df[\"Rooms\"] == 3) & (df[\"Price\"] < 8e5)]`"
+    "h": "Giá trung bình theo số phòng",
+    "p": "Đến lượt bạn: giá trung bình cho mỗi số phòng. Cùng dạng với chuỗi lệnh ở trên. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Bạn chia theo cột mà bạn muốn mỗi giá trị một hàng: Rooms. Rồi tóm tắt Price."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích từng bước `df.groupby(\"Suburb\")[\"Price\"].median()` làm gì.",
+   "pts": {
+    "0": "Nó chia bảng thành một nhóm cho mỗi suburb.",
+    "1": "Với mỗi nhóm, nó lấy cột Price và tìm trung vị.",
+    "2": "Nó gộp kết quả thành một Series: suburb sang giá trung vị."
    }
   },
   "quiz": {
    "0": {
-    "q": "Lệnh nào cho biết kiểu các cột và số giá trị bị thiếu?",
-    "a": {
-     "0": "df.head()",
-     "1": "df.info()",
-     "2": "df.shape",
-     "3": "df.columns"
-    },
-    "why": "info() liệt kê dtype và số giá trị không rỗng của mỗi cột."
+    "q": "Lệnh nào cho biết kiểu của các cột và số giá trị bị thiếu?",
+    "why": "info() liệt kê dtype và số giá trị không rỗng của từng cột."
    },
    "1": {
-    "q": "df[df[\"Price\"] < 600_000] trả về…",
+    "q": "`df[df[\"Price\"] < 600_000]` trả về…",
     "a": {
-     "0": "một cột True/False",
-     "1": "chỉ những hàng có Price dưới 600,000",
-     "2": "cột Price",
-     "3": "một lỗi"
+     "0": "các hàng dưới 600,000",
+     "1": "một cột True/False",
+     "2": "chỉ cột Price",
+     "3": "lần nào cũng báo lỗi"
     },
-    "why": "Một điều kiện boolean bên trong [] dùng để lọc hàng."
+    "why": "Một điều kiện True/False trong [] sẽ lọc hàng."
    },
    "2": {
     "q": "Giá trung vị theo từng suburb là…",
-    "a": {
-     "0": "df.median(\"Suburb\")",
-     "1": "df.groupby(\"Suburb\")[\"Price\"].median()",
-     "2": "df[\"Suburb\"].median()",
-     "3": "df.sort_values(\"Price\")"
-    },
-    "why": "Gom nhóm theo suburb, rồi tổng hợp cột Price."
+    "why": "Nhóm theo suburb, rồi tóm tắt cột Price."
    }
   }
  },
@@ -251,11 +366,29 @@
   "cards": {
    "0": {
     "h": "Bắt đầu bằng một câu hỏi",
-    "p": "Viết nó ở đầu notebook. Một câu hỏi tốt nêu rõ **cái gì**, **ở đâu** và **bạn sẽ đo nó thế nào**.\n- Mơ hồ: “Nhà đất Melbourne đang thế nào?”\n- Trả lời được: “Những suburb nào ở Melbourne dưới $800k có nhiều nhà 3 phòng ngủ nhất?”\n\nMỗi bước làm sạch và mỗi biểu đồ đều nên phục vụ đúng câu hỏi đó."
+    "p": "Mở một dataset mà không có câu hỏi, bạn sẽ vẽ hai mươi biểu đồ chẳng nói lên gì. Nên hãy viết câu hỏi ở đầu notebook trước. Một câu hỏi tốt nêu rõ **cái gì**, **ở đâu** và **bạn đo nó thế nào**.\n- Mơ hồ: Nhà ở Melbourne đang thế nào?\n- Trả lời được: Những suburb nào ở Melbourne dưới $800k có nhiều nhà 3 phòng ngủ nhất?\n\nMọi bước làm sạch và mọi biểu đồ đều phải phục vụ đúng câu hỏi đó.",
+    "check": {
+     "q": "Câu hỏi nào một notebook thật sự trả lời được?",
+     "a": {
+      "0": "Nhà ở Melbourne có tốt không?",
+      "1": "Giá trung vị theo tháng, 2016-17?",
+      "2": "Người mua muốn gì?"
+     },
+     "why": "Nó nói rõ đo cái gì (giá trung vị), ở đâu và khi nào, nên dữ liệu trả lời được."
+    }
    },
    "1": {
     "h": "Làm sạch trước khi đếm",
-    "p": "- **Giá trị thiếu:** `df.isna().sum()` đếm chúng theo từng cột. Bỏ hoặc điền chúng có chủ đích, và viết một dòng giải thích vì sao.\n- **Kiểu dữ liệu:** ngày tháng dùng `pd.to_datetime`, số dùng `pd.to_numeric(errors=\"coerce\")`\n- **Trùng lặp:** `df.duplicated().sum()`, rồi `df.drop_duplicates()`"
+    "p": "- **Giá trị thiếu:** `df.isna().sum()` đếm chúng theo từng cột. Bỏ hoặc điền chúng có chủ đích, và viết một dòng giải thích vì sao.\n- **Kiểu dữ liệu:** ngày tháng dùng `pd.to_datetime`, số dùng `pd.to_numeric(errors=\"coerce\")`\n- **Trùng lặp:** `df.duplicated().sum()`, rồi `df.drop_duplicates()`",
+    "check": {
+     "q": "Cột Price chứa chữ kiểu \"$1,200\". Nếu tính trung bình ngay thì sao?",
+     "a": {
+      "0": "Ra đúng giá trung bình",
+      "1": "Báo lỗi hoặc ra sai",
+      "2": "pandas tự sửa giùm"
+     },
+     "why": "Chữ không phải số. Chuyển kiểu cột trước, không thì phép toán hỏng."
+    }
    },
    "2": {
     "h": "Từ câu hỏi đến câu trả lời",
@@ -263,8 +396,16 @@
    },
    "3": {
     "h": "Chọn biểu đồ đúng việc",
+    "cap": "Chọn biểu đồ theo câu hỏi: so sánh, theo dõi theo thời gian, hay xem độ phân bố.",
     "p": "- **Cột:** so sánh các nhóm (số nhà theo suburb)\n- **Đường:** thay đổi theo thời gian (giá trung vị theo tháng)\n- **Histogram:** giá trị phân bố thế nào (mọi mức giá)\n\nBiểu đồ nào cũng có tiêu đề và trục có nhãn, kèm đơn vị.",
-    "cap": "Chọn biểu đồ theo câu hỏi: so sánh, theo dõi theo thời gian, hay xem độ phân bố."
+    "check": {
+     "q": "Bạn muốn cho thấy diện tích đất phân bố thế nào trên mọi căn nhà. Dùng biểu đồ nào?",
+     "why": "Histogram đếm có bao nhiêu giá trị rơi vào mỗi khoảng: đó chính là độ phân bố.",
+     "a": {
+      "0": "Cột",
+      "1": "Đường"
+     }
+    }
    },
    "4": {
     "h": "Biểu đồ gây hiểu lầm",
@@ -272,27 +413,34 @@
    },
    "5": {
     "h": "Hoàn thiện như dân chuyên nghiệp",
-    "p": "Kết thúc bằng **ba câu kết luận** mà người không biết code cũng đọc được, mỗi câu có một biểu đồ làm bằng chứng. Rồi push notebook lên GitHub kèm README ngắn: câu hỏi, link dataset và cách chạy.\n\nĐừng commit file CSV lớn: hãy dẫn link đến dataset. Notebook này là bằng chứng đầu tiên của bạn cho nhà tuyển dụng."
+    "p": "Kết thúc bằng **ba câu kết luận** mà người không biết code cũng đọc được, mỗi câu có một biểu đồ làm chứng. Rồi push notebook lên GitHub kèm một README ngắn: câu hỏi, link dataset và cách chạy.\n\nĐừng commit file CSV lớn: link tới dataset thay vào đó. Notebook này là bằng chứng đầu tiên của bạn cho nhà tuyển dụng."
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao phải viết câu hỏi trước khi làm sạch hay vẽ bất cứ gì.",
+   "pts": {
+    "0": "Câu hỏi cho biết cần đo gì, nên bạn biết hàng và cột nào quan trọng.",
+    "1": "Nó quyết định cách làm sạch: bỏ gì, điền gì, chuyển kiểu gì.",
+    "2": "Nó chọn biểu đồ, và cho kết luận của bạn một điều rõ ràng để trả lời."
    }
   },
   "quiz": {
    "0": {
-    "q": "Biểu đồ tốt nhất cho giá trung vị theo tháng trong hai năm?",
+    "q": "Biểu đồ nào hợp nhất cho giá trung vị theo tháng trong hai năm?",
     "a": {
      "0": "Tròn",
      "1": "Đường",
-     "2": "Histogram",
-     "3": "Biểu đồ phân tán các suburb"
+     "3": "Phân tán"
     },
     "why": "Biểu đồ đường cho thấy thay đổi theo thời gian."
    },
    "1": {
-    "q": "df.isna().sum() cho bạn biết…",
+    "q": "`df.isna().sum()` cho bạn biết…",
     "a": {
-     "0": "tổng của mỗi cột",
-     "1": "mỗi cột có bao nhiêu giá trị bị thiếu",
-     "2": "các hàng trùng lặp",
-     "3": "các kiểu dữ liệu"
+     "0": "tổng của từng cột",
+     "1": "kiểu dữ liệu từng cột",
+     "2": "số giá trị thiếu mỗi cột",
+     "3": "bao nhiêu hàng bị lặp"
     },
     "why": "isna() đánh dấu ô bị thiếu; sum() đếm chúng theo từng cột."
    },
@@ -300,11 +448,11 @@
     "q": "Histogram cho thấy…",
     "a": {
      "0": "các nhóm đặt cạnh nhau",
-     "1": "một biến số phân bố thế nào",
-     "2": "một xu hướng theo thời gian",
-     "3": "các phần của một tổng thể"
+     "1": "xu hướng theo thời gian",
+     "2": "các phần của một tổng thể",
+     "3": "một biến số phân bố ra sao"
     },
-    "why": "Nó đếm số giá trị rơi vào từng khoảng (bin)."
+    "why": "Nó đếm các giá trị rơi vào từng khoảng (bin)."
    }
   }
  },
@@ -312,57 +460,83 @@
   "cards": {
    "0": {
     "h": "Hash map đổi bộ nhớ lấy tốc độ",
-    "p": "`dict` hay `set` của Python tìm một khóa trong **O(1)** ở mức trung bình, còn tìm trong list là O(n). Nhiều bài mức trung bình trở thành một lượt khi bạn lưu lại những gì đã gặp.\n\n`collections.Counter` đếm chỉ trong một dòng."
+    "p": "Nghĩ đến danh bạ điện thoại: bạn gõ tên là số hiện ra, không cần cuộn. `dict` hay `set` của Python tìm một khóa trong **O(1)** ở mức trung bình, còn tìm trong list là O(n). Nhiều bài mức trung bình trở thành một lượt khi bạn lưu lại những gì đã gặp.\n\n`collections.Counter` đếm chỉ trong một dòng.",
+    "check": {
+     "q": "`Counter(\"banana\")[\"a\"]` cho ra gì?",
+     "why": "Counter đếm từng chữ cái: banana có ba chữ a."
+    }
    },
    "1": {
     "h": "Top K Frequent: đếm, rồi chia xô",
-    "p": "Đếm mỗi số, rồi bỏ nó vào một xô theo số lần (chỉ số xô = số lần). Số lần không thể vượt quá n, nên có n + 1 xô. Đọc từ xô trên cùng xuống đến khi có k số: **O(n)**, nhanh hơn cách sắp xếp O(n log n).",
-    "cap": "Chỉ số xô = số lần một số xuất hiện, nên đọc từ xô trên cùng xuống sẽ liệt kê số xuất hiện nhiều nhất trước."
+    "cap": "Chỉ số xô = số lần một số xuất hiện, nên đọc từ xô trên cùng xuống sẽ liệt kê số xuất hiện nhiều nhất trước.",
+    "p": "Đếm mỗi số, rồi bỏ nó vào một xô theo số lần (chỉ số xô = số lần). Số lần không thể vượt quá n, nên có n + 1 xô. Đọc từ xô trên cùng xuống đến khi có k số: **O(n)**, nhanh hơn cách sắp xếp O(n log n)."
    },
    "2": {
     "h": "Product of Array Except Self",
+    "cap": "Đáp án ở mỗi vị trí là mọi thứ bên trái nó nhân với mọi thứ bên phải nó.",
     "p": "Đáp án tại i là (tích mọi thứ **bên trái** i) × (tích mọi thứ **bên phải** i). Với [1, 2, 3, 4]:\n- tích bên trái: [1, 1, 2, 6]\n- tích bên phải: [24, 12, 4, 1]\n- nhân chúng lại: [**24, 12, 8, 6**]\n\nHai lượt, không dùng phép chia, thời gian O(n).",
-    "cap": "Đáp án ở mỗi vị trí là mọi thứ bên trái nó nhân với mọi thứ bên phải nó."
-   },
-   "3": {
-    "h": "Longest Consecutive: chỉ bắt đầu ở điểm đầu dãy",
-    "p": "Bỏ mọi số vào một set. Chỉ bắt đầu đếm tại x khi **x − 1 không có trong set**: x đó mở đầu một dãy. Rồi đếm lên trong khi x + 1, x + 2… còn tồn tại.\n\nVới [100, 4, 200, 1, 3, 2], chỉ 1, 100 và 200 là điểm đầu, và dãy bắt đầu từ 1 dài **4**. Mỗi số chỉ được ghé một số lần cố định: O(n)."
+    "check": {
+     "q": "Với [2, 3, 4], đáp án ở chỉ số 1 là bao nhiêu?",
+     "why": "Mọi số trừ số 3: tích bên trái 2 nhân tích bên phải 4 là 8."
+    }
    },
    "4": {
+    "h": "Longest Consecutive: chỉ bắt đầu ở điểm đầu dãy",
+    "p": "Bỏ mọi số vào một set. Chỉ bắt đầu đếm tại x khi **x − 1 không có trong set**: x đó mở đầu một dãy. Rồi đếm lên trong khi x + 1, x + 2… còn tồn tại.\n\nVới [100, 4, 200, 1, 3, 2], chỉ 1, 100 và 200 là điểm đầu, và dãy bắt đầu từ 1 dài **4**. Mỗi số chỉ được ghé một số lần cố định: O(n).",
+    "check": {
+     "q": "Trong {5, 6, 7, 10, 11}, những số nào bắt đầu một dãy?",
+     "a": {
+      "0": "5 và 10",
+      "1": "5, 6 và 7",
+      "2": "7 và 11"
+     },
+     "why": "Chỉ 5 và 10 không có số ngay dưới nó trong set."
+    }
+   },
+   "5": {
     "h": "Dùng list ở chỗ cần set",
     "p": "`x in my_list` quét cả list: O(n). Trong một vòng lặp, đó là O(n²) mà bạn không để ý. Đổi list thành set trước và cùng dòng đó là O(1).\n\nVà khi đề bài nói **O(n)**, sắp xếp (O(n log n)) chính là đáp án nó muốn bạn vượt qua."
+   },
+   "3": {
+    "h": "Có cặp trùng nhau không",
+    "p": "Khởi động với cùng công cụ: trả về True nếu có số nào lặp lại, trong một lượt với một set. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Ghi nhớ x sau khi kiểm tra nó. `seen = {x}` sẽ quên hết những gì đã gặp trước đó."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao đổi một list thành set có thể biến lời giải O(n²) thành O(n).",
+   "pts": {
+    "0": "`x in a_list` dò cả list, nên làm vậy trong một vòng lặp là O(n) nhân n.",
+    "1": "`x in a_set` nhảy thẳng đến đúng ô: trung bình O(1).",
+    "2": "Nên cùng vòng lặp đó với set chỉ làm n lần kiểm tra rẻ: O(n), đổi lại tốn thêm bộ nhớ."
    }
   },
   "quiz": {
    "0": {
     "q": "Vì sao Longest Consecutive chỉ bắt đầu đếm khi không có x - 1?",
     "a": {
-     "0": "Để tiết kiệm bộ nhớ",
-     "1": "Để mỗi dãy chỉ được đếm một lần, giữ nó ở O(n)",
+     "0": "Để dùng ít bộ nhớ hơn",
+     "1": "Để mỗi dãy chỉ đếm một lần",
      "2": "Vì set đã được sắp xếp",
      "3": "Để bỏ qua số âm"
     },
-    "why": "Bắt đầu giữa dãy sẽ đếm lại cùng những số đó."
+    "why": "Bắt đầu từ giữa dãy sẽ đếm lại cùng những số đó, và cách này giữ nó ở O(n)."
    },
    "1": {
     "q": "Product of Array Except Self không dùng phép chia thì dùng…",
     "a": {
-     "0": "một heap",
-     "1": "tích tiền tố và tích hậu tố",
-     "2": "sắp xếp",
-     "3": "tìm kiếm nhị phân"
+     "0": "một heap các tích",
+     "1": "sắp xếp các số",
+     "3": "tích tiền tố và hậu tố"
     },
-    "why": "Tích bên trái nhân với tích bên phải."
+    "why": "Tích bên trái nhân tích bên phải."
    },
    "2": {
-    "q": "Bucket sort cho Top K chạy được vì số lần đếm nhiều nhất là…",
-    "a": {
-     "0": "k",
-     "1": "n",
-     "2": "log n",
-     "3": "10"
-    },
-    "why": "Không số nào xuất hiện quá n lần, nên n + 1 xô là đủ."
+    "q": "Bucket sort cho Top K chạy được vì số lần đếm tối đa là…",
+    "why": "Không số nào xuất hiện quá n lần, nên n + 1 bucket là đủ."
    }
   }
  },
@@ -370,21 +544,47 @@
   "cards": {
    "0": {
     "h": "Giá trị trung tâm: trung bình hay trung vị?",
-    "p": "**Trung bình (mean)** là tổng chia cho số lượng. **Trung vị (median)** là giá trị ở giữa khi đã sắp xếp, nên các giá trị cực đoan hầu như không làm nó dịch chuyển.\n\nNăm mức thu nhập theo tuần: 40, 45, 50, 55 và 1,000 (đơn vị trăm $). Trung bình là 1,190 ÷ 5 = **238**; trung vị là **50**. Với dữ liệu lệch như giá cả và thu nhập, trung vị mô tả một giá trị điển hình tốt hơn.",
-    "cap": "Một giá trị cực đoan kéo trung bình ra xa giá trị điển hình; trung vị thì đứng yên."
+    "cap": "Một giá trị cực đoan kéo trung bình ra xa giá trị điển hình; trung vị thì đứng yên.",
+    "p": "Ai đó nói nhà ở một suburb trung bình giá 2 triệu đô. Đó có phải một căn nhà điển hình không? Chưa chắc. **Trung bình (mean)** là tổng chia cho số lượng. **Trung vị (median)** là giá trị ở giữa khi đã sắp xếp, nên các giá trị cực đoan hầu như không làm nó dịch chuyển.\n\nNăm mức thu nhập theo tuần: 40, 45, 50, 55 và 1,000 (đơn vị trăm $). Trung bình là 1,190 ÷ 5 = **238**; trung vị là **50**. Với dữ liệu lệch như giá cả và thu nhập, trung vị mô tả một giá trị điển hình tốt hơn.",
+    "check": {
+     "q": "Lương: 50, 52, 55, 58 và 400 (nghìn đô). Cái nào cho thấy mức lương điển hình tốt hơn?",
+     "a": {
+      "2": "Trung bình (123)",
+      "0": "Trung vị (55)",
+      "1": "Lớn nhất (400)"
+     },
+     "why": "Một mức lương khổng lồ kéo trung bình lên; trung vị vẫn ở cùng các giá trị điển hình."
+    }
    },
    "1": {
     "h": "Độ phân tán: phương sai và độ lệch chuẩn",
-    "p": "**Phương sai** là trung bình của bình phương khoảng cách đến giá trị trung bình. **Độ lệch chuẩn** là căn bậc hai của nó, trở về đơn vị gốc.\n\nVới 2, 4, 4, 4, 5, 5, 7, 9: trung bình là 5, tổng bình phương khoảng cách là 32, nên phương sai là 32 ÷ 8 = **4** và độ lệch chuẩn là **2**."
+    "p": "**Phương sai** là trung bình của bình phương khoảng cách đến giá trị trung bình. **Độ lệch chuẩn** là căn bậc hai của nó, trở về đơn vị gốc.\n\nVới 2, 4, 4, 4, 5, 5, 7, 9: trung bình là 5, tổng bình phương khoảng cách là 32, nên phương sai là 32 ÷ 8 = **4** và độ lệch chuẩn là **2**.",
+    "check": {
+     "q": "Mọi giá trị trong một dataset đều là 7. Độ lệch chuẩn là bao nhiêu?",
+     "why": "Không có gì cách xa trung bình, nên độ phân tán là 0."
+    }
    },
    "2": {
     "h": "Phân phối chuẩn",
+    "cap": "Khoảng 68% giá trị nằm trong 1 độ lệch chuẩn, 95% trong 2, 99.7% trong 3.",
     "p": "Nhiều phép đo tụ lại thành hình chuông đối xứng quanh giá trị trung bình. **Quy tắc 68–95–99.7**:\n- khoảng 68% giá trị nằm trong 1 độ lệch chuẩn quanh trung bình\n- khoảng 95% nằm trong 2\n- khoảng 99.7% nằm trong 3\n\nVì vậy một giá trị cách 3 độ lệch chuẩn là đủ hiếm để kiểm tra xem có lỗi không.",
-    "cap": "Khoảng 68% giá trị nằm trong 1 độ lệch chuẩn, 95% trong 2, 99.7% trong 3."
+    "check": {
+     "q": "Chiều cao: trung bình 170 cm, độ lệch chuẩn 10 cm. Khoảng bao nhiêu phần nằm trong 150 đến 190?",
+     "why": "150 đến 190 là 2 độ lệch chuẩn mỗi bên, nên khoảng 95%."
+    }
    },
    "3": {
     "h": "Định lý Bayes lật ngược một xác suất",
-    "p": "P(A | B) đọc là \"xác suất của A **khi biết** B\". Định lý Bayes đổi chiều này thành chiều kia:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nNó biến \"bằng chứng này có khả năng xảy ra thế nào nếu nguyên nhân là đúng\" thành \"nguyên nhân có khả năng đúng thế nào, khi tôi đã thấy bằng chứng\". Một nguyên nhân hiếm (P(A) nhỏ) vẫn khá khó xảy ra ngay cả sau bằng chứng mạnh."
+    "p": "P(A | B) đọc là \"xác suất của A **khi biết** B\". Định lý Bayes đổi chiều này thành chiều kia:\n\n**P(A | B) = P(B | A) × P(A) ÷ P(B)**\n\nNó biến \"bằng chứng này có khả năng xảy ra thế nào nếu nguyên nhân là đúng\" thành \"nguyên nhân có khả năng đúng thế nào, khi tôi đã thấy bằng chứng\". Một nguyên nhân hiếm (P(A) nhỏ) vẫn khá khó xảy ra ngay cả sau bằng chứng mạnh.",
+    "check": {
+     "q": "P(rain | clouds) nghĩa là…",
+     "a": {
+      "0": "khả năng cả hai cùng xảy ra",
+      "1": "khả năng có mây nếu trời mưa",
+      "2": "khả năng mưa nếu trời có mây"
+     },
+     "why": "Đọc dấu gạch là \"biết rằng\": mưa, biết rằng trời có mây."
+    }
    },
    "4": {
     "h": "Đảo nhầm điều kiện",
@@ -395,34 +595,36 @@
     "p": "- **Chuẩn hóa đặc trưng:** trừ trung bình, chia cho độ lệch chuẩn, để mọi đầu vào cùng một thang đo\n- **Loss:** sai số của model thường là trung bình trên nhiều ví dụ\n- **Bộ phân loại** cho ra xác suất, và Naive Bayes là định lý Bayes áp dụng trực tiếp\n- **Giá trị ngoại lai:** những giá trị xa trung bình thường là lỗi dữ liệu đáng kiểm tra"
    }
   },
+  "explain": {
+   "q": "Giải thích cho một người bạn khi nào trung vị tóm tắt tốt hơn trung bình, kèm một ví dụ.",
+   "pts": {
+    "0": "Trung bình cộng mọi thứ lại, nên một giá trị cực đoan có thể kéo nó đi rất xa.",
+    "1": "Trung vị là giá trị ở giữa, nên giá trị cực đoan gần như không làm nó nhúc nhích.",
+    "2": "Với dữ liệu lệch như giá nhà hay thu nhập, trung vị gần với giá trị điển hình hơn."
+   }
+  },
   "quiz": {
    "0": {
-    "q": "Giá nhà có vài căn biệt thự rất đắt. Cái nào mô tả giá điển hình tốt hơn?",
+    "q": "Giá nhà có vài căn biệt thự cực đắt. Cái nào mô tả giá điển hình tốt hơn?",
     "a": {
      "0": "Trung bình",
-     "1": "Trung vị",
-     "2": "Giá trị lớn nhất",
-     "3": "Phương sai"
+     "1": "Phương sai",
+     "2": "Lớn nhất",
+     "3": "Trung vị"
     },
     "why": "Trung vị không bị các giá trị cực đoan kéo lên."
    },
    "1": {
     "q": "Trong phân phối chuẩn, khoảng bao nhiêu dữ liệu nằm trong 2 độ lệch chuẩn quanh trung bình?",
-    "a": {
-     "0": "50%",
-     "1": "68%",
-     "2": "95%",
-     "3": "100%"
-    },
     "why": "Quy tắc 68–95–99.7."
    },
    "2": {
     "q": "Độ lệch chuẩn là…",
     "a": {
-     "0": "bình phương của trung bình",
-     "1": "căn bậc hai của phương sai",
-     "2": "giá trị ở giữa",
-     "3": "khoảng biến thiên chia 2"
+     "0": "căn bậc hai của phương sai",
+     "1": "bình phương của trung bình",
+     "2": "giá trị giữa khi sắp xếp",
+     "3": "một nửa khoảng biến thiên"
     },
     "why": "Nó đưa phương sai về lại đơn vị gốc."
    }
@@ -432,57 +634,84 @@
   "cards": {
    "0": {
     "h": "Một cửa sổ trượt",
-    "p": "Giữ một khoảng [left, right] trên array. **Mở rộng** nó bằng cách dời right từng bước. **Thu hẹp** nó từ bên trái khi nó vi phạm điều kiện. Mỗi chỉ số vào cửa sổ một lần và ra một lần, nên cả lượt đi là **O(n)** thay vì kiểm tra mọi khoảng con."
+    "p": "Hình dung một cái khung bạn trượt dọc một dãy số, kéo giãn và thu hẹp nó trên đường đi. Giữ một khoảng [left, right] trên array. **Mở rộng** nó bằng cách dời right từng bước. **Thu hẹp** nó từ bên trái khi nó vi phạm điều kiện. Mỗi chỉ số vào cửa sổ một lần và ra một lần, nên cả lượt đi là **O(n)** thay vì kiểm tra mọi khoảng con."
    },
    "1": {
     "h": "Chuỗi con dài nhất không lặp ký tự",
+    "cap": "Cửa sổ mở rộng sang phải; khi một chữ bị lặp, cạnh trái nhảy lên. Nó không bao giờ lùi lại.",
     "p": "Với \"abcabcbb\": cửa sổ mở rộng đến \"abc\" (dài 3). Chữ \"a\" tiếp theo bị lặp, nên left nhảy qua chữ \"a\" cũ. Cửa sổ không bao giờ vượt quá 3, nên đáp án là **3**.\n\nNhớ vị trí cuối cùng mỗi ký tự được thấy, và chỉ nhảy left lên khi vị trí đó nằm trong cửa sổ.",
-    "cap": "Cửa sổ mở rộng sang phải; khi một chữ bị lặp, cạnh trái nhảy lên. Nó không bao giờ lùi lại."
+    "check": {
+     "q": "`longest(\"pwwkew\")` trả về gì?",
+     "why": "Cửa sổ tốt nhất là \"wke\": ba chữ không lặp."
+    }
    },
    "2": {
     "h": "Mua và bán: theo dõi giá thấp nhất đến giờ",
+    "cap": "Nhớ giá thấp nhất đến giờ; mỗi ngày, kiểm tra bán hôm nay sẽ lời bao nhiêu.",
     "p": "Đi qua một lần, nhớ giá rẻ nhất đã thấy. Mỗi ngày, mức lời tốt nhất nếu bán hôm nay là giá − giá rẻ nhất. Giữ lại giá trị lớn nhất.\n\nVới [7, 1, 5, 3, 6, 4]: mua ở 1, bán ở 6, lời **5**. Một lượt, bộ nhớ thêm O(1).",
-    "cap": "Nhớ giá thấp nhất đến giờ; mỗi ngày, kiểm tra bán hôm nay sẽ lời bao nhiêu."
+    "check": {
+     "q": "Giá [9, 4, 6, 2, 3]. Lợi nhuận tốt nhất là bao nhiêu?",
+     "why": "Mua ở 4, bán ở 6. Mua ở 2 thì chỉ được 3 − 2 = 1."
+    }
    },
    "3": {
     "h": "Cửa sổ kích thước cố định",
     "p": "Khi cửa sổ có kích thước cố định k (\"tổng lớn nhất của 3 ngày liên tiếp\"), đừng cộng lại cả k số mỗi bước. **Cộng số đi vào, trừ số đi ra.** Tổng được cập nhật trong O(1)."
    },
-   "4": {
+   "5": {
     "h": "Dời left lùi lại",
-    "p": "Trong Longest Substring, vị trí cuối của một ký tự có thể nằm **trước** điểm bắt đầu cửa sổ. Nhảy left lùi về đó sẽ mở lại phần chuỗi bạn đã loại. Vì vậy điều kiện là `last[ch] >= l`: left chỉ luôn tiến lên."
+    "p": "Trong Longest Substring, vị trí cuối của một ký tự có thể nằm **trước** điểm bắt đầu cửa sổ. Nhảy left lùi về đó sẽ mở lại phần chuỗi bạn đã loại. Vì vậy điều kiện là `last[ch] >= l`: left chỉ luôn tiến lên.",
+    "check": {
+     "q": "Cửa sổ là s[3..6], và chữ bị lặp được thấy lần cuối ở chỉ số 1. left đi đâu?",
+     "why": "Chỉ số 1 nằm ngoài cửa sổ, nên không ảnh hưởng: left vẫn ở 3.",
+     "a": {
+      "0": "Về lại 0",
+      "1": "Chỉ số 2",
+      "2": "Vẫn ở 3"
+     }
+    }
+   },
+   "4": {
+    "h": "Trung bình tốt nhất trong 2 ngày",
+    "p": "Cùng mẹo đó với cửa sổ k = 2: cộng ngày đi vào, trừ ngày đi ra. Chỗ trống điền gì?",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Ngày mới vào ở i, và ngày rời đi cách k = 2 vị trí về trước: i − 2."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích vì sao sliding window đi qua mỗi chỉ số nhiều nhất hai lần.",
+   "pts": {
+    "0": "Đầu phải tiến từng bước một, thêm mỗi chỉ số một lần.",
+    "1": "Đầu trái cũng chỉ tiến về phía trước, bỏ mỗi chỉ số nhiều nhất một lần.",
+    "2": "Nên tổng công việc khoảng 2n bước: O(n), thay vì kiểm tra mọi đoạn con."
    }
   },
   "quiz": {
    "0": {
-    "q": "Vì sao cửa sổ trượt là O(n)?",
+    "q": "Vì sao sliding window là O(n)?",
     "a": {
-     "0": "Nó sắp xếp trước",
-     "1": "Mỗi chỉ số được thêm vào và bỏ ra nhiều nhất một lần",
-     "2": "Nó dùng tìm kiếm nhị phân",
-     "3": "Nó chỉ nhìn nửa array"
+     "0": "Nó sắp xếp array trước",
+     "1": "Mỗi chỉ số vào và ra một lần",
+     "2": "Nó dùng binary search",
+     "3": "Nó chỉ đọc nửa array"
     },
-    "why": "Cả hai đầu chỉ tiến lên."
+    "why": "Cả hai đầu chỉ tiến về phía trước."
    },
    "1": {
-    "q": "Trong Longest Substring, một ký tự bị lặp trong cửa sổ. Bạn…",
+    "q": "Trong Longest Substring, một chữ bị lặp trong cửa sổ. Bạn…",
     "a": {
-     "0": "bắt đầu lại từ chỉ số tiếp theo",
-     "1": "dời left đến ngay sau vị trí cuối của nó",
-     "2": "bỏ qua ký tự đó",
-     "3": "dừng lại"
+     "0": "bắt đầu lại ở chỉ số kế",
+     "1": "bỏ qua chữ đó",
+     "2": "dời left qua vị trí cũ của nó",
+     "3": "dừng tìm ở đó"
     },
     "why": "Cách đó giữ cửa sổ hợp lệ mà không mất phần đã làm."
    },
    "2": {
     "q": "Best Time to Buy and Sell cần thêm bao nhiêu bộ nhớ?",
-    "a": {
-     "0": "O(n)",
-     "1": "O(1)",
-     "2": "O(log n)",
-     "3": "O(n²)"
-    },
-    "why": "Chỉ cần giá thấp nhất và mức lời tốt nhất."
+    "why": "Chỉ giá thấp nhất và lợi nhuận tốt nhất."
    }
   }
  },
@@ -490,16 +719,29 @@
   "cards": {
    "0": {
     "h": "Tính phương sai bằng tay",
-    "p": "Năm tuần số giờ học: 10, 12, 14, 8, 6.\n- trung bình: 50 ÷ 5 = **10**\n- khoảng cách đến trung bình: 0, 2, 4, −2, −4\n- bình phương: 0, 4, 16, 4, 16, cộng lại được **40**\n- chia cho n: 40 ÷ 5 = **8** (phương sai tổng thể)\n- chia cho n − 1: 40 ÷ 4 = **10** (phương sai mẫu)"
+    "p": "Mình làm một bài bằng tay, để công thức có số cụ thể. Năm tuần số giờ học: 10, 12, 14, 8, 6.\n- trung bình: 50 ÷ 5 = **10**\n- khoảng cách đến trung bình: 0, 2, 4, −2, −4\n- bình phương: 0, 4, 16, 4, 16, cộng lại được **40**\n- chia cho n: 40 ÷ 5 = **8** (phương sai tổng thể)\n- chia cho n − 1: 40 ÷ 4 = **10** (phương sai mẫu)"
    },
    "1": {
     "h": "Vì sao chia cho n − 1?",
-    "p": "Khi các số của bạn là một **mẫu** của thứ gì đó lớn hơn, trung bình của chính chúng nằm gần chúng hơn trung bình thật, nên chia cho n sẽ đánh giá thấp độ phân tán. Chia cho n − 1 bù lại điều đó.\n\n`np.var` mặc định chia cho n; truyền `ddof=1` để có bản mẫu. `.var()` của pandas đã dùng n − 1 sẵn, nên hai thư viện cho kết quả khác nhau trừ khi bạn nói rõ mình muốn cái nào."
+    "p": "Khi các số của bạn là một **mẫu** của thứ gì đó lớn hơn, trung bình của chính chúng nằm gần chúng hơn trung bình thật, nên chia cho n sẽ đánh giá thấp độ phân tán. Chia cho n − 1 bù lại điều đó.\n\n`np.var` mặc định chia cho n; truyền `ddof=1` để có bản mẫu. `.var()` của pandas đã dùng n − 1 sẵn, nên hai thư viện cho kết quả khác nhau trừ khi bạn nói rõ mình muốn cái nào.",
+    "check": {
+     "q": "Bạn gọi `df[\"x\"].var()` trong pandas. Nó chia cho gì?",
+     "why": "pandas mặc định dùng bản mẫu, n − 1. NumPy dùng n trừ khi bạn truyền ddof=1."
+    }
    },
    "2": {
     "h": "Bài toán xét nghiệm 1%",
+    "cap": "Bệnh hiếm tạo ra số ca dương tính giả bằng số ca thật, nên kết quả dương tính chỉ đúng một nửa số lần.",
     "p": "1% người mắc một bệnh. Xét nghiệm chính xác 99% theo cả hai chiều. Hình dung **10,000 người**:\n- 100 người bị bệnh, và 99 người trong số đó dương tính\n- 9,900 người khỏe, và 1% trong số đó, **99** người, vẫn dương tính\n\nTổng cộng 198 ca dương tính, trong đó 99 ca thật: một kết quả dương tính chỉ đúng **50%** số lần.",
-    "cap": "Bệnh hiếm tạo ra số ca dương tính giả bằng số ca thật, nên kết quả dương tính chỉ đúng một nửa số lần."
+    "check": {
+     "q": "Cùng bài test, nhưng giờ 10% số người bị bệnh. Kết quả dương tính có dễ đúng hơn hay khó đúng hơn?",
+     "a": {
+      "0": "Dễ đúng hơn",
+      "1": "Khó đúng hơn",
+      "2": "Như cũ"
+     },
+     "why": "Nhiều người bệnh hơn nghĩa là nhiều dương tính thật hơn so với cùng tỷ lệ dương tính giả."
+    }
    },
    "3": {
     "h": "Bỏ qua tỷ lệ nền",
@@ -510,26 +752,28 @@
     "p": "Bộ lọc spam, phát hiện gian lận và AI y tế đều săn những ca dương tính hiếm. Một model có thể chính xác 99% mà vẫn báo động nhầm là chủ yếu. Vì vậy các nhóm AI báo cáo **precision** (trong số được đánh dấu, bao nhiêu là thật) bên cạnh accuracy."
    }
   },
+  "explain": {
+   "q": "Giải thích vì sao một bài test chính xác 99% cho một bệnh hiếm vẫn có thể sai một nửa số lần khi báo dương tính.",
+   "pts": {
+    "0": "Bệnh hiếm, nên gần như mọi người được test đều khỏe.",
+    "1": "1% của một nhóm khỏe rất lớn cho ra số dương tính giả xấp xỉ số dương tính thật.",
+    "2": "Nên bạn cần tỷ lệ nền (bệnh phổ biến cỡ nào) trước khi tin một kết quả dương tính."
+   }
+  },
   "quiz": {
    "0": {
-    "q": "Trong ví dụ xét nghiệm 1% / 99%, một kết quả dương tính là thật khoảng…",
+    "q": "Trong ví dụ test 1% / 99%, một kết quả dương tính là thật khoảng…",
     "a": {
      "0": "99% số lần",
      "1": "90% số lần",
      "2": "50% số lần",
      "3": "1% số lần"
     },
-    "why": "Số ca dương tính giả từ nhóm người khỏe rất đông bằng số ca dương tính thật."
+    "why": "Số dương tính giả từ nhóm khỏe rất lớn bằng số dương tính thật."
    },
    "1": {
-    "q": "np.var(x, ddof=1) chia cho…",
-    "a": {
-     "0": "n",
-     "1": "n - 1",
-     "2": "n + 1",
-     "3": "2n"
-    },
-    "why": "ddof=1 cho phương sai mẫu."
+    "q": "`np.var(x, ddof=1)` chia cho…",
+    "why": "ddof=1 cho ra phương sai mẫu."
    }
   }
  },
@@ -537,63 +781,94 @@
   "cards": {
    "0": {
     "h": "Đạo hàm là độ dốc",
-    "p": "Đạo hàm của f tại x cho biết f thay đổi nhanh thế nào khi x dịch đi một chút. Với f(x) = x², đạo hàm là 2x, nên tại x = 3 độ dốc là **6**.\n\nBạn có thể ước lượng nó mà không cần giải tích: dịch x đi một lượng nhỏ h và chia phần thay đổi cho h.",
-    "cap": "Đạo hàm là độ dốc của đường thẳng vừa chạm vào đường cong: tại x = 3, x² tăng 6 cho mỗi 1 đơn vị sang ngang."
+    "cap": "Đạo hàm là độ dốc của đường thẳng vừa chạm vào đường cong: tại x = 3, x² tăng 6 cho mỗi 1 đơn vị sang ngang.",
+    "p": "Bạn đang lái xe và đồng hồ báo 60: đó là vị trí của bạn đang thay đổi nhanh cỡ nào ngay lúc này. Đạo hàm của f tại x cho biết f thay đổi nhanh thế nào khi x dịch đi một chút. Với f(x) = x², đạo hàm là 2x, nên tại x = 3 độ dốc là **6**.\n\nBạn có thể ước lượng nó mà không cần giải tích: dịch x đi một lượng nhỏ h và chia phần thay đổi cho h.",
+    "check": {
+     "q": "f(x) = x². Độ dốc tại x = 5 là bao nhiêu?",
+     "why": "Đạo hàm là 2x, nên tại 5 nó bằng 10."
+    }
    },
    "1": {
     "h": "Gradient chỉ lên dốc",
-    "p": "Một model có nhiều trọng số, không phải một x. **Gradient** gom độ dốc theo từng trọng số thành một vector. Nó chỉ về hướng mà **loss** (mức sai của model) tăng nhanh nhất.\n\nĐể giảm loss, bước theo hướng ngược lại."
+    "p": "Một model có nhiều trọng số, không phải một x. **Gradient** gom độ dốc theo từng trọng số thành một vector. Nó chỉ về hướng mà **loss** (mức sai của model) tăng nhanh nhất.\n\nĐể giảm loss, bước theo hướng ngược lại.",
+    "check": {
+     "q": "Gradient của trọng số w là −3. w nên đi về hướng nào?",
+     "a": {
+      "0": "Tăng lên",
+      "1": "Giảm xuống",
+      "2": "Đứng yên"
+     },
+     "why": "Bước ngược gradient: −(−3) là dương, nên w tăng lên."
+    }
    },
    "2": {
     "h": "Gradient descent bằng tay",
-    "p": "Tìm cực tiểu của loss(w) = (w − 4)². Độ dốc của nó là 2(w − 4). Bắt đầu từ w = 0 với learning rate 0.1:\n- bước 1: w = 0 − 0.1 × (−8) = **0.8**\n- bước 2: w = 0.8 − 0.1 × (−6.4) = **1.44**\n- mỗi bước thu hẹp 20% khoảng cách đến 4",
-    "cap": "Mỗi bước đi xuống dốc một đoạn bằng learning rate × độ dốc; gần đáy độ dốc nhỏ, nên các bước ngắn lại."
-   },
-   "3": {
-    "h": "Learning rate rất quan trọng",
-    "p": "- **Quá nhỏ:** mỗi bước rất ngắn và việc huấn luyện bò chậm\n- **Quá lớn:** mỗi bước vượt quá đáy, nên loss nảy lung tung hoặc tăng lên\n\nTrong ví dụ trên, learning rate 1.1 nhân khoảng cách với −1.2 mỗi bước: w văng qua 4 ngày càng xa và không bao giờ ổn định.",
-    "tip": "Nếu loss lớn dần qua mỗi epoch, thử learning rate nhỏ hơn 10 lần trước khi đổi bất cứ thứ gì khác.",
-    "cap": "Bước quá lớn vượt qua đáy và leo lên phía bên kia, mỗi lần một xa hơn."
+    "cap": "Mỗi bước đi xuống dốc một đoạn bằng learning rate × độ dốc; gần đáy độ dốc nhỏ, nên các bước ngắn lại.",
+    "p": "Tìm cực tiểu của loss(w) = (w − 4)². Độ dốc của nó là 2(w − 4). Bắt đầu từ w = 0 với learning rate 0.1:\n- bước 1: w = 0 − 0.1 × (−8) = **0.8**\n- bước 2: w = 0.8 − 0.1 × (−6.4) = **1.44**\n- mỗi bước thu hẹp 20% khoảng cách đến 4"
    },
    "4": {
+    "h": "Learning rate rất quan trọng",
+    "tip": "Nếu loss lớn dần qua mỗi epoch, thử learning rate nhỏ hơn 10 lần trước khi đổi bất cứ thứ gì khác.",
+    "cap": "Bước quá lớn vượt qua đáy và leo lên phía bên kia, mỗi lần một xa hơn.",
+    "p": "- **Quá nhỏ:** mỗi bước rất ngắn và việc huấn luyện bò chậm\n- **Quá lớn:** mỗi bước vượt quá đáy, nên loss nảy lung tung hoặc tăng lên\n\nTrong ví dụ trên, learning rate 1.1 nhân khoảng cách với −1.2 mỗi bước: w văng qua 4 ngày càng xa và không bao giờ ổn định.",
+    "check": {
+     "q": "Loss của bạn đi 2.1, 1.4, 3.8, 9.6, 30.2. Bạn thử gì trước?",
+     "a": {
+      "0": "Thêm epoch",
+      "1": "Learning rate lớn hơn",
+      "2": "Learning rate nhỏ hơn"
+     },
+     "why": "Loss tăng nghĩa là bước nhảy vượt quá đáy, nên hãy làm bước nhỏ lại."
+    }
+   },
+   "5": {
     "h": "Bước sai hướng",
     "p": "Phép cập nhật là `w = w - lr * grad`. Viết `+` sẽ leo **lên** loss và làm model tệ hơn sau mỗi bước. Khi một vòng huấn luyện tệ dần đều ngay từ bước đầu, hãy kiểm tra dấu trước mọi thứ khác."
    },
-   "5": {
+   "6": {
     "h": "Cách mọi mạng neural học",
     "p": "Huấn luyện mạng neural là gradient descent trên hàng triệu trọng số. **Backpropagation** tính độ dốc của từng trọng số một cách hiệu quả; **mini-batch** ước lượng gradient từ một nhóm nhỏ ví dụ mỗi lần; các optimizer như Adam điều chỉnh độ dài bước cho từng trọng số. Ý tưởng bên dưới chính là vòng lặp của bài này."
+   },
+   "3": {
+    "h": "Tự viết dòng cập nhật",
+    "p": "Tối thiểu hóa loss(w) = (w − 10)², có độ dốc 2(w − 10). Điền dòng cập nhật.",
+    "check": {
+     "q": "Chỗ trống điền gì?",
+     "why": "Bước ngược độ dốc: trừ learning rate nhân gradient."
+    }
+   }
+  },
+  "explain": {
+   "q": "Giải thích gradient descent cho một người bạn bằng hình ảnh đi xuống đồi trong sương mù.",
+   "pts": {
+    "0": "Bạn không thấy đáy, nhưng cảm được mặt đất dưới chân dốc về hướng nào: đó là gradient.",
+    "1": "Bước một bước xuống dốc, ngược hướng gradient; learning rate là độ dài bước.",
+    "2": "Lặp lại cho đến khi mặt đất phẳng, đó là chỗ loss thấp nhất."
    }
   },
   "quiz": {
    "0": {
     "q": "Gradient descent cập nhật một trọng số bằng cách…",
     "a": {
-     "0": "cộng gradient",
-     "1": "trừ learning rate × gradient",
-     "2": "đặt nó về 0",
-     "3": "nhân với loss"
+     "0": "cộng gradient vào nó",
+     "1": "đặt nó về 0",
+     "2": "trừ đi lr × gradient",
+     "3": "nhân nó với loss"
     },
-    "why": "Gradient chỉ lên dốc; ta đi hướng ngược lại."
+    "why": "Gradient chỉ lên dốc; mình đi hướng ngược lại."
    },
    "1": {
-    "q": "Loss nhảy lung tung và tăng lên mỗi bước. Nguyên nhân khả dĩ nhất?",
+    "q": "Loss nhảy lung tung và tăng sau mỗi bước. Nguyên nhân khả dĩ nhất?",
     "a": {
-     "0": "Learning rate quá nhỏ",
-     "1": "Learning rate quá lớn",
-     "2": "Quá nhiều dữ liệu",
-     "3": "Quá ít đặc trưng"
+     "0": "Learning rate quá lớn",
+     "1": "Learning rate quá nhỏ",
+     "2": "Quá nhiều dữ liệu train",
+     "3": "Quá ít đặc trưng đầu vào"
     },
-    "why": "Bước lớn vượt qua điểm cực tiểu."
+    "why": "Bước lớn quá sẽ vượt qua điểm thấp nhất."
    },
    "2": {
-    "q": "Đạo hàm của x² tại x = 3 là…",
-    "a": {
-     "0": "3",
-     "1": "6",
-     "2": "9",
-     "3": "2"
-    },
-    "why": "d/dx x² = 2x."
+    "q": "Đạo hàm của x² tại x = 3 là…"
    }
   }
  },
@@ -601,21 +876,48 @@
   "cards": {
    "0": {
     "h": "Xác định phạm vi trước khi code",
-    "p": "Quyết định ba điều trước khi viết code:\n- **Cho ai**: sinh viên quốc tế ở Victoria\n- **Trả lời gì**: quyền đi làm của visa du học, thuê nhà ở Victoria, lương theo Fair Work\n- **Từ chối gì:** tư vấn visa cá nhân, thứ chỉ đại diện di trú có đăng ký và luật sư mới được đưa ra\n\nPhạm vi hẹp giúp dự án làm xong được và câu trả lời kiểm chứng được."
+    "p": "Bài này là về lên kế hoạch cho dự án thật đầu tiên của bạn, chưa phải code. Quyết định ba điều trước khi viết code:\n- **Cho ai**: sinh viên quốc tế ở Victoria\n- **Trả lời gì**: quyền đi làm của visa du học, thuê nhà ở Victoria, lương theo Fair Work\n- **Từ chối gì:** tư vấn visa cá nhân, thứ chỉ đại diện di trú có đăng ký và luật sư mới được đưa ra\n\nPhạm vi hẹp giúp dự án làm xong được và câu trả lời kiểm chứng được.",
+    "check": {
+     "q": "Ai đó hỏi app xem bản thân họ có đủ điều kiện xin một visa mới không. App nên làm gì?",
+     "a": {
+      "0": "Lờ câu hỏi đi",
+      "1": "Trả lời có hoặc không",
+      "2": "Nêu quy định chung và giới thiệu nơi tư vấn"
+     },
+     "why": "Tư vấn visa cá nhân là việc của migration agent có đăng ký; app đưa ra quy định chung kèm nguồn."
+    }
    },
    "1": {
     "h": "Chỉ dùng nguồn chính thức",
-    "p": "Câu trả lời phải đến từ trang của chính phủ để có thể trích dẫn và tin được. Với mỗi chủ đề, liệt kê 3–5 trang:\n- Home Affairs cho visa và quyền đi làm\n- Consumer Affairs Victoria cho thuê nhà\n- Fair Work Ombudsman cho lương\n\nDiễn đàn và Reddit là nơi tìm **câu hỏi**, không bao giờ là câu trả lời."
+    "p": "Câu trả lời phải đến từ trang của chính phủ để có thể trích dẫn và tin được. Với mỗi chủ đề, liệt kê 3–5 trang:\n- Home Affairs cho visa và quyền đi làm\n- Consumer Affairs Victoria cho thuê nhà\n- Fair Work Ombudsman cho lương\n\nDiễn đàn và Reddit là nơi tìm **câu hỏi**, không bao giờ là câu trả lời.",
+    "check": {
+     "q": "Một câu hỏi test có thể lấy từ đâu?",
+     "a": {
+      "0": "Cả Reddit và diễn đàn",
+      "1": "Chỉ từ trí nhớ của bạn",
+      "2": "Chỉ trang chính phủ"
+     },
+     "why": "Diễn đàn rất hợp để lấy câu hỏi thật. Câu trả lời vẫn chỉ lấy từ trang chính thức."
+    }
    },
    "2": {
     "h": "Bộ câu hỏi test là thước đo của bạn",
+    "cap": "Bộ câu hỏi là cây thước: mọi phiên bản của app đều được đo bằng cùng 30 câu hỏi đó.",
     "p": "Thu thập **30 câu hỏi thật** bằng tiếng Anh và tiếng Việt, mỗi câu kèm trang trả lời nó. Sau này bạn sẽ chạy cả 30 câu qua app để có con số độ chính xác, loại kết quả đáng ghi vào CV.\n\nCác nhóm AI gọi một bộ như vậy là **evaluation set**, và họ làm nó đầu tiên, trước cả model.",
-    "cap": "Bộ câu hỏi là cây thước: mọi phiên bản của app đều được đo bằng cùng 30 câu hỏi đó."
+    "check": {
+     "q": "Vì sao làm 30 câu hỏi test trước khi làm app?",
+     "a": {
+      "0": "Chúng định nghĩa thế nào là chạy đúng",
+      "1": "LLM cần chúng để train",
+      "2": "Nhà tuyển dụng yêu cầu"
+     },
+     "why": "Không có chúng thì bạn không đo được, cũng không chứng minh được app trả lời đúng."
+    }
    },
    "3": {
     "h": "Một hàng trong bảng",
-    "p": "Mỗi câu hỏi là một hàng với năm cột:\n- **Câu hỏi (tiếng Anh):** \"Can my landlord put the rent up whenever they like?\"\n- **Câu hỏi (tiếng Việt):** cùng câu hỏi đó, theo cách một sinh viên sẽ viết\n- **Chủ đề:** Thuê nhà\n- **Trang nguồn:** trang của Consumer Affairs Victoria về tăng tiền thuê\n- **Câu trả lời mong đợi:** quy định của trang trong một câu, kèm link",
-    "tip": "Viết câu trả lời mong đợi dựa vào chính trang đó, không phải trí nhớ. Quy định thay đổi; link giúp bạn kiểm tra lại."
+    "tip": "Viết câu trả lời mong đợi dựa vào chính trang đó, không phải trí nhớ. Quy định thay đổi; link giúp bạn kiểm tra lại.",
+    "p": "Mỗi câu hỏi là một hàng với năm cột:\n- **Câu hỏi (tiếng Anh):** \"Can my landlord put the rent up whenever they like?\"\n- **Câu hỏi (tiếng Việt):** cùng câu hỏi đó, theo cách một sinh viên sẽ viết\n- **Chủ đề:** Thuê nhà\n- **Trang nguồn:** trang của Consumer Affairs Victoria về tăng tiền thuê\n- **Câu trả lời mong đợi:** quy định của trang trong một câu, kèm link"
    },
    "4": {
     "h": "Câu hỏi quá dễ",
@@ -626,26 +928,34 @@
     "p": "Khi ai đó hỏi \"Visa của tôi có bị hủy nếu tôi làm 50 giờ không?\", câu trả lời đúng là thông tin chung từ trang chính thức cộng với hướng dẫn tìm đại diện di trú có đăng ký. Biết một sản phẩm AI **không được** trả lời gì là một phần của thiết kế, và nhà tuyển dụng tìm kiếm điều đó."
    }
   },
+  "explain": {
+   "q": "Giải thích vì sao bộ đánh giá phải có trước app.",
+   "pts": {
+    "0": "30 câu hỏi kèm trang nguồn định nghĩa thế nào là một câu trả lời đúng.",
+    "1": "Chạy chúng về sau cho bạn một con số độ chính xác để khoe, không chỉ là một bản demo.",
+    "2": "Câu hỏi thật, lộn xộn giữ cho app không trông tốt hơn thực tế."
+   }
+  },
   "quiz": {
    "0": {
     "q": "Vì sao viết câu hỏi test trước khi xây dựng?",
     "a": {
-     "0": "Cần chúng để cài Python",
-     "1": "Chúng định nghĩa thế nào là 'chạy được' và giúp đo độ chính xác",
-     "2": "Nhà tuyển dụng yêu cầu",
-     "3": "Để huấn luyện LLM"
+     "0": "Python cần chúng để cài đặt",
+     "1": "Nhà tuyển dụng luôn hỏi",
+     "2": "Để train chính LLM",
+     "3": "Chúng định nghĩa thế nào là chạy đúng"
     },
-    "why": "Không có chúng thì bạn không chứng minh được hệ thống chạy đúng."
+    "why": "Không có chúng thì bạn không đo được độ chính xác hay chứng minh hệ thống chạy đúng."
    },
    "1": {
-    "q": "Ai đó hỏi 'Visa của tôi có bị hủy nếu tôi làm 50 giờ không?' App nên…",
+    "q": "Ai đó hỏi: 'Visa của tôi có bị hủy nếu tôi làm 50 tiếng không?' App nên…",
     "a": {
-     "0": "trả lời có hoặc không",
-     "1": "giải thích quy định chung từ nguồn và từ chối tư vấn cá nhân",
-     "2": "đoán",
-     "3": "lờ đi"
+     "0": "nêu quy định, từ chối tư vấn",
+     "1": "trả lời thẳng có hay không",
+     "2": "đoán đại",
+     "3": "lờ câu hỏi đi"
     },
-    "why": "Quy định chung có nguồn thì được; tư vấn pháp lý cá nhân thì không."
+    "why": "Quy định chung kèm nguồn thì được; tư vấn pháp lý cá nhân thì không."
    }
   }
  },
@@ -653,13 +963,31 @@
   "cards": {
    "0": {
     "h": "Nhận ra pattern trước",
-    "p": "Trước khi code, hãy hỏi:\n- Đầu vào đã sắp xếp chưa, hay mình sắp xếp được không? Mình có đang so sánh **các cặp từ hai đầu** không? → two pointers\n- Mình có đang tìm **khoảng liên tiếp** tốt nhất không? → sliding window\n- Mình có cần nhớ những gì đã gặp không? → hash map\n\nViết dự đoán và lý do thành comment, rồi code.",
-    "cap": "Hỏi những câu này trước khi code, và viết câu trả lời thành comment."
+    "cap": "Hỏi những câu này trước khi code, và viết câu trả lời thành comment.",
+    "p": "Phần lớn việc giải mấy bài này là gọi tên được pattern trước khi gõ. Trước khi code, hãy hỏi:\n- Đầu vào đã sắp xếp chưa, hay mình sắp xếp được không? Mình có đang so sánh **các cặp từ hai đầu** không? → two pointers\n- Mình có đang tìm **khoảng liên tiếp** tốt nhất không? → sliding window\n- Mình có cần nhớ những gì đã gặp không? → hash map\n\nViết dự đoán và lý do thành comment, rồi code.",
+    "check": {
+     "q": "\"Chuỗi ngày dài nhất mà chi tiêu luôn dưới $50\". Pattern nào?",
+     "a": {
+      "0": "Hai con trỏ từ hai đầu",
+      "1": "Sliding window",
+      "2": "Sắp xếp trước"
+     },
+     "why": "Đoạn liên tiếp tốt nhất với một điều kiện phải giữ: đó là sliding window."
+    }
    },
    "1": {
     "h": "Container With Most Water",
+    "cap": "Lượng nước = khoảng cách giữa hai tường × tường thấp hơn. Cặp tốt nhất ở đây chứa 49.",
     "p": "Lượng nước chứa = chiều rộng × bức tường **thấp hơn**. Bắt đầu với bình rộng nhất. Dời bức tường cao hơn vào trong chỉ làm hẹp chiều rộng mà không nâng giới hạn lên, nên **luôn dời bức tường thấp hơn**.\n\nVới [1, 8, 6, 2, 5, 4, 8, 3, 7], cặp tốt nhất là 8 và 7, cách nhau bảy: 7 × 7 = **49**.",
-    "cap": "Lượng nước = khoảng cách giữa hai tường × tường thấp hơn. Cặp tốt nhất ở đây chứa 49."
+    "check": {
+     "q": "Hai bức tường 3 và 9 ở hai đầu. Dời con trỏ nào?",
+     "a": {
+      "2": "Phía tường 9",
+      "1": "Cả hai phía",
+      "0": "Phía tường 3"
+     },
+     "why": "Tường thấp giới hạn lượng nước. Chỉ thay nó mới làm diện tích lớn hơn."
+    }
    },
    "2": {
     "h": "Minimum Size Subarray Sum",
@@ -667,33 +995,50 @@
    },
    "3": {
     "h": "Cửa sổ trên số âm",
-    "p": "Thu hẹp cửa sổ chỉ đúng vì mọi số đều **dương**: bỏ một số luôn làm tổng giảm. Với số âm, điều đó không còn đúng, và sliding window có thể bỏ sót đáp án. Những bài đó cần tổng tiền tố kết hợp hash map."
+    "p": "Thu hẹp cửa sổ chỉ đúng vì mọi số đều **dương**: bỏ một số luôn làm tổng giảm. Với số âm, điều đó không còn đúng, và sliding window có thể bỏ sót đáp án. Những bài đó cần tổng tiền tố kết hợp hash map.",
+    "check": {
+     "q": "Vì sao sliding window không xử lý được [5, −3, 4] cho \"tổng ≥ target\"?",
+     "a": {
+      "0": "List quá ngắn",
+      "1": "Bỏ một số có thể làm tổng tăng",
+      "2": "Không cộng được số âm"
+     },
+     "why": "Bỏ −3 làm tổng tăng lên, nên thu hẹp không còn luôn làm tổng giảm."
+    }
    },
    "4": {
     "h": "Giải thích lựa chọn thành tiếng",
     "p": "Trong phỏng vấn kỹ thuật, nói \"nó đã sắp xếp, nên dùng two pointers, O(n)\" trước khi code đáng giá ngang với code. Luyện nó ở đây: một comment về pattern, một comment về Big O, cho mọi bài."
    }
   },
+  "explain": {
+   "q": "Giải thích cách bạn chọn giữa hai con trỏ và sliding window cho một bài mới.",
+   "pts": {
+    "0": "Đầu vào đã sắp xếp, hoặc so các cặp từ hai đầu: hai con trỏ.",
+    "1": "Đoạn liên tiếp tốt nhất, giãn ra và co lại theo một điều kiện: sliding window.",
+    "2": "Nói to pattern và Big O của nó trước khi code."
+   }
+  },
   "quiz": {
    "0": {
     "q": "Trong Container With Most Water, bạn dời con trỏ nào?",
     "a": {
-     "0": "Bức tường cao hơn",
-     "1": "Bức tường thấp hơn",
-     "2": "Cả hai",
-     "3": "Con trỏ nằm bên trái"
+     "0": "Tường cao hơn",
+     "1": "Tường thấp hơn",
+     "2": "Cả hai tường",
+     "3": "Luôn là bên trái"
     },
-    "why": "Chỉ một bức tường cao hơn thay cho tường thấp mới có thể tăng diện tích."
+    "why": "Chỉ thay tường thấp bằng một tường cao hơn mới tăng được diện tích."
    },
    "1": {
-    "q": "'Mảng con liên tiếp ngắn nhất có tổng ≥ target' gợi ý…",
+    "q": "'Đoạn con liên tiếp ngắn nhất có tổng ≥ target' gợi ý…",
     "a": {
-     "0": "tìm kiếm nhị phân",
-     "1": "sliding window",
-     "2": "một stack",
-     "3": "sắp xếp"
+     "0": "một binary search",
+     "1": "một stack các tổng",
+     "2": "một sliding window",
+     "3": "sắp xếp array"
     },
-    "why": "Khoảng liên tiếp + điều kiện mở rộng/thu hẹp = sliding window."
+    "why": "Một đoạn liên tiếp với điều kiện giãn/co là sliding window."
    }
   }
  }

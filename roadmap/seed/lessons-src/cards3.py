@@ -1,4 +1,7 @@
-C = {}
+# January 2027, part 3 (W7-L3 to W9-L3). /teach format: roadmap/.unslop/content.md, round 6.
+# Cards first; the /teach layer (friendlier openers, checks, Your turn cards, Q, E) is added at the end.
+C = {}; Q = {}; E = {}
+def ck(q, a, ok, why): return dict(q=q, a=a, ok=ok, why=why)
 C['w07-3'] = [
  dict(k='idea', h='Hash maps trade memory for speed', src=2,
   p="A Python `dict` or `set` finds a key in **O(1)** on average, where searching a list is O(n). Many medium problems become one pass once you store what you've seen.\n\n`collections.Counter` counts in one line.",
@@ -104,3 +107,102 @@ C['w09-3'] = [
  dict(k='real', h='Explain your choice out loud', src=2,
   p="In a technical interview, saying \"it's sorted, so two pointers, O(n)\" before you code is worth as much as the code. Practise it here: one comment with the pattern, one with the Big O, on every problem."),
 ]
+
+# ---------- /teach layer ----------
+def card(lid, h): return next(c for c in C[lid] if c['h'] == h)
+def lead(lid, h, text): card(lid, h)['p'] = text + ' ' + card(lid, h)['p']
+def check(lid, h, *a): card(lid, h)['check'] = ck(*a)
+def try_after(lid, after, **c): C[lid].insert(C[lid].index(card(lid, after)) + 1, dict(k='try', **c))
+
+lead('w07-3', 'Hash maps trade memory for speed', "Think of a phone's contacts: you type a name and the number pops up, no scrolling.")
+check('w07-3', 'Hash maps trade memory for speed', "What does `Counter(\"banana\")[\"a\"]` give?", ["1", "3", "6"], 1, "Counter counts each letter: banana has three a's.")
+check('w07-3', 'Product of Array Except Self', "For [2, 3, 4], what's the answer at index 1?", ["12", "8", "24"], 1, "Everything except the 3: left product 2 times right product 4 is 8.")
+check('w07-3', 'Longest Consecutive: start only at starts', "In {5, 6, 7, 10, 11}, which numbers start a run?", ["5 and 10", "5, 6 and 7", "7 and 11"], 0, "Only 5 and 10 have no number just below them in the set.")
+try_after('w07-3', 'Product of Array Except Self', h='Contains a pair of duplicates', src=2,
+  p="Warm-up with the same tool: return True if any number repeats, in one pass with a set. What goes in the blank?",
+  code='def has_dup(nums):\n    seen = set()\n    for x in nums:\n        if x in seen:\n            return True\n        ____\n    return False',
+  check=ck("What goes in the blank?", ["seen.add(x)", "seen = {x}", "return False"], 0, "Remember x after checking it. `seen = {x}` would forget everything seen before."))
+Q['w07-3'] = [
+ dict(q="Why does Longest Consecutive only start counting when x - 1 is missing?", a=["To use less memory", "So each run counts once", "Because sets are sorted", "To skip negative numbers"], ok=1, why="Starting mid-run would recount the same numbers, and that keeps it O(n)."),
+ dict(q="Product of Array Except Self without division uses…", a=["a heap of products", "sorting the numbers", "binary search", "prefix and suffix products"], ok=3, why="Left products times right products."),
+ dict(q="Bucket sort for Top K works because a count can be at most…", a=["n", "k", "log n", "10"], ok=0, why="No number appears more than n times, so n + 1 buckets are enough."),
+]
+E['w07-3'] = dict(read=2, q="Explain why turning a list into a set can change an O(n²) solution into O(n).",
+ pts=["`x in a_list` scans the list, so doing it inside a loop is O(n) times n.", "`x in a_set` jumps straight to the right slot: O(1) on average.", "So the same loop with a set does n cheap checks: O(n), at the cost of extra memory."])
+
+lead('w08-1', 'Centre: mean or median?', "Someone says the average house in a suburb costs $2 million. Is that a typical house? Maybe not.")
+check('w08-1', 'Centre: mean or median?', "Salaries: 50, 52, 55, 58 and 400 (in $k). Which better shows a typical salary?", ["Mean (123)", "Median (55)", "Largest (400)"], 1, "One huge salary drags the mean up; the median stays with the typical values.")
+check('w08-1', 'Spread: variance and standard deviation', "Every value in a dataset is 7. What's the standard deviation?", ["7", "0", "1"], 1, "Nothing is away from the mean, so the spread is 0.")
+check('w08-1', 'The normal distribution', "Heights: mean 170 cm, standard deviation 10 cm. About what share is between 150 and 190?", ["68%", "95%", "99.7%"], 1, "150 to 190 is 2 standard deviations each side, so about 95%.")
+check('w08-1', "Bayes' rule flips a probability", "P(rain | clouds) means…", ["chance of clouds if it rains", "chance of rain if it's cloudy", "chance of both together"], 1, "Read the bar as \"given\": rain, given that it's cloudy.")
+Q['w08-1'] = [
+ dict(q="House prices include a few huge mansions. Which better describes a typical price?", a=["Mean", "Variance", "Maximum", "Median"], ok=3, why="The median isn't pulled up by extreme values."),
+ dict(q="In a normal distribution, about how much data lies within 2 standard deviations of the mean?", a=["50%", "68%", "95%", "100%"], ok=2, why="The 68–95–99.7 rule."),
+ dict(q="Standard deviation is…", a=["the square root of variance", "the mean value squared", "the middle sorted value", "half of the full range"], ok=0, why="It brings variance back to the original units."),
+]
+E['w08-1'] = dict(read=0, q="Explain to a friend when the median is a better summary than the mean, with an example.",
+ pts=["The mean adds everything up, so one extreme value can pull it a long way.", "The median is the middle value, so extremes barely move it.", "For skewed data like house prices or incomes, the median is closer to a typical value."])
+
+lead('w08-2', 'A window that slides', "Picture a frame you slide along a row of numbers, stretching and shrinking it as you go.")
+check('w08-2', 'Longest substring without repeats', "What does `longest(\"pwwkew\")` return?", ["2", "3", "4"], 1, "The best window is \"wke\": three letters with no repeats.")
+check('w08-2', 'Buy and sell: track the lowest so far', "Prices [9, 4, 6, 2, 3]. What's the best profit?", ["2", "1", "0"], 0, "Buy at 4, sell at 6. Buying at 2 only gets you 3 − 2 = 1.")
+try_after('w08-2', 'Fixed-size windows', h='Best average over 2 days', src=2,
+  p="Same trick on a window of k = 2: add the day coming in, subtract the day going out. What goes in the blank?",
+  code='def best_pair(xs):\n    s = xs[0] + xs[1]; best = s\n    for i in range(2, len(xs)):\n        s += ____\n        best = max(best, s)\n    return best / 2',
+  check=ck("What goes in the blank?", ["xs[i]", "xs[i] - xs[i - 2]", "xs[i] - xs[i - 1]"], 1, "The new day enters at i, and the day leaving is k = 2 places back: i − 2."))
+check('w08-2', 'Moving left backwards', "Window is s[3..6], and the repeated letter was last seen at index 1. Where does left go?", ["Index 2", "Stays at 3", "Back to 0"], 1, "Index 1 is outside the window, so it doesn't matter: left stays at 3.")
+Q['w08-2'] = [
+ dict(q="Why is a sliding window O(n)?", a=["It sorts the array first", "Each index enters and leaves once", "It uses a binary search", "It only reads half the array"], ok=1, why="Both ends only move forward."),
+ dict(q="In Longest Substring, a character repeats inside the window. You…", a=["restart at the next index", "skip that character", "move left past its last spot", "stop the search there"], ok=2, why="That keeps the window valid without losing progress."),
+ dict(q="Best Time to Buy and Sell needs how much extra space?", a=["O(n)", "O(log n)", "O(n²)", "O(1)"], ok=3, why="Just the lowest price and the best profit."),
+]
+E['w08-2'] = dict(read=2, q="Explain why a sliding window visits each index at most twice.",
+ pts=["The right end moves forward one step at a time, adding each index once.", "The left end also only moves forward, removing each index at most once.", "So the total work is about 2n steps: O(n), instead of checking every sub-range."])
+
+lead('w08-3', 'Variance by hand', "Let's do one by hand, so the formula has numbers in it.")
+check('w08-3', 'Why divide by n − 1?', "You call `df[\"x\"].var()` in pandas. What does it divide by?", ["n", "n − 1", "n + 1"], 1, "pandas uses the sample version, n − 1, by default. NumPy uses n unless you pass ddof=1.")
+check('w08-3', 'The 1% test problem', "Same test, but now 10% of people are sick. Is a positive result more or less likely to be right?", ["More likely", "Less likely", "The same"], 0, "More sick people means more true positives against the same false-positive rate.")
+Q['w08-3'] = [
+ dict(q="In the 1% / 99% test example, a positive result is real about…", a=["99% of the time", "90% of the time", "50% of the time", "1% of the time"], ok=2, why="False positives from the large healthy group equal the true positives."),
+ dict(q="`np.var(x, ddof=1)` divides by…", a=["n - 1", "n", "n + 1", "2n"], ok=0, why="ddof=1 gives the sample variance."),
+]
+E['w08-3'] = dict(read=1, q="Explain why a 99% accurate test for a rare condition can still be wrong half the time when it says positive.",
+ pts=["The condition is rare, so almost everyone tested is healthy.", "1% of a huge healthy group is about as many false positives as there are true positives.", "So you need the base rate (how common it is) before trusting a positive result."])
+
+lead('w09-1', 'A derivative is a slope', "You're driving and the speedo says 60: that's how fast your position changes right now.")
+check('w09-1', 'A derivative is a slope', "f(x) = x². What's the slope at x = 5?", ["5", "10", "25"], 1, "The derivative is 2x, so at 5 it's 10.")
+check('w09-1', 'The gradient points uphill', "The gradient for weight w is −3. Which way should w move?", ["Up", "Down", "Stay put"], 0, "Step against the gradient: −(−3) is positive, so w goes up.")
+try_after('w09-1', 'Gradient descent by hand', h='Write the update yourself', src=2,
+  p="Minimise loss(w) = (w − 10)², whose slope is 2(w − 10). Fill in the update line.",
+  code='w, lr = 0.0, 0.1\nfor step in range(100):\n    grad = 2 * (w - 10)\n    w = ____\n# w should end near 10',
+  check=ck("What goes in the blank?", ["w + lr * grad", "w - lr * grad", "lr * grad"], 1, "Step against the slope: subtract the learning rate times the gradient."))
+check('w09-1', 'The learning rate matters', "Your loss goes 2.1, 1.4, 3.8, 9.6, 30.2. What do you try first?", ["Bigger learning rate", "Smaller learning rate", "More epochs"], 1, "Growing loss means the steps overshoot, so make them smaller.")
+Q['w09-1'] = [
+ dict(q="Gradient descent updates a weight by…", a=["adding the gradient to it", "setting it to zero", "subtracting lr × gradient", "multiplying it by the loss"], ok=2, why="The gradient points uphill; we go the other way."),
+ dict(q="The loss jumps around and grows each step. Most likely cause?", a=["Learning rate too large", "Learning rate too small", "Too much training data", "Too few input features"], ok=0, why="Big steps overshoot the minimum."),
+ dict(q="The derivative of x² at x = 3 is…", a=["3", "9", "2", "6"], ok=3, why="d/dx x² = 2x."),
+]
+E['w09-1'] = dict(read=2, q="Explain gradient descent to a friend using the idea of walking down a hill in fog.",
+ pts=["You can't see the bottom, but you can feel which way the ground slopes under your feet: that's the gradient.", "Take a step downhill, the opposite way to the gradient; the learning rate is the step size.", "Repeat until the ground is flat, which is where the loss is lowest."])
+
+lead('w09-2', 'Scope before code', "This lesson is about planning your first real project, not code.")
+check('w09-2', 'Scope before code', "Someone asks the app whether they personally qualify for a new visa. What should it do?", ["Say yes or no", "Explain the general rule and refer them", "Ignore the question"], 1, "Personal visa advice is for registered migration agents; the app gives general rules with sources.")
+check('w09-2', 'Only official sources', "Where can a test question come from?", ["Only government pages", "Reddit and forums too", "Only your memory"], 1, "Forums are great for real questions. Answers still come only from official pages.")
+check('w09-2', 'Test questions are your measuring stick', "Why build the 30 test questions before the app?", ["Recruiters ask for them", "They define what working means", "The LLM needs them to train"], 1, "Without them you can't measure, or prove, that the app gets answers right.")
+Q['w09-2'] = [
+ dict(q="Why write test questions before building?", a=["Python needs them to install", "Recruiters always ask", "To train the LLM itself", "They define what working means"], ok=3, why="Without them you can't measure accuracy or prove the system works."),
+ dict(q="Someone asks, 'Will my visa be cancelled if I work 50 hours?' The app should…", a=["give the rule, refuse advice", "answer yes or no straight", "make its best guess", "ignore the question"], ok=0, why="General rules with sources are fine; individual legal advice is not."),
+]
+E['w09-2'] = dict(read=0, q="Explain why the evaluation set comes before the app.",
+ pts=["The 30 questions with source pages define what a right answer looks like.", "Running them later gives an accuracy number you can show, not just a demo.", "Real, messy questions stop the app from looking better than it is."])
+
+lead('w09-3', 'Spot the pattern first', "Most of solving these is naming the pattern before you type.")
+check('w09-3', 'Spot the pattern first', "\"Longest stretch of days where spending stays under $50\". Which pattern?", ["Two pointers from ends", "Sliding window", "Sorting first"], 1, "A best contiguous range with a rule to keep: that's a sliding window.")
+check('w09-3', 'Container With Most Water', "Walls 3 and 9 at the ends. Which pointer moves?", ["The 9 side", "The 3 side", "Both sides"], 1, "The short wall limits the water. Only replacing it can make the area bigger.")
+check('w09-3', 'A window over negative numbers', "Why can't a sliding window handle [5, −3, 4] for \"sum ≥ target\"?", ["Removing a number can raise the sum", "Negative numbers can't be added", "The list is too short"], 0, "Dropping −3 makes the sum go up, so shrinking no longer always lowers it.")
+Q['w09-3'] = [
+ dict(q="In Container With Most Water, which pointer do you move?", a=["The taller wall", "The shorter wall", "Both walls", "Always the left"], ok=1, why="Only a taller replacement for the short wall can increase the area."),
+ dict(q="'Smallest contiguous subarray with sum ≥ target' suggests…", a=["a binary search", "a stack of sums", "a sliding window", "sorting the array"], ok=2, why="A contiguous range with a grow/shrink condition is a sliding window."),
+]
+E['w09-3'] = dict(read=2, q="Explain how you decide between two pointers and a sliding window for a new problem.",
+ pts=["Sorted input, or pairs compared from both ends: two pointers.", "Best contiguous range that grows and shrinks under a rule: sliding window.", "Say the pattern and its Big O out loud before you code."])
