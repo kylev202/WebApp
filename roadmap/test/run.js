@@ -15,7 +15,7 @@ async function open(browser, {time, extra = {}, scheme = 'light', hash = '', noD
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => m.type() === 'error' && !/fonts\.g|lessons\/[\d-]+\.json\. URL scheme "file"/.test(m.text()) && errors.push(m.text()));
+  page.on('console', m => m.type() === 'error' && !/fonts\.g|lessons\/(vi\/)?[\d-]+\.json\. URL scheme "file"/.test(m.text()) && errors.push(m.text()));
   if (time) await page.clock.install({time: new Date(time)});
   await page.addInitScript(([s, e, nd]) => { window.__seed = s; window.__extra = e; window.__noDb = nd; }, [seed, extra, noDb]);
   await page.addInitScript(mock);

@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<!-- Vietnamese lesson text: Rubik has no Vietnamese letters, so lang="vi" content uses Be Vietnam Pro (its files load only when Vietnamese is shown) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
 <style>
 /* VOICE: a lesson app's path, a blunt tutor, a pilot's logbook (.unslop/brief.md, round 3).
    IDEA: the year is a lesson path from Dec 2026 to the 2028 placement. Months are units, weeks are stops on a drawn track, checkpoints are chests.
@@ -510,6 +512,11 @@ dl.spec dd{margin:2px 0 0}
 .con-out .empty{color:var(--ink-muted);font-family:var(--font);white-space:normal}
 .con-in{display:inline-block;min-width:12ch;width:calc(100% - 2ch);max-width:48ch;padding:0 4px;border:0;border-bottom:2px solid var(--b);background:var(--sel-bg);font:inherit;font-size:max(1em,16px);color:var(--b-ink);font-weight:700;outline:0}
 @media (min-width:1024px){.con-in{font-size:inherit}}
+/* lesson language toggle: EN | VI, in the lesson's top bar */
+.ls-body:lang(vi),.side:lang(vi),.ide-projects:lang(vi){font-family:"Be Vietnam Pro",var(--font)}
+.lang{flex:none;display:inline-flex;padding:2px;border:2px solid var(--border);border-radius:var(--r-full);background:var(--bg)}
+.lang button{min-width:42px;min-height:38px;padding:0 var(--s2);border:0;border-radius:var(--r-full);background:none;font-weight:800;font-size:var(--t-meta);color:var(--ink-muted)}
+.lang button[aria-pressed=true]{background:var(--sel-bg);color:var(--sel-ink);box-shadow:inset 0 0 0 2px var(--sel-line)}
 /* lesson player: Back sits beside Continue */
 .ls-nav{display:flex;gap:var(--s3)}
 .ls-nav .btn.wide{flex:1}
@@ -995,13 +1002,48 @@ async function lessonFor(t) {
   if (!(f in lessonCache)) lessonCache[f] = fetch(`lessons/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   return (await lessonCache[f])[t.id] || null;
 }
-let LS = null; // {t, L, steps, i, picked, checked, firstTry, retried}
+/* Lesson language: lesson text, quizzes and project briefs can show in Vietnamese (lessons/vi/<month>.json, built by
+   seed/lessons-src/vi_tool.py). Code, outputs, figures, IDE tests and the app's buttons stay in English. */
+let LLANG = 'en'; try { LLANG = localStorage.getItem('rm-lesson-lang') === 'vi' ? 'vi' : 'en'; } catch {}
+const viCache = {};
+async function lessonVi(t) {
+  const f = t.monthId; if (!f) return null;
+  if (!(f in viCache)) viCache[f] = fetch(`lessons/vi/${f}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  return (await viCache[f])[t.id] || null;
+}
+function viOverlay(L, V) { // the Vietnamese strings over the English lesson; anything not translated stays English
+  if (!V) return L;
+  const pick = (v, e) => v || e, o = {...L};
+  o.cards = (L.cards || []).map((c, i) => { const v = V.cards?.[i]; if (!v) return c;
+    return {...c, h: pick(v.h, c.h), p: pick(v.p, c.p), tip: pick(v.tip, c.tip), ...(c.fig && v.cap ? {fig: {...c.fig, cap: v.cap}} : {})}; });
+  o.quiz = (L.quiz || []).map((q, i) => { const v = V.quiz?.[i]; if (!v) return q;
+    return {...q, q: pick(v.q, q.q), why: pick(v.why, q.why), a: q.a.map((a, j) => pick(v.a?.[j], a))}; });
+  if (L.lab && V.lab) o.lab = {...L.lab, intro: pick(V.lab.intro, L.lab.intro), outro: pick(V.lab.outro, L.lab.outro), projects: L.lab.projects.map(p => {
+    const v = V.lab.projects?.[p.id]; if (!v) return p;
+    return {...p, title: pick(v.title, p.title), goal: pick(v.goal, p.goal), specs: p.specs.map((x, j) => pick(v['spec' + j], x)),
+      hints: p.hints.map((x, j) => pick(v['hint' + j], x)), need: p.need.map((n, j) => ({...n, label: pick(v['need' + j], n.label)}))}; })};
+  return o;
+}
+const langToggle = () => LS?.Vi ? `<div class="lang" role="group" aria-label="Lesson language">${[['en', 'EN', 'English'], ['vi', 'VI', 'Tiếng Việt']].map(([k, n, full]) =>
+  `<button data-lang="${k}" aria-pressed="${LLANG === k}" lang="${k}" title="${full}"><span aria-hidden="true">${n}</span><span class="sr">${full}</span></button>`).join('')}</div>` : '';
+function setLang(lang) {
+  if (!LS?.Vi || lang === LLANG) return;
+  LLANG = lang; try { localStorage.setItem('rm-lesson-lang', lang); } catch {}
+  LS.L = lang === 'vi' ? viOverlay(LS.Len, LS.Vi) : LS.Len;
+  document.querySelectorAll('#lesson [data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  if (LS.ide && LAB) { LAB.L = LS.L; LAB.def = LS.L.lab; ['#pane-brief', '#pane-notes'].forEach(k => lab$(k)?.setAttribute('lang', lang)); renderNotes(); renderBrief(); renderTests(); }
+  else { LS.anim = ''; drawLesson(); }
+  announce(lang === 'vi' ? 'Tiếng Việt' : 'English');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#lesson [data-lang]'); if (b) setLang(b.dataset.lang); });
+let LS = null; // {t, L, Len, Vi, steps, i, picked, checked, firstTry, retried}
 async function openLesson(id) {
   const t = S.tasks[id]; if (!t) return;
-  const L = await lessonFor({id, ...t});
-  if (!L) return toast('This lesson isn’t written yet. Use the links in its details for now.');
+  const [Len, Vi] = await Promise.all([lessonFor({id, ...t}), lessonVi({id, ...t})]);
+  if (!Len) return toast('This lesson isn’t written yet. Use the links in its details for now.');
+  const L = LLANG === 'vi' && Vi ? viOverlay(Len, Vi) : Len;
   if (L.lab?.projects?.length) { // build lessons open straight into the IDE
-    LS = {t: {id, ...t}, L, ide: true, steps: [], i: 0, opener: document.activeElement};
+    LS = {t: {id, ...t}, L, Len, Vi, ide: true, steps: [], i: 0, opener: document.activeElement};
     const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
     document.body.appendChild(el); document.body.style.overflow = 'hidden'; sfx('open');
@@ -1009,7 +1051,7 @@ async function openLesson(id) {
     return el.querySelector(labWide.matches ? '#lab-ed' : '#ide-h')?.focus({preventScroll: true});
   }
   const steps = [...(L.cards || []).map((c, k) => ({kind: 'card', k})), ...(L.quiz || []).map((q, k) => ({kind: 'quiz', k})), {kind: 'end'}];
-  LS = {t: {id, ...t}, L, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement,
+  LS = {t: {id, ...t}, L, Len, Vi, steps, i: 0, picked: null, checked: false, right: 0, total: (L.quiz || []).length, missed: new Set(), opener: document.activeElement,
     streak: 0, best: 0, t0: performance.now(), anim: 'next', hist: []};
   const el = document.createElement('div'); el.className = 'lesson'; el.id = 'lesson';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Lesson ${lessonCode(LS.t)}: ${label(LS.t)}`);
@@ -1133,7 +1175,7 @@ function drawLesson() {
   const el = $('#lesson'); if (!el || !LS) return;
   const {L, steps, i, t} = LS, st = steps[i], done = steps.length - 1, anim = LS.anim; LS.anim = '';
   // the top bar stays put between steps, so the progress bar can fill smoothly
-  if (!el.querySelector('.ls-top')) el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain ls-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><b></b></div><span class="ls-streak" aria-live="polite"></span></div><div class="ls-body"></div><div class="ls-foot"><div></div></div>`;
+  if (!el.querySelector('.ls-top')) el.innerHTML = `<div class="ls-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button><div class="meter plain ls-bar" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100"><b></b></div>${langToggle()}<span class="ls-streak" aria-live="polite"></span></div><div class="ls-body"></div><div class="ls-foot"><div></div></div>`;
   let body = '', foot = '', cls = '';
   if (st.kind === 'card') {
     const c = L.cards[st.k], kind = KIND[c.k];
@@ -1166,7 +1208,7 @@ function drawLesson() {
   sk.textContent = showStreak ? `${LS.streak} in a row` : ''; sk.classList.toggle('on', showStreak); bar.classList.toggle('hot', showStreak);
   if (anim === 'right' && showStreak) { sk.classList.remove('pop'); void sk.offsetWidth; sk.classList.add('pop'); }
   const bd = el.querySelector('.ls-body'), ft = el.querySelector('.ls-foot');
-  bd.innerHTML = body; bd.classList.toggle('slide', anim === 'next'); bd.classList.toggle('slide-back', anim === 'back'); if (anim === 'next' || anim === 'back') bd.scrollTop = 0;
+  bd.innerHTML = body; bd.lang = LLANG === 'vi' && LS.Vi ? 'vi' : 'en'; bd.classList.toggle('slide', anim === 'next'); bd.classList.toggle('slide-back', anim === 'back'); if (anim === 'next' || anim === 'back') bd.scrollTop = 0;
   ft.className = `ls-foot ${cls}`; ft.firstElementChild.innerHTML = foot;
   if (st.kind === 'end') { if (anim === 'back') bd.querySelectorAll('[data-count]').forEach(x => { x.removeAttribute('data-count'); }); else countUp(bd); if (anim === 'next') sfx('end'); }
   const cont = el.querySelector('.ls-foot [data-ls="next"]');
@@ -1244,13 +1286,13 @@ function ideOpen(el, t, def) {
   el.innerHTML = `<header class="ide-top"><button class="x" data-ls="close" aria-label="Close lesson">${XICON}</button>
       <div class="ide-title"><span class="meta">${esc(lessonCode(t))}</span><h2 id="ide-h" tabindex="-1">${esc(label(t))}</h2></div>
       <div class="ide-projects" role="tablist" aria-label="Projects"></div>
-      <span class="ide-saved" id="lab-saved">Saved on this device</span>
+      ${langToggle()}<span class="ide-saved" id="lab-saved">Saved on this device</span>
       <button class="btn sec2 done-top" data-ls="done"></button></header>
     <div class="ide-tabs" role="tablist" aria-label="Panels">${[['brief', 'Brief'], ['code', 'Code'], ['output', 'Output'], ['tests', 'Tests'], ['notes', 'Notes']].map(([k, n]) =>
       `<button role="tab" data-tab="${k}" id="tab-${k}" aria-controls="pane-${k}">${n}${k === 'tests' ? '<span class="dot" id="tests-dot" hidden></span>' : ''}</button>`).join('')}</div>
-    <section class="pane side pane-brief" data-pane="brief" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief"></section>
+    <section class="pane side pane-brief" data-pane="brief" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief" lang="${LLANG === 'vi' && LS.Vi ? 'vi' : 'en'}"></section>
     <section class="pane side pane-tests" data-pane="tests" id="pane-tests" role="tabpanel" aria-labelledby="tab-tests"></section>
-    <section class="pane side pane-notes" data-pane="notes" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes"></section>
+    <section class="pane side pane-notes" data-pane="notes" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes" lang="${LLANG === 'vi' && LS.Vi ? 'vi' : 'en'}"></section>
     <section class="pane pane-code" data-pane="code" id="pane-code" aria-label="Code">
       <div class="code-bar"><div class="ftabs" role="group" aria-label="Files"></div>
         <button class="icon-btn" id="file-menu-btn" aria-haspopup="true" aria-expanded="false" aria-label="File options">${DOTS}</button>
@@ -1306,6 +1348,7 @@ function ideProject(pid, first) {
 }
 function renderProjects() {
   const busy = LAB.state !== 'idle';
+  lab$('.ide-projects').lang = LLANG === 'vi' && LS?.Vi ? 'vi' : 'en';
   lab$('.ide-projects').innerHTML = LAB.def.projects.map((p, n) => {
     const r = tally(p), all = r.total && r.pass === r.total;
     return `<button role="tab" data-pid="${esc(p.id)}" aria-selected="${p.id === LAB.pid}" tabindex="${p.id === LAB.pid ? 0 : -1}" ${busy && p.id !== LAB.pid ? 'disabled' : ''}>

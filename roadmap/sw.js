@@ -1,14 +1,15 @@
 // Offline support. Network first (so updates show up straight away), falling back to the
 // cached copy when offline or the network is slow. Bump CACHE when releasing.
 // Only the roadmap's own caches are cleared: other apps on this site keep theirs.
-const CACHE = 'roadmap-v1.3.0';
+const CACHE = 'roadmap-v1.4.0';
 const MONTHS = ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'];
 const SHELL = ['./', './index.html', './store.js', './py-worker.js', './data/plan.json', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './icons/favicon-32.png',
   ...MONTHS.map(m => `./lessons/${m}.json`)];
+const VI = MONTHS.map(m => `./lessons/vi/${m}.json`); // Vietnamese lesson text: cached when there, skipped when a month isn't translated yet
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL).then(() => Promise.allSettled(VI.map(u => c.add(u))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

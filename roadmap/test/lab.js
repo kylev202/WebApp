@@ -154,6 +154,29 @@ const GUESS = 'import random\nsecret = random.randint(1, 100)\nn = 0\nwhile True
   await page.click('[data-ls="next"]'); await page.click('[data-ls="back"]');
   ok((await page.textContent('.ls-fb')) === fb && await page.$eval('.opt[data-n="0"]', b => b.disabled), 'going back to an answered question shows it as answered');
   await page.screenshot({path: `${out}/laptop-back.png`});
+
+  // EN / VI: lesson text and quizzes switch, buttons stay English; in the IDE the brief and notes switch, the tests don't
+  await page.click('[data-ls="close"]'); await openLesson(page, 'w01-1');
+  const en = await page.textContent('#lesson h2');
+  await page.click('[data-lang="vi"]');
+  const vi = await page.textContent('#lesson h2');
+  ok(vi !== en && /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(vi) && (await page.getAttribute('.ls-body', 'lang')) === 'vi', `VI switches the slide: ${vi}`);
+  ok((await page.textContent('[data-ls="next"]')) === 'Continue', 'buttons stay in English');
+  await page.reload(); await page.waitForSelector('nav.tabs'); await openLesson(page, 'w01-1');
+  ok((await page.textContent('#lesson h2')) === vi, 'the language choice is remembered');
+  await page.click('[data-ls="close"]'); await openLesson(page, 'w01-5');
+  await page.click('[data-pid="words"]'); await page.click('#tab-brief');
+  ok(/Bộ đếm từ/.test(await page.textContent('#pane-brief h3')), 'IDE: the brief is in Vietnamese');
+  ok((await page.textContent('#pane-brief .must li')).includes('Prints each word with its count'), 'IDE: the test names stay in English');
+  ok(/\$ python word_counter\.py\nthe 16/.test(await page.textContent('#pane-brief pre')), 'IDE: the example run stays as the program prints it');
+  await page.click('#tab-tests'); ok(/Prints each word with its count/.test(await page.textContent('#pane-tests')), 'IDE: the Tests tab stays in English');
+  await page.click('#tab-notes'); ok((await page.getAttribute('#pane-notes', 'lang')) === 'vi', 'IDE: notes are in Vietnamese');
+  await page.click('[data-lang="en"]'); await page.click('#tab-brief');
+  ok(/Word counter/.test(await page.textContent('#pane-brief h3')), 'EN switches the brief back');
+  await page.route('**/lessons/vi/2027-01.json', r => r.fulfill({status: 200, contentType: 'application/json', body: '{}'}));
+  await page.click('[data-ls="close"]'); await openLesson(page, 'w07-1');
+  ok(!(await page.$('#lesson .lang')), 'no toggle on a lesson without a translation');
+  await page.click('[data-ls="close"]');
   await ctx.close();
 
   // ---------- phone ----------
