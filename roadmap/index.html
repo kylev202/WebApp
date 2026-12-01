@@ -475,6 +475,8 @@ dl.spec dd{margin:2px 0 0}
 .ed{position:relative;min-height:0;overflow:hidden;background:var(--bg);--ed-font:500 16px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ed-pad:var(--s3);--gut:38px}
 @media (min-width:1024px){.ed{--ed-font:500 0.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--gut:46px}}
 .ed-gut,.ed-hl,.ed textarea{margin:0;font:var(--ed-font);letter-spacing:0;tab-size:4;white-space:pre;overflow-wrap:normal}
+/* Long lines wrap. Both layers reserve the same scrollbar space so they wrap at the same column; each line number takes its line's wrapped height. */
+.ed-hl,.ed textarea{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden;scrollbar-gutter:stable}
 .ed-gut{position:absolute;inset:0 auto 0 0;width:var(--gut);padding:var(--ed-pad) var(--s2) 0 0;text-align:right;color:var(--ink-muted);background:var(--surface);overflow:hidden;user-select:none}
 .ed-hl,.ed textarea{position:absolute;inset:0 0 0 var(--gut);padding:var(--ed-pad) var(--ed-pad) var(--s7) var(--ed-pad);border:0;border-radius:0}
 .ed-hl{overflow:hidden;color:var(--ink);pointer-events:none}
@@ -1300,7 +1302,7 @@ function ideOpen(el, t, def) {
         <button class="btn sec2" id="lab-test-top" title="Run the tests (Ctrl + Shift + Enter)">Run tests</button>
         <button class="btn sec2" id="lab-stop" hidden>Stop</button>
         <button class="btn" id="lab-run" aria-keyshortcuts="Control+Enter" title="Run (Ctrl + Enter)"></button></div>
-      <div class="ed"><div class="ed-gut" aria-hidden="true"></div><pre class="ed-hl" aria-hidden="true"></pre><textarea id="lab-ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-describedby="lab-ed-hint"></textarea><span class="sr" id="lab-ed-hint">Tab indents. Press Escape, then Tab, to leave the editor. Ctrl + Enter runs the program.</span></div>
+      <div class="ed"><div class="ed-gut" aria-hidden="true"></div><pre class="ed-hl" aria-hidden="true"></pre><textarea id="lab-ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="soft" aria-describedby="lab-ed-hint"></textarea><span class="sr" id="lab-ed-hint">Tab indents. Press Escape, then Tab, to leave the editor. Ctrl + Enter runs the program.</span></div>
       <div class="keys" aria-label="Code keys">${[['⇥', '\t', 'Indent'], ['⇤', '\b', 'Outdent'], [':'], ['('], [')'], ['['], [']'], ['"'], ["'"], ['='], ['#'], ['_'], ['{'], ['}']].map(([k, v, n]) => `<button type="button" data-key="${esc(v ?? k)}" aria-label="${esc(n || k)}">${esc(k)}</button>`).join('')}</div></section>
     <section class="pane pane-output" data-pane="output" id="pane-output" aria-label="Output">
       <div class="con-top"><h3>Output</h3><span class="meta" id="lab-status" role="status"></span><span id="args-slot"></span><button class="txt-btn" id="lab-clear">Clear</button><button class="btn run-again" id="lab-run2">${RUNICON}Run again</button></div>
@@ -1309,6 +1311,7 @@ function ideOpen(el, t, def) {
   const ta = lab$('#lab-ed');
   ta.addEventListener('input', () => { pst().files[pst().open] = ta.value; edPaint(); labSave(); testsStale(); });
   ta.addEventListener('scroll', edScroll);
+  const edBox = lab$('.ed'); new ResizeObserver((_, ro) => { if (!edBox.isConnected || LAB?.el !== el) return ro.disconnect(); edGutSize(); edScroll(); }).observe(edBox);
   ta.addEventListener('keydown', edKey);
   lab$('#lab-run').addEventListener('click', labRun); lab$('#lab-run2').addEventListener('click', labRun);
   lab$('#lab-test-top').addEventListener('click', () => labTest());
@@ -1509,15 +1512,21 @@ function pyHl(src) {
   for (const m of src.matchAll(PY_RE)) {
     out += esc(src.slice(at, m.index)); at = m.index + m[0].length;
     const [w, cm, st, nu, id] = m, cls = cm ? 'cm' : st ? 'st' : nu ? 'nu' : PY_KW.has(id) ? 'kw' : (prev === 'def' || prev === 'class') ? 'fn' : PY_BI.has(id) ? 'bi' : '';
-    out += cls ? `<span class="${cls}">${esc(w)}</span>` : esc(w);
+    out += cls ? w.split('\n').map(p => `<span class="${cls}">${esc(p)}</span>`).join('\n') : esc(w); // no span crosses a line break, so lines can be split below
     if (id) prev = id;
   }
   return out + esc(src.slice(at));
 }
 function edPaint() {
   const ta = lab$('#lab-ed'), v = ta.value, n = v.split('\n').length;
-  lab$('.ed-hl').innerHTML = (isPy(pst().open || '') ? pyHl(v) : esc(v)) + '\n';
+  lab$('.ed-hl').innerHTML = (isPy(pst().open || '') ? pyHl(v) : esc(v)).split('\n').map(l => `<div>${l}\n</div>`).join('');
   const gut = lab$('.ed-gut'); if (gut.childElementCount !== n) gut.innerHTML = Array.from({length: n}, (_, i) => `<div>${i + 1}</div>`).join('');
+  edGutSize();
+}
+function edGutSize() { // each line number as tall as its (possibly wrapped) line
+  const rows = lab$('.ed-hl')?.children, nums = lab$('.ed-gut')?.children; if (!rows || !nums) return;
+  const hs = Array.from(rows, r => r.getBoundingClientRect().height);
+  hs.forEach((h, i) => { if (nums[i]) nums[i].style.height = h ? h + 'px' : ''; });
 }
 function edScroll() { const ta = lab$('#lab-ed'), hl = lab$('.ed-hl'); hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; lab$('.ed-gut').scrollTop = ta.scrollTop; }
 function edInsert(ta, text, from, to) { // keeps the browser's undo history where it can
