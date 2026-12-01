@@ -101,3 +101,77 @@ Q['w25-2'] = [
  dict(q="Every saved subset came out empty. The bug is…", a=["wrong base case", "saving path instead of a copy", "recursing too deep", "sorting"], ok=1, why="All entries point at the same list, which ends empty."),
  dict(q="Choosing the variable with the fewest legal options first helps because…", a=["it's alphabetical", "dead ends are found sooner", "it uses less memory", "it avoids recursion"], ok=1, why="Failing early prunes huge parts of the tree."),
 ]
+
+# ---------- /teach layer (round 6, content.md) ----------
+ROTATE_QUIZ = True
+lead('w23-1', 'Billing alert first', "Your app is about to leave your laptop and run on the internet. Step one isn't code, it's a safety net.")
+check('w23-1', 'Billing alert first', "What do you set up before your first EC2 instance?", ["A custom domain", "A zero-spend budget alert", "A load balancer"], 1, "An alert catches surprise charges before they grow.")
+check('w23-1', 'A server you rent by the hour', "How does your Docker container end up on EC2?", ["Install Docker there and run it", "AWS converts it for you", "It can't run there"], 0, "EC2 is just a Linux machine: install Docker and run the same image.")
+check('w23-1', 'Open only what you need', "Who should be able to reach port 22 (SSH)?", ["Anyone", "Only your IP", "Nobody at all"], 1, "SSH is how you control the server, so lock it to your own address.")
+check('w23-1', 'One server is one point of failure', "Your only instance runs out of disk. What happens to the app?", ["Another server takes over", "The whole app goes down", "Nothing at all"], 1, "With one server there's nothing to fall back on.")
+qfix('w23-1', 0, ['A domain name', 'A zero-spend budget', 'A load balancer', 'Nothing at all'])
+qfix('w23-1', 2, ['Builds run faster', 'It restarts after a crash', 'It hides the API key', 'It opens the ports'])
+qfix('w23-1', 3, ['highly available', 'a single point of failure', 'a load balancer', 'free forever'])
+E['w23-1'] = dict(read=3, q="Explain how you keep a small app on one EC2 instance safe and running.",
+ pts=["Set a zero-spend budget alert before launching anything.", "Open only the ports you need: the app's port to everyone, SSH to your IP only.", "Run the container with a restart policy, add a /health endpoint, and know that one server is a single point of failure."])
+
+lead('w23-2', 'Pass information down', "Last time, answers flowed up from the children. Now some flow down from the parents.")
+check('w23-2', 'Pass information down', "Path 3 → 1 → 4. Is 4 a good node?", ["Yes", "No", "Only if it's a leaf"], 0, "Nothing on the path above it is bigger than 4.")
+check('w23-2', 'Validate a BST with bounds', "Root 5, right child 8, and 8's left child is 4. Is it a valid BST?", ["Yes", "No", "Only if balanced"], 1, "4 sits in 5's right subtree, so it must be bigger than 5.")
+check('w23-2', 'Down or up: decide first', "Which flows up from the children?", ["The max so far on the path", "A subtree's height", "The allowed value range"], 1, "Height is built from the children's answers; the others are path facts passed down.")
+qfix('w23-2', 0, ['the height', 'the max on the path', 'the node count', 'the subtree sum'])
+qfix('w23-2', 2, ['passing it down', 'returning it upward', 'a global list', 'sorting the nodes'])
+E['w23-2'] = dict(read=0, q="Explain why checking only each node's parent isn't enough to validate a BST.",
+ pts=["A node must fit every ancestor, not just its parent: bigger than the ones it's right of, smaller than the ones it's left of.", "So pass down allowed bounds (low, high) and tighten them at each step.", "A node outside its bounds means the tree isn't a valid BST."])
+
+adopt('w24-1')
+lead('w24-1', 'The first screen does the selling', "Your project is built. Now make sure someone actually understands it in 30 seconds.")
+check('w24-1', 'The first screen does the selling', "Which goes first in your README?", ["Install steps", "The problem and a demo", "The licence"], 1, "A busy reader decides from the top: say what it solves and show it working.")
+check('w24-1', 'Diagrams GitHub draws for you', "How do you get a diagram GitHub renders for you?", ["A mermaid code block", "Upload a Word file", "It isn't possible"], 0, "GitHub turns a mermaid code block into a drawing.")
+qfix('w24-1', 0, ['Installation steps', 'The problem and a demo', 'The licence text', 'A list of every file'])
+qfix('w24-1', 1, ['Upload a PDF', 'A mermaid code block', 'ASCII art only', "It isn't possible"])
+adopt('w24-2')
+lead('w24-2', 'Script the 2 minutes', "A two-minute video can do more for your project than a long README.")
+check('w24-2', 'Script the 2 minutes', "Why script the demo first?", ["It stops you rambling", "YouTube requires it", "It makes it longer"], 0, "A script keeps two minutes tight and makes sure every key point lands.")
+check('w24-2', 'Real users find real problems', "How many testers do you need to find most usability problems?", ["A handful", "At least 100", "Thousands"], 0, "Even a handful of real users surface most of the big problems.")
+qfix('w24-2', 0, ['It fills up the time', 'It shows it knows its limits', "YouTube requires one", 'It hides the bugs'])
+
+lead('w24-3', 'Three depth-first orders', "Same tree, three ways to walk it: the order decides what you can do.")
+check('w24-3', 'Three depth-first orders', "In-order on a BST with 2, 5, 8 gives…", ["5, 2, 8", "2, 5, 8", "8, 5, 2"], 1, "In-order visits left, node, right, which on a BST is sorted order.")
+check('w24-3', 'Right Side View', "Which node of each level do you keep?", ["The first", "The last", "The largest"], 1, "Standing on the right, you see the last node of each level.")
+check('w24-3', 'Picking an order at random', "You need each node's children's results before the node itself. Which order?", ["Pre-order", "In-order", "Post-order"], 2, "Post-order handles both children first, then the node.")
+E['w24-3'] = dict(read=1, q="Explain how you'd find the 3rd smallest value in a BST without visiting every node.",
+ pts=["In-order traversal (left, node, right) visits a BST's values in sorted order.", "Walk in-order with an explicit stack and count the nodes you visit.", "Stop at the 3rd one; the rest of the tree is never touched."])
+
+lead('w25-1', 'No labels, find the groups', "Imagine a pile of customer data with no labels at all. What patterns are hiding in it?")
+check('w25-1', 'No labels, find the groups', "Which is an unsupervised task?", ["Group news articles by topic", "Predict house prices", "Flag spam from labelled mail"], 0, "No answers are given; the model finds the groups itself.")
+check('w25-1', 'k-means in two moves', "After the update step, where does a centre sit?", ["At the mean of its points", "At its first point", "At the origin"], 0, "Update moves each centre to the average of the points assigned to it.")
+check('w25-1', 'Forgetting to scale', "Income in dollars and age in years, unscaled. Which dominates the distances?", ["Age", "Income", "Neither"], 1, "Income's numbers are thousands of times bigger, so it swamps age.")
+qfix('w25-1', 0, ['splitting and merging', 'assign, then move centres', 'sorting and searching', 'training and testing'])
+qfix('w25-1', 1, ["Random starts can settle badly", 'To get more clusters', 'To use the GPU', 'It never converges'])
+qfix('w25-1', 3, ['age dominates', 'income dominates', 'both count equally', 'nothing changes'])
+E['w25-1'] = dict(read=2, q="Explain how k-means finds clusters, step by step.",
+ pts=["Pick k starting centres.", "Assign each point to its nearest centre, then move each centre to the mean of its points.", "Repeat until nothing changes; run it a few times from different starts and scale features first."])
+
+lead('w25-2', 'Choose, explore, un-choose', "Think of trying every outfit: pick a shirt, try trousers with it, put the shirt back, pick another.")
+check('w25-2', 'Subsets', "How many subsets does [1, 2, 3] have?", ["6", "8", "3"], 1, "Two choices per number: 2³ = 8, including the empty set.")
+check('w25-2', 'Permutations', "How many permutations does [1, 2, 3, 4] have?", ["16", "24", "12"], 1, "4! = 4 × 3 × 2 × 1 = 24.")
+check('w25-2', 'Saving the path, not a copy', "Which line saves a result correctly?", ["out.append(path)", "out.append(path[:])", "out = path"], 1, "path[:] saves a copy; path itself keeps changing and ends up empty.")
+try_after('w25-2', 'Subsets', h='Finish the subsets function', src=0,
+  p="The choose and explore steps are there. One line is missing: the un-choose. What goes in the blank?",
+  code='def subsets(nums):\n    out, path = [], []\n    def go(i):\n        if i == len(nums):\n            out.append(path[:]); return\n        go(i + 1)              # leave nums[i] out\n        path.append(nums[i])   # take it\n        go(i + 1)\n        ____\n    go(0)\n    return out',
+  check=ck("What goes in the blank?", ["path.pop()", "path.clear()", "out.pop()"], 0, "Undo the choice you just made, so the caller sees path as it was."))
+qfix('w25-2', 2, ['a wrong base case', 'saving path, not a copy', 'recursing too deep', 'sorting the input'])
+qfix('w25-2', 3, ["it's alphabetical", 'dead ends show up sooner', 'it uses less memory', 'it avoids recursion'])
+E['w25-2'] = dict(read=2, q="Explain the choose, explore, un-choose pattern using Subsets.",
+ pts=["At each number you choose: leave it out, or add it to the path.", "Recurse to explore every choice that follows.", "Then undo the choice (pop it) so the next branch starts clean, and save copies of the path at the leaves."])
+
+adopt('w26-1', 'w26-2')
+lead('w26-1', 'Submit everything first', "Assessments are piling up before exams.")
+qfix('w26-1', 0, ['on hold till submitted', 'more important than uni', 'only for the weekends', 'cancelled for good'])
+lead('w26-2', 'Keep the habit alive', "Busy week, small goal.")
+adopt('w27-1')
+lead('w27-1', 'Revise by testing yourself', "Exams are close, so this is about studying smart.")
+check('w27-1', 'Revise by testing yourself', "Which revision session works best?", ["Re-read your notes", "Do a past paper, then check", "Highlight the textbook"], 1, "Testing yourself is retrieval practice, and past papers show you the real format.")
+check('w27-1', 'A timetable by exam date', "Which unit gets the earliest revision slots?", ["Your strongest unit", "The earliest, weakest exam", "Whichever is most fun"], 1, "Work back from the dates: soonest and weakest come first.")
+qfix('w27-1', 0, ['re-reading your notes', 'doing past papers', 'highlighting key lines', 'making colourful notes'])
