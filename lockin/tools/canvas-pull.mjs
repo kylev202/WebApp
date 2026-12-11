@@ -2,7 +2,7 @@
 // Pull what the routine needs from Canvas into a local, git-ignored folder:
 // courses, assignments (with weights, due dates, marks), modules and their items,
 // pages, and the course files list. Lecture files are downloaded so Claude can read them.
-//   CANVAS_DOMAIN=swinburne.instructure.com CANVAS_TOKEN=... node lockin/tools/canvas-pull.mjs lockin/.canvas
+//   CANVAS_DOMAIN=swinburne.instructure.com CANVAS_TOKEN=... node lockin/tools/canvas-pull.mjs lockin/.canvas [--no-files]
 // Needs network access to the Canvas host from the routine's environment.
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,6 +10,7 @@ import { join } from 'node:path';
 const domain = process.env.CANVAS_DOMAIN, token = process.env.CANVAS_TOKEN;
 const out = process.argv[2] || 'lockin/.canvas';
 const maxFileMb = Number(process.env.CANVAS_MAX_FILE_MB || 25);
+const skipFiles = process.argv.includes('--no-files'); // daily runs: deadlines and announcements only
 if (!domain || !token) { console.error('Set CANVAS_DOMAIN and CANVAS_TOKEN'); process.exit(1); }
 const H = { Authorization: `Bearer ${token}`, Accept: 'application/json', 'User-Agent': 'LockinRoutine/1' };
 
@@ -41,7 +42,7 @@ for (const c of courses) {
   if (groups) save(join(dir, 'assignment_groups.json'), groups);
   const modules = await get(`courses/${c.id}/modules?include[]=items&per_page=50`);
   if (modules) save(join(dir, 'modules.json'), modules);
-  const pages = await get(`courses/${c.id}/pages?per_page=100`);
+  const pages = skipFiles ? null : await get(`courses/${c.id}/pages?per_page=100`);
   if (pages) {
     for (const p of pages.slice(0, 80)) {
       const full = await get(`courses/${c.id}/pages/${encodeURIComponent(p.url)}`);
@@ -50,6 +51,7 @@ for (const c of courses) {
   }
   const announcements = await get(`announcements?context_codes[]=course_${c.id}&per_page=20`);
   if (announcements) save(join(dir, 'announcements.json'), announcements);
+  if (skipFiles) continue;
   const files = await get(`courses/${c.id}/files?per_page=100&sort=updated_at&order=desc`);
   if (files) {
     save(join(dir, 'files.json'), files.map(f => ({ id: f.id, name: f.display_name, size: f.size, type: f['content-type'], updated: f.updated_at, folder: f.folder_id })));

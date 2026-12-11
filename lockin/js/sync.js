@@ -205,6 +205,7 @@ export function applyFeed(feed) {
   // Claude's tasks that vanished from the feed and aren't done yet were replanned: drop them.
   db.tasks = db.tasks.filter(t => !(t.source === 'claude' && !t.done && t.date >= dayKey() && !seen.has(t.feedId)));
   if (feed.week) db.feed.week = feed.week;
+  db.feed.today = feed.today?.message ? { date: feed.today.date, message: String(feed.today.message) } : null;
   db.feed.generatedAt = feed.generatedAt ?? null;
   return n;
 }

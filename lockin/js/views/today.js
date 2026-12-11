@@ -125,12 +125,14 @@ function gpaCard() {
 function claudeCard() {
   const w = db.feed.week;
   const notes = db.feed.notes ?? [];
+  const td = db.feed.today?.date === dayKey() ? db.feed.today.message : null;
   const when = db.feed.generatedAt ? new Date(db.feed.generatedAt).toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : null;
-  if (!w && !notes.length) {
+  if (!w && !notes.length && !td) {
     return `<section class="card">${cardHead('Claude, your study manager')}
       ${empty('No brief from Claude yet', 'Set up the weekly routine and Claude writes your notes, assigns the week’s tasks and leaves a brief here.', `<a class="btn sm ghost" href="#/settings">How to set it up</a>`)}</section>`;
   }
   return `<section class="card">${cardHead(`From Claude${when ? ` · ${when}` : ''}`, `<button class="icon-btn flat" data-act="feed" aria-label="Fetch Claude’s latest">${icon('refresh')}</button>`)}
+    ${td ? `<div class="today-brief"><span class="label">Today</span><p>${esc(td)}</p></div>` : ''}
     ${w?.message ? `<p style="font-size:16px;line-height:1.5">${esc(w.message)}</p>` : ''}
     ${w?.focus?.length ? `<div class="list" style="margin-top:10px">${w.focus.slice(0, 4).map(f => `<div class="row"><span class="dot" style="--c:var(--accent);box-shadow:0 0 0 1.5px var(--ink)"></span><div class="grow"><div class="t">${esc(f.title ?? f)}</div>${f.why ? `<div class="d">${esc(f.why)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
     ${notes.length ? `<a class="btn sm ghost" href="#/notes" style="margin-top:12px">${icon('notes')} ${plural(notes.length, 'note')} to read</a>` : ''}</section>`;

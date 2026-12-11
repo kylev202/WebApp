@@ -1,6 +1,6 @@
 // Offline shell: app files cache-first (bump VERSION on every release),
 // Claude's feed and notes network-first so they're always fresh when online.
-const VERSION = 'lockin-v2';
+const VERSION = 'lockin-v3';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'fonts/bricolage.woff2', 'icons/icon.svg', 'icons/icon-192.png',
   'js/app.js', 'js/util.js', 'js/store.js', 'js/model.js', 'js/planner.js', 'js/juice.js', 'js/ui.js', 'js/crypto.js', 'js/sync.js',
