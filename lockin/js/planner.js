@@ -11,32 +11,45 @@
 //   so the planner fills the best windows first and Today can say "best time now";
 // - one session per assessment per day on the first pass, so work spreads out
 //   instead of piling up the night before; a second pass doubles up only if needed;
-// - an assignment's last session ends the day before it's due (a buffer day).
+// - an assignment's last session ends before it's due (a buffer you choose, 1 day by default);
+// - your rules: weekend hours, days off, other busy times, and "Can't study today".
 import { db, save } from './store.js';
-import { dayKey, addDays, toMin, fromMin, minNow, clamp, uid, daysBetween } from './util.js';
+import { dayKey, addDays, toMin, fromMin, minNow, clamp, uid, daysBetween, dow } from './util.js';
 import { busy, openAssessments, unitById, hoursFor, SIT, classesOn, shiftsOn, mergeIv } from './model.js';
 
 const MIN_SESSION = 30;
 const STEP = 15;
 
 export function prefs() {
-  const p = { from: '08:30', to: '22:30', session: 90, perDay: 240, breakMin: 15, peak: 'morning', horizon: 21, ...db.settings.study };
+  const p = { from: '08:30', to: '22:30', wkndFrom: '', wkndTo: '', session: 90, perDay: 240, breakMin: 15, peak: 'morning', horizon: 21, daysOff: [], finishEarly: 1, busy: [], skip: [], ...db.settings.study };
+  p.finishEarly = clamp(Number(p.finishEarly) || 0, 0, 3);
   p.session = clamp(Number(p.session) || 90, 30, 180);
   p.perDay = clamp(Number(p.perDay) || 240, 30, 720);
   p.breakMin = clamp(Number(p.breakMin) || 15, 0, 60);
   p.horizon = clamp(Number(p.horizon) || 21, 3, 42);
   if (toMin(p.to) - toMin(p.from) < 60) { p.from = '08:30'; p.to = '22:30'; }
+  if (!p.wkndFrom || !p.wkndTo || toMin(p.wkndTo) - toMin(p.wkndFrom) < 60) { p.wkndFrom = ''; p.wkndTo = ''; }
   return p;
 }
+
+// Your study rules (the "My Setup" page from the Notion version): weekend hours,
+// days off, and days you've called off ("Can't study today").
+export const isWeekend = date => dow(date) === 0 || dow(date) === 6;
+export function dayHours(date, p = prefs()) {
+  return isWeekend(date) && p.wkndFrom ? [toMin(p.wkndFrom), toMin(p.wkndTo)] : [toMin(p.from), toMin(p.to)];
+}
+export const isDayOff = (date, p = prefs()) => p.daysOff.includes(dow(date)) || p.skip.includes(date);
+export const isSkipped = date => (db.settings.study.skip ?? []).includes(date);
 
 const isOurs = t => t.source === 'planner' && !t.done;
 
 // Free runs of a day inside the study window. `extra` = time claimed in this pass.
 export function freeGaps(date, { extra = [], skipOurs = false, min = MIN_SESSION } = {}) {
   const p = prefs();
-  const hi = toMin(p.to);
+  if (isDayOff(date, p)) return [];
+  const [lo, hi] = dayHours(date, p);
   const floor = date === dayKey() ? Math.ceil((minNow() + 10) / STEP) * STEP : 0;
-  let t = Math.max(toMin(p.from), floor);
+  let t = Math.max(lo, floor);
   const out = [];
   for (const [s, e] of mergeIv([...busy(date, { skipTasks: skipOurs ? isOurs : null }), ...extra])) {
     if (e <= t) continue;
@@ -80,11 +93,15 @@ export function bestWindows(date = dayKey()) {
 }
 
 // ---------- building the plan ----------
-const lastUsableDay = a => (SIT.has(a.kind) && !a.dueTime ? addDays(a.due, -1) : a.kind === 'assignment' || a.kind === 'report' ? addDays(a.due, -1) : a.due);
+// Work you hand in finishes "finish early" days before it's due (1 by default); tests and
+// exams get revision up to the day before.
+const HAND_IN = new Set(['assignment', 'report', 'presentation', 'lab']);
+const lastUsableDay = a => (HAND_IN.has(a.kind) ? addDays(a.due, -prefs().finishEarly) : SIT.has(a.kind) && !a.dueTime ? addDays(a.due, -1) : a.due);
 
 function windowEnd(a, d, p) {
-  if (d === a.due && a.dueTime) return Math.max(toMin(p.from), toMin(a.dueTime) - 60);
-  return toMin(p.to);
+  const [lo, hi] = dayHours(d, p);
+  if (d === a.due && a.dueTime) return Math.max(lo, toMin(a.dueTime) - 60);
+  return hi;
 }
 
 export function buildPlan({ write = true } = {}) {

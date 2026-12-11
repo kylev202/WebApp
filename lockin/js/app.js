@@ -1,6 +1,6 @@
 // Lock in: router, navigation, one delegated event layer, the focus timer, reminders.
 import { db, save, onChange, replaceAll, DEFAULTS, byId } from './store.js';
-import { $, $$, esc, dayKey, toMin, minNow, time12, pad, reduceMotion, num, plural, dayLabel, addDays } from './util.js';
+import { $, $$, esc, dayKey, toMin, minNow, time12, pad, reduceMotion, num, plural, dayLabel, addDays, uid } from './util.js';
 import { overdue, openAssessments, hoursFor, unitById, level } from './model.js';
 import { buildPlan } from './planner.js';
 import { icon, toast, openSheet, closeSheet, openOverlay } from './ui.js';
@@ -217,6 +217,28 @@ async function runPlan() {
   toast(`${plural(r.sessions.length, 'session')} booked${short ? `, ${short} deadline${short > 1 ? 's' : ''} short of hours` : ''}`, { action: route().name === 'plan' ? null : 'See plan', onAction: () => { location.hash = '#/plan'; } });
   render();
 }
+// Your study rules changed: rebuild quietly so the calendar matches straight away.
+function replan(msg) {
+  const r = buildPlan();
+  planState.lastRun = r;
+  toast(msg ? `${msg}. Plan rebuilt` : `Plan rebuilt: ${plural(r.sessions.length, 'session')} booked`);
+  render();
+}
+// "Can't study today": today becomes a day off and its planner sessions move to other days.
+function skipToday() {
+  const st = db.settings.study, d = dayKey();
+  st.skip = (st.skip ?? []).filter(k => k >= addDays(d, -30));
+  const on = !st.skip.includes(d);
+  if (on) st.skip.push(d); else st.skip = st.skip.filter(k => k !== d);
+  const fixed = db.tasks.filter(t => t.date === d && !t.done && t.source !== 'planner').length;
+  save();
+  const r = buildPlan();
+  planState.lastRun = r;
+  Sfx.note(on ? 523 : 659);
+  if (on) toast(`Today's off. Study moved to other days${fixed ? `; ${plural(fixed, 'task')} you or Claude set stay on today` : ''}`, { action: 'Undo', onAction: skipToday });
+  else toast('Back on. Today is planned again');
+  render();
+}
 async function doLoop(btn) {
   try {
     if (!(await loopAvailable())) throw new Error('No Loop data on this device. Open Loop here once, or use Canvas.');
@@ -240,6 +262,8 @@ async function doFeed({ quiet = false } = {}) {
 
 const ACTS = {
   plan: runPlan,
+  'skip-today': skipToday,
+  'wknd-same': () => { db.settings.study.wkndFrom = ''; db.settings.study.wkndTo = ''; save(); replan('Weekends use your weekday hours again'); },
   'add-task': b => taskSheet(null, { start: b.dataset.start, end: b.dataset.end }),
   'add-assess': b => assessSheet(null, { unitId: b.dataset.unit }),
   'add-unit': () => unitSheet(),
@@ -291,7 +315,22 @@ document.addEventListener('click', e => {
   const day = t.closest('[data-day]');
   if (day) { planState.day = day.dataset.day; render(); return; }
   const pref = t.closest('[data-pref] button');
-  if (pref) { const k = pref.parentElement.dataset.pref; db.settings.study[k] = k === 'peak' ? pref.dataset.v : Number(pref.dataset.v); save(); Sfx.tick(); render(); return; }
+  if (pref) {
+    const k = pref.parentElement.dataset.pref; db.settings.study[k] = k === 'peak' ? pref.dataset.v : Number(pref.dataset.v); save(); Sfx.tick();
+    if (k === 'finishEarly') replan(); else render();
+    return;
+  }
+  const off = t.closest('[data-dayoff]');
+  if (off) {
+    const n = Number(off.dataset.dayoff), st = db.settings.study;
+    st.daysOff = (st.daysOff ?? []).includes(n) ? st.daysOff.filter(x => x !== n) : [...(st.daysOff ?? []), n];
+    if (st.daysOff.length > 6) { st.daysOff = st.daysOff.filter(x => x !== n); toast('Keep at least one day to study'); return; }
+    save(); Sfx.tick(); replan(); return;
+  }
+  const goto = t.closest('[data-goto]');
+  if (goto) { document.getElementById(goto.dataset.goto)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); return; }
+  const delBusy = t.closest('[data-del-busy]');
+  if (delBusy) { db.settings.study.busy = (db.settings.study.busy ?? []).filter(b => b.id !== delBusy.dataset.delBusy); save(); replan('Busy time removed'); return; }
   const set = t.closest('[data-setting] button');
   if (set) {
     const k = set.parentElement.dataset.setting, v = set.dataset.v;
@@ -335,7 +374,15 @@ document.addEventListener('change', e => {
     if (a.score != null) a.done = true;
     save(); render();
   }
-  if (t.matches('[data-pref-time]')) { db.settings.study[t.dataset.prefTime] = t.value; save(); render(); }
+  if (t.matches('[data-pref-time]')) {
+    const st = db.settings.study, k = t.dataset.prefTime;
+    st[k] = t.value;
+    // Weekend hours need both ends: fill the other from the weekday hours.
+    if (k === 'wkndFrom' && !st.wkndTo) st.wkndTo = st.to || '22:30';
+    if (k === 'wkndTo' && !st.wkndFrom) st.wkndFrom = st.from || '08:30';
+    save();
+    if (k.startsWith('wknd')) replan('Weekend hours saved'); else render();
+  }
   if (t.matches('[data-act="import"]') && t.files?.[0]) importJson(t.files[0]).then(() => { toast('Backup restored'); render(); }).catch(err => toast(err.message));
 });
 
@@ -348,6 +395,17 @@ document.addEventListener('submit', async e => {
     db.rewards.pool.push({ id: `r${Date.now().toString(36)}`, label: d.label.trim().slice(0, 60), rarity: d.rarity });
     save(); Sfx.tick(); render();
     $('[data-add-reward] input')?.focus();
+  }
+  if (f.matches('[data-form="busy"]')) {
+    e.preventDefault();
+    const fd = new FormData(f), days = fd.getAll('d').map(Number);
+    const from = fd.get('from'), to = fd.get('to'), msg = f.querySelector('[data-busy-msg]');
+    if (!days.length) { msg.textContent = 'Pick at least one day.'; return; }
+    if (!from || !to || toMin(to) <= toMin(from)) { msg.textContent = 'Set an end time after the start time.'; return; }
+    const st = db.settings.study;
+    st.busy = [...(st.busy ?? []), { id: uid('b'), label: String(fd.get('label') || '').trim().slice(0, 40) || 'Busy', days, from, to }];
+    save(); Sfx.tick(); replan('Busy time added');
+    return;
   }
   if (f.matches('[data-form="canvas"]')) {
     e.preventDefault();

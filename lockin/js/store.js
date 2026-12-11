@@ -35,7 +35,7 @@ export const DEFAULTS = () => ({
     sound: false,
     haptics: true,
     quota: 0,            // 0 = all of today's tasks (at least one)
-    study: { from: '08:30', to: '22:30', session: 90, perDay: 240, breakMin: 15, peak: 'morning', horizon: 21 },
+    study: { from: '08:30', to: '22:30', wkndFrom: '', wkndTo: '', session: 90, perDay: 240, breakMin: 15, peak: 'morning', horizon: 21, daysOff: [], finishEarly: 1, busy: [], skip: [] },
     gpa: { scale: 4, bands: { HD: 80, D: 70, C: 60, P: 50 }, goal: 4 },
     relay: { url: '', token: '' },
     canvas: { domain: '', token: '', lastSync: 0 },

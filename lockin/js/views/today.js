@@ -1,7 +1,7 @@
 import { db } from '../store.js';
 import { esc, dayKey, time12, toMin, minNow, dur, fromMin, fmt1, dayName, plural } from '../util.js';
 import { tasksOn, agenda, openAssessments, overdue, quota, level, rank, gpaSummary, unitById, unitColor } from '../model.js';
-import { nowNext } from '../planner.js';
+import { nowNext, isDayOff, isSkipped } from '../planner.js';
 import { icon } from '../ui.js';
 import { checkMarkup } from '../juice.js';
 import { topbar, cardHead, taskRow, deadlineRow, empty } from './common.js';
@@ -32,6 +32,7 @@ function banners() {
   let out = '';
   if (db.settings.demo) out += `<div class="banner">${icon('alert')}<div class="grow"><b>Demo semester.</b> This is sample data so you can try everything. Clear it in Settings when you bring in your own.</div><a class="btn sm soft" href="#/settings">Settings</a></div>`;
   if (late.length) out += `<div class="banner hot">${icon('alert')}<div class="grow"><b>${plural(late.length, 'assessment')} past due:</b> ${late.slice(0, 3).map(a => `${esc(unitById(a.unitId).code)} ${esc(a.title)}`).join(', ')}. Mark it submitted or move the date.</div><a class="btn sm soft" href="#/due">Review</a></div>`;
+  if (isDayOff(dayKey())) out += `<div class="banner good">${icon('moon')}<div class="grow"><b>${isSkipped(dayKey()) ? 'Today is called off.' : 'Day off.'}</b> No study booked today; it's spread over the other days. Rest properly.</div>${isSkipped(dayKey()) ? '<button class="btn sm soft" data-act="skip-today">Study today after all</button>' : ''}</div>`;
   if (db.feed.error) out += `<div class="banner">${icon('alert')}<div class="grow">${esc(db.feed.error)}</div><a class="btn sm soft" href="#/settings">Fix</a></div>`;
   return out;
 }
@@ -81,7 +82,7 @@ function listCard(list) {
         <div class="track"><i style="width:${q.pct}%"></i></div></div>
       ${q.earned || ready ? `<a class="btn sm" href="#/rewards">${icon('rewards')} Open</a>` : ''}
     </div>
-    <p class="muted" style="font-size:13px;margin-top:10px">Hold a circle to lock a task in. Tap a finished one to undo.</p></section>`;
+    <p class="muted" style="font-size:13px;margin-top:10px">Hold a circle to lock a task in. Tap a finished one to undo.${isSkipped(dayKey()) ? '' : ` Sick or swamped? <button class="link-btn" data-act="skip-today">Can't study today</button>`}</p></section>`;
 }
 
 function timelineCard() {

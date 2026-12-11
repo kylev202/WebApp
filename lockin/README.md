@@ -13,6 +13,8 @@ Live: https://kylev202.github.io/WebApp/lockin/ (installable on phone and deskto
 ## How it decides when you study
 `js/planner.js`: for each assessment it estimates hours from the weight (×1.15 for an HD target), walks back from the due date up to your "start this far ahead" setting (3 weeks by default; assignments and reports finish a day early as a buffer), finds free gaps between your study hours that don't clash with classes or shifts (30 min travel either side of a shift), scores each window (your best time of day, length, after a shift is worse, right after class is a bit better), and fills the best windows first, one session per assessment per day where possible. "Rebuild plan" redoes only the sessions the planner made.
 
+**Your study rules** (Plan → Your study rules): separate weekend hours, days off, how many days early to finish hand-in work, other busy times (gym, family dinner), and a **Can't study today** button that moves today's sessions to other days (with Undo). Changing a rule rebuilds the plan straight away.
+
 ## Rewards
 Hold a circle to finish a task: XP, a combo for finishing in a row. Finish today's list for a key; every 7-day streak gives a bonus key. A key opens the chest (rarity odds) or spins the wheel (equal slices). Your own rewards list is in Rewards.
 

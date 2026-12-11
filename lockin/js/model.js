@@ -60,10 +60,13 @@ export const tasksOn = date => db.tasks.filter(t => t.date === date).sort((a, b)
 export const duesOn = date => db.assessments.filter(a => a.due === date && !a.done);
 
 // Everything with a time on a day, sorted: what the timeline and the planner both read.
+// Other busy times from your study rules, e.g. gym Mon/Wed 7–8pm. Days are 0 = Sunday.
+export const busyBlocksOn = date => (db.settings.study.busy ?? []).filter(b => b.days?.includes(dow(date)));
 export function agenda(date) {
   const items = [];
   classesOn(date).forEach(c => { const u = unitById(c.unitId); items.push({ kind: 'class', id: c.id, start: c.start, end: c.end, title: `${u.code} ${c.kind || 'Class'}`, sub: c.room || u.name, color: unitColor(u) }); });
   shiftsOn(date).forEach(s => items.push({ kind: 'shift', id: s.id, start: s.start, end: s.end, title: s.title || 'Work shift', sub: 'Work', color: 'var(--ink-3)' }));
+  busyBlocksOn(date).forEach(b => items.push({ kind: 'busy', id: b.id, start: b.from, end: b.to, title: b.label || 'Busy', sub: 'Busy', color: 'var(--ink-3)' }));
   tasksOn(date).filter(t => t.start).forEach(t => { const u = unitById(t.unitId); items.push({ kind: 'study', id: t.id, start: t.start, end: t.end, title: t.title, sub: u.code, color: unitColor(u), done: t.done }); });
   duesOn(date).forEach(a => { const u = unitById(a.unitId); items.push({ kind: 'due', id: a.id, start: a.dueTime || null, end: null, title: `Due: ${a.title}`, sub: `${u.code}${a.weight ? ` · ${a.weight}%` : ''}`, color: unitColor(u) }); });
   return items.sort((a, b) => (a.start ?? '00:00').localeCompare(b.start ?? '00:00'));
@@ -74,6 +77,7 @@ export function busy(date, { skipTasks = null } = {}) {
   const iv = [];
   classesOn(date).forEach(c => { const s = toMin(c.start); iv.push([s, until(s, c.end, s + 60)]); });
   shiftsOn(date).forEach(sh => { const s = toMin(sh.start); const e = until(s, sh.end, s + 240); iv.push([Math.max(0, s - 30), Math.min(1440, e + 30)]); }); // travel either side
+  busyBlocksOn(date).forEach(b => { const s = toMin(b.from); iv.push([s, until(s, b.to, s + 60)]); });
   db.tasks.filter(t => t.date === date && t.start && !(skipTasks && skipTasks(t))).forEach(t => { const s = toMin(t.start); iv.push([s, until(s, t.end, s + (t.mins || 60))]); });
   return mergeIv(iv);
 }
