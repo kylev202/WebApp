@@ -25,6 +25,16 @@ export const DEFAULTS = () => ({
     keys: 0,
     history: [],     // { id, label, rarity, how, at }
     earnedDays: [],  // days whose quota already paid out
+    grant: null,     // { date, n, week } keys the last quota paid, so undo can take them back
+    weekPaid: [],    // Mondays whose weekly goal already paid a key
+    freezes: 0,      // streak freezes held (max 2)
+    frozenDays: [],  // days a freeze covered
+    quests: null,    // { date, list: [{ id, label, want, ref, done }], bonus }
+    questDays: 0,    // days all three quests were cleared
+    boost: false,    // next chest is rare or better
+    pity: 0,         // chests opened since the last epic or legendary
+    badges: {},      // id -> time earned
+    readOn: null,    // last day a Claude note was opened
   },
   xp: 0,
   log: [],           // { date, mins, tasks } per day, for the streak

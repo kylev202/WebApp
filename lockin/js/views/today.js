@@ -1,10 +1,11 @@
 import { db } from '../store.js';
-import { esc, dayKey, time12, toMin, minNow, dur, fromMin, fmt1, dayName, plural } from '../util.js';
-import { tasksOn, agenda, openAssessments, overdue, quota, level, rank, gpaSummary, unitById, unitColor } from '../model.js';
+import { esc, dayKey, time12, toMin, minNow, dur, fromMin, fmt1, dayName, plural, weekStart, addDays, shortDate, dayLabel, sum } from '../util.js';
+import { tasksOn, agenda, openAssessments, overdue, quota, level, rank, gpaSummary, unitById, unitColor, blockMins } from '../model.js';
+import { weekKeys, WEEK_GOAL } from '../rewards.js';
 import { nowNext, isDayOff, isSkipped } from '../planner.js';
 import { icon } from '../ui.js';
 import { checkMarkup } from '../juice.js';
-import { topbar, cardHead, taskRow, deadlineRow, empty } from './common.js';
+import { topbar, sectionHead, cardHead, taskRow, deadlineRow, empty, questList, weekGoal } from './common.js';
 import { gauge } from './grades.js';
 import { hello } from './hello.js';
 
@@ -15,15 +16,24 @@ export function today() {
   const name = db.settings.name?.trim();
   const list = tasksOn(dayKey());
   const left = list.filter(t => !t.done).length;
+  const q = quota();
+  // Three zones, read top to bottom: what to do now and what Claude says about the day
+  // and week; today's list and timeline; then deadlines and progress.
   return `${topbar(`${greet()}${name ? `, ${name}` : ''}.`, { soft: left ? `${plural(left, 'thing')} to lock in.` : list.length ? 'All clear today.' : '' })}
   ${banners()}
   <div class="bento">
-    <div class="span-8 flex-m">${nowCard()}</div>
-    <div class="span-4 flex-m stack m-o4">${levelCard()}${gpaCard()}</div>
-    <div class="span-7 flex-m m-o1">${listCard(list)}</div>
-    <div class="span-5 flex-m m-o2">${timelineCard()}</div>
-    <div class="span-7 flex-m m-o3">${dueCard()}</div>
-    <div class="span-5 flex-m m-o5">${claudeCard()}</div>
+    <div class="span-7 flex-m">${nowCard()}</div>
+    <div class="span-5 flex-m">${claudeCard()}</div>
+  </div>
+  ${sectionHead('Today', `${dayName(dayKey(), true)}’s plan`, list.length ? `<span class="zone-meta num">${q.done} of ${q.want} done</span>` : '')}
+  <div class="bento">
+    <div class="span-7 flex-m">${listCard(list)}</div>
+    <div class="span-5 flex-m">${timelineCard()}</div>
+  </div>
+  ${sectionHead('Ahead', 'Deadlines and progress')}
+  <div class="bento">
+    <div class="span-7 flex-m">${dueCard()}</div>
+    <div class="span-5 flex-m stack">${progressCard()}${gpaCard()}</div>
   </div>`;
 }
 
@@ -78,7 +88,7 @@ function listCard(list) {
     ${body}
     <div class="quota ${ready ? 'ready' : ''}">
       <div class="mini-chest">${icon(ready ? 'key' : 'chest', 'l')}</div>
-      <div class="grow"><b>${q.earned ? 'Key earned today. Go spend it.' : ready ? 'Quota cleared!' : `Finish ${q.want - q.done} more to earn today’s key`}</b>
+      <div class="grow"><b>${q.earned ? 'Key earned today. Go spend it.' : ready ? 'Quota cleared!' : q.want - q.done === 1 ? 'Just 1 more to earn today’s key' : `Finish ${q.want - q.done} more to earn today’s key`}</b>
         <div class="track"><i style="width:${q.pct}%"></i></div></div>
       ${q.earned || ready ? `<a class="btn sm" href="#/rewards">${icon('rewards')} Open</a>` : ''}
     </div>
@@ -107,12 +117,16 @@ function dueCard() {
     ${next.length ? `<div class="list">${next.map(a => deadlineRow(a)).join('')}</div>` : empty('No deadlines yet', 'Sync Canvas or add your assessments and they count down here.', `<button class="btn sm" data-act="add-assess">${icon('plus')} Add an assessment</button>`)}</section>`;
 }
 
-function levelCard() {
+function progressCard() {
   const lv = level();
-  return `<section class="card">${cardHead('Progress')}
+  return `<section class="card">${cardHead('Progress', `<a class="btn sm ghost" href="#/rewards">Rewards ${icon('right', 's')}</a>`)}
     <div class="level-bar"><div class="lv"><small>LV</small>${lv.lv}</div>
       <div class="grow"><b>${esc(rank(lv.lv))}</b><div class="track" style="margin-top:8px"><i style="width:${lv.pct}%"></i></div>
-      <div class="muted num" style="font-size:12.5px;margin-top:6px">${lv.into} / ${lv.need} XP to level ${lv.lv + 1}</div></div></div></section>`;
+      <div class="muted num" style="font-size:12.5px;margin-top:6px">${lv.into} / ${lv.need} XP to level ${lv.lv + 1}</div></div></div>
+    <div class="sub-h"><span class="label">Daily quests</span></div>
+    ${questList({ compact: true })}
+    <div class="sub-h"><span class="label">Weekly goal</span></div>
+    ${weekGoal()}</section>`;
 }
 
 function gpaCard() {
@@ -122,18 +136,54 @@ function gpaCard() {
     <p class="muted" style="font-size:13.5px;text-align:center;margin-top:8px">${g.rated.length ? (g.atRisk.length ? `${g.atRisk.length} unit${g.atRisk.length > 1 ? 's' : ''} below HD pace` : 'Every marked unit on HD pace') : 'Marks appear as they come back'}</p></a>`;
 }
 
+// Claude's brief: today's line from the daily run, the week's from the weekly run.
+// Under each, the app's own numbers for the day and the week, so the card is useful even
+// before Claude has written anything (and says clearly which part is Claude's).
+const ago = iso => {
+  const t = new Date(iso), m = Math.round((Date.now() - t) / 60000);
+  if (!Number.isFinite(m)) return '';
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  if (m < 24 * 60) return `${Math.round(m / 60)}h ago`;
+  return t.toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+};
 function claudeCard() {
-  const w = db.feed.week;
-  const notes = db.feed.notes ?? [];
-  const td = db.feed.today?.date === dayKey() ? db.feed.today.message : null;
-  const when = db.feed.generatedAt ? new Date(db.feed.generatedAt).toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : null;
-  if (!w && !notes.length && !td) {
-    return `<section class="card">${cardHead('Claude, your study manager')}
-      ${empty('No brief from Claude yet', 'Set up the weekly routine and Claude writes your notes, assigns the week’s tasks and leaves a brief here.', `<a class="btn sm ghost" href="#/settings">How to set it up</a>`)}</section>`;
-  }
-  return `<section class="card">${cardHead(`From Claude${when ? ` · ${when}` : ''}`, `<button class="icon-btn flat" data-act="feed" aria-label="Fetch Claude’s latest">${icon('refresh')}</button>`)}
-    ${td ? `<div class="today-brief"><span class="label">Today</span><p>${esc(td)}</p></div>` : ''}
-    ${w?.message ? `<p style="font-size:16px;line-height:1.5">${esc(w.message)}</p>` : ''}
-    ${w?.focus?.length ? `<div class="list" style="margin-top:10px">${w.focus.slice(0, 4).map(f => `<div class="row"><span class="dot" style="--c:var(--accent);box-shadow:0 0 0 1.5px var(--ink)"></span><div class="grow"><div class="t">${esc(f.title ?? f)}</div>${f.why ? `<div class="d">${esc(f.why)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
-    ${notes.length ? `<a class="btn sm ghost" href="#/notes" style="margin-top:12px">${icon('notes')} ${plural(notes.length, 'note')} to read</a>` : ''}</section>`;
+  const f = db.feed, d = dayKey(), ws = weekStart(d), we = addDays(ws, 6);
+  const td = f.today?.date === d ? f.today.message : null;
+  const w = f.week?.message || f.week?.focus?.length ? f.week : null;
+  const stale = w?.start && w.start < ws;
+  const notes = f.notes ?? [];
+  const any = td || w || notes.length;
+
+  // Today, from the plan
+  const list = tasksOn(d), q = quota();
+  const leftMins = sum(list.filter(t => !t.done).map(blockMins));
+  const next = openAssessments()[0];
+  const nextTxt = next ? `${unitById(next.unitId).code} ${next.title}, ${dayLabel(next.due).toLowerCase()}` : null;
+  const dayFallback = list.length
+    ? `${q.done === list.length ? 'Everything on today’s list is done.' : `${plural(list.length - q.done, 'session')} left today (${dur(leftMins)}).`}${nextTxt ? ` Nearest deadline: ${nextTxt}.` : ''}`
+    : `Nothing booked today.${nextTxt ? ` Nearest deadline: ${nextTxt}.` : ''}`;
+
+  // This week, from the plan
+  const wk = db.tasks.filter(t => t.date >= ws && t.date <= we);
+  const wkDone = sum(wk.filter(t => t.done).map(blockMins)) / 60, wkAll = sum(wk.map(blockMins)) / 60;
+  const wkDue = openAssessments().filter(a => a.due <= we).length;
+  const h1 = n => `${fmt1(n)}h`;
+
+  return `<section class="card claude" aria-label="Claude’s brief">${cardHead('Claude · your study manager', any ? `<button class="icon-btn flat" data-act="feed" aria-label="Fetch Claude’s latest">${icon('refresh')}</button>` : '')}
+    <div class="brief">
+      <div class="brief-h"><span class="label">Today</span><span class="brief-when">${esc(dayName(d))} ${esc(shortDate(d))}</span></div>
+      ${td ? `<p class="brief-msg">${esc(td)}</p>` : `<p class="brief-msg soft"><span class="brief-src">From your plan</span> ${esc(dayFallback)}</p>`}
+      <div class="brief-stats"><span><b class="num">${q.done}/${q.want}</b> done</span><span><b class="num">${dur(leftMins)}</b> left</span>${next ? `<span>next due <b>${esc(dayLabel(next.due))}</b></span>` : ''}</div>
+    </div>
+    <div class="brief">
+      <div class="brief-h"><span class="label">${stale ? 'Last week' : 'This week'}</span><span class="brief-when">${esc(shortDate(ws))} – ${esc(shortDate(we))}</span></div>
+      ${w?.message ? `<p class="brief-msg">${esc(w.message)}</p>` : `<p class="brief-msg soft"><span class="brief-src">From your plan</span> ${wkAll ? `${h1(wkAll)} of study booked this week, ${h1(wkDone)} done.` : 'No study booked this week yet.'}${wkDue ? ` ${plural(wkDue, 'deadline')} before Sunday.` : ''}</p>`}
+      ${w?.focus?.length ? `<ul class="brief-focus">${w.focus.slice(0, 3).map(x => `<li><b>${esc(x.title ?? x)}</b>${x.why ? `<span>${esc(x.why)}</span>` : ''}</li>`).join('')}</ul>` : ''}
+      ${stale ? `<p class="brief-note">Claude’s weekly run hasn’t written this week’s brief yet.</p>` : ''}
+      <div class="brief-stats"><span><b class="num">${h1(wkDone)}</b> of ${h1(wkAll)} done</span><span><b class="num">${wkDue}</b> due</span><span><b class="num">${Math.min(weekKeys().length, WEEK_GOAL)}/${WEEK_GOAL}</b> key days</span></div>
+    </div>
+    <div class="brief-foot">${any ? `${f.generatedAt ? `<span>Updated ${esc(ago(f.generatedAt))}</span>` : '<span></span>'}${notes.length ? `<a class="btn sm ghost" href="#/notes">${icon('notes')} ${plural(notes.length, 'note')}</a>` : ''}`
+      : `<span>Claude writes a brief here every morning and a plan every Sunday.</span><a class="btn sm ghost" href="#/settings">Set it up</a>`}</div>
+  </section>`;
 }

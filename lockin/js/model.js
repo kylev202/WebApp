@@ -116,11 +116,23 @@ export function level(xp = db.xp) {
 export const RANKS = ['Fresher', 'Note taker', 'Library regular', 'Grinder', 'Locked in', 'Deep worker', 'HD hunter', 'Dean’s list', 'Academic weapon'];
 export const rank = lv => RANKS[Math.min(RANKS.length - 1, Math.floor((lv - 1) / 2))];
 
-export const doneOn = date => db.tasks.filter(t => t.done && (t.doneAt ? dayKey(new Date(t.doneAt)) : t.date) === date);
+export const doneDay = t => (t.doneAt ? dayKey(new Date(t.doneAt)) : t.date);
+export const doneOn = date => db.tasks.filter(t => t.done && doneDay(t) === date);
+// Days that neither add to nor break a streak: your days off, "Can't study today",
+// and days a streak freeze covered.
+export const restDay = date => {
+  const st = db.settings.study;
+  return (st.daysOff ?? []).includes(dow(date)) || (st.skip ?? []).includes(date) || (db.rewards.frozenDays ?? []).includes(date);
+};
 export function streak() {
+  const days = new Set(db.tasks.filter(t => t.done).map(doneDay));
   let n = 0, d = dayKey();
-  if (!doneOn(d).length) d = addDays(d, -1); // today still counts until midnight
-  while (doneOn(d).length) { n++; d = addDays(d, -1); if (n > 999) break; }
+  if (!days.has(d)) d = addDays(d, -1); // today still counts until midnight
+  for (let i = 0; i < 1500; i++) {
+    if (days.has(d)) n++;
+    else if (!restDay(d)) break;
+    d = addDays(d, -1);
+  }
   return n;
 }
 

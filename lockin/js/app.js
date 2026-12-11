@@ -5,7 +5,7 @@ import { overdue, openAssessments, hoursFor, unitById, level } from './model.js'
 import { buildPlan } from './planner.js';
 import { icon, toast, openSheet, closeSheet, openOverlay } from './ui.js';
 import { bindHolds, roll, Sfx, Hap, spring, payoff } from './juice.js';
-import { completeTask, undoTask, chestPrize, spendKey, spinWheel, wheelItems, prizeCard } from './rewards.js';
+import { completeTask, undoTask, chestPrize, spendKey, spinWheel, wheelItems, prizeCard, applyFreezes, ensureQuests, markNoteRead } from './rewards.js';
 import { unitSheet, assessSheet, classSheet, shiftSheet, taskSheet, setRerender } from './forms.js';
 import { syncCanvas, testRelay, importLoop, loopAvailable, fetchFeed, exportJson, importJson, exportIcs } from './sync.js';
 import { loadDemo, clearDemo } from './demo.js';
@@ -91,6 +91,7 @@ export function render({ keepScroll = true } = {}) {
   $$('[data-nav]').forEach(a => { const on = a.dataset.nav === name || (name === 'units' && a.dataset.nav === 'units'); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   document.title = `${({ today: 'Today', plan: 'Plan', due: 'Deadlines', units: 'Units', grades: 'Grades', notes: 'Notes', rewards: 'Rewards', settings: 'Settings' })[name] ?? 'Today'} · Lock in`;
   bindHolds(main, { onComplete, onUndo, onHint: () => toast('Hold the circle to lock it in') });
+  if (name === 'notes' && db.feed.notes?.length) markNoteRead();
   pill();
   if (changed) {
     lastRoute = key;
@@ -131,6 +132,7 @@ function focus(id) {
   const u = unitById(t.unitId);
   const total = (t.start && t.end ? Math.max(15, toMin(t.end) - Math.max(toMin(t.start), Math.min(minNow(), toMin(t.end) - 15))) : t.mins || 45) * 60;
   let left = total, paused = false, timer = 0;
+  t.focusAt = Date.now(); save();
   Sfx.prime(); Sfx.note(523); Sfx.note(784); Hap.buzz(10);
   const o = openOverlay(`<div class="focus-panel" role="timer" aria-live="off">
     <span class="label" style="justify-self:center">Focus · ${esc(u.code)}</span>
@@ -440,6 +442,8 @@ function dailyStart() {
   // Re-plan once a day so missed sessions roll forward and new deadlines get their hours.
   const gaps = openAssessments().some(a => hoursFor(a).toPlan >= 0.5);
   if (gaps) { const r = buildPlan(); planState.lastRun = r; if (r.sessions.length) setTimeout(() => toast(`Plan refreshed: ${plural(r.sessions.length, 'session')} booked`), 800); }
+  applyFreezes();
+  ensureQuests();
 }
 
 applyTheme();

@@ -58,6 +58,7 @@ export function loadDemo() {
       { title: 'COS30049 Sprint 2 report', why: 'Outline it this week; 25% of the unit.' },
     ],
   };
+  db.feed.today = { date: t, message: 'Morning: two short revision blocks today, AI search heuristics then shell scripting past questions. Nearest deadline is the SWE30003 quiz in 2 days, so skim the week 5 notes tonight.' };
   db.feed.generatedAt = new Date().toISOString();
   db.settings.demo = true;
   db.settings.onboarded = true;
@@ -73,7 +74,7 @@ export function clearDemo() {
   db.classes = db.classes.filter(x => !x.demo);
   db.shifts = db.shifts.filter(x => !x.demo);
   db.tasks = db.tasks.filter(x => !x.demo && (!x.unitId || unitIds.has(x.unitId)));
-  db.feed.week = null; db.feed.generatedAt = null;
+  db.feed.week = null; db.feed.today = null; db.feed.generatedAt = null;
   db.settings.demo = false;
   save();
 }

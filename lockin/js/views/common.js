@@ -3,11 +3,13 @@ import { esc, time12, dayLabel, daysBetween, dayKey, fmt1, plural, longDate } fr
 import { level, streak, unitById, unitColor, hoursFor, KINDS, countdownDays, rank } from '../model.js';
 import { icon } from '../ui.js';
 import { checkMarkup } from '../juice.js';
+import { ensureQuests, questProgress, weekDots, weekKeys, WEEK_GOAL } from '../rewards.js';
+import { dur } from '../util.js';
 
 export function hud() {
   const lv = level(), s = streak();
   return `<div class="hud">
-    <span class="chip hide-s" title="Streak: days in a row with something finished">${icon('flame')}<span class="num" data-roll="streak">${s}</span> day${s === 1 ? '' : 's'}</span>
+    <span class="chip hide-s" title="Streak: days in a row with something finished${db.rewards.freezes ? `. ${db.rewards.freezes} streak freeze${db.rewards.freezes > 1 ? 's' : ''} banked` : ''}">${icon('flame')}<span class="num" data-roll="streak">${s}</span> day${s === 1 ? '' : 's'}${db.rewards.freezes ? `<span class="freeze-dot" aria-label="${db.rewards.freezes} streak freeze${db.rewards.freezes > 1 ? 's' : ''}">${icon('shield', 's')}${db.rewards.freezes}</span>` : ''}</span>
     <a class="chip lime" href="#/rewards" title="Keys open the chest or spin the wheel">${icon('key')}<span class="num" data-roll="keys">${db.rewards.keys}</span><span class="vh">keys</span></a>
     <a class="chip ink" href="#/rewards" title="${esc(rank(lv.lv))}">Lv <span class="num" data-roll="lv">${lv.lv}</span></a>
   </div>`;
@@ -46,6 +48,26 @@ export function deadlineRow(a, { compact = false } = {}) {
     </div>
     <div class="side">${compact ? '' : `<span class="tag ${h.toPlan > 0.5 ? 'warn' : 'good'}">${h.toPlan > 0.5 ? `${fmt1(h.toPlan)}h unplanned` : `${fmt1(h.left)}h to go`}</span>`}</div>
   </button>`;
+}
+
+// Daily quests: three small goals a day (see rewards.js).
+const questCount = (q, p) => (q.id === 'mins' ? `${dur(p.have)} / ${dur(q.want)}` : q.id === 'long' ? (p.have ? 'Done' : 'Not yet') : `${p.have}/${q.want}`);
+export function questList({ compact = false } = {}) {
+  const qs = ensureQuests();
+  if (!qs.list.length) return `<p class="muted quest-none">${tasksToday() ? 'Rest day. No quests today.' : 'Quests appear once today has something on the list.'}</p>`;
+  return `<div class="quests ${compact ? 'compact' : ''}">${qs.list.map(q => {
+    const p = questProgress(q), done = !!q.done;
+    return `<div class="quest ${done ? 'done' : ''}"><span class="q-ic">${icon(done ? 'check' : 'target', 's')}</span>
+      <div class="grow"><div class="t">${esc(q.label)}</div><div class="track"><i style="width:${done ? 100 : p.pct}%"></i></div></div>
+      <span class="q-n num">${done ? '+15 XP' : questCount(q, p)}</span></div>`;
+  }).join('')}</div>
+  <p class="quest-foot ${qs.bonus ? 'on' : ''}">${icon(qs.bonus ? 'spark' : 'chest', 's')}${qs.bonus ? 'All cleared. Your next chest is rare or better.' : `Clear ${qs.list.length === 3 ? 'all three' : 'both'}: +40 XP and your next chest is rare or better.`}</p>`;
+}
+const tasksToday = () => db.tasks.some(t => t.date === dayKey());
+export function weekGoal() {
+  const n = weekKeys().length, dots = weekDots(), L = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  return `<div class="week-goal"><div class="wg-dots" role="img" aria-label="${n} of ${WEEK_GOAL} key days this week">${dots.map((d, i) => `<span class="wg-dot ${d.got ? 'got' : ''} ${d.today ? 'today' : ''} ${d.rest && !d.got ? 'rest' : ''}" aria-hidden="true">${d.got ? icon('key', 's') : L[i]}</span>`).join('')}</div>
+    <div class="wg-txt"><b class="num">${Math.min(n, WEEK_GOAL)}/${WEEK_GOAL}</b><span>${n >= WEEK_GOAL ? 'Weekly key earned' : `key days for a bonus key`}</span></div></div>`;
 }
 
 export const empty = (title, text, action = '') => `<div class="empty"><b>${esc(title)}</b><span>${esc(text)}</span>${action}</div>`;
