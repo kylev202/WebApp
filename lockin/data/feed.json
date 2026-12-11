@@ -1,0 +1,5 @@
+{
+  "example": true,
+  "version": 1,
+  "note": "Placeholder. The weekly Claude routine replaces this file (see claude/ROUTINE.md). Lock in ignores a feed with \"example\": true."
+}
