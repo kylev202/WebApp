@@ -1,6 +1,7 @@
 # Working rules
 
 - Always work directly on the `main` branch. Never create new branches; commit and push to `main`.
+- Always commit on behalf of Kyle, never as Claude. Before committing, set `git config user.name "Kyle Vu"` and `git config user.email "164597112+kylev202@users.noreply.github.com"` (author and committer). Never add `Co-Authored-By: Claude`, `Claude-Session:` or any other Claude attribution line to commit messages or pull request descriptions.
 
 # Design skills
 
